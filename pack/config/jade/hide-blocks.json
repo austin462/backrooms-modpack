@@ -1,0 +1,13 @@
+{
+  "__comment": "後室：不讓 Jade 洩漏切出方塊、閾界和出口門的身分。",
+  "values": [
+    "barrier",
+    "backrooms:noclip_block",
+    "backrooms:threshold",
+    "backrooms:exit_door",
+    "backrooms:wooden_door",
+    "backrooms:white_door",
+    "backrooms:glass_door",
+    "backrooms:elevator_door"
+  ]
+}

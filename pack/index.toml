@@ -1,35 +1,83 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/survival_guide.snbt"
+hash = "15eb22a5d0baf0d9c2e334841ad33a1173f9d7f0a08c3a3609f1e7c679f74d8c"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "646f5b29dbc6cbc4d641ccd01bfc28c5fade293cd92b6163a9e74b7433abadcc"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "7d109b70e42200d2e742181f38a09be11d91cc92459ed38579f1b0f964bdf0a6"
+
+[[files]]
+file = "config/ftbquests/quests/lang/zh_cn.snbt"
+hash = "e1a0851da686424b95985cd9e8104d3f84ac792bdf204ed6f78bf962f6145255"
+
+[[files]]
+file = "config/ftbquests/quests/lang/zh_tw.snbt"
+hash = "17f1e516935a53865abbbf69003fa2fe48639a218488a5b194db58beaccd4b64"
+
+[[files]]
+file = "config/jade/hide-blocks.json"
+hash = "252864ff8ca82b794bebdf31c95b1dd05afb4a09dc70a77026d0c562e96a4c21"
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
+metafile = true
+
+[[files]]
 file = "mods/backrooms-core-0.1.0.jar"
 hash = "fe3ce21e0a895eb5eefe99fb1a29828779db1496846ba90f8630e3efadbbf53a"
 
 [[files]]
-file = "mods/ferrite-core.pw.toml"
-hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+file = "mods/ferritecore.pw.toml"
+hash = "dff824171060c79b327a4880c2f0546c727a041a489ef3af643ec2dcd9cd0c48"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library-forge.pw.toml"
+hash = "7b6106fe1b2d49a4ef126c49bdc59259734ff6f0c69911aac9c45f6c1c86c4f1"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-forge.pw.toml"
+hash = "6abc4e7eed08c05e2d63f2edbc9c47fd7c2acd2fd968e03019d0e4f40f554e76"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-forge.pw.toml"
+hash = "d1665d3000a0857df2d4ea5d3b3a6c5e2b0a60b0c83f8c0f30f05b5305b1878f"
 metafile = true
 
 [[files]]
 file = "mods/jade.pw.toml"
-hash = "0a63a47d6ca498aa5b8af8304d397f0a2a9d3d911d48e71a1b949ed9df5e14ab"
+hash = "731076de8dbd5a87fe2b370ac4c23eef9d52e083d1b95c205cde2745463735be"
 metafile = true
 
 [[files]]
 file = "mods/jei.pw.toml"
-hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+hash = "da80b93fd39a2c54c64360e4966e0029854356f29d85052f128db0496e1c31fa"
 metafile = true
 
 [[files]]
 file = "mods/mezzconfig.pw.toml"
-hash = "76b44bb575d7012faf8a8d30cbc5ae141debca8327e536658355ab776451f5c1"
+hash = "1af6778747a6a5cd3caa1e64af09d2060bc48a9e19cb1d35d4b7d804a8a17c58"
 metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "8eab9f6fec8c18bea930589bb4f2c65406092f503bed2f96c5c1ad7885dfdebc"
+hash = "fa50fe257fcd338c12dcfbc5bb145922dbad83b33677c4bb2cda9e4678f55008"
 metafile = true
 
 [[files]]
 file = "mods/sound-physics-remastered.pw.toml"
-hash = "63eeeb6266ee35ddc518c48ff10e46918e9f947ff484c73c40b529aeb0e985ee"
+hash = "e20163094088b2e314610b6c2683336311074ae71f10632995b5d8b901b1c41d"
 metafile = true

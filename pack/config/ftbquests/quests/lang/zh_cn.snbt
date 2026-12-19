@@ -1,0 +1,33 @@
+{
+	chapter.7F99753FE2498C6D.title: "后室生存指南"
+	quest.6DAA002979789DE8.title: "出发前的准备"
+	quest.6DAA002979789DE8.quest_subtitle: "没有人是准备好才进去的。"
+	quest.6DAA002979789DE8.quest_desc: ["后室里没有太阳、没有怪物生成，也没有矿。", "你能带进去的，就是你全部的东西。", "", "带上火把和食物——在黑暗的房间里，理智掉得特别快。"]
+	quest.90B0D7B82EBD2733.title: "切出现实"
+	quest.90B0D7B82EBD2733.quest_subtitle: "如果你不小心……"
+	quest.90B0D7B82EBD2733.quest_desc: ["有两种方法会掉进后室：", "- 在主世界被卡进墙里窒息时，有几率&e切出&r。", "- 用 黄色羊毛、末影珍珠、末影之眼 合成&e切出方块&r，然后走进去。", "", "你会醒在 &6Level 0「大厅」&r。"]
+	quest.99E8FA9E1605D4DF.title: "杏仁水"
+	quest.99E8FA9E1605D4DF.quest_subtitle: "唯一可靠的东西。"
+	quest.99E8FA9E1605D4DF.quest_desc: ["理智值会在后室里慢慢下降。太低时你会听见不存在的声音、眼前发黑。", "杏仁水可以恢复 35 点理智。", "", "在补给箱里找，或用 玻璃瓶＋可可豆＋糖 自己调。"]
+	quest.A35A393E37695F59.title: "宜居地带"
+	quest.A35A393E37695F59.quest_subtitle: "Level 0 没有门。"
+	quest.A35A393E37695F59.quest_desc: ["Level 0 的唯一出路是&e切出&r。", "留意那些看起来“错掉”的墙面和地板——或者，干脆挖穿地板往下掉。", "", "&6Level 1「宜居地带」&r是个巨大的混凝土仓库，有补给。"]
+	quest.A330ADBC0AC7494C.title: "搜刮补给"
+	quest.A330ADBC0AC7494C.quest_subtitle: "前人留下的东西。"
+	quest.A330ADBC0AC7494C.quest_desc: ["Level 1 的柱子旁边偶尔有补给箱。", "找到提灯和杏仁水，再往深处走。"]
+	quest.EDDA87ACDB7B8C5F.title: "管道梦境"
+	quest.EDDA87ACDB7B8C5F.quest_subtitle: "金属门后面。"
+	quest.EDDA87ACDB7B8C5F.quest_desc: ["Level 1 的某些柱子上有&e金属出口门&r，上面亮着红色的 EXIT。", "门的样子决定它通往哪里——不是每一扇门都打得开。", "", "&6Level 2&r 又热、又窄、又暗。"]
+	quest.BBD00CA78BB7F365.title: "泳池房"
+	quest.BBD00CA78BB7F365.quest_subtitle: "管线越来越少，瓷砖越来越多。"
+	quest.BBD00CA78BB7F365.quest_desc: ["Level 2 里有一条不对劲的走廊：越往里走，墙面越像别的地方。", "这是&e平滑阈界&r。一直走到底，不要回头。", "", "&6Level 37&r 很安静。太安静了。"]
+	quest.BD66A59A409423E0.title: "回到现实？"
+	quest.BD66A59A409423E0.quest_subtitle: "纯白的木门。"
+	quest.BD66A59A409423E0.quest_desc: ["泳池房的墙上，偶尔有一扇&f纯白木门&r。", "推开它。", "", "你醒了过来。那一切都是梦吗？"]
+	task.5AFDCA2E71508925.title: "抵达 Level 0「大厅」"
+	task.24DAF3E1DE5B7FA9.title: "喝下杏仁水"
+	task.ABBD821CA4581618.title: "抵达 Level 1「宜居地带」"
+	task.8A3BF96706BC18D4.title: "抵达 Level 2「管道梦境」"
+	task.A9D4650CEBB8B011.title: "抵达 Level 37「泳池房」"
+	task.EE5CA5F0AD9EC08E.title: "从 Level 37 逃出"
+}

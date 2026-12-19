@@ -14,6 +14,10 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 
 系統：理智值（越暗掉越快，低時畫面變暗、出現幻聽）、杏仁水、補給箱（原版物資）、進度成就。
 
+任務：FTB Quests「後室生存指南」任務線（繁中／簡中／英文），獎勵都是原版物資。任務檔由 `tools/gen_quests.py` 產生。
+
+搭配模組：FTB Quests、JEI、Jade（已設定不顯示切出方塊、閾界、出口門的名字，避免爆雷）、ModernFix、FerriteCore、Sound Physics Remastered（巨廳回音）。
+
 ## 修改層級連結圖
 
 `mod/src/main/resources/data/backrooms/backrooms_levels/*.json`（由 `tools/gen_data.py` 產生，改那裡的 `GRAPH`）：
@@ -36,14 +40,15 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 - `mod/`：模組原始碼（Java，NeoForge 21.1）
 - `pack/`：模組包（packwiz 格式）
 - `tools/`：貼圖、音效、JSON 產生器（全部程式生成，沒有外部素材）
-- `Backrooms-Liminal-Descent-0.1.0.mrpack`：匯出的模組包，可直接匯入 Modrinth App / Prism / HMCL / PCL2
+- `Backrooms-Liminal-Descent-0.1.0.zip`：匯出的模組包（CurseForge 格式），可直接匯入 CurseForge App / Prism / HMCL / PCL2
 
 ## 建置
 
 ```bash
 cd mod && ./gradlew build          # 模組 jar → mod/build/libs/
 python3 tools/gen_data.py          # 重新產生 JSON
-cd pack && packwiz refresh && packwiz modrinth export
+python3 tools/gen_quests.py          # 重新產生任務
+cd pack && packwiz refresh && packwiz curseforge export
 ```
 
 測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`。

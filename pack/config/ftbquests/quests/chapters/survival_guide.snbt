@@ -1,0 +1,90 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "survival_guide"
+	group: ""
+	icon: { id: "backrooms:yellow_wallpaper" }
+	id: "7F99753FE2498C6D"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6DAA002979789DE8"
+			icon: { id: "minecraft:torch" }
+			shape: "square"
+			x: -1.5d
+			y: 0d
+			tasks: [{ id: "6E085D88D205456A", type: "item", item: { count: 1, id: "minecraft:torch" }, count: 16L }, { id: "28C50F9C22FD215A", type: "item", item: { count: 1, id: "minecraft:bread" }, count: 8L }]
+			rewards: [{ id: "92A8B57C285E7EC7", type: "xp", xp: 50 }]
+		}
+		{
+			id: "90B0D7B82EBD2733"
+			icon: { id: "backrooms:noclip_block" }
+			shape: "circle"
+			x: 0d
+			y: 0d
+			tasks: [{ id: "5AFDCA2E71508925", type: "dimension", dimension: "backrooms:level_0" }]
+			rewards: [{ id: "E7979CB5CE14DD39", type: "item", item: { count: 2, id: "backrooms:almond_water" } }]
+		}
+		{
+			id: "99E8FA9E1605D4DF"
+			icon: { id: "backrooms:almond_water" }
+			shape: "circle"
+			x: 1.5d
+			y: -1.5d
+			dependencies: ["90B0D7B82EBD2733"]
+			tasks: [{ id: "24DAF3E1DE5B7FA9", type: "advancement", advancement: "backrooms:almond_water", criterion: "" }]
+			rewards: [{ id: "24CC8E63F53C7C55", type: "item", item: { count: 2, id: "backrooms:almond_water" } }]
+		}
+		{
+			id: "A35A393E37695F59"
+			icon: { id: "backrooms:fluorescent_light" }
+			shape: "circle"
+			x: 1.5d
+			y: 0d
+			dependencies: ["90B0D7B82EBD2733"]
+			tasks: [{ id: "ABBD821CA4581618", type: "dimension", dimension: "backrooms:level_1" }]
+			rewards: [{ id: "B668AA1B5F079B19", type: "item", item: { count: 6, id: "minecraft:bread" } }, { id: "FBEA8267EF37833E", type: "item", item: { count: 8, id: "minecraft:torch" } }]
+		}
+		{
+			id: "A330ADBC0AC7494C"
+			icon: { id: "minecraft:chest" }
+			shape: "square"
+			x: 3d
+			y: -1.5d
+			dependencies: ["A35A393E37695F59"]
+			tasks: [{ id: "6E7A5B95A0B32DF9", type: "item", item: { count: 1, id: "minecraft:lantern" }, count: 1L }, { id: "9FB36D535E354A89", type: "item", item: { count: 1, id: "backrooms:almond_water" }, count: 3L }]
+			rewards: [{ id: "E6AA1662994C9754", type: "xp", xp: 100 }]
+		}
+		{
+			id: "EDDA87ACDB7B8C5F"
+			icon: { id: "backrooms:rusty_pipes" }
+			shape: "circle"
+			x: 3d
+			y: 0d
+			dependencies: ["A35A393E37695F59"]
+			tasks: [{ id: "8A3BF96706BC18D4", type: "dimension", dimension: "backrooms:level_2" }]
+			rewards: [{ id: "E4EAEBB29E27F54A", type: "item", item: { count: 2, id: "backrooms:almond_water" } }]
+		}
+		{
+			id: "BBD00CA78BB7F365"
+			icon: { id: "backrooms:pool_tile" }
+			shape: "circle"
+			x: 4.5d
+			y: 0d
+			dependencies: ["EDDA87ACDB7B8C5F"]
+			tasks: [{ id: "A9D4650CEBB8B011", type: "dimension", dimension: "backrooms:level_37" }]
+			rewards: [{ id: "0BE28C1C7652F25E", type: "item", item: { count: 1, id: "minecraft:golden_apple" } }]
+		}
+		{
+			id: "BD66A59A409423E0"
+			icon: { id: "backrooms:white_door" }
+			shape: "gear"
+			x: 6d
+			y: 0d
+			dependencies: ["BBD00CA78BB7F365"]
+			tasks: [{ id: "EE5CA5F0AD9EC08E", type: "advancement", advancement: "backrooms:escape", criterion: "" }]
+			rewards: [{ id: "2524564460C6F9D2", type: "item", item: { count: 2, id: "minecraft:golden_apple" } }, { id: "F2912F2930E5F3C0", type: "xp", xp: 500 }]
+		}
+	]
+}

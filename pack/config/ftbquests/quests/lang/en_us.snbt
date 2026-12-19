@@ -1,0 +1,33 @@
+{
+	chapter.7F99753FE2498C6D.title: "Backrooms Survival Guide"
+	quest.6DAA002979789DE8.title: "Before You Go"
+	quest.6DAA002979789DE8.quest_subtitle: "Nobody is ever ready."
+	quest.6DAA002979789DE8.quest_desc: ["There is no sun in the Backrooms, no mobs, no ores.", "What you bring is all you have.", "", "Bring torches and food. Your sanity drains faster in the dark."]
+	quest.90B0D7B82EBD2733.title: "Noclip Out of Reality"
+	quest.90B0D7B82EBD2733.quest_subtitle: "If you're not careful..."
+	quest.90B0D7B82EBD2733.quest_desc: ["There are two ways to fall into the Backrooms:", "- Suffocating inside a wall in the Overworld may &enoclip&r you.", "- Craft a &eNoclip Block&r (yellow wool, ender pearls, an eye of ender) and walk into it.", "", "You will wake up in &6Level 0 - The Lobby&r."]
+	quest.99E8FA9E1605D4DF.title: "Almond Water"
+	quest.99E8FA9E1605D4DF.quest_subtitle: "The only thing you can trust."
+	quest.99E8FA9E1605D4DF.quest_desc: ["Your sanity slowly drains in the Backrooms. When it gets low you hear things and your vision darkens.", "Almond Water restores 35 sanity.", "", "Find it in supply crates, or mix a glass bottle, cocoa beans and sugar."]
+	quest.A35A393E37695F59.title: "The Habitable Zone"
+	quest.A35A393E37695F59.quest_subtitle: "Level 0 has no doors."
+	quest.A35A393E37695F59.quest_desc: ["The only way out of Level 0 is to &enoclip&r.", "Watch for walls and floors that look *wrong*, or just dig through the floor.", "", "&6Level 1 - Habitable Zone&r is a vast concrete warehouse with supplies."]
+	quest.A330ADBC0AC7494C.title: "Scavenge"
+	quest.A330ADBC0AC7494C.quest_subtitle: "Left behind by those before you."
+	quest.A330ADBC0AC7494C.quest_desc: ["Supply crates sit next to some pillars in Level 1.", "Find a lantern and some Almond Water before going deeper."]
+	quest.EDDA87ACDB7B8C5F.title: "Pipe Dreams"
+	quest.EDDA87ACDB7B8C5F.quest_subtitle: "Behind the metal door."
+	quest.EDDA87ACDB7B8C5F.quest_desc: ["Some pillars in Level 1 have a &emetal exit door&r under a red EXIT sign.", "A door's look decides where it leads. Not every door will open.", "", "&6Level 2&r is hot, narrow and dark."]
+	quest.BBD00CA78BB7F365.title: "The Poolrooms"
+	quest.BBD00CA78BB7F365.quest_subtitle: "Fewer pipes. More tiles."
+	quest.BBD00CA78BB7F365.quest_desc: ["Somewhere in Level 2 is a corridor that feels wrong: the deeper you go, the more it looks like somewhere else.", "This is a &esmooth threshold&r. Walk to the end. Don't look back.", "", "&6Level 37&r is quiet. Too quiet."]
+	quest.BD66A59A409423E0.title: "Back to Reality?"
+	quest.BD66A59A409423E0.quest_subtitle: "A pure white door."
+	quest.BD66A59A409423E0.quest_desc: ["Somewhere on the poolroom walls is a &fpure white wooden door&r.", "Open it.", "", "You wake up. Was it all a dream?"]
+	task.5AFDCA2E71508925.title: "Reach Level 0 - The Lobby"
+	task.24DAF3E1DE5B7FA9.title: "Drink Almond Water"
+	task.ABBD821CA4581618.title: "Reach Level 1 - Habitable Zone"
+	task.8A3BF96706BC18D4.title: "Reach Level 2 - Pipe Dreams"
+	task.A9D4650CEBB8B011.title: "Reach Level 37 - The Poolrooms"
+	task.EE5CA5F0AD9EC08E.title: "Escape through Level 37"
+}
