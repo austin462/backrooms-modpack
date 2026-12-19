@@ -226,28 +226,36 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
         L[f"advancements.{NS}.{a}.description"] = names[idx][1]
     w(f"assets/{NS}/lang/{lang}.json", L)
 
-# ---------- 層級連結圖（預設值，可以照 Wiki 自己改） ----------
-def node(dim, doors=(), thresholds=(), noclip=()):
-    return {"dimension": dim,
+# ---------- 層級連結圖（依後室 Wiki 中文分部，2026-12 查閱） ----------
+# "_note" 只是給人看的說明，模組不會讀它。
+def node(dim, note, doors=(), thresholds=(), noclip=()):
+    return {"dimension": dim, "_note": note,
             "doors": [{"style": st, "to": to, "weight": wt} for st, to, wt in doors],
             "thresholds": [{"to": to, "weight": wt} for to, wt in thresholds],
             "noclip": [{"to": to, "weight": wt} for to, wt in noclip]}
 
 
 GRAPH = {
-    # 前廳（主世界）：只能靠切出進入 Level 0
-    "overworld": node("minecraft:overworld", noclip=[("backrooms:level_0", 1)]),
-    # Level 0：沒有門，唯一的出路是切出到 Level 1
-    "level_0": node("backrooms:level_0", noclip=[("backrooms:level_1", 1)]),
-    # Level 1：金屬門通往 Level 2；切出會掉回 Level 0
-    "level_1": node("backrooms:level_1", doors=[("metal", "backrooms:level_2", 1)],
-                    noclip=[("backrooms:level_0", 1)]),
-    # Level 2：管道逐漸被磁磚取代的閾界 → Level 37（37 只能從這裡進入）
-    "level_2": node("backrooms:level_2", thresholds=[("backrooms:level_37", 1)],
+    "overworld": node("minecraft:overworld",
+                      "前廳。Wiki：意外切出是進入 Level 0 最普遍的方式；Level 2 頁面：許多流浪者也直接從前廳切入 Level 2。",
+                      noclip=[("backrooms:level_0", 9), ("backrooms:level_2", 1)]),
+    "level_0": node("backrooms:level_0",
+                    "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。（沒有門）",
                     noclip=[("backrooms:level_1", 1)]),
-    # Level 37：純白木門通往現實（逃出）
-    "level_37": node("backrooms:level_37", doors=[("white", "minecraft:overworld", 1)],
-                     noclip=[("backrooms:level_0", 1)]),
+    "level_1": node("backrooms:level_1",
+                    "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。"
+                    "Level 1 的門通往的層級（22、154、159…）模組包還沒有，所以暫時沒有門出口。",
+                    thresholds=[("backrooms:level_2", 1)]),
+    "level_2": node("backrooms:level_2",
+                    "Wiki：最常用的出口是通往 Level 1、3、4 的未上鎖的門；返回顏色較白的走廊可回到 Level 1（平滑閾界）。"
+                    "【非 Wiki】切出到 Level 37 是暫時連結，等 Level 233 / 130 加入後移除。",
+                    doors=[("metal", "backrooms:level_1", 1)],
+                    thresholds=[("backrooms:level_1", 1)],
+                    noclip=[("backrooms:level_37", 1)]),
+    "level_37": node("backrooms:level_37",
+                     "Wiki：入口在 Level 58 / 119 / 233 / 130，出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。"
+                     "【非 Wiki】純白木門通往現實是本模組包自己的結局設計。",
+                     doors=[("white", "minecraft:overworld", 1)]),
 }
 for name, obj in GRAPH.items():
     w(f"data/{NS}/backrooms_levels/{name}.json", obj)

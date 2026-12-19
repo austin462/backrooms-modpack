@@ -1,17 +1,12 @@
 {
   "dimension": "backrooms:level_1",
-  "doors": [
+  "_note": "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。Level 1 的門通往的層級（22、154、159…）模組包還沒有，所以暫時沒有門出口。",
+  "doors": [],
+  "thresholds": [
     {
-      "style": "metal",
       "to": "backrooms:level_2",
       "weight": 1
     }
   ],
-  "thresholds": [],
-  "noclip": [
-    {
-      "to": "backrooms:level_0",
-      "weight": 1
-    }
-  ]
+  "noclip": []
 }

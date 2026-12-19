@@ -14,15 +14,15 @@ hash = "646f5b29dbc6cbc4d641ccd01bfc28c5fade293cd92b6163a9e74b7433abadcc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "7d109b70e42200d2e742181f38a09be11d91cc92459ed38579f1b0f964bdf0a6"
+hash = "5758ede825a1bb6f2c60d5fca7914655519ce7a641f16000796040bb8f523e62"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "e1a0851da686424b95985cd9e8104d3f84ac792bdf204ed6f78bf962f6145255"
+hash = "dcff03418de50d6b4a83b2e029de726e0c8dbbcc0c3c490420718205ed66e395"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "17f1e516935a53865abbbf69003fa2fe48639a218488a5b194db58beaccd4b64"
+hash = "8fab7b884669cdeb466541290c3c903c21225307dffd332ced9de30357dae836"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -35,7 +35,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "fe3ce21e0a895eb5eefe99fb1a29828779db1496846ba90f8630e3efadbbf53a"
+hash = "f762595bb9074ce845ca8caab2d6d20a1bc9139556d8c7fd05ed44122453dae8"
 
 [[files]]
 file = "mods/ferritecore.pw.toml"

@@ -1,10 +1,15 @@
 {
   "dimension": "minecraft:overworld",
+  "_note": "前廳。Wiki：意外切出是進入 Level 0 最普遍的方式；Level 2 頁面：許多流浪者也直接從前廳切入 Level 2。",
   "doors": [],
   "thresholds": [],
   "noclip": [
     {
       "to": "backrooms:level_0",
+      "weight": 9
+    },
+    {
+      "to": "backrooms:level_2",
       "weight": 1
     }
   ]

@@ -16,11 +16,11 @@
 	quest.A330ADBC0AC7494C.quest_subtitle: "Left behind by those before you."
 	quest.A330ADBC0AC7494C.quest_desc: ["Supply crates sit next to some pillars in Level 1.", "Find a lantern and some Almond Water before going deeper."]
 	quest.EDDA87ACDB7B8C5F.title: "Pipe Dreams"
-	quest.EDDA87ACDB7B8C5F.quest_subtitle: "Behind the metal door."
-	quest.EDDA87ACDB7B8C5F.quest_desc: ["Some pillars in Level 1 have a &emetal exit door&r under a red EXIT sign.", "A door's look decides where it leads. Not every door will open.", "", "&6Level 2&r is hot, narrow and dark."]
+	quest.EDDA87ACDB7B8C5F.quest_subtitle: "Follow the pipes."
+	quest.EDDA87ACDB7B8C5F.quest_desc: ["Some corridors in Level 1 run longer than the rest.", "Keep walking where &epipes and gauges&r start to appear on the walls. This is a &esmooth threshold&r.", "", "&6Level 2&r is hot, narrow and dark. Walk back toward the whiter corridors to return to Level 1."]
 	quest.BBD00CA78BB7F365.title: "The Poolrooms"
-	quest.BBD00CA78BB7F365.quest_subtitle: "Fewer pipes. More tiles."
-	quest.BBD00CA78BB7F365.quest_desc: ["Somewhere in Level 2 is a corridor that feels wrong: the deeper you go, the more it looks like somewhere else.", "This is a &esmooth threshold&r. Walk to the end. Don't look back.", "", "&6Level 37&r is quiet. Too quiet."]
+	quest.BBD00CA78BB7F365.quest_subtitle: "Somewhere very quiet."
+	quest.BBD00CA78BB7F365.quest_desc: ["Noclip through a &ewrong-looking wall&r in Level 2 and you may wake somewhere bright, damp and white.", "", "&6Level 37&r is quiet. Too quiet.", "", "&7(This route is a temporary modpack link. On the wiki, Level 37 is entered from Levels 58, 119, 233 and 130.)"]
 	quest.BD66A59A409423E0.title: "Back to Reality?"
 	quest.BD66A59A409423E0.quest_subtitle: "A pure white door."
 	quest.BD66A59A409423E0.quest_desc: ["Somewhere on the poolroom walls is a &fpure white wooden door&r.", "Open it.", "", "You wake up. Was it all a dream?"]

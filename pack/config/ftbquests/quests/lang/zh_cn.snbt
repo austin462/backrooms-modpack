@@ -16,11 +16,11 @@
 	quest.A330ADBC0AC7494C.quest_subtitle: "前人留下的东西。"
 	quest.A330ADBC0AC7494C.quest_desc: ["Level 1 的柱子旁边偶尔有补给箱。", "找到提灯和杏仁水，再往深处走。"]
 	quest.EDDA87ACDB7B8C5F.title: "管道梦境"
-	quest.EDDA87ACDB7B8C5F.quest_subtitle: "金属门后面。"
-	quest.EDDA87ACDB7B8C5F.quest_desc: ["Level 1 的某些柱子上有&e金属出口门&r，上面亮着红色的 EXIT。", "门的样子决定它通往哪里——不是每一扇门都打得开。", "", "&6Level 2&r 又热、又窄、又暗。"]
+	quest.EDDA87ACDB7B8C5F.quest_subtitle: "跟着管线走。"
+	quest.EDDA87ACDB7B8C5F.quest_desc: ["Level 1 有些走廊会比别的更长。", "往墙上开始出现&e管道与仪表板&r的方向一直走——这是一道&e平滑阈界&r。", "", "&6Level 2&r 又热、又窄、又暗。走回颜色比较白的走廊，就能回到 Level 1。"]
 	quest.BBD00CA78BB7F365.title: "泳池房"
-	quest.BBD00CA78BB7F365.quest_subtitle: "管线越来越少，瓷砖越来越多。"
-	quest.BBD00CA78BB7F365.quest_desc: ["Level 2 里有一条不对劲的走廊：越往里走，墙面越像别的地方。", "这是&e平滑阈界&r。一直走到底，不要回头。", "", "&6Level 37&r 很安静。太安静了。"]
+	quest.BBD00CA78BB7F365.quest_subtitle: "掉进一个很安静的地方。"
+	quest.BBD00CA78BB7F365.quest_desc: ["在 Level 2 找到&e错掉的墙面&r切出去，偶尔会醒在一个明亮、潮湿、白色的地方。", "", "&6Level 37&r 很安静。太安静了。", "", "&7（这条路是整合包暂时的连结。Wiki 上 Level 37 的入口在 Level 58、119、233、130。）"]
 	quest.BD66A59A409423E0.title: "回到现实？"
 	quest.BD66A59A409423E0.quest_subtitle: "纯白的木门。"
 	quest.BD66A59A409423E0.quest_desc: ["泳池房的墙上，偶尔有一扇&f纯白木门&r。", "推开它。", "", "你醒了过来。那一切都是梦吗？"]

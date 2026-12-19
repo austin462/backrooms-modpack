@@ -1,15 +1,22 @@
 {
   "dimension": "backrooms:level_2",
-  "doors": [],
+  "_note": "Wiki：最常用的出口是通往 Level 1、3、4 的未上鎖的門；返回顏色較白的走廊可回到 Level 1（平滑閾界）。【非 Wiki】切出到 Level 37 是暫時連結，等 Level 233 / 130 加入後移除。",
+  "doors": [
+    {
+      "style": "metal",
+      "to": "backrooms:level_1",
+      "weight": 1
+    }
+  ],
   "thresholds": [
     {
-      "to": "backrooms:level_37",
+      "to": "backrooms:level_1",
       "weight": 1
     }
   ],
   "noclip": [
     {
-      "to": "backrooms:level_1",
+      "to": "backrooms:level_37",
       "weight": 1
     }
   ]

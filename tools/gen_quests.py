@@ -88,28 +88,33 @@ QUESTS = [
     ("level_2", 3, 0, "backrooms:rusty_pipes", ["level_1"],
      [("dimension", "backrooms:level_2")],
      [("item", "backrooms:almond_water", 2)], "circle",
-     {"zh_tw": ("管道夢境", "金屬門後面。", [
-         "Level 1 的某些柱子上有&e金屬出口門&r，上面亮著紅色的 EXIT。",
-         "門的樣子決定它通往哪裡——不是每一扇門都打得開。", "", "&6Level 2&r 又熱、又窄、又暗。"]),
-      "zh_cn": ("管道梦境", "金属门后面。", [
-         "Level 1 的某些柱子上有&e金属出口门&r，上面亮着红色的 EXIT。", "门的样子决定它通往哪里——不是每一扇门都打得开。",
-         "", "&6Level 2&r 又热、又窄、又暗。"]),
-      "en_us": ("Pipe Dreams", "Behind the metal door.", [
-         "Some pillars in Level 1 have a &emetal exit door&r under a red EXIT sign.",
-         "A door's look decides where it leads. Not every door will open.", "", "&6Level 2&r is hot, narrow and dark."])}),
+     {"zh_tw": ("管道夢境", "跟著管線走。", [
+         "Level 1 有些走廊會比別的更長。",
+         "往牆上開始出現&e管道與儀表板&r的方向一直走——這是一道&e平滑閾界&r。",
+         "", "&6Level 2&r 又熱、又窄、又暗。走回顏色比較白的走廊，就能回到 Level 1。"]),
+      "zh_cn": ("管道梦境", "跟着管线走。", [
+         "Level 1 有些走廊会比别的更长。", "往墙上开始出现&e管道与仪表板&r的方向一直走——这是一道&e平滑阈界&r。",
+         "", "&6Level 2&r 又热、又窄、又暗。走回颜色比较白的走廊，就能回到 Level 1。"]),
+      "en_us": ("Pipe Dreams", "Follow the pipes.", [
+         "Some corridors in Level 1 run longer than the rest.",
+         "Keep walking where &epipes and gauges&r start to appear on the walls. This is a &esmooth threshold&r.",
+         "", "&6Level 2&r is hot, narrow and dark. Walk back toward the whiter corridors to return to Level 1."])}),
 
     ("level_37", 4.5, 0, "backrooms:pool_tile", ["level_2"],
      [("dimension", "backrooms:level_37")],
      [("item", "minecraft:golden_apple", 1)], "circle",
-     {"zh_tw": ("泳池房", "管線越來越少，磁磚越來越多。", [
-         "Level 2 裡有一條不對勁的走廊：越往裡走，牆面越像別的地方。",
-         "這是&e平滑閾界&r。一直走到底，不要回頭。", "", "&6Level 37&r 很安靜。太安靜了。"]),
-      "zh_cn": ("泳池房", "管线越来越少，瓷砖越来越多。", [
-         "Level 2 里有一条不对劲的走廊：越往里走，墙面越像别的地方。", "这是&e平滑阈界&r。一直走到底，不要回头。",
-         "", "&6Level 37&r 很安静。太安静了。"]),
-      "en_us": ("The Poolrooms", "Fewer pipes. More tiles.", [
-         "Somewhere in Level 2 is a corridor that feels wrong: the deeper you go, the more it looks like somewhere else.",
-         "This is a &esmooth threshold&r. Walk to the end. Don't look back.", "", "&6Level 37&r is quiet. Too quiet."])}),
+     {"zh_tw": ("泳池房", "掉進一個很安靜的地方。", [
+         "在 Level 2 找到&e錯掉的牆面&r切出去，偶爾會醒在一個明亮、潮濕、白色的地方。",
+         "", "&6Level 37&r 很安靜。太安靜了。",
+         "", "&7（這條路是模組包暫時的連結。Wiki 上 Level 37 的入口在 Level 58、119、233、130。）"]),
+      "zh_cn": ("泳池房", "掉进一个很安静的地方。", [
+         "在 Level 2 找到&e错掉的墙面&r切出去，偶尔会醒在一个明亮、潮湿、白色的地方。",
+         "", "&6Level 37&r 很安静。太安静了。",
+         "", "&7（这条路是整合包暂时的连结。Wiki 上 Level 37 的入口在 Level 58、119、233、130。）"]),
+      "en_us": ("The Poolrooms", "Somewhere very quiet.", [
+         "Noclip through a &ewrong-looking wall&r in Level 2 and you may wake somewhere bright, damp and white.",
+         "", "&6Level 37&r is quiet. Too quiet.",
+         "", "&7(This route is a temporary modpack link. On the wiki, Level 37 is entered from Levels 58, 119, 233 and 130.)"])}),
 
     ("escape", 6, 0, "backrooms:white_door", ["level_37"],
      [("advancement", "backrooms:escape")],
