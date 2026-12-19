@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:pool_tile"
+    },
+    "title": {
+      "translate": "advancements.backrooms.level_37.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms.level_37.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "go": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "backrooms:level_37"
+      }
+    }
+  },
+  "parent": "backrooms:level_2"
+}

@@ -1,1 +1,51 @@
-# backrooms-modpack
+# 後室：閾限下沉（Backrooms: Liminal Descent）
+
+Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**：無限程式生成的巨構層級，加上照後室 Wiki 寫法設計的層級連結圖。
+
+## 內容
+
+| 層級 | 特色 | 出口（預設連結圖） |
+|---|---|---|
+| 前廳（主世界） | — | 切出 → Level 0（切出方塊、卡牆窒息） |
+| Level 0「大廳」 | 無限黃色房間：一般房間／密集迷宮／柱廳／挑高 24 格巨廳 | 只能切出 → Level 1 |
+| Level 1「適居地帶」 | 六層樓混凝土倉庫，60 格高中庭、梯子、補給箱 | 金屬門 → Level 2；切出 → Level 0 |
+| Level 2「管道夢境」 | 窄走廊網、鍋爐大廳（管線森林） | 平滑閾界 → Level 37；切出 → Level 1 |
+| Level 37「泳池房」 | 白磁磚房間、泳池、28 格高大泳池廳 | 純白木門 → 現實（逃出）；切出 → Level 0 |
+
+系統：理智值（越暗掉越快，低時畫面變暗、出現幻聽）、杏仁水、補給箱（原版物資）、進度成就。
+
+## 修改層級連結圖
+
+`mod/src/main/resources/data/backrooms/backrooms_levels/*.json`（由 `tools/gen_data.py` 產生，改那裡的 `GRAPH`）：
+
+```json
+{
+  "dimension": "backrooms:level_1",
+  "doors":      [ {"style": "metal", "to": "backrooms:level_2", "weight": 1} ],
+  "thresholds": [ {"to": "backrooms:level_37", "weight": 1} ],
+  "noclip":     [ {"to": "backrooms:level_0", "weight": 1} ]
+}
+```
+
+- **doors 門**：樣式 `metal` / `wooden` / `white` / `glass` / `elevator`。門的外觀決定目的地；這層沒設定的樣式就是鎖住的門。
+- **thresholds 平滑閾界**：一條越走越「故障」、慢慢變成目標層樣貌的走廊，走到底無縫進入。
+- **noclip 切出**：切出方塊、掉出地板時只會去這些地方。列表留空 = 這層無法用這種方式離開。
+
+## 專案結構
+
+- `mod/`：模組原始碼（Java，NeoForge 21.1）
+- `pack/`：模組包（packwiz 格式）
+- `tools/`：貼圖、音效、JSON 產生器（全部程式生成，沒有外部素材）
+- `Backrooms-Liminal-Descent-0.1.0.mrpack`：匯出的模組包，可直接匯入 Modrinth App / Prism / HMCL / PCL2
+
+## 建置
+
+```bash
+cd mod && ./gradlew build          # 模組 jar → mod/build/libs/
+python3 tools/gen_data.py          # 重新產生 JSON
+cd pack && packwiz refresh && packwiz modrinth export
+```
+
+測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`。
+
+層級設定參考 [Backrooms Wiki 中文分部](https://backrooms-wiki-cn.wikidot.com/)（CC BY-SA 3.0）。

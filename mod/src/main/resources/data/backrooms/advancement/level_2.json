@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:rusty_pipes"
+    },
+    "title": {
+      "translate": "advancements.backrooms.level_2.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms.level_2.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "go": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "backrooms:level_2"
+      }
+    }
+  },
+  "parent": "backrooms:level_1"
+}

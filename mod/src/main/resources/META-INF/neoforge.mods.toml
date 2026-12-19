@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="backrooms"
+version="0.1.0"
+displayName="Backrooms Core"
+authors="Backrooms Modpack"
+description='''
+後室模組包的核心模組：無限巨構層級（Level 0 / 1 / 2 / 37）、切出方塊、出口門流程、理智值、杏仁水。
+Level concepts are inspired by the Backrooms Wiki (CC BY-SA 3.0).
+'''
+
+[[dependencies.backrooms]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.backrooms]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

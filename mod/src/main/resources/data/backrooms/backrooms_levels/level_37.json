@@ -1,0 +1,17 @@
+{
+  "dimension": "backrooms:level_37",
+  "doors": [
+    {
+      "style": "white",
+      "to": "minecraft:overworld",
+      "weight": 1
+    }
+  ],
+  "thresholds": [],
+  "noclip": [
+    {
+      "to": "backrooms:level_0",
+      "weight": 1
+    }
+  ]
+}

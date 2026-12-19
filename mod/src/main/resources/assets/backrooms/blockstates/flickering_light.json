@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "backrooms:block/flickering_light"
+    },
+    "lit=false": {
+      "model": "backrooms:block/flickering_light_off"
+    }
+  }
+}

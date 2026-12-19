@@ -1,0 +1,75 @@
+package dev.backrooms.gen;
+
+import static dev.backrooms.gen.G.*;
+
+import dev.backrooms.ModBlocks;
+import dev.backrooms.graph.LevelGraph;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * 平滑閾界走廊：疊加在任何層上的一條 44 格長走廊。
+ * 越往裡走，牆、地板、天花板越多地被替換成目標層的材質（「故障逐漸加劇」），
+ * 走到盡頭穿過看不見的閾界方塊，就無縫進入目標層。
+ * 每 256x256 的大區塊最多一條（約 55% 機率）。
+ */
+public final class ThresholdOverlay {
+    static final int MACRO = 256, LEN = 44, F = Layout.FLOOR;
+
+    /** 決定這個大區塊的閾界通往哪裡。不用世界種子 → 方塊被踩到時也能算出同樣的答案。 */
+    public static LevelGraph.Exit targetAt(ResourceKey<Level> dim, int x, int z) {
+        return LevelGraph.pick(LevelGraph.get(dim).thresholds(), h(0, fd(x, MACRO), fd(z, MACRO), 501));
+    }
+
+    /** 回傳 {x0, z0}；這個大區塊沒有閾界 → null。（除錯指令用） */
+    public static int[] start(long seed, int mx, int mz) {
+        if (!(mx == 0 && mz == 0) && u(seed, mx, mz, 500) > 0.55) return null;
+        return new int[] {mx * MACRO + 24 + ri(seed, mx, mz, 502, MACRO - LEN - 48), mz * MACRO + 24 + ri(seed, mx, mz, 503, MACRO - 48)};
+    }
+
+    public static void apply(Writer w, String levelId, int chunkX, int chunkZ, long seed) {
+        var thresholds = LevelGraph.get(levelId).thresholds();
+        if (thresholds.isEmpty()) return;
+        int mx = fd(chunkX << 4, MACRO), mz = fd(chunkZ << 4, MACRO);
+        if (!(mx == 0 && mz == 0) && u(seed, mx, mz, 500) > 0.55) return;
+        LevelGraph.Exit exit = LevelGraph.pick(thresholds, h(0, mx, mz, 501));
+        Palette from = Palette.of(levelId), to = Palette.of(exit.to().location().getPath());
+
+        int x0 = mx * MACRO + 24 + ri(seed, mx, mz, 502, MACRO - LEN - 48);
+        int z0 = mz * MACRO + 24 + ri(seed, mx, mz, 503, MACRO - 48);
+        int bx = chunkX << 4, bz = chunkZ << 4;
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockState threshold = ModBlocks.THRESHOLD.get().defaultBlockState();
+
+        for (int x = Math.max(bx, x0 - 14); x <= Math.min(bx + 15, x0 + LEN); x++) {
+            for (int z = Math.max(bz, z0 - 1); z <= Math.min(bz + 15, z0 + 3); z++) {
+                boolean side = z == z0 - 1 || z == z0 + 3;
+                if (x < x0) {
+                    // 入口前方挖一條短通道，保證走得到
+                    if (!side) {
+                        w.set(x, F, z, from.floor());
+                        w.fill(x, F + 1, F + 3, z, air);
+                    }
+                    continue;
+                }
+                double t = Math.min(1.0, (x - x0) / (double) (LEN - 6));
+                boolean end = x == x0 + LEN;
+                for (int y = F - 1; y <= F + 6; y++) {
+                    Palette p = u(seed, x, z, y * 31L + 504) < t * t ? to : from;
+                    BlockState s;
+                    if (y == F - 1 || y == F + 6) s = p.wall();
+                    else if (y == F) s = p.floor();
+                    else if (y == F + 5) s = (z == z0 + 1 && fm(x, 4) == 0) ? p.light() : p.ceiling();
+                    else if (side || end) s = p.wall();
+                    else if (x >= x0 + LEN - 2) s = threshold;
+                    else s = air;
+                    w.set(x, y, z, s);
+                }
+            }
+        }
+    }
+
+    private ThresholdOverlay() {}
+}

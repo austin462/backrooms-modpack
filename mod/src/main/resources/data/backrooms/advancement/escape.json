@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:exit_door"
+    },
+    "title": {
+      "translate": "advancements.backrooms.escape.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms.escape.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "go": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:overworld",
+        "from": "backrooms:level_37"
+      }
+    }
+  },
+  "parent": "backrooms:level_37"
+}

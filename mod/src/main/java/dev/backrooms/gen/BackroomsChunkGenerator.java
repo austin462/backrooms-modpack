@@ -1,0 +1,116 @@
+package dev.backrooms.gen;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.backrooms.BackroomsMod;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.blending.Blender;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class BackroomsChunkGenerator extends ChunkGenerator {
+    public static final DeferredRegister<MapCodec<? extends ChunkGenerator>> GENERATORS =
+            DeferredRegister.create(Registries.CHUNK_GENERATOR, BackroomsMod.MODID);
+
+    public static final MapCodec<BackroomsChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            BiomeSource.CODEC.fieldOf("biome_source").forGetter(ChunkGenerator::getBiomeSource),
+            Codec.STRING.fieldOf("layout").forGetter(g -> g.layoutName)
+    ).apply(i, i.stable(BackroomsChunkGenerator::new)));
+
+    static {
+        GENERATORS.register("backrooms", () -> CODEC);
+    }
+
+    private static final Map<String, Supplier<Layout>> LAYOUTS = Map.of(
+            "level_0", Level0Layout::new,
+            "level_1", Level1Layout::new,
+            "level_2", Level2Layout::new,
+            "level_37", Level37Layout::new);
+
+    private final String layoutName;
+    private Layout layout;
+
+    public BackroomsChunkGenerator(BiomeSource biomeSource, String layoutName) {
+        super(biomeSource);
+        this.layoutName = layoutName;
+    }
+
+    private Layout layout() {
+        if (layout == null) {
+            Supplier<Layout> s = LAYOUTS.get(layoutName);
+            if (s == null) throw new IllegalArgumentException("Unknown backrooms layout: " + layoutName);
+            layout = s.get();
+        }
+        return layout;
+    }
+
+    public long seed(RandomState rs) {
+        return rs.getOrCreateRandomFactory(BackroomsMod.id("layout/" + layoutName)).at(0, 0, 0).nextLong();
+    }
+
+    @Override
+    protected MapCodec<? extends ChunkGenerator> codec() { return CODEC; }
+
+    @Override
+    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState, StructureManager structures, ChunkAccess chunk) {
+        Writer w = new Writer(chunk);
+        long seed = seed(randomState);
+        layout().generate(w, chunk.getPos().x, chunk.getPos().z, seed);
+        ThresholdOverlay.apply(w, layoutName, chunk.getPos().x, chunk.getPos().z, seed);
+        return CompletableFuture.completedFuture(chunk);
+    }
+
+    @Override
+    public void applyCarvers(WorldGenRegion region, long seed, RandomState randomState, BiomeManager biomes, StructureManager structures, ChunkAccess chunk, GenerationStep.Carving step) {}
+
+    @Override
+    public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState randomState, ChunkAccess chunk) {}
+
+    @Override
+    public void spawnOriginalMobs(WorldGenRegion region) {}
+
+    @Override
+    public int getGenDepth() { return 256; }
+
+    @Override
+    public int getSeaLevel() { return Layout.FLOOR; }
+
+    @Override
+    public int getMinY() { return 0; }
+
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState randomState) {
+        return Layout.FLOOR + 1;
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState randomState) {
+        BlockState[] states = new BlockState[level.getHeight()];
+        Arrays.fill(states, Blocks.AIR.defaultBlockState());
+        return new NoiseColumn(level.getMinBuildHeight(), states);
+    }
+
+    @Override
+    public void addDebugScreenInfo(List<String> info, RandomState randomState, BlockPos pos) {
+        info.add("Backrooms layout: " + layoutName);
+    }
+}

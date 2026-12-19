@@ -1,0 +1,11 @@
+{
+  "dimension": "minecraft:overworld",
+  "doors": [],
+  "thresholds": [],
+  "noclip": [
+    {
+      "to": "backrooms:level_0",
+      "weight": 1
+    }
+  ]
+}

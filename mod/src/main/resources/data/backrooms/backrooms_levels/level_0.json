@@ -1,0 +1,11 @@
+{
+  "dimension": "backrooms:level_0",
+  "doors": [],
+  "thresholds": [],
+  "noclip": [
+    {
+      "to": "backrooms:level_1",
+      "weight": 1
+    }
+  ]
+}

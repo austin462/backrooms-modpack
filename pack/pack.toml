@@ -1,0 +1,13 @@
+name = "Backrooms: Liminal Descent"
+author = "Backrooms Modpack"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "679abad12ef663cf579780b5c27ed93183f01e73ca7b90b7b2128fa3f58aa1c0"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

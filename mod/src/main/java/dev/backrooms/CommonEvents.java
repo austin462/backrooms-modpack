@@ -1,0 +1,99 @@
+package dev.backrooms;
+
+import dev.backrooms.net.ClientSanity;
+import dev.backrooms.net.SanityPayload;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+@EventBusSubscriber(modid = BackroomsMod.MODID)
+public final class CommonEvents {
+
+    @SubscribeEvent
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        Levels.Info here = Levels.of(player.level().dimension());
+
+        // 掉出地板 → 不會死，而是切出到別的層
+        if (here != null && player.getY() < player.level().getMinBuildHeight() + 2) {
+            Noclip.randomJump(player);
+            return;
+        }
+
+        if (player.tickCount % 20 != 0 || player.isCreative() || player.isSpectator()) return;
+
+        float sanity = Sanity.get(player);
+        if (here == null) {
+            if (sanity < 100f) Sanity.add(player, 0.5f);
+            return;
+        }
+        float drain = here.sanityDrain();
+        BlockPos eye = BlockPos.containing(player.getEyePosition());
+        if (player.level().getBrightness(LightLayer.BLOCK, eye) < 4) drain += 0.12f; // 待在黑暗裡掉更快
+        Sanity.add(player, -drain);
+        sanity = Sanity.get(player);
+
+        var r = player.getRandom();
+        if (sanity < 40 && r.nextInt(30) == 0) {
+            // 只有自己聽得到的聲音
+            player.playNotifySound(SoundEvents.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 0.8f, 0.6f + r.nextFloat() * 0.4f);
+        }
+        if (sanity < 20 && r.nextInt(15) == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0, false, false));
+        }
+        if (sanity <= 0 && player.tickCount % 100 == 0) {
+            player.hurt(player.damageSources().magic(), 1f);
+        }
+    }
+
+    /** 主世界被卡在牆裡窒息時，有機率切出進入後室。 */
+    @SubscribeEvent
+    public static void onDamage(LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && event.getSource().is(DamageTypes.IN_WALL)
+                && player.level().dimension() == Level.OVERWORLD
+                && !player.isOnPortalCooldown()
+                && player.getRandom().nextFloat() < 0.08f) {
+            event.setCanceled(true);
+            Noclip.randomJump(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onReload(net.neoforged.neoforge.event.AddReloadListenerEvent event) {
+        event.addListener(new dev.backrooms.graph.LevelGraph());
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) Sanity.set(p, Sanity.get(p));
+    }
+
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) Sanity.set(p, 100f);
+    }
+
+    @EventBusSubscriber(modid = BackroomsMod.MODID)
+    public static final class ModBus {
+        @SubscribeEvent
+        public static void registerPayloads(RegisterPayloadHandlersEvent event) {
+            event.registrar("1").playToClient(SanityPayload.TYPE, SanityPayload.STREAM_CODEC,
+                    (payload, ctx) -> ClientSanity.value = payload.value());
+        }
+    }
+
+    private CommonEvents() {}
+}
