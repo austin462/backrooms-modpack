@@ -1,81 +1,132 @@
 {
-	chapter.7F99753FE2498C6D.title: "Backrooms Survival Guide"
-	quest.6DAA002979789DE8.title: "Before You Go"
-	quest.6DAA002979789DE8.quest_subtitle: "Nobody is ever ready."
-	quest.6DAA002979789DE8.quest_desc: ["There is no sun in the Backrooms, no mobs, no ores.", "What you bring is all you have.", "", "Bring torches and food. Your sanity drains faster in the dark."]
-	quest.90B0D7B82EBD2733.title: "Noclip Out of Reality"
-	quest.90B0D7B82EBD2733.quest_subtitle: "If you're not careful..."
-	quest.90B0D7B82EBD2733.quest_desc: ["There are two ways to fall into the Backrooms:", "- Suffocating inside a wall in the Overworld may &enoclip&r you.", "- Craft a &eNoclip Block&r (yellow wool, ender pearls, an eye of ender) and walk into it.", "", "You will wake up in &6Level 0 - The Lobby&r."]
-	quest.99E8FA9E1605D4DF.title: "Almond Water"
-	quest.99E8FA9E1605D4DF.quest_subtitle: "The only thing you can trust."
-	quest.99E8FA9E1605D4DF.quest_desc: ["Your sanity slowly drains in the Backrooms. When it gets low you hear things and your vision darkens.", "Almond Water restores 35 sanity.", "", "Find it in supply crates, or mix a glass bottle, cocoa beans and sugar."]
-	quest.A35A393E37695F59.title: "The Habitable Zone"
-	quest.A35A393E37695F59.quest_subtitle: "Level 0 has no doors."
-	quest.A35A393E37695F59.quest_desc: ["The only way out of Level 0 is to &enoclip&r.", "Watch for walls and floors that look *wrong*, or just dig through the floor.", "", "&6Level 1 - Habitable Zone&r is a vast concrete warehouse with supplies."]
-	quest.A330ADBC0AC7494C.title: "Scavenge"
-	quest.A330ADBC0AC7494C.quest_subtitle: "Left behind by those before you."
-	quest.A330ADBC0AC7494C.quest_desc: ["Supply crates sit next to some pillars in Level 1.", "Find a lantern and some Almond Water before going deeper."]
-	quest.EDDA87ACDB7B8C5F.title: "Pipe Dreams"
-	quest.EDDA87ACDB7B8C5F.quest_subtitle: "Follow the pipes."
-	quest.EDDA87ACDB7B8C5F.quest_desc: ["Some corridors in Level 1 run longer than the rest.", "Keep walking where &epipes and gauges&r start to appear on the walls. This is a &esmooth threshold&r.", "", "&6Level 2&r is hot, narrow and dark. Walk back toward the whiter corridors to return to Level 1."]
-	quest.90AB24D1C34D9472.title: "Electrical Station"
-	quest.90AB24D1C34D9472.quest_subtitle: "The hum of machines."
-	quest.90AB24D1C34D9472.quest_desc: ["Some of the &emarked&r unlocked exit doors in Level 2 lead to &6Level 3 - Electrical Station&r.", "It is hot and loud, full of brick walls and machinery.", "", "Take an &eelevator&r to reach Level 4."]
-	quest.96ED66EE581307CF.title: "Abandoned Office"
-	quest.96ED66EE581307CF.quest_subtitle: "An office with no one in it."
-	quest.96ED66EE581307CF.quest_desc: ["Level 2's exit doors and Level 3's elevators both lead to &6Level 4&r.", "It is relatively safe and well lit.", "", "Office-style &estairwell doors&r lead to Level 5 or Level 6."]
-	quest.42790947A8CBC086.title: "Terror Hotel"
-	quest.42790947A8CBC086.quest_subtitle: "Welcome. Don't stay long."
-	quest.42790947A8CBC086.quest_desc: ["&6Level 5&r is an endless old hotel.", "A &edark wooden door&r leads to Level 9; going deep into the &eboiler room&r leads to Level 6 (not recommended).", "", "The stairs lead back to Level 4, the elevators back to Level 3."]
-	quest.EFC0D65570FB41FD.title: "Lights Out"
-	quest.EFC0D65570FB41FD.quest_subtitle: "There is nothing here."
-	quest.EFC0D65570FB41FD.quest_desc: ["&6Level 6&r has no light at all. Bring torches; your sanity drains fast.", "", "Listen: where you hear faint waves, a &estairwell door&r leads down."]
-	quest.376E514DB5D04B74.title: "Thalassophobia"
-	quest.376E514DB5D04B74.quest_subtitle: "The sea has no bottom."
-	quest.376E514DB5D04B74.quest_desc: ["&6Level 7&r is a sea under a concrete ceiling, dotted with barren rock islands.", "Some islands hide a wooden door &eunderwater&r (to Level 9).", "", "Or keep diving... at the very bottom you fall into the caves of Level 8."]
-	quest.66E12B62D898D47B.title: "Cave System"
-	quest.66E12B62D898D47B.quest_subtitle: "Follow the waymarkers."
-	quest.66E12B62D898D47B.quest_desc: ["&6Level 8&r is an endless natural cave system, cold and dark.", "Find &eNinth Avenue&r, where the rock slowly turns into asphalt, and follow it to Level 9.", "", "Vent grates in the cave ceiling lead back to Level 2."]
-	quest.BA1764243EBA4CF0.title: "The Suburbs"
-	quest.BA1764243EBA4CF0.quest_subtitle: "Endless night."
-	quest.BA1764243EBA4CF0.quest_desc: ["&6Level 9&r is an endless suburb under a permanent night sky. Level 5's dark wooden doors, Level 7's underwater door and Level 8's Ninth Avenue all lead here.", "", "Keep following the roads: one way leads to &6Level 11&r, another to the wheat fields of &6Level 10&r (smooth thresholds)."]
-	quest.4A1A39B7D3689EDB.title: "Field of Wheat"
-	quest.4A1A39B7D3689EDB.quest_subtitle: "The wheat is always ripe."
-	quest.4A1A39B7D3689EDB.quest_desc: ["&6Level 10&r is an endless wheat field under an overcast sky. It is very safe.", "", "Follow a path for a long time and you will reach Level 11."]
-	quest.B56495700E31CCFA.title: "The Endless City"
-	quest.B56495700E31CCFA.quest_subtitle: "A city without end."
-	quest.B56495700E31CCFA.quest_desc: ["&6Level 11&r is one of the safest places in the Backrooms.", "The &eglass doors&r of some buildings send you back to Levels 0-4.", "", "Find a &elarge park&r and roll around on the grass for hours... they say it leads to the Poolrooms."]
-	quest.BBD00CA78BB7F365.title: "The Poolrooms"
-	quest.BBD00CA78BB7F365.quest_subtitle: "Somewhere very quiet."
-	quest.BBD00CA78BB7F365.quest_desc: ["Walk across the large park in Level 11 and the scenery slowly turns into bright, damp, white tiles.", "", "&6Level 37&r is quiet. Too quiet.", "", "&7There is no door back to reality here. The Backrooms have no way out."]
-	quest.0C5A358696FB3A3D.title: "Matrix"
-	quest.0C5A358696FB3A3D.quest_subtitle: "Use the windows as a beacon."
-	quest.0C5A358696FB3A3D.quest_desc: ["Some ground-floor windows in Level 11 hide a &enoclip rift&r that safely leads to &6Level 12 - Matrix&r.", "", "The expedition's &eescape routes&r (smooth thresholds) lead to Levels 1, 4, 10 and 19.", "Plain wooden doors lead to Level 13."]
-	quest.BC2201CA5E81E543.title: "Boiling Frog"
-	quest.BC2201CA5E81E543.quest_subtitle: "So comfortable you never want to leave."
-	quest.BC2201CA5E81E543.quest_desc: ["&6Level 13&r is an endless, very safe apartment complex. Level 12's wooden doors and Level 11's apartment buildings lead here.", "", "Don't stay too long. A plain, inconspicuous wooden door leads back to Level 0."]
-	quest.385CFAD9393278EA.title: "The Attic"
-	quest.385CFAD9393278EA.quest_subtitle: "Don't crawl into the glowing hole."
-	quest.385CFAD9393278EA.quest_desc: ["There is an &6orange-glowing hole&r in Level 1's ceiling. The M.E.G. hid its records on purpose.", "", "&6Level 19&r has no recorded exits. Only a few &ebroken doors&r lead to Level 20."]
-	quest.E55BC94AB688CF3A.title: "Boreas' Building"
-	quest.E55BC94AB688CF3A.quest_subtitle: "A blue door marked \"Recreation\"."
-	quest.E55BC94AB688CF3A.quest_desc: ["A &9blue door&r marked \"Recreation\" in Level 2 leads to &6Level 20&r.", "", "The &estaff-only doors&r (metal doors) in the waiting hall are the recommended exit back to Level 2.", "Do not lose a game in the Neon Zone."]
-	task.5AFDCA2E71508925.title: "Reach Level 0 - The Lobby"
-	task.24DAF3E1DE5B7FA9.title: "Drink Almond Water"
-	task.ABBD821CA4581618.title: "Reach Level 1 - Habitable Zone"
-	task.8A3BF96706BC18D4.title: "Reach Level 2 - Pipe Dreams"
-	task.5FD292CFEF637291.title: "Reach Level 3 - Electrical Station"
-	task.3BBCB24718592130.title: "Reach Level 4 - Abandoned Office"
-	task.83E6AD8BDCFBBAC5.title: "Reach Level 5 - Terror Hotel"
-	task.D8ABA76BEE15634E.title: "Reach Level 6 - Lights Out"
-	task.6951A61434A1F98C.title: "Reach Level 7 - Thalassophobia"
-	task.A8BC41CB82BFF23E.title: "Reach Level 8 - Cave System"
-	task.3C3C1772E09C43AB.title: "Reach Level 9 - The Suburbs"
-	task.A2372B646681624B.title: "Reach Level 10 - Field of Wheat"
-	task.9349B345FBF37C43.title: "Reach Level 11 - The Endless City"
-	task.A9D4650CEBB8B011.title: "Reach Level 37 - The Poolrooms"
-	task.C6C569CB46DB2319.title: "Reach Level 12 - Matrix"
-	task.829CBD733DDF3010.title: "Reach Level 13 - Boiling Frog"
-	task.CF99995BC627CFBE.title: "Reach Level 19 - The Attic"
-	task.9C786CC3534CD2F0.title: "Reach Level 20 - Boreas' Building"
+	chapter.551A90B77D68A751.title: "M.E.G. Wanderer Handbook"
+	chapter.5D0AE414509BB425.title: "Level Archive"
+	quest.39A84A42C383DD67.title: "This Is the Backrooms"
+	quest.39A84A42C383DD67.quest_subtitle: "A place with no ending."
+	quest.39A84A42C383DD67.quest_desc: ["This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.", "There is no boss, no credits screen, and &cno door back to reality&r.", "", "Walk slowly and look closely. All you can do is survive and record the places you see.", "", "Tick the checkmark once you have read each entry."]
+	task.26F3C1501776B953.title: "Read it"
+	quest.7C87D82E325C2A2D.title: "If You're Not Careful..."
+	quest.7C87D82E325C2A2D.quest_subtitle: "...and noclip out of reality in the wrong areas."
+	quest.7C87D82E325C2A2D.quest_desc: ["There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:", "- Keep walking into a wall. Every second there is a tiny chance you slip through.", "- In the &ewrong areas&r (no sky, very dark) the chance is much higher. When you hear the &ebuzz&r of fluorescent lights, you are close.", "- Suffocating inside a wall can also drop you straight in.", "", "Most people wake up in &6Level 0&r. A few fall somewhere deeper."]
+	task.28F1544856831B07.title: "Read it"
+	quest.366D8C14F9BCE5AC.title: "Sanity"
+	quest.366D8C14F9BCE5AC.quest_subtitle: "Are you sure you heard something?"
+	quest.366D8C14F9BCE5AC.quest_desc: ["In the Backrooms your &esanity&r (above the hunger bar) slowly drains. Every level drains at a different rate.", "It drains faster in the &edark&r.", "", "When it is low you hear things that are not there and your vision darkens; at zero you start taking damage.", "It slowly recovers in reality."]
+	task.1043BE93619A2B0B.title: "Read it"
+	quest.74ED8B125E5D3DD6.title: "Almond Water"
+	quest.74ED8B125E5D3DD6.quest_subtitle: "The only thing you can trust."
+	quest.74ED8B125E5D3DD6.quest_desc: ["One bottle restores 35 sanity.", "Find it in supply crates, or mix a &eglass bottle, cocoa beans and sugar&r."]
+	task.3A8026731554B4A6.title: "Read it"
+	quest.2EDF1179A3BD8A61.title: "M.E.G. Records"
+	quest.2EDF1179A3BD8A61.quest_subtitle: "Read the records in every new level."
+	quest.2EDF1179A3BD8A61.quest_desc: ["Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.", "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").", "- &8Grey&r: the destination has not been recorded yet (not yet open).", "", "Type &e/backrooms info&r to see it again.", "Every level you reach is added to the &6Level Archive&r."]
+	task.09DEC92E409D12BF.title: "Read it"
+	quest.77D3C2A9B04B925C.title: "Three Kinds of Exits"
+	quest.77D3C2A9B04B925C.quest_subtitle: "Doors, thresholds, noclips."
+	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: a door's &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: noclip rifts, falling through the floor (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
+	task.5DEF1776941FAF0C.title: "Read it"
+	quest.6CE95DC64AB280E3.title: "The C.L.I.P.P. Protocol"
+	quest.6CE95DC64AB280E3.quest_subtitle: "When you arrive somewhere unfamiliar."
+	quest.6CE95DC64AB280E3.quest_desc: ["Wanderers on the wiki's Level 1 page recommend these five steps in a new place:", "&eC&rheck your environment: any threats? What kind of structure is around you?", "&eL&rocate an exit: doors, windows, thresholds, or noclipping back.", "&eI&rnspect the database: read the M.E.G. records to confirm the level and which exit is safe.", "&eP&rrepare your equipment: light, food, almond water.", "&eP&rerimeter your environment: set up a temporary safe zone."]
+	task.6567D0C5A0EB7289.title: "Read it"
+	quest.190366C2A544734E.title: "Supplies"
+	quest.190366C2A544734E.quest_subtitle: "Left behind by those before you."
+	quest.190366C2A544734E.quest_desc: ["The Backrooms have no ores, no mob drops and no sun.", "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools... and now and then a noclip block).", "", "Some levels are rich (Level 3); some have almost nothing."]
+	task.485DFC569B858088.title: "Read it"
+	quest.699D422498ED3C8A.title: "Every Level Is Different"
+	quest.699D422498ED3C8A.quest_subtitle: "Physics, light, sound."
+	quest.699D422498ED3C8A.quest_desc: ["Every level is its own space, with its own light, fog, sky, sounds and sanity drain.", "Some levels have rules of their own:", "- &6Level 6&r: light sources you bring in stop working.", "- &6Level 7&r: the sea has no bottom.", "", "In a new place, observe first, then act."]
+	task.5590774EC9C14C37.title: "Read it"
+	quest.528B7921FA29ADC4.title: "Dead Ends"
+	quest.528B7921FA29ADC4.quest_subtitle: "Some places let you in and never out."
+	quest.528B7921FA29ADC4.quest_desc: ["According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).", "Read the M.E.G. records carefully before you go in.", "", "&7(For now, dying wakes you up in reality.)"]
+	task.437D70A446C3B42B.title: "Read it"
+	quest.14735C7B6E6805AA.title: "Level 0 - The Lobby"
+	quest.14735C7B6E6805AA.quest_subtitle: "M.E.G. level record"
+	quest.14735C7B6E6805AA.quest_desc: ["Monotone yellow wallpaper, damp carpet, buzzing fluorescent lights. The rooms repeat forever, unsettlingly empty.", "Now and then you walk into a huge, high-ceilinged hall.", "", "The only way out is to &enoclip&r."]
+	task.1D8FE9215DDC7AD4.title: "Reach Level 0"
+	quest.749434A57ECCF151.title: "Level 1 - Habitable Zone"
+	quest.749434A57ECCF151.quest_subtitle: "M.E.G. level record"
+	quest.749434A57ECCF151.quest_desc: ["A vast concrete warehouse, storey upon storey, its atriums too deep to see the bottom. There are supplies, and people.", "", "Walk where pipes and gauges start to appear and you will reach Level 2."]
+	task.1CB196FC347A8ABF.title: "Reach Level 1"
+	quest.6A2898E7F42BC496.title: "Level 2 - Pipe Dreams"
+	quest.6A2898E7F42BC496.quest_subtitle: "M.E.G. level record"
+	quest.6A2898E7F42BC496.quest_desc: ["Hot, narrow, dark maintenance corridors with pipes crammed along the ceiling. Sometimes they open into huge boiler halls.", "", "Unlocked exit doors with marks on the wall lead to Levels 1, 3 and 4."]
+	task.7AF566B0171C0A6A.title: "Reach Level 2"
+	quest.6857C2B80C6545DD.title: "Level 3 - Electrical Station"
+	quest.6857C2B80C6545DD.quest_subtitle: "M.E.G. level record"
+	quest.6857C2B80C6545DD.quest_desc: ["Dusty brown brick walls, grey floor tiles, a metal ceiling. Long, dark, winding corridors full of the roar of machines.", "Something seems to watch you from behind the rusted prison bars. In dark electrical rooms, generators run on their own.", "In the huge generator halls, catwalks hang in mid-air.", "", "Rich in supplies, but dangerous. Take an elevator to Level 4."]
+	task.44456A86EE21FF11.title: "Reach Level 3"
+	quest.7AE96F4CC32E06EA.title: "Level 4 - Abandoned Office"
+	quest.7AE96F4CC32E06EA.quest_subtitle: "M.E.G. level record"
+	quest.7AE96F4CC32E06EA.quest_desc: ["An empty office building with almost no furniture. Most windows are blacked out; &cthe ones that aren't are believed to be traps&r.", "Water coolers, vending machines and fountains of almond water are scattered around. Sometimes there is a four-storey atrium.", "", "Relatively safe and a good place to resupply. Stairwells lead to Levels 5 and 6."]
+	task.21407F245C5B12CC.title: "Reach Level 4"
+	quest.2FF29CB06EBADA08.title: "Level 5 - Terror Hotel"
+	quest.2FF29CB06EBADA08.quest_subtitle: "M.E.G. level record"
+	quest.2FF29CB06EBADA08.quest_desc: ["A near-infinite 1930s hotel. Red-and-gold wallpaper, dark wood panelling, unnaturally clean.", "The Main Hall has marble floors, bookshelves and chandeliers; the Beverly Room has hundreds of doors on its walls, floor and ceiling; the Boiler Room is hot and cluttered.", "", "A &edark wooden door&r leads to Level 9; going deep into the boiler room leads to Level 6."]
+	task.2C4CB86B188AA9F0.title: "Reach Level 5"
+	quest.0D8BC3752E1495B4.title: "Level 6 - Lights Out"
+	quest.0D8BC3752E1495B4.quest_subtitle: "M.E.G. level record"
+	quest.0D8BC3752E1495B4.quest_desc: ["Total darkness and silence. Narrow corridors of some smooth, cold material.", "&cLight sources you bring in stop working.&r", "", "There is nothing here. That is what makes it dangerous. Listen for faint waves."]
+	task.63EC71551E916B0D.title: "Reach Level 6"
+	quest.003602452B421960.title: "Level 7 - Thalassophobia"
+	quest.003602452B421960.quest_subtitle: "M.E.G. level record"
+	quest.003602452B421960.quest_desc: ["An endless sea under a concrete ceiling, dotted with barren rock islands.", "", "The sea has no bottom. Dive to the very bottom and you enter the caves of Level 8."]
+	task.19BC57570EFF8B5F.title: "Reach Level 7"
+	quest.35A8CE7615243A72.title: "Level 8 - Cave System"
+	quest.35A8CE7615243A72.quest_subtitle: "M.E.G. level record"
+	quest.35A8CE7615243A72.quest_desc: ["Endless natural caves, cold and dark, where space and gravity do not quite connect.", "", "Follow Ninth Avenue to reach Level 9."]
+	task.5E3D28B61D8A635E.title: "Reach Level 8"
+	quest.4302C502BFDB34BF.title: "Level 9 - The Suburbs"
+	quest.4302C502BFDB34BF.quest_subtitle: "M.E.G. level record"
+	quest.4302C502BFDB34BF.quest_desc: ["An endless suburb under a permanent night, identical houses, sparse streetlights.", "", "Follow the arrow signs for a very long time and you reach Level 11."]
+	task.2774D03C9EEAD357.title: "Reach Level 9"
+	quest.52C10AC3C0C9DE61.title: "Level 10 - Field of Wheat"
+	quest.52C10AC3C0C9DE61.quest_subtitle: "M.E.G. level record"
+	quest.52C10AC3C0C9DE61.quest_desc: ["An endless wheat field under an overcast sky. Very safe. Now and then a barn or a lake.", "", "Follow a path for a long time to reach Level 11."]
+	task.3B575C08E871A983.title: "Reach Level 10"
+	quest.1D13A01881889BF4.title: "Level 11 - The Endless City"
+	quest.1D13A01881889BF4.quest_subtitle: "M.E.G. level record"
+	quest.1D13A01881889BF4.quest_desc: ["An endless city, one of the safest places in the Backrooms.", "", "Many buildings lead to other levels: Levels 0-4, 13, 20... The grass of a large park leads to the Poolrooms."]
+	task.6D72273A2F2D47F5.title: "Reach Level 11"
+	quest.4F570273C29324C8.title: "Level 12 - Matrix"
+	quest.4F570273C29324C8.quest_subtitle: "M.E.G. level record"
+	quest.4F570273C29324C8.quest_desc: ["Few know how to get in. The windows of Level 11 can serve as a beacon.", "", "An expedition left behind escape routes."]
+	task.4B05441D33528E01.title: "Reach Level 12"
+	quest.4B24216C8A474B83.title: "Level 13 - Boiling Frog"
+	quest.4B24216C8A474B83.quest_subtitle: "M.E.G. level record"
+	quest.4B24216C8A474B83.quest_desc: ["An endless apartment complex, safe and comfortable — so comfortable that many never want to leave.", "", "Plain, inconspicuous doors lead to Level 0."]
+	task.7BF84A2446C35746.title: "Reach Level 13"
+	quest.67754FCCFA0695A2.title: "Level 14 - Paradise"
+	quest.67754FCCFA0695A2.quest_subtitle: "M.E.G. level record"
+	quest.67754FCCFA0695A2.quest_desc: ["\"You know how to get here now.\"", "\"You won't worry about that.\""]
+	task.29EAA39763811D5C.title: "Reach Level 14"
+	quest.7B059C7C4F10B7AE.title: "Level 15 - Future Hallways"
+	quest.7B059C7C4F10B7AE.quest_subtitle: "M.E.G. level record"
+	quest.7B059C7C4F10B7AE.quest_desc: ["Very hard to enter or leave; only two ways have ever been recorded.", "On radar-like screens, shapes keep moving and colliding."]
+	task.053423B822A521D7.title: "Reach Level 15"
+	quest.0D3A3576B8902DBE.title: "Level 16 - Terrain Shift"
+	quest.0D3A3576B8902DBE.quest_subtitle: "M.E.G. level record"
+	quest.0D3A3576B8902DBE.quest_desc: ["This level should have been explored before, but it looks nothing like the records. The temperature drops fast."]
+	task.743CDC3A8C385686.title: "Reach Level 16"
+	quest.05D54B6570D98177.title: "Level 17 - Plane #17"
+	quest.05D54B6570D98177.quest_subtitle: "M.E.G. level record"
+	quest.05D54B6570D98177.quest_desc: ["Row upon row of mid-20th-century naval corridors and compartments.", "&cInteracting with the occupants is not recommended.&r"]
+	task.3B9027B5AFB5DC1F.title: "Reach Level 17"
+	quest.0314C3D4E5AD534C.title: "Level 18 - Memories"
+	quest.0314C3D4E5AD534C.quest_subtitle: "M.E.G. level record"
+	quest.0314C3D4E5AD534C.quest_desc: ["You end up here when you dwell on old memories.", "", "Just turn around and leave."]
+	task.7A7E74EBC6A08B60.title: "Reach Level 18"
+	quest.54B206EB1192A4CA.title: "Level 19 - The Attic"
+	quest.54B206EB1192A4CA.quest_subtitle: "M.E.G. level record"
+	quest.54B206EB1192A4CA.quest_desc: ["A filthy, low attic in an orange glow. The M.E.G. deliberately hid its records.", "", "\"The warm glow will be your exit.\""]
+	task.62F3AAC1567971F7.title: "Reach Level 19"
+	quest.45C76F9291C26545.title: "Level 20 - Boreas' Building"
+	quest.45C76F9291C26545.quest_subtitle: "M.E.G. level record"
+	quest.45C76F9291C26545.quest_desc: ["The waiting hall and the Neon Zone.", "", "The staff-only doors are the recommended exit. &cDo not lose a game in the Neon Zone.&r"]
+	task.477EAAC5AA525D56.title: "Reach Level 20"
+	quest.7BAA2E42B763E991.title: "Level 37 - The Poolrooms"
+	quest.7BAA2E42B763E991.quest_subtitle: "M.E.G. level record"
+	quest.7BAA2E42B763E991.quest_desc: ["Bright, damp, white-tiled rooms and pools. Quiet. Too quiet.", "", "On the wiki, its exits lead to Levels 130, 43 and 233."]
+	task.77047A64B6BC9750.title: "Reach Level 37"
 }

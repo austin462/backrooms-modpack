@@ -71,6 +71,19 @@ public final class CommonEvents {
         }
     }
 
+    /** Level 6「熄燈之時」：帶進來的光源會失去作用——放不下任何會發光的方塊。 */
+    @SubscribeEvent
+    public static void onPlace(net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof net.minecraft.world.level.Level lvl) || !Levels.NO_LIGHT.contains(lvl.dimension())) return;
+        if (event.getPlacedBlock().getLightEmission(event.getLevel(), event.getPos()) > 0) {
+            event.setCanceled(true);
+            if (event.getEntity() instanceof ServerPlayer p) {
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("backrooms.no_light"), true);
+                lvl.playSound(null, event.getPos(), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5f, 1.4f);
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void onReload(net.neoforged.neoforge.event.AddReloadListenerEvent event) {
         event.addListener(new dev.backrooms.graph.LevelGraph());
@@ -90,8 +103,13 @@ public final class CommonEvents {
     public static final class ModBus {
         @SubscribeEvent
         public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-            event.registrar("1").playToClient(SanityPayload.TYPE, SanityPayload.STREAM_CODEC,
+            var reg = event.registrar("1");
+            reg.playToClient(SanityPayload.TYPE, SanityPayload.STREAM_CODEC,
                     (payload, ctx) -> ClientSanity.value = payload.value());
+            reg.playToServer(dev.backrooms.net.WallPushPayload.TYPE, dev.backrooms.net.WallPushPayload.STREAM_CODEC,
+                    (payload, ctx) -> ctx.enqueueWork(() -> {
+                        if (ctx.player() instanceof ServerPlayer sp) Entry.onWallPush(sp);
+                    }));
         }
     }
 

@@ -1,81 +1,132 @@
 {
-	chapter.7F99753FE2498C6D.title: "後室生存指南"
-	quest.6DAA002979789DE8.title: "出發前的準備"
-	quest.6DAA002979789DE8.quest_subtitle: "沒有人是準備好才進去的。"
-	quest.6DAA002979789DE8.quest_desc: ["後室裡沒有太陽、沒有怪物生成，也沒有礦。", "你能帶進去的，就是你全部的東西。", "", "帶上火把和食物——在黑暗的房間裡，理智掉得特別快。"]
-	quest.90B0D7B82EBD2733.title: "切出現實"
-	quest.90B0D7B82EBD2733.quest_subtitle: "如果你不小心……"
-	quest.90B0D7B82EBD2733.quest_desc: ["有兩種方法會掉進後室：", "- 在主世界被卡進牆裡窒息時，有機率&e切出&r。", "- 用 黃色羊毛、終界珍珠、終界之眼 合成&e切出方塊&r，然後走進去。", "", "你會醒在 &6Level 0「大廳」&r。"]
-	quest.99E8FA9E1605D4DF.title: "杏仁水"
-	quest.99E8FA9E1605D4DF.quest_subtitle: "唯一可靠的東西。"
-	quest.99E8FA9E1605D4DF.quest_desc: ["理智值會在後室裡慢慢下降。太低時你會聽見不存在的聲音、眼前發黑。", "杏仁水可以恢復 35 點理智。", "", "在補給箱裡找，或用 玻璃瓶＋可可豆＋糖 自己調。"]
-	quest.A35A393E37695F59.title: "適居地帶"
-	quest.A35A393E37695F59.quest_subtitle: "Level 0 沒有門。"
-	quest.A35A393E37695F59.quest_desc: ["Level 0 的唯一出路是&e切出&r。", "留意那些看起來「錯掉」的牆面和地板——或者，乾脆挖穿地板往下掉。", "", "&6Level 1「適居地帶」&r是個巨大的混凝土倉庫，有補給。"]
-	quest.A330ADBC0AC7494C.title: "搜刮補給"
-	quest.A330ADBC0AC7494C.quest_subtitle: "前人留下的東西。"
-	quest.A330ADBC0AC7494C.quest_desc: ["Level 1 的柱子旁邊偶爾有補給箱。", "找到提燈和杏仁水，再往深處走。"]
-	quest.EDDA87ACDB7B8C5F.title: "管道夢境"
-	quest.EDDA87ACDB7B8C5F.quest_subtitle: "跟著管線走。"
-	quest.EDDA87ACDB7B8C5F.quest_desc: ["Level 1 有些走廊會比別的更長。", "往牆上開始出現&e管道與儀表板&r的方向一直走——這是一道&e平滑閾界&r。", "", "&6Level 2&r 又熱、又窄、又暗。走回顏色比較白的走廊，就能回到 Level 1。"]
-	quest.90AB24D1C34D9472.title: "發電站"
-	quest.90AB24D1C34D9472.quest_subtitle: "機器的轟鳴。"
-	quest.90AB24D1C34D9472.quest_desc: ["Level 2 牆上留有&e記號&r的未上鎖出口門，有些通往&6Level 3「發電站」&r。", "這裡又熱又吵，到處是磚牆和機器。", "", "搭乘&e電梯&r可以前往 Level 4。"]
-	quest.96ED66EE581307CF.title: "廢棄辦公室"
-	quest.96ED66EE581307CF.quest_subtitle: "空無一人的辦公室。"
-	quest.96ED66EE581307CF.quest_desc: ["從 Level 2 的出口門或 Level 3 的電梯都能來到&6Level 4&r。", "這裡相對安全，燈光充足。", "", "辦公室風格的&e樓梯間門&r通往 Level 5 或 Level 6。"]
-	quest.42790947A8CBC086.title: "恐怖旅館"
-	quest.42790947A8CBC086.quest_subtitle: "歡迎光臨。請勿久留。"
-	quest.42790947A8CBC086.quest_desc: ["&6Level 5&r 是一座無盡的舊旅館。", "&e深色木門&r通往 Level 9；深入&e鍋爐房&r則會走進 Level 6（不建議）。", "", "樓梯回 Level 4，電梯回 Level 3。"]
-	quest.EFC0D65570FB41FD.title: "熄燈之時"
-	quest.EFC0D65570FB41FD.quest_subtitle: "這裡什麼都沒有。"
-	quest.EFC0D65570FB41FD.quest_desc: ["&6Level 6&r 完全沒有光。帶上火把，理智會掉得很快。", "", "仔細聽：有微弱海浪聲的方向，有一道往下的&e樓梯間門&r。"]
-	quest.376E514DB5D04B74.title: "深海恐懼症"
-	quest.376E514DB5D04B74.quest_subtitle: "海沒有底。"
-	quest.376E514DB5D04B74.quest_desc: ["&6Level 7&r 是天花板下的一片海，只有零星的岩石小島。", "有些島的&e水下側面&r嵌著一扇木門（通往 Level 9）。", "", "或者，一直往下潛……潛到最深處，你會掉進 Level 8 的岩洞。"]
-	quest.66E12B62D898D47B.title: "岩洞系統"
-	quest.66E12B62D898D47B.quest_subtitle: "跟著道標走。"
-	quest.66E12B62D898D47B.quest_desc: ["&6Level 8&r 是無盡的天然溶洞，寒冷又黑暗。", "找到「&e第九大道&r」——岩石逐漸變成柏油路的地方——就能走到 Level 9。", "", "洞頂偶爾有通風口格柵，通往 Level 2。"]
-	quest.BA1764243EBA4CF0.title: "郊區"
-	quest.BA1764243EBA4CF0.quest_subtitle: "永遠的夜晚。"
-	quest.BA1764243EBA4CF0.quest_desc: ["&6Level 9&r 是永夜下無盡的郊區。從 Level 5 的深色木門、Level 7 的水下木門或 Level 8 的第九大道都能來到這裡。", "", "沿著路一直走：一邊通往 &6Level 11&r，一邊通往麥田 &6Level 10&r（平滑閾界）。"]
-	quest.4A1A39B7D3689EDB.title: "豐裕"
-	quest.4A1A39B7D3689EDB.quest_subtitle: "麥子永遠是熟的。"
-	quest.4A1A39B7D3689EDB.quest_desc: ["&6Level 10&r 是陰天下無邊無際的麥田，非常安全。", "", "沿著小徑走很久，最終會到達 Level 11。"]
-	quest.B56495700E31CCFA.title: "無垠城市"
-	quest.B56495700E31CCFA.quest_subtitle: "一座沒有盡頭的城市。"
-	quest.B56495700E31CCFA.quest_desc: ["&6Level 11&r 是後室裡最安全的地方之一。", "有些大樓的&e玻璃門&r會把你送回 Level 0～4。", "", "找到一座&e大公園&r，在草地上滾上幾個小時……據說會到泳池房。"]
-	quest.BBD00CA78BB7F365.title: "泳池房"
-	quest.BBD00CA78BB7F365.quest_subtitle: "掉進一個很安靜的地方。"
-	quest.BBD00CA78BB7F365.quest_desc: ["從 Level 11 的大公園走過去，景色會慢慢變成明亮、潮濕、白色的磁磚。", "", "&6Level 37&r 很安靜。太安靜了。", "", "&7這裡沒有回到現實的門。後室沒有出口。"]
-	quest.0C5A358696FB3A3D.title: "矩陣"
-	quest.0C5A358696FB3A3D.quest_subtitle: "以窗戶為導向標。"
-	quest.0C5A358696FB3A3D.quest_desc: ["Level 11 某些大樓一樓的玻璃窗裡藏著&e切出裂縫&r，可以安全地切入&6Level 12「矩陣」&r。", "", "這裡有探險隊留下的&e逃生路線&r（平滑閾界），通往 Level 1、4、10、19。", "平淡無奇的木門則通往 Level 13。"]
-	quest.BC2201CA5E81E543.title: "溫水煮青蛙"
-	quest.BC2201CA5E81E543.quest_subtitle: "這裡好舒服，舒服到不想走。"
-	quest.BC2201CA5E81E543.quest_desc: ["&6Level 13&r 是無盡的公寓，非常安全。從 Level 12 的木門或 Level 11 的公寓樓都能進來。", "", "但別待太久。單調、不顯眼的木門可以帶你回到 Level 0。"]
-	quest.385CFAD9393278EA.title: "閣樓"
-	quest.385CFAD9393278EA.quest_subtitle: "別爬進那個發光的洞。"
-	quest.385CFAD9393278EA.quest_desc: ["Level 1 天花板上有個發著&6橙光的洞&r。M.E.G. 刻意隱藏了它的資訊。", "", "&6Level 19&r 沒有出口的紀錄。只有極少數&e破損的門&r通往 Level 20。"]
-	quest.E55BC94AB688CF3A.title: "玻瑞阿斯的建築"
-	quest.E55BC94AB688CF3A.quest_subtitle: "寫著「娛樂區」的藍色門。"
-	quest.E55BC94AB688CF3A.quest_desc: ["Level 2 裡寫著「娛樂區」的&9藍色門&r通往&6Level 20&r。", "", "等待廳裡的&e員工專用門&r（金屬門）是最推薦的出口，會帶你回 Level 2。", "不要在霓虹區輸掉遊戲。"]
-	task.5AFDCA2E71508925.title: "抵達 Level 0「大廳」"
-	task.24DAF3E1DE5B7FA9.title: "喝下杏仁水"
-	task.ABBD821CA4581618.title: "抵達 Level 1「適居地帶」"
-	task.8A3BF96706BC18D4.title: "抵達 Level 2「管道夢境」"
-	task.5FD292CFEF637291.title: "抵達 Level 3「發電站」"
-	task.3BBCB24718592130.title: "抵達 Level 4「廢棄辦公室」"
-	task.83E6AD8BDCFBBAC5.title: "抵達 Level 5「恐怖旅館」"
-	task.D8ABA76BEE15634E.title: "抵達 Level 6「熄燈之時」"
-	task.6951A61434A1F98C.title: "抵達 Level 7「深海恐懼症」"
-	task.A8BC41CB82BFF23E.title: "抵達 Level 8「岩洞系統」"
-	task.3C3C1772E09C43AB.title: "抵達 Level 9「郊區」"
-	task.A2372B646681624B.title: "抵達 Level 10「豐裕」"
-	task.9349B345FBF37C43.title: "抵達 Level 11「無垠城市」"
-	task.A9D4650CEBB8B011.title: "抵達 Level 37「泳池房」"
-	task.C6C569CB46DB2319.title: "抵達 Level 12「矩陣」"
-	task.829CBD733DDF3010.title: "抵達 Level 13「溫水煮青蛙」"
-	task.CF99995BC627CFBE.title: "抵達 Level 19「閣樓」"
-	task.9C786CC3534CD2F0.title: "抵達 Level 20「玻瑞阿斯的建築」"
+	chapter.551A90B77D68A751.title: "M.E.G. 流浪者手冊"
+	chapter.5D0AE414509BB425.title: "層級檔案"
+	quest.39A84A42C383DD67.title: "這裡是後室"
+	quest.39A84A42C383DD67.quest_subtitle: "沒有終點的地方。"
+	quest.39A84A42C383DD67.quest_desc: ["這個模組包盡量照著&6後室 Wiki&r 還原：每一層的樣子、怎麼進去、怎麼離開。", "這裡沒有王要打、沒有通關畫面，也&c沒有回到現實的門&r。", "", "慢慢走、仔細看。你能做的，就是活下去，然後記下你看到的地方。", "", "這本手冊的每一條讀完後，按下勾勾即可。"]
+	task.26F3C1501776B953.title: "讀完了"
+	quest.7C87D82E325C2A2D.title: "如果你不小心……"
+	quest.7C87D82E325C2A2D.quest_subtitle: "……在錯誤的地方切出了現實。"
+	quest.7C87D82E325C2A2D.quest_desc: ["沒有傳送門，也不能合成任何東西進去。進入後室永遠是&e意外&r：", "- 一直推著牆走。每一秒都有很小的機率穿過去。", "- 在&e錯誤的地方&r——看不到天空、又很暗——機率高得多。如果你聽見日光燈的&e嗡嗡聲&r，就是快了。", "- 卡在牆裡窒息時，也可能直接掉進去。", "", "大多數人會醒在 &6Level 0&r，少數人直接掉到更深的地方。"]
+	task.28F1544856831B07.title: "讀完了"
+	quest.366D8C14F9BCE5AC.title: "理智"
+	quest.366D8C14F9BCE5AC.quest_subtitle: "你確定你剛剛有聽到什麼嗎？"
+	quest.366D8C14F9BCE5AC.quest_desc: ["在後室裡，&e理智值&r（飢餓條上方）會慢慢下降。每一層下降的速度都不一樣。", "待在&e黑暗&r中掉得更快。", "", "理智太低時，你會聽見不存在的聲音、眼前發黑；歸零時開始受傷。", "回到現實會慢慢恢復。"]
+	task.1043BE93619A2B0B.title: "讀完了"
+	quest.74ED8B125E5D3DD6.title: "杏仁水"
+	quest.74ED8B125E5D3DD6.quest_subtitle: "後室裡唯一可靠的東西。"
+	quest.74ED8B125E5D3DD6.quest_desc: ["喝一瓶恢復 35 點理智。", "在補給箱裡找得到，也可以用&e玻璃瓶＋可可豆＋糖&r自己調。"]
+	task.3A8026731554B4A6.title: "讀完了"
+	quest.2EDF1179A3BD8A61.title: "M.E.G. 紀錄"
+	quest.2EDF1179A3BD8A61.quest_subtitle: "每到一層，先看紀錄。"
+	quest.2EDF1179A3BD8A61.quest_desc: ["每次進入一個層級，聊天欄會列出 M.E.G. 已知的&e出口&r，寫法就像 Wiki 的「出口」段落：怎麼走 → 到哪裡。", "- &a綠色&r：可以走。後面的百分比是同一種方式通往各處的機率（Wiki 沒有寫數字，是照「通常」「有時」「極少」估的）。", "- &8灰色&r：目的地還沒被記錄（尚未開放）。", "", "想再看一次，輸入 &e/backrooms info&r。", "去過的層級會自動記進「&6層級檔案&r」。"]
+	task.09DEC92E409D12BF.title: "讀完了"
+	quest.77D3C2A9B04B925C.title: "三種出口"
+	quest.77D3C2A9B04B925C.quest_subtitle: "門、閾界、切出。"
+	quest.77D3C2A9B04B925C.quest_desc: ["&e門&r：門的&e外觀&r決定它通往哪裡。這一層沒有記錄的門是鎖著的。", "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。", "&e切出&r：切出裂縫、掉出地板（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"]
+	task.5DEF1776941FAF0C.title: "讀完了"
+	quest.6CE95DC64AB280E3.title: "C.L.I.P.P. 協議"
+	quest.6CE95DC64AB280E3.quest_subtitle: "進入陌生層級時。"
+	quest.6CE95DC64AB280E3.quest_desc: ["Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：", "&eC&r 評估環境：有沒有危險？周圍是什麼結構？", "&eL&r 找尋出口：門、窗、閾界，或反向切出。", "&eI&r 查資料：看 M.E.G. 紀錄，確認這是哪一層、哪個出口安全。", "&eP&r 準備裝備：照明、食物、杏仁水。", "&eP&r 觀察四周：建立一個臨時的安全區。"]
+	task.6567D0C5A0EB7289.title: "讀完了"
+	quest.190366C2A544734E.title: "補給"
+	quest.190366C2A544734E.quest_subtitle: "前人留下的東西。"
+	quest.190366C2A544734E.quest_desc: ["後室沒有礦、沒有怪物掉落，也沒有太陽。", "能用的只有你帶進來的東西，和散落在各層的&e補給箱&r（原版物資：食物、火把、工具……偶爾有切出方塊）。", "", "有些層比較富饒（Level 3），有些幾乎什麼都沒有。"]
+	task.485DFC569B858088.title: "讀完了"
+	quest.699D422498ED3C8A.title: "每一層都不一樣"
+	quest.699D422498ED3C8A.quest_subtitle: "物理、光線、聲音。"
+	quest.699D422498ED3C8A.quest_desc: ["每一個層級都是獨立的空間，有自己的光線、霧、天空、聲音，和理智消耗速度。", "有些層還有自己的規則：", "- &6Level 6&r：帶進去的光源會失去作用。", "- &6Level 7&r：海沒有底。", "", "到了新的地方，先觀察，再行動。"]
+	task.5590774EC9C14C37.title: "讀完了"
+	quest.528B7921FA29ADC4.title: "死路"
+	quest.528B7921FA29ADC4.quest_subtitle: "有些地方進得去，出不來。"
+	quest.528B7921FA29ADC4.quest_desc: ["照 Wiki 的記錄，有些層級&c沒有已知的出口&r（例如 Level 14、15），或出口通往還沒被記錄的地方（例如 Level 37）。", "進去之前，先看清楚 M.E.G. 紀錄。", "", "&7（目前死亡後會在現實中醒來。）"]
+	task.437D70A446C3B42B.title: "讀完了"
+	quest.14735C7B6E6805AA.title: "Level 0「大廳」"
+	quest.14735C7B6E6805AA.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.14735C7B6E6805AA.quest_desc: ["單調的黃色壁紙、潮濕的地毯、嗡嗡作響的日光燈。房間無止境地重複，空曠得令人不安。", "偶爾會走進挑高的巨大廳室。", "", "離開的唯一方式是&e切出&r。"]
+	task.1D8FE9215DDC7AD4.title: "抵達 Level 0"
+	quest.749434A57ECCF151.title: "Level 1「適居地帶」"
+	quest.749434A57ECCF151.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.749434A57ECCF151.quest_desc: ["巨大的混凝土倉庫，一層疊一層，中庭深不見底。有補給，也有人。", "", "沿著管道與儀表板漸漸出現的方向走，就會進入 Level 2。"]
+	task.1CB196FC347A8ABF.title: "抵達 Level 1"
+	quest.6A2898E7F42BC496.title: "Level 2「管道夢境」"
+	quest.6A2898E7F42BC496.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6A2898E7F42BC496.quest_desc: ["又熱、又窄、又暗的維修走廊，天花板塞滿管線。偶爾通往巨大的鍋爐大廳。", "", "牆上留有記號的未上鎖出口門通往 Level 1、3、4。"]
+	task.7AF566B0171C0A6A.title: "抵達 Level 2"
+	quest.6857C2B80C6545DD.title: "Level 3「發電站」"
+	quest.6857C2B80C6545DD.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6857C2B80C6545DD.quest_desc: ["布滿灰塵的棕色磚牆、灰色地磚、金屬天花板。走廊又長又暗又曲折，到處是機器的轟鳴。", "鏽蝕的監獄鐵欄後面，好像有什麼在看著你。黑暗的電力房裡，發電機自己運轉著。", "巨大的發電機大廳裡，高架走道懸在半空。", "", "物資豐富，但很危險。搭電梯到 Level 4。"]
+	task.44456A86EE21FF11.title: "抵達 Level 3"
+	quest.7AE96F4CC32E06EA.title: "Level 4「廢棄辦公室」"
+	quest.7AE96F4CC32E06EA.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7AE96F4CC32E06EA.quest_desc: ["空置的辦公大樓，幾乎沒有家具。窗戶大多被塗黑——&c沒塗黑的窗戶被認為是陷阱&r。", "散落著飲水機、自動販賣機和裝著杏仁水的噴水池。偶爾有挑高四層的中庭。", "", "相對安全，是補給的好地方。樓梯間通往 Level 5、6。"]
+	task.21407F245C5B12CC.title: "抵達 Level 4"
+	quest.2FF29CB06EBADA08.title: "Level 5「恐怖旅館」"
+	quest.2FF29CB06EBADA08.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.2FF29CB06EBADA08.quest_desc: ["近乎無限的 1930 年代旅館。紅金色壁紙、深色木牆裙，乾淨得不自然。", "主廳有大理石地板、書架與吊燈；貝弗莉室的牆、地板和天花板上有數百扇門；鍋爐房又熱又雜亂。", "", "&e深色木門&r通往 Level 9；深入鍋爐房會走進 Level 6。"]
+	task.2C4CB86B188AA9F0.title: "抵達 Level 5"
+	quest.0D8BC3752E1495B4.title: "Level 6「熄燈之時」"
+	quest.0D8BC3752E1495B4.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0D8BC3752E1495B4.quest_desc: ["完全的黑暗與寂靜。狹窄的走廊由光滑冰冷的材料構成。", "&c帶進來的光源會失去作用。&r", "", "這裡沒有任何東西。這就是它危險的地方。留意微弱的海浪聲。"]
+	task.63EC71551E916B0D.title: "抵達 Level 6"
+	quest.003602452B421960.title: "Level 7「深海恐懼症」"
+	quest.003602452B421960.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.003602452B421960.quest_desc: ["混凝土天花板下一望無際的海，只有零星荒涼的岩石小島。", "", "海沒有底。潛到最深處，你會進入 Level 8 的岩洞。"]
+	task.19BC57570EFF8B5F.title: "抵達 Level 7"
+	quest.35A8CE7615243A72.title: "Level 8「岩洞系統」"
+	quest.35A8CE7615243A72.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.35A8CE7615243A72.quest_desc: ["無盡的天然溶洞，寒冷又黑暗，空間與重力都不連續。", "", "跟著第九大道走，可以抵達 Level 9。"]
+	task.5E3D28B61D8A635E.title: "抵達 Level 8"
+	quest.4302C502BFDB34BF.title: "Level 9「郊區」"
+	quest.4302C502BFDB34BF.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.4302C502BFDB34BF.quest_desc: ["永夜下無盡的郊區，一模一樣的房子，路燈稀疏。", "", "沿著箭頭路牌走很久，會抵達 Level 11。"]
+	task.2774D03C9EEAD357.title: "抵達 Level 9"
+	quest.52C10AC3C0C9DE61.title: "Level 10「豐裕」"
+	quest.52C10AC3C0C9DE61.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.52C10AC3C0C9DE61.quest_desc: ["陰天下無邊無際的麥田，非常安全。偶爾有穀倉和湖泊。", "", "沿著小徑走很久，會到 Level 11。"]
+	task.3B575C08E871A983.title: "抵達 Level 10"
+	quest.1D13A01881889BF4.title: "Level 11「無垠城市」"
+	quest.1D13A01881889BF4.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.1D13A01881889BF4.quest_desc: ["無限延伸的城市，是後室裡最安全的地方之一。", "", "許多建築通往其他層級：Level 0～4、Level 13、Level 20……大公園的草地通往泳池房。"]
+	task.6D72273A2F2D47F5.title: "抵達 Level 11"
+	quest.4F570273C29324C8.title: "Level 12「矩陣」"
+	quest.4F570273C29324C8.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.4F570273C29324C8.quest_desc: ["很少人知道怎麼進來。Level 11 的窗戶可以當作導向標。", "", "探險隊留下了逃生路線。"]
+	task.4B05441D33528E01.title: "抵達 Level 12"
+	quest.4B24216C8A474B83.title: "Level 13「溫水煮青蛙」"
+	quest.4B24216C8A474B83.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.4B24216C8A474B83.quest_desc: ["無盡的公寓，安全又舒適——舒適到很多人再也不想離開。", "", "單調、不顯眼的門通往 Level 0。"]
+	task.7BF84A2446C35746.title: "抵達 Level 13"
+	quest.67754FCCFA0695A2.title: "Level 14「天堂」"
+	quest.67754FCCFA0695A2.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.67754FCCFA0695A2.quest_desc: ["「你現在知道怎麼過來。」", "「你不會擔心這個的。」"]
+	task.29EAA39763811D5C.title: "抵達 Level 14"
+	quest.7B059C7C4F10B7AE.title: "Level 15「未來走廊」"
+	quest.7B059C7C4F10B7AE.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7B059C7C4F10B7AE.quest_desc: ["進出都非常困難，只記錄過兩種方式。", "雷達般的螢幕上，形狀不斷移動、相撞。"]
+	task.053423B822A521D7.title: "抵達 Level 15"
+	quest.0D3A3576B8902DBE.title: "Level 16「地形轉變」"
+	quest.0D3A3576B8902DBE.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0D3A3576B8902DBE.quest_desc: ["這個層級以前應該被探索過，但看起來完全不一樣了。氣溫下降得很快。"]
+	task.743CDC3A8C385686.title: "抵達 Level 16"
+	quest.05D54B6570D98177.title: "Level 17「平面 #17」"
+	quest.05D54B6570D98177.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.05D54B6570D98177.quest_desc: ["一條條二十世紀中期的艦艇通道與隔間。", "&c不建議與居民互動。&r"]
+	task.3B9027B5AFB5DC1F.title: "抵達 Level 17"
+	quest.0314C3D4E5AD534C.title: "Level 18「回憶」"
+	quest.0314C3D4E5AD534C.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0314C3D4E5AD534C.quest_desc: ["當你回想過去的記憶時，就會出現在這裡。", "", "轉身離開就好。"]
+	task.7A7E74EBC6A08B60.title: "抵達 Level 18"
+	quest.54B206EB1192A4CA.title: "Level 19「閣樓」"
+	quest.54B206EB1192A4CA.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.54B206EB1192A4CA.quest_desc: ["骯髒低矮的閣樓，橙色的光。M.E.G. 刻意隱藏了這裡的資料。", "", "「溫暖的光芒將會是你的出口。」"]
+	task.62F3AAC1567971F7.title: "抵達 Level 19"
+	quest.45C76F9291C26545.title: "Level 20「玻瑞阿斯的建築」"
+	quest.45C76F9291C26545.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.45C76F9291C26545.quest_desc: ["等待廳與霓虹區。", "", "員工專用門是最推薦的出口。&c不要在霓虹區輸掉遊戲。&r"]
+	task.477EAAC5AA525D56.title: "抵達 Level 20"
+	quest.7BAA2E42B763E991.title: "Level 37「泳池房」"
+	quest.7BAA2E42B763E991.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7BAA2E42B763E991.quest_desc: ["明亮、潮濕、白色的磁磚房間與泳池。很安靜。太安靜了。", "", "Wiki 上的出口通往 Level 130、43、233。"]
+	task.77047A64B6BC9750.title: "抵達 Level 37"
 }

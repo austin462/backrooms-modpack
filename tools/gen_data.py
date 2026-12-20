@@ -162,12 +162,7 @@ w(f"data/{NS}/loot_table/chests/supply.json", {"type": "minecraft:chest", "pools
     ]}]})
 
 # ---------- 配方 ----------
-w(f"data/{NS}/recipe/noclip_block.json", {
-    "type": "minecraft:crafting_shaped", "category": "misc",
-    "pattern": ["YPY", "PEP", "YPY"],
-    "key": {"Y": {"item": "minecraft:yellow_wool"}, "P": {"item": "minecraft:ender_pearl"},
-            "E": {"item": "minecraft:ender_eye"}},
-    "result": {"id": f"{NS}:noclip_block", "count": 1}})
+# 切出方塊不能合成：進入後室只能是意外（見 Entry.java）。後室裡的補給箱偶爾找得到。
 w(f"data/{NS}/recipe/almond_water.json", {
     "type": "minecraft:crafting_shapeless", "category": "misc",
     "ingredients": [{"item": "minecraft:glass_bottle"}, {"item": "minecraft:cocoa_beans"}, {"item": "minecraft:sugar"}],
@@ -530,6 +525,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     for l, names in LEVEL_NAMES.items():
         L[f"{NS}.level.{l}"] = names[idx]
     L[f"{NS}.escaped"] = ("You woke up. Was it all a dream?", "你醒了過來。那一切都是夢嗎？", "你醒了过来。那一切都是梦吗？")[idx]
+    L[f"{NS}.no_light"] = ("The light dies the moment you set it down.", "光源一放下就失去了作用。", "光源一放下就失去了作用。")[idx]
     L[f"{NS}.door.locked"] = ("It's locked.", "門鎖住了。", "门锁住了。")[idx]
     L[f"{NS}.exits.header"] = ("Known exits (M.E.G. records):", "已知出口（M.E.G. 紀錄）：", "已知出口（M.E.G. 记录）：")[idx]
     L[f"{NS}.exits.none"] = ("No known exits.", "沒有已知的出口。", "没有已知的出口。")[idx]

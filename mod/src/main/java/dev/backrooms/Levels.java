@@ -39,6 +39,9 @@ public final class Levels {
             LEVEL_7, LEVEL_8, LEVEL_9, LEVEL_10, LEVEL_11, LEVEL_12, LEVEL_13, LEVEL_14, LEVEL_15, LEVEL_16, LEVEL_17, LEVEL_18,
             LEVEL_19, LEVEL_20, LEVEL_37);
 
+    /** 光源會失去作用的層（Level 6）。 */
+    public static final java.util.Set<ResourceKey<Level>> NO_LIGHT = java.util.Set.of(LEVEL_6.key());
+
     private static Info make(String id, float drain, int fog, int fogColor, boolean indoor) {
         return new Info(ResourceKey.create(Registries.DIMENSION, BackroomsMod.id(id)), id, drain, fog, fogColor, indoor);
     }

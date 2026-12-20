@@ -1,0 +1,102 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "handbook"
+	group: ""
+	icon: { id: "minecraft:writable_book" }
+	id: "551A90B77D68A751"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "39A84A42C383DD67"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "square"
+			x: 0d
+			y: 0d
+			tasks: [{ id: "26F3C1501776B953", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "7C87D82E325C2A2D"
+			icon: { id: "minecraft:stone" }
+			shape: "square"
+			x: 1.5d
+			y: 0d
+			tasks: [{ id: "28F1544856831B07", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "366D8C14F9BCE5AC"
+			icon: { id: "minecraft:clock" }
+			shape: "square"
+			x: 3d
+			y: 0d
+			tasks: [{ id: "1043BE93619A2B0B", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "74ED8B125E5D3DD6"
+			icon: { id: "backrooms:almond_water" }
+			shape: "square"
+			x: 4.5d
+			y: 0d
+			tasks: [{ id: "3A8026731554B4A6", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "2EDF1179A3BD8A61"
+			icon: { id: "minecraft:writable_book" }
+			shape: "square"
+			x: 0d
+			y: 1.5d
+			tasks: [{ id: "09DEC92E409D12BF", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "77D3C2A9B04B925C"
+			icon: { id: "backrooms:exit_door" }
+			shape: "square"
+			x: 1.5d
+			y: 1.5d
+			tasks: [{ id: "5DEF1776941FAF0C", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "6CE95DC64AB280E3"
+			icon: { id: "minecraft:compass" }
+			shape: "square"
+			x: 3d
+			y: 1.5d
+			tasks: [{ id: "6567D0C5A0EB7289", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "190366C2A544734E"
+			icon: { id: "minecraft:chest" }
+			shape: "square"
+			x: 4.5d
+			y: 1.5d
+			tasks: [{ id: "485DFC569B858088", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "699D422498ED3C8A"
+			icon: { id: "minecraft:spyglass" }
+			shape: "square"
+			x: 0d
+			y: 3d
+			tasks: [{ id: "5590774EC9C14C37", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "528B7921FA29ADC4"
+			icon: { id: "minecraft:barrier" }
+			shape: "square"
+			x: 1.5d
+			y: 3d
+			tasks: [{ id: "437D70A446C3B42B", type: "checkmark" }]
+			rewards: [ ]
+		}
+	]
+}

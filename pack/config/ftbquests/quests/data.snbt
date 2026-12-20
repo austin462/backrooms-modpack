@@ -7,6 +7,6 @@
 	emergency_items_cooldown: 300
 	grid_scale: 0.5d
 	pause_game: false
-	progression_mode: "linear"
+	progression_mode: "flexible"
 	version: 13
 }

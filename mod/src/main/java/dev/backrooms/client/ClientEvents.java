@@ -17,6 +17,20 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 @EventBusSubscriber(modid = BackroomsMod.MODID, value = Dist.CLIENT)
 public final class ClientEvents {
 
+    private static int pushTicks;
+
+    /** 在現實中持續推著牆走：每推滿一秒告訴伺服器一次（切出的機率由伺服器決定）。 */
+    @SubscribeEvent
+    public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        var p = mc.player;
+        if (p == null || mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD || p.isSpectator()) { pushTicks = 0; return; }
+        boolean pushing = p.horizontalCollision && (p.input.forwardImpulse != 0 || p.input.leftImpulse != 0);
+        if (!pushing) { pushTicks = 0; return; }
+        if (++pushTicks % 20 == 0)
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(dev.backrooms.net.WallPushPayload.INSTANCE);
+    }
+
     private static Levels.Info current() {
         var level = Minecraft.getInstance().level;
         return level == null ? null : Levels.of(level.dimension());

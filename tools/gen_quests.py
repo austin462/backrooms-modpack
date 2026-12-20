@@ -1,250 +1,269 @@
 #!/usr/bin/env python3
-"""產生 FTB Quests 任務線（SNBT）。輸出到 pack/config/ftbquests/quests/。
-任務只用原版物資當獎勵，物資的取得方式也照原版（合成、補給箱）。"""
+"""產生 FTB Quests 任務書（SNBT）。輸出到 pack/config/ftbquests/quests/。
+
+設計：這不是「通關清單」。沒有前置條件、沒有獎勵（物資只能照原版方式取得）。
+- 第一章「M.E.G. 流浪者手冊」：講解機制。每一條讀完勾選即可。
+- 第二章「層級檔案」：每個層級一條。抵達過才會出現，像一本自己慢慢填滿的圖鑑。
+"""
 import hashlib
 import os
 
+from opencc import OpenCC
+
+T2S = OpenCC("t2s").convert
 OUT = os.path.join(os.path.dirname(__file__), "..", "pack", "config", "ftbquests", "quests")
 
 
 def qid(name):
     """由名字產生固定的 16 位 ID，重跑腳本 ID 不會變（玩家進度不會掉）。"""
-    return hashlib.sha1(name.encode()).hexdigest()[:16].upper()
+    # 最高位元要是 0：FTB 把 ID 當成有號 long，負數 ID 的翻譯對不上（標題會變成任務名稱）。
+    return "%016X" % (int(hashlib.sha1(name.encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF)
 
 
-CHAPTER = qid("chapter:survival_guide")
+def text(zh_title, zh_sub, zh_lines, en_title, en_sub, en_lines):
+    return {"zh_tw": (zh_title, zh_sub, zh_lines),
+            "zh_cn": (T2S(zh_title), T2S(zh_sub), [T2S(l) for l in zh_lines]),
+            "en_us": (en_title, en_sub, en_lines)}
 
-from opencc import OpenCC  # noqa: E402
 
-T2S = OpenCC("t2s").convert
-
-
-def Q(key, x, y, icon, deps, rewards, zh, en):
-    """一個「抵達某層」的任務；簡體由繁體自動轉換。"""
-    cn = (T2S(zh[0]), T2S(zh[1]), [T2S(l) for l in zh[2]])
-    return (key, x, y, icon, deps, [("dimension", f"backrooms:{key}")], [r if r[0] == "xp" else ("item",) + r[1:] for r in rewards],
-            "circle", {"zh_tw": zh, "zh_cn": cn, "en_us": en})
-
-# (key, x, y, icon, deps, tasks, rewards, shape, text)
-# text = {lang: (title, subtitle, [description lines])}
-QUESTS = [
-    ("prepare", -1.5, 0, "minecraft:torch", [],
-     [("item", "minecraft:torch", 16), ("item", "minecraft:bread", 8)],
-     [("xp", 50)], "square",
-     {"zh_tw": ("出發前的準備", "沒有人是準備好才進去的。", [
-         "後室裡沒有太陽、沒有怪物生成，也沒有礦。",
-         "你能帶進去的，就是你全部的東西。",
-         "", "帶上火把和食物——在黑暗的房間裡，理智掉得特別快。"]),
-      "zh_cn": ("出发前的准备", "没有人是准备好才进去的。", [
-         "后室里没有太阳、没有怪物生成，也没有矿。", "你能带进去的，就是你全部的东西。",
-         "", "带上火把和食物——在黑暗的房间里，理智掉得特别快。"]),
-      "en_us": ("Before You Go", "Nobody is ever ready.", [
-         "There is no sun in the Backrooms, no mobs, no ores.", "What you bring is all you have.",
-         "", "Bring torches and food. Your sanity drains faster in the dark."])}),
-
-    ("noclip", 0, 0, "backrooms:noclip_block", [],
-     [("dimension", "backrooms:level_0")],
-     [("item", "backrooms:almond_water", 2)], "circle",
-     {"zh_tw": ("切出現實", "如果你不小心……", [
-         "有兩種方法會掉進後室：",
-         "- 在主世界被卡進牆裡窒息時，有機率&e切出&r。",
-         "- 用 黃色羊毛、終界珍珠、終界之眼 合成&e切出方塊&r，然後走進去。",
-         "", "你會醒在 &6Level 0「大廳」&r。"]),
-      "zh_cn": ("切出现实", "如果你不小心……", [
-         "有两种方法会掉进后室：", "- 在主世界被卡进墙里窒息时，有几率&e切出&r。",
-         "- 用 黄色羊毛、末影珍珠、末影之眼 合成&e切出方块&r，然后走进去。", "", "你会醒在 &6Level 0「大厅」&r。"]),
-      "en_us": ("Noclip Out of Reality", "If you're not careful...", [
-         "There are two ways to fall into the Backrooms:",
-         "- Suffocating inside a wall in the Overworld may &enoclip&r you.",
-         "- Craft a &eNoclip Block&r (yellow wool, ender pearls, an eye of ender) and walk into it.",
-         "", "You will wake up in &6Level 0 - The Lobby&r."])}),
-
-    ("almond_water", 1.5, -1.5, "backrooms:almond_water", ["noclip"],
-     [("advancement", "backrooms:almond_water")],
-     [("item", "backrooms:almond_water", 2)], "circle",
-     {"zh_tw": ("杏仁水", "唯一可靠的東西。", [
-         "理智值會在後室裡慢慢下降。太低時你會聽見不存在的聲音、眼前發黑。",
-         "杏仁水可以恢復 35 點理智。", "", "在補給箱裡找，或用 玻璃瓶＋可可豆＋糖 自己調。"]),
-      "zh_cn": ("杏仁水", "唯一可靠的东西。", [
-         "理智值会在后室里慢慢下降。太低时你会听见不存在的声音、眼前发黑。",
-         "杏仁水可以恢复 35 点理智。", "", "在补给箱里找，或用 玻璃瓶＋可可豆＋糖 自己调。"]),
-      "en_us": ("Almond Water", "The only thing you can trust.", [
-         "Your sanity slowly drains in the Backrooms. When it gets low you hear things and your vision darkens.",
-         "Almond Water restores 35 sanity.", "", "Find it in supply crates, or mix a glass bottle, cocoa beans and sugar."])}),
-
-    ("level_1", 1.5, 0, "backrooms:fluorescent_light", ["noclip"],
-     [("dimension", "backrooms:level_1")],
-     [("item", "minecraft:bread", 6), ("item", "minecraft:torch", 8)], "circle",
-     {"zh_tw": ("適居地帶", "Level 0 沒有門。", [
-         "Level 0 的唯一出路是&e切出&r。",
-         "留意那些看起來「錯掉」的牆面和地板——或者，乾脆挖穿地板往下掉。",
-         "", "&6Level 1「適居地帶」&r是個巨大的混凝土倉庫，有補給。"]),
-      "zh_cn": ("宜居地带", "Level 0 没有门。", [
-         "Level 0 的唯一出路是&e切出&r。", "留意那些看起来“错掉”的墙面和地板——或者，干脆挖穿地板往下掉。",
-         "", "&6Level 1「宜居地带」&r是个巨大的混凝土仓库，有补给。"]),
-      "en_us": ("The Habitable Zone", "Level 0 has no doors.", [
-         "The only way out of Level 0 is to &enoclip&r.",
-         "Watch for walls and floors that look *wrong*, or just dig through the floor.",
-         "", "&6Level 1 - Habitable Zone&r is a vast concrete warehouse with supplies."])}),
-
-    ("supplies", 3, -1.5, "minecraft:chest", ["level_1"],
-     [("item", "minecraft:lantern", 1), ("item", "backrooms:almond_water", 3)],
-     [("xp", 100)], "square",
-     {"zh_tw": ("搜刮補給", "前人留下的東西。", [
-         "Level 1 的柱子旁邊偶爾有補給箱。", "找到提燈和杏仁水，再往深處走。"]),
-      "zh_cn": ("搜刮补给", "前人留下的东西。", ["Level 1 的柱子旁边偶尔有补给箱。", "找到提灯和杏仁水，再往深处走。"]),
-      "en_us": ("Scavenge", "Left behind by those before you.", [
-         "Supply crates sit next to some pillars in Level 1.", "Find a lantern and some Almond Water before going deeper."])}),
-
-    ("level_2", 3, 0, "backrooms:rusty_pipes", ["level_1"],
-     [("dimension", "backrooms:level_2")],
-     [("item", "backrooms:almond_water", 2)], "circle",
-     {"zh_tw": ("管道夢境", "跟著管線走。", [
-         "Level 1 有些走廊會比別的更長。",
-         "往牆上開始出現&e管道與儀表板&r的方向一直走——這是一道&e平滑閾界&r。",
-         "", "&6Level 2&r 又熱、又窄、又暗。走回顏色比較白的走廊，就能回到 Level 1。"]),
-      "zh_cn": ("管道梦境", "跟着管线走。", [
-         "Level 1 有些走廊会比别的更长。", "往墙上开始出现&e管道与仪表板&r的方向一直走——这是一道&e平滑阈界&r。",
-         "", "&6Level 2&r 又热、又窄、又暗。走回颜色比较白的走廊，就能回到 Level 1。"]),
-      "en_us": ("Pipe Dreams", "Follow the pipes.", [
-         "Some corridors in Level 1 run longer than the rest.",
-         "Keep walking where &epipes and gauges&r start to appear on the walls. This is a &esmooth threshold&r.",
-         "", "&6Level 2&r is hot, narrow and dark. Walk back toward the whiter corridors to return to Level 1."])}),
-
-    *[Q(*args) for args in [
-        ("level_3", 4.5, -1.5, "minecraft:iron_block", ["level_2"], [("item", "minecraft:iron_ingot", 4)],
-         ("發電站", "機器的轟鳴。", ["Level 2 牆上留有&e記號&r的未上鎖出口門，有些通往&6Level 3「發電站」&r。",
-                                  "這裡又熱又吵，到處是磚牆和機器。", "", "搭乘&e電梯&r可以前往 Level 4。"]),
-         ("Electrical Station", "The hum of machines.", ["Some of the &emarked&r unlocked exit doors in Level 2 lead to &6Level 3 - Electrical Station&r.",
-                                  "It is hot and loud, full of brick walls and machinery.", "", "Take an &eelevator&r to reach Level 4."])),
-        ("level_4", 4.5, 1.5, "backrooms:office_carpet", ["level_2"], [("item", "minecraft:bread", 6)],
-         ("廢棄辦公室", "空無一人的辦公室。", ["從 Level 2 的出口門或 Level 3 的電梯都能來到&6Level 4&r。",
-                                  "這裡相對安全，燈光充足。", "", "辦公室風格的&e樓梯間門&r通往 Level 5 或 Level 6。"]),
-         ("Abandoned Office", "An office with no one in it.", ["Level 2's exit doors and Level 3's elevators both lead to &6Level 4&r.",
-                                  "It is relatively safe and well lit.", "", "Office-style &estairwell doors&r lead to Level 5 or Level 6."])),
-        ("level_5", 6, 1.5, "backrooms:hotel_wallpaper", ["level_4"], [("item", "minecraft:lantern", 1)],
-         ("恐怖旅館", "歡迎光臨。請勿久留。", ["&6Level 5&r 是一座無盡的舊旅館。",
-                                  "&e深色木門&r通往 Level 9；深入&e鍋爐房&r則會走進 Level 6（不建議）。",
-                                  "", "樓梯回 Level 4，電梯回 Level 3。"]),
-         ("Terror Hotel", "Welcome. Don't stay long.", ["&6Level 5&r is an endless old hotel.",
-                                  "A &edark wooden door&r leads to Level 9; going deep into the &eboiler room&r leads to Level 6 (not recommended).",
-                                  "", "The stairs lead back to Level 4, the elevators back to Level 3."])),
-        ("level_6", 7.5, 3, "minecraft:black_concrete", ["level_5"], [("item", "minecraft:torch", 16)],
-         ("熄燈之時", "這裡什麼都沒有。", ["&6Level 6&r 完全沒有光。帶上火把，理智會掉得很快。",
-                                  "", "仔細聽：有微弱海浪聲的方向，有一道往下的&e樓梯間門&r。"]),
-         ("Lights Out", "There is nothing here.", ["&6Level 6&r has no light at all. Bring torches; your sanity drains fast.",
-                                  "", "Listen: where you hear faint waves, a &estairwell door&r leads down."])),
-        ("level_7", 9, 3, "minecraft:water_bucket", ["level_6"], [("item", "minecraft:cod", 4)],
-         ("深海恐懼症", "海沒有底。", ["&6Level 7&r 是天花板下的一片海，只有零星的岩石小島。",
-                                  "有些島的&e水下側面&r嵌著一扇木門（通往 Level 9）。",
-                                  "", "或者，一直往下潛……潛到最深處，你會掉進 Level 8 的岩洞。"]),
-         ("Thalassophobia", "The sea has no bottom.", ["&6Level 7&r is a sea under a concrete ceiling, dotted with barren rock islands.",
-                                  "Some islands hide a wooden door &eunderwater&r (to Level 9).",
-                                  "", "Or keep diving... at the very bottom you fall into the caves of Level 8."])),
-        ("level_8", 10.5, 3, "minecraft:glow_lichen", ["level_7"], [("item", "minecraft:torch", 16)],
-         ("岩洞系統", "跟著道標走。", ["&6Level 8&r 是無盡的天然溶洞，寒冷又黑暗。",
-                                  "找到「&e第九大道&r」——岩石逐漸變成柏油路的地方——就能走到 Level 9。",
-                                  "", "洞頂偶爾有通風口格柵，通往 Level 2。"]),
-         ("Cave System", "Follow the waymarkers.", ["&6Level 8&r is an endless natural cave system, cold and dark.",
-                                  "Find &eNinth Avenue&r, where the rock slowly turns into asphalt, and follow it to Level 9.",
-                                  "", "Vent grates in the cave ceiling lead back to Level 2."])),
-        ("level_9", 12, 1.5, "minecraft:spruce_planks", ["level_5"], [("item", "minecraft:cooked_beef", 4)],
-         ("郊區", "永遠的夜晚。", ["&6Level 9&r 是永夜下無盡的郊區。從 Level 5 的深色木門、Level 7 的水下木門或 Level 8 的第九大道都能來到這裡。",
-                                  "", "沿著路一直走：一邊通往 &6Level 11&r，一邊通往麥田 &6Level 10&r（平滑閾界）。"]),
-         ("The Suburbs", "Endless night.", ["&6Level 9&r is an endless suburb under a permanent night sky. Level 5's dark wooden doors, Level 7's underwater door and Level 8's Ninth Avenue all lead here.",
-                                  "", "Keep following the roads: one way leads to &6Level 11&r, another to the wheat fields of &6Level 10&r (smooth thresholds)."])),
-        ("level_10", 13.5, 3, "minecraft:wheat", ["level_9"], [("item", "minecraft:bread", 8)],
-         ("豐裕", "麥子永遠是熟的。", ["&6Level 10&r 是陰天下無邊無際的麥田，非常安全。", "", "沿著小徑走很久，最終會到達 Level 11。"]),
-         ("Field of Wheat", "The wheat is always ripe.", ["&6Level 10&r is an endless wheat field under an overcast sky. It is very safe.",
-                                  "", "Follow a path for a long time and you will reach Level 11."])),
-        ("level_11", 13.5, 0, "minecraft:light_blue_stained_glass", ["level_9"], [("item", "minecraft:golden_carrot", 4)],
-         ("無垠城市", "一座沒有盡頭的城市。", ["&6Level 11&r 是後室裡最安全的地方之一。",
-                                  "有些大樓的&e玻璃門&r會把你送回 Level 0～4。",
-                                  "", "找到一座&e大公園&r，在草地上滾上幾個小時……據說會到泳池房。"]),
-         ("The Endless City", "A city without end.", ["&6Level 11&r is one of the safest places in the Backrooms.",
-                                  "The &eglass doors&r of some buildings send you back to Levels 0-4.",
-                                  "", "Find a &elarge park&r and roll around on the grass for hours... they say it leads to the Poolrooms."])),
-        ("level_37", 15, 0, "backrooms:pool_tile", ["level_11"], [("item", "minecraft:golden_apple", 1)],
-         ("泳池房", "掉進一個很安靜的地方。", ["從 Level 11 的大公園走過去，景色會慢慢變成明亮、潮濕、白色的磁磚。",
-                                  "", "&6Level 37&r 很安靜。太安靜了。", "", "&7這裡沒有回到現實的門。後室沒有出口。"]),
-         ("The Poolrooms", "Somewhere very quiet.", ["Walk across the large park in Level 11 and the scenery slowly turns into bright, damp, white tiles.",
-                                  "", "&6Level 37&r is quiet. Too quiet.", "", "&7There is no door back to reality here. The Backrooms have no way out."])),
-    ]],
-    *[Q(*args) for args in [
-        ("level_12", 15, -1.5, "minecraft:verdant_froglight", ["level_11"], [("item", "minecraft:ender_pearl", 2)],
-         ("矩陣", "以窗戶為導向標。", ["Level 11 某些大樓一樓的玻璃窗裡藏著&e切出裂縫&r，可以安全地切入&6Level 12「矩陣」&r。",
-                                  "", "這裡有探險隊留下的&e逃生路線&r（平滑閾界），通往 Level 1、4、10、19。",
-                                  "平淡無奇的木門則通往 Level 13。"]),
-         ("Matrix", "Use the windows as a beacon.", ["Some ground-floor windows in Level 11 hide a &enoclip rift&r that safely leads to &6Level 12 - Matrix&r.",
-                                  "", "The expedition's &eescape routes&r (smooth thresholds) lead to Levels 1, 4, 10 and 19.",
-                                  "Plain wooden doors lead to Level 13."])),
-        ("level_13", 16.5, -1.5, "minecraft:oak_door", ["level_12"], [("item", "minecraft:cooked_chicken", 6)],
-         ("溫水煮青蛙", "這裡好舒服，舒服到不想走。", ["&6Level 13&r 是無盡的公寓，非常安全。從 Level 12 的木門或 Level 11 的公寓樓都能進來。",
-                                  "", "但別待太久。單調、不顯眼的木門可以帶你回到 Level 0。"]),
-         ("Boiling Frog", "So comfortable you never want to leave.", ["&6Level 13&r is an endless, very safe apartment complex. Level 12's wooden doors and Level 11's apartment buildings lead here.",
-                                  "", "Don't stay too long. A plain, inconspicuous wooden door leads back to Level 0."])),
-        ("level_19", 1.5, 1.5, "minecraft:shroomlight", ["level_1"], [("item", "minecraft:torch", 8)],
-         ("閣樓", "別爬進那個發光的洞。", ["Level 1 天花板上有個發著&6橙光的洞&r。M.E.G. 刻意隱藏了它的資訊。",
-                                  "", "&6Level 19&r 沒有出口的紀錄。只有極少數&e破損的門&r通往 Level 20。"]),
-         ("The Attic", "Don't crawl into the glowing hole.", ["There is an &6orange-glowing hole&r in Level 1's ceiling. The M.E.G. hid its records on purpose.",
-                                  "", "&6Level 19&r has no recorded exits. Only a few &ebroken doors&r lead to Level 20."])),
-        ("level_20", 4.5, -3, "backrooms:blue_door", ["level_2"], [("item", "minecraft:glowstone_dust", 8)],
-         ("玻瑞阿斯的建築", "寫著「娛樂區」的藍色門。", ["Level 2 裡寫著「娛樂區」的&9藍色門&r通往&6Level 20&r。",
-                                  "", "等待廳裡的&e員工專用門&r（金屬門）是最推薦的出口，會帶你回 Level 2。",
-                                  "不要在霓虹區輸掉遊戲。"]),
-         ("Boreas' Building", "A blue door marked \"Recreation\".", ["A &9blue door&r marked \"Recreation\" in Level 2 leads to &6Level 20&r.",
-                                  "", "The &estaff-only doors&r (metal doors) in the waiting hall are the recommended exit back to Level 2.",
-                                  "Do not lose a game in the Neon Zone."])),
-    ]],
+# ---------- 第一章：手冊 ----------
+# (key, x, y, icon, text)
+HANDBOOK = [
+    ("welcome", 0, 0, "backrooms:yellow_wallpaper", text(
+        "這裡是後室", "沒有終點的地方。", [
+            "這個模組包盡量照著&6後室 Wiki&r 還原：每一層的樣子、怎麼進去、怎麼離開。",
+            "這裡沒有王要打、沒有通關畫面，也&c沒有回到現實的門&r。",
+            "", "慢慢走、仔細看。你能做的，就是活下去，然後記下你看到的地方。",
+            "", "這本手冊的每一條讀完後，按下勾勾即可。"],
+        "This Is the Backrooms", "A place with no ending.", [
+            "This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.",
+            "There is no boss, no credits screen, and &cno door back to reality&r.",
+            "", "Walk slowly and look closely. All you can do is survive and record the places you see.",
+            "", "Tick the checkmark once you have read each entry."])),
+    ("entering", 1.5, 0, "minecraft:stone", text(
+        "如果你不小心……", "……在錯誤的地方切出了現實。", [
+            "沒有傳送門，也不能合成任何東西進去。進入後室永遠是&e意外&r：",
+            "- 一直推著牆走。每一秒都有很小的機率穿過去。",
+            "- 在&e錯誤的地方&r——看不到天空、又很暗——機率高得多。如果你聽見日光燈的&e嗡嗡聲&r，就是快了。",
+            "- 卡在牆裡窒息時，也可能直接掉進去。",
+            "", "大多數人會醒在 &6Level 0&r，少數人直接掉到更深的地方。"],
+        "If You're Not Careful...", "...and noclip out of reality in the wrong areas.", [
+            "There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:",
+            "- Keep walking into a wall. Every second there is a tiny chance you slip through.",
+            "- In the &ewrong areas&r (no sky, very dark) the chance is much higher. When you hear the &ebuzz&r of fluorescent lights, you are close.",
+            "- Suffocating inside a wall can also drop you straight in.",
+            "", "Most people wake up in &6Level 0&r. A few fall somewhere deeper."])),
+    ("sanity", 3, 0, "minecraft:clock", text(
+        "理智", "你確定你剛剛有聽到什麼嗎？", [
+            "在後室裡，&e理智值&r（飢餓條上方）會慢慢下降。每一層下降的速度都不一樣。",
+            "待在&e黑暗&r中掉得更快。",
+            "", "理智太低時，你會聽見不存在的聲音、眼前發黑；歸零時開始受傷。",
+            "回到現實會慢慢恢復。"],
+        "Sanity", "Are you sure you heard something?", [
+            "In the Backrooms your &esanity&r (above the hunger bar) slowly drains. Every level drains at a different rate.",
+            "It drains faster in the &edark&r.",
+            "", "When it is low you hear things that are not there and your vision darkens; at zero you start taking damage.",
+            "It slowly recovers in reality."])),
+    ("almond_water", 4.5, 0, "backrooms:almond_water", text(
+        "杏仁水", "後室裡唯一可靠的東西。", [
+            "喝一瓶恢復 35 點理智。",
+            "在補給箱裡找得到，也可以用&e玻璃瓶＋可可豆＋糖&r自己調。"],
+        "Almond Water", "The only thing you can trust.", [
+            "One bottle restores 35 sanity.",
+            "Find it in supply crates, or mix a &eglass bottle, cocoa beans and sugar&r."])),
+    ("records", 0, 1.5, "minecraft:writable_book", text(
+        "M.E.G. 紀錄", "每到一層，先看紀錄。", [
+            "每次進入一個層級，聊天欄會列出 M.E.G. 已知的&e出口&r，寫法就像 Wiki 的「出口」段落：怎麼走 → 到哪裡。",
+            "- &a綠色&r：可以走。後面的百分比是同一種方式通往各處的機率（Wiki 沒有寫數字，是照「通常」「有時」「極少」估的）。",
+            "- &8灰色&r：目的地還沒被記錄（尚未開放）。",
+            "", "想再看一次，輸入 &e/backrooms info&r。", "去過的層級會自動記進「&6層級檔案&r」。"],
+        "M.E.G. Records", "Read the records in every new level.", [
+            "Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.",
+            "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").",
+            "- &8Grey&r: the destination has not been recorded yet (not yet open).",
+            "", "Type &e/backrooms info&r to see it again.", "Every level you reach is added to the &6Level Archive&r."])),
+    ("exits", 1.5, 1.5, "backrooms:exit_door", text(
+        "三種出口", "門、閾界、切出。", [
+            "&e門&r：門的&e外觀&r決定它通往哪裡。這一層沒有記錄的門是鎖著的。",
+            "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。",
+            "&e切出&r：切出裂縫、掉出地板（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
+        "Three Kinds of Exits", "Doors, thresholds, noclips.", [
+            "&eDoors&r: a door's &elooks&r decide where it leads. Doors this level has no record of are locked.",
+            "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
+            "&eNoclips&r: noclip rifts, falling through the floor (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
+    ("clipp", 3, 1.5, "minecraft:compass", text(
+        "C.L.I.P.P. 協議", "進入陌生層級時。", [
+            "Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：",
+            "&eC&r 評估環境：有沒有危險？周圍是什麼結構？",
+            "&eL&r 找尋出口：門、窗、閾界，或反向切出。",
+            "&eI&r 查資料：看 M.E.G. 紀錄，確認這是哪一層、哪個出口安全。",
+            "&eP&r 準備裝備：照明、食物、杏仁水。",
+            "&eP&r 觀察四周：建立一個臨時的安全區。"],
+        "The C.L.I.P.P. Protocol", "When you arrive somewhere unfamiliar.", [
+            "Wanderers on the wiki's Level 1 page recommend these five steps in a new place:",
+            "&eC&rheck your environment: any threats? What kind of structure is around you?",
+            "&eL&rocate an exit: doors, windows, thresholds, or noclipping back.",
+            "&eI&rnspect the database: read the M.E.G. records to confirm the level and which exit is safe.",
+            "&eP&rrepare your equipment: light, food, almond water.",
+            "&eP&rerimeter your environment: set up a temporary safe zone."])),
+    ("supplies", 4.5, 1.5, "minecraft:chest", text(
+        "補給", "前人留下的東西。", [
+            "後室沒有礦、沒有怪物掉落，也沒有太陽。",
+            "能用的只有你帶進來的東西，和散落在各層的&e補給箱&r（原版物資：食物、火把、工具……偶爾有切出方塊）。",
+            "", "有些層比較富饒（Level 3），有些幾乎什麼都沒有。"],
+        "Supplies", "Left behind by those before you.", [
+            "The Backrooms have no ores, no mob drops and no sun.",
+            "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools... and now and then a noclip block).",
+            "", "Some levels are rich (Level 3); some have almost nothing."])),
+    ("rules", 0, 3, "minecraft:spyglass", text(
+        "每一層都不一樣", "物理、光線、聲音。", [
+            "每一個層級都是獨立的空間，有自己的光線、霧、天空、聲音，和理智消耗速度。",
+            "有些層還有自己的規則：",
+            "- &6Level 6&r：帶進去的光源會失去作用。",
+            "- &6Level 7&r：海沒有底。",
+            "", "到了新的地方，先觀察，再行動。"],
+        "Every Level Is Different", "Physics, light, sound.", [
+            "Every level is its own space, with its own light, fog, sky, sounds and sanity drain.",
+            "Some levels have rules of their own:",
+            "- &6Level 6&r: light sources you bring in stop working.",
+            "- &6Level 7&r: the sea has no bottom.",
+            "", "In a new place, observe first, then act."])),
+    ("dead_ends", 1.5, 3, "minecraft:barrier", text(
+        "死路", "有些地方進得去，出不來。", [
+            "照 Wiki 的記錄，有些層級&c沒有已知的出口&r（例如 Level 14、15），或出口通往還沒被記錄的地方（例如 Level 37）。",
+            "進去之前，先看清楚 M.E.G. 紀錄。",
+            "", "&7（目前死亡後會在現實中醒來。）"],
+        "Dead Ends", "Some places let you in and never out.", [
+            "According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).",
+            "Read the M.E.G. records carefully before you go in.",
+            "", "&7(For now, dying wakes you up in reality.)"])),
 ]
 
-TASK_NAMES = {
-    "backrooms:level_0": {"zh_tw": "抵達 Level 0「大廳」", "zh_cn": "抵达 Level 0「大厅」", "en_us": "Reach Level 0 - The Lobby"},
-    "backrooms:level_1": {"zh_tw": "抵達 Level 1「適居地帶」", "zh_cn": "抵达 Level 1「宜居地带」", "en_us": "Reach Level 1 - Habitable Zone"},
-    "backrooms:level_2": {"zh_tw": "抵達 Level 2「管道夢境」", "zh_cn": "抵达 Level 2「管道梦境」", "en_us": "Reach Level 2 - Pipe Dreams"},
-    **{f"backrooms:level_{n}": {"zh_tw": f"抵達 Level {n}「{tw}」", "zh_cn": f"抵达 Level {n}「{cn}」", "en_us": f"Reach Level {n} - {en}"}
-       for n, tw, cn, en in [(3, "發電站", "发电站", "Electrical Station"), (4, "廢棄辦公室", "废弃办公室", "Abandoned Office"),
-                             (5, "恐怖旅館", "恐怖旅馆", "Terror Hotel"), (6, "熄燈之時", "熄灯之时", "Lights Out"),
-                             (7, "深海恐懼症", "深海恐惧症", "Thalassophobia"), (8, "岩洞系統", "岩洞系统", "Cave System"),
-                             (9, "郊區", "郊区", "The Suburbs"), (10, "豐裕", "丰裕", "Field of Wheat"),
-                             (11, "無垠城市", "无垠城市", "The Endless City"), (12, "矩陣", "矩阵", "Matrix"),
-                             (13, "溫水煮青蛙", "温水煮青蛙", "Boiling Frog"), (19, "閣樓", "阁楼", "The Attic"),
-                             (20, "玻瑞阿斯的建築", "玻瑞阿斯的建筑", "Boreas' Building")]},
-    "backrooms:level_37": {"zh_tw": "抵達 Level 37「泳池房」", "zh_cn": "抵达 Level 37「泳池房」", "en_us": "Reach Level 37 - The Poolrooms"},
-    "backrooms:almond_water": {"zh_tw": "喝下杏仁水", "zh_cn": "喝下杏仁水", "en_us": "Drink Almond Water"},
-    "backrooms:escape": {"zh_tw": "從 Level 37 逃出", "zh_cn": "从 Level 37 逃出", "en_us": "Escape through Level 37"},
-}
-
-CHAPTER_TITLE = {"zh_tw": "後室生存指南", "zh_cn": "后室生存指南", "en_us": "Backrooms Survival Guide"}
+# ---------- 第二章：層級檔案 ----------
+# (level, nickname zh / en, icon, zh lines, en lines)
+ARCHIVE = [
+    (0, ("大廳", "The Lobby"), "backrooms:yellow_wallpaper",
+     ["單調的黃色壁紙、潮濕的地毯、嗡嗡作響的日光燈。房間無止境地重複，空曠得令人不安。",
+      "偶爾會走進挑高的巨大廳室。", "", "離開的唯一方式是&e切出&r。"],
+     ["Monotone yellow wallpaper, damp carpet, buzzing fluorescent lights. The rooms repeat forever, unsettlingly empty.",
+      "Now and then you walk into a huge, high-ceilinged hall.", "", "The only way out is to &enoclip&r."]),
+    (1, ("適居地帶", "Habitable Zone"), "backrooms:fluorescent_light",
+     ["巨大的混凝土倉庫，一層疊一層，中庭深不見底。有補給，也有人。",
+      "", "沿著管道與儀表板漸漸出現的方向走，就會進入 Level 2。"],
+     ["A vast concrete warehouse, storey upon storey, its atriums too deep to see the bottom. There are supplies, and people.",
+      "", "Walk where pipes and gauges start to appear and you will reach Level 2."]),
+    (2, ("管道夢境", "Pipe Dreams"), "backrooms:rusty_pipes",
+     ["又熱、又窄、又暗的維修走廊，天花板塞滿管線。偶爾通往巨大的鍋爐大廳。",
+      "", "牆上留有記號的未上鎖出口門通往 Level 1、3、4。"],
+     ["Hot, narrow, dark maintenance corridors with pipes crammed along the ceiling. Sometimes they open into huge boiler halls.",
+      "", "Unlocked exit doors with marks on the wall lead to Levels 1, 3 and 4."]),
+    (3, ("發電站", "Electrical Station"), "minecraft:mud_bricks",
+     ["布滿灰塵的棕色磚牆、灰色地磚、金屬天花板。走廊又長又暗又曲折，到處是機器的轟鳴。",
+      "鏽蝕的監獄鐵欄後面，好像有什麼在看著你。黑暗的電力房裡，發電機自己運轉著。",
+      "巨大的發電機大廳裡，高架走道懸在半空。", "", "物資豐富，但很危險。搭電梯到 Level 4。"],
+     ["Dusty brown brick walls, grey floor tiles, a metal ceiling. Long, dark, winding corridors full of the roar of machines.",
+      "Something seems to watch you from behind the rusted prison bars. In dark electrical rooms, generators run on their own.",
+      "In the huge generator halls, catwalks hang in mid-air.", "", "Rich in supplies, but dangerous. Take an elevator to Level 4."]),
+    (4, ("廢棄辦公室", "Abandoned Office"), "backrooms:office_carpet",
+     ["空置的辦公大樓，幾乎沒有家具。窗戶大多被塗黑——&c沒塗黑的窗戶被認為是陷阱&r。",
+      "散落著飲水機、自動販賣機和裝著杏仁水的噴水池。偶爾有挑高四層的中庭。",
+      "", "相對安全，是補給的好地方。樓梯間通往 Level 5、6。"],
+     ["An empty office building with almost no furniture. Most windows are blacked out; &cthe ones that aren't are believed to be traps&r.",
+      "Water coolers, vending machines and fountains of almond water are scattered around. Sometimes there is a four-storey atrium.",
+      "", "Relatively safe and a good place to resupply. Stairwells lead to Levels 5 and 6."]),
+    (5, ("恐怖旅館", "Terror Hotel"), "backrooms:hotel_wallpaper",
+     ["近乎無限的 1930 年代旅館。紅金色壁紙、深色木牆裙，乾淨得不自然。",
+      "主廳有大理石地板、書架與吊燈；貝弗莉室的牆、地板和天花板上有數百扇門；鍋爐房又熱又雜亂。",
+      "", "&e深色木門&r通往 Level 9；深入鍋爐房會走進 Level 6。"],
+     ["A near-infinite 1930s hotel. Red-and-gold wallpaper, dark wood panelling, unnaturally clean.",
+      "The Main Hall has marble floors, bookshelves and chandeliers; the Beverly Room has hundreds of doors on its walls, floor and ceiling; the Boiler Room is hot and cluttered.",
+      "", "A &edark wooden door&r leads to Level 9; going deep into the boiler room leads to Level 6."]),
+    (6, ("熄燈之時", "Lights Out"), "minecraft:black_concrete",
+     ["完全的黑暗與寂靜。狹窄的走廊由光滑冰冷的材料構成。", "&c帶進來的光源會失去作用。&r",
+      "", "這裡沒有任何東西。這就是它危險的地方。留意微弱的海浪聲。"],
+     ["Total darkness and silence. Narrow corridors of some smooth, cold material.", "&cLight sources you bring in stop working.&r",
+      "", "There is nothing here. That is what makes it dangerous. Listen for faint waves."]),
+    (7, ("深海恐懼症", "Thalassophobia"), "minecraft:water_bucket",
+     ["混凝土天花板下一望無際的海，只有零星荒涼的岩石小島。", "", "海沒有底。潛到最深處，你會進入 Level 8 的岩洞。"],
+     ["An endless sea under a concrete ceiling, dotted with barren rock islands.", "", "The sea has no bottom. Dive to the very bottom and you enter the caves of Level 8."]),
+    (8, ("岩洞系統", "Cave System"), "minecraft:glow_lichen",
+     ["無盡的天然溶洞，寒冷又黑暗，空間與重力都不連續。", "", "跟著第九大道走，可以抵達 Level 9。"],
+     ["Endless natural caves, cold and dark, where space and gravity do not quite connect.", "", "Follow Ninth Avenue to reach Level 9."]),
+    (9, ("郊區", "The Suburbs"), "minecraft:spruce_planks",
+     ["永夜下無盡的郊區，一模一樣的房子，路燈稀疏。", "", "沿著箭頭路牌走很久，會抵達 Level 11。"],
+     ["An endless suburb under a permanent night, identical houses, sparse streetlights.", "", "Follow the arrow signs for a very long time and you reach Level 11."]),
+    (10, ("豐裕", "Field of Wheat"), "minecraft:wheat",
+     ["陰天下無邊無際的麥田，非常安全。偶爾有穀倉和湖泊。", "", "沿著小徑走很久，會到 Level 11。"],
+     ["An endless wheat field under an overcast sky. Very safe. Now and then a barn or a lake.", "", "Follow a path for a long time to reach Level 11."]),
+    (11, ("無垠城市", "The Endless City"), "minecraft:light_blue_stained_glass",
+     ["無限延伸的城市，是後室裡最安全的地方之一。", "", "許多建築通往其他層級：Level 0～4、Level 13、Level 20……大公園的草地通往泳池房。"],
+     ["An endless city, one of the safest places in the Backrooms.", "", "Many buildings lead to other levels: Levels 0-4, 13, 20... The grass of a large park leads to the Poolrooms."]),
+    (12, ("矩陣", "Matrix"), "minecraft:verdant_froglight",
+     ["很少人知道怎麼進來。Level 11 的窗戶可以當作導向標。", "", "探險隊留下了逃生路線。"],
+     ["Few know how to get in. The windows of Level 11 can serve as a beacon.", "", "An expedition left behind escape routes."]),
+    (13, ("溫水煮青蛙", "Boiling Frog"), "minecraft:oak_door",
+     ["無盡的公寓，安全又舒適——舒適到很多人再也不想離開。", "", "單調、不顯眼的門通往 Level 0。"],
+     ["An endless apartment complex, safe and comfortable — so comfortable that many never want to leave.", "", "Plain, inconspicuous doors lead to Level 0."]),
+    (14, ("天堂", "Paradise"), "minecraft:dark_oak_sapling",
+     ["「你現在知道怎麼過來。」", "「你不會擔心這個的。」"],
+     ["\"You know how to get here now.\"", "\"You won't worry about that.\""]),
+    (15, ("未來走廊", "Future Hallways"), "minecraft:quartz_block",
+     ["進出都非常困難，只記錄過兩種方式。", "雷達般的螢幕上，形狀不斷移動、相撞。"],
+     ["Very hard to enter or leave; only two ways have ever been recorded.", "On radar-like screens, shapes keep moving and colliding."]),
+    (16, ("地形轉變", "Terrain Shift"), "minecraft:sand",
+     ["這個層級以前應該被探索過，但看起來完全不一樣了。氣溫下降得很快。"],
+     ["This level should have been explored before, but it looks nothing like the records. The temperature drops fast."]),
+    (17, ("平面 #17", "Plane #17"), "minecraft:iron_block",
+     ["一條條二十世紀中期的艦艇通道與隔間。", "&c不建議與居民互動。&r"],
+     ["Row upon row of mid-20th-century naval corridors and compartments.", "&cInteracting with the occupants is not recommended.&r"]),
+    (18, ("回憶", "Memories"), "minecraft:birch_planks",
+     ["當你回想過去的記憶時，就會出現在這裡。", "", "轉身離開就好。"],
+     ["You end up here when you dwell on old memories.", "", "Just turn around and leave."]),
+    (19, ("閣樓", "The Attic"), "minecraft:shroomlight",
+     ["骯髒低矮的閣樓，橙色的光。M.E.G. 刻意隱藏了這裡的資料。", "", "「溫暖的光芒將會是你的出口。」"],
+     ["A filthy, low attic in an orange glow. The M.E.G. deliberately hid its records.", "", "\"The warm glow will be your exit.\""]),
+    (20, ("玻瑞阿斯的建築", "Boreas' Building"), "backrooms:blue_door",
+     ["等待廳與霓虹區。", "", "員工專用門是最推薦的出口。&c不要在霓虹區輸掉遊戲。&r"],
+     ["The waiting hall and the Neon Zone.", "", "The staff-only doors are the recommended exit. &cDo not lose a game in the Neon Zone.&r"]),
+    (37, ("泳池房", "The Poolrooms"), "backrooms:pool_tile",
+     ["明亮、潮濕、白色的磁磚房間與泳池。很安靜。太安靜了。", "", "Wiki 上的出口通往 Level 130、43、233。"],
+     ["Bright, damp, white-tiled rooms and pools. Quiet. Too quiet.", "", "On the wiki, its exits lead to Levels 130, 43 and 233."]),
+]
 
 
 def snbt_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def task_snbt(key, i, t):
-    tid = qid(f"task:{key}:{i}")
-    if t[0] == "item":
-        return f'{{ id: "{tid}", type: "item", item: {{ count: 1, id: "{t[1]}" }}, count: {t[2]}L }}'
-    if t[0] == "dimension":
-        return f'{{ id: "{tid}", type: "dimension", dimension: "{t[1]}" }}'
-    if t[0] == "advancement":
-        return f'{{ id: "{tid}", type: "advancement", advancement: "{t[1]}", criterion: "" }}'
-    raise ValueError(t)
+def chapter_file(fname, cid, icon, order, quests):
+    with open(os.path.join(OUT, "chapters", f"{fname}.snbt"), "w", encoding="utf-8") as f:
+        f.write(f"""{{
+\tdefault_hide_dependency_lines: false
+\tdefault_quest_shape: ""
+\tfilename: "{fname}"
+\tgroup: ""
+\ticon: {{ id: "{icon}" }}
+\tid: "{cid}"
+\torder_index: {order}
+\tquest_links: [ ]
+\tquests: [
+{chr(10).join(quests)}
+\t]
+}}
+""")
 
 
-def reward_snbt(key, i, r):
-    rid = qid(f"reward:{key}:{i}")
-    if r[0] == "item":
-        return f'{{ id: "{rid}", type: "item", item: {{ count: {r[2]}, id: "{r[1]}" }} }}'
-    if r[0] == "xp":
-        return f'{{ id: "{rid}", type: "xp", xp: {r[1]} }}'
-    raise ValueError(r)
+def quest_snbt(key, x, y, icon, task, shape, extra=()):
+    lines = [f'\t\t\tid: "{qid("quest:" + key)}"', f'\t\t\ticon: {{ id: "{icon}" }}', f'\t\t\tshape: "{shape}"',
+             f"\t\t\tx: {x}d", f"\t\t\ty: {y}d", *extra, f"\t\t\ttasks: [{task}]", "\t\t\trewards: [ ]"]
+    return "\t\t{\n" + "\n".join(lines) + "\n\t\t}"
 
 
 def main():
     os.makedirs(os.path.join(OUT, "chapters"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "lang"), exist_ok=True)
+    for old in os.listdir(os.path.join(OUT, "chapters")):
+        os.remove(os.path.join(OUT, "chapters", old))
 
     with open(os.path.join(OUT, "data.snbt"), "w", encoding="utf-8") as f:
         f.write("""{
@@ -256,57 +275,46 @@ def main():
 \temergency_items_cooldown: 300
 \tgrid_scale: 0.5d
 \tpause_game: false
-\tprogression_mode: "linear"
+\tprogression_mode: "flexible"
 \tversion: 13
 }
 """)
     with open(os.path.join(OUT, "chapter_groups.snbt"), "w", encoding="utf-8") as f:
         f.write("{\n\tchapter_groups: [ ]\n}\n")
 
-    quests = []
-    for key, x, y, icon, deps, tasks, rewards, shape, _ in QUESTS:
-        lines = [f'\t\t\tid: "{qid("quest:" + key)}"',
-                 f'\t\t\ticon: {{ id: "{icon}" }}',
-                 f'\t\t\tshape: "{shape}"',
-                 f"\t\t\tx: {x}d", f"\t\t\ty: {y}d"]
-        if deps:
-            lines.append("\t\t\tdependencies: [" + ", ".join(f'"{qid("quest:" + d)}"' for d in deps) + "]")
-        lines.append("\t\t\ttasks: [" + ", ".join(task_snbt(key, i, t) for i, t in enumerate(tasks)) + "]")
-        lines.append("\t\t\trewards: [" + ", ".join(reward_snbt(key, i, r) for i, r in enumerate(rewards)) + "]")
-        quests.append("\t\t{\n" + "\n".join(lines) + "\n\t\t}")
+    hb_id, ar_id = qid("chapter:handbook"), qid("chapter:archive")
+    hb = [quest_snbt("hb:" + k, x, y, icon, f'{{ id: "{qid("task:hb:" + k)}", type: "checkmark" }}', "square")
+          for k, x, y, icon, _ in HANDBOOK]
+    chapter_file("handbook", hb_id, "minecraft:writable_book", 0, hb)
 
-    with open(os.path.join(OUT, "chapters", "survival_guide.snbt"), "w", encoding="utf-8") as f:
-        f.write(f"""{{
-\tdefault_hide_dependency_lines: false
-\tdefault_quest_shape: ""
-\tfilename: "survival_guide"
-\tgroup: ""
-\ticon: {{ id: "backrooms:yellow_wallpaper" }}
-\tid: "{CHAPTER}"
-\torder_index: 0
-\tquest_links: [ ]
-\tquests: [
-{chr(10).join(quests)}
-\t]
-}}
-""")
+    ar = []
+    for i, (lvl, _, icon, _, _) in enumerate(ARCHIVE):
+        col, row = (i % 7) * 1.5, (i // 7) * 1.5
+        ar.append(quest_snbt(f"ar:{lvl}", col, row, icon,
+                             f'{{ id: "{qid(f"task:ar:{lvl}")}", type: "dimension", dimension: "backrooms:level_{lvl}" }}',
+                             "circle", ["\t\t\tinvisible: true"]))
+    chapter_file("archive", ar_id, "backrooms:exit_sign", 1, ar)
 
     for lang in ("zh_tw", "zh_cn", "en_us"):
-        out = [f"\tchapter.{CHAPTER}.title: {snbt_str(CHAPTER_TITLE[lang])}"]
-        for key, *_, text in QUESTS:
-            title, sub, desc = text[lang]
-            q = qid("quest:" + key)
-            out.append(f"\tquest.{q}.title: {snbt_str(title)}")
-            out.append(f"\tquest.{q}.quest_subtitle: {snbt_str(sub)}")
-            out.append(f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]")
-        for key, x, y, icon, deps, tasks, *_ in QUESTS:
-            for i, t in enumerate(tasks):
-                name = TASK_NAMES.get(t[1])
-                if t[0] != "item" and name:
-                    out.append(f"\ttask.{qid(f'task:{key}:{i}')}.title: {snbt_str(name[lang])}")
+        out = [f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
+               f"\tchapter.{ar_id}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
+        for k, *_, t in HANDBOOK:
+            title, sub, desc = t[lang]
+            q = qid("quest:hb:" + k)
+            out += [f"\tquest.{q}.title: {snbt_str(title)}", f"\tquest.{q}.quest_subtitle: {snbt_str(sub)}",
+                    f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]",
+                    f"\ttask.{qid('task:hb:' + k)}.title: {snbt_str({'zh_tw': '讀完了', 'zh_cn': '读完了', 'en_us': 'Read it'}[lang])}"]
+        for lvl, (zh, en), _, zl, el in ARCHIVE:
+            q = qid(f"quest:ar:{lvl}")
+            name = {"zh_tw": f"Level {lvl}「{zh}」", "zh_cn": T2S(f"Level {lvl}「{zh}」"), "en_us": f"Level {lvl} - {en}"}[lang]
+            desc = {"zh_tw": zl, "zh_cn": [T2S(l) for l in zl], "en_us": el}[lang]
+            out += [f"\tquest.{q}.title: {snbt_str(name)}",
+                    f"\tquest.{q}.quest_subtitle: {snbt_str({'zh_tw': 'M.E.G. 層級紀錄', 'zh_cn': 'M.E.G. 层级记录', 'en_us': 'M.E.G. level record'}[lang])}",
+                    f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]",
+                    f"\ttask.{qid(f'task:ar:{lvl}')}.title: {snbt_str({'zh_tw': f'抵達 Level {lvl}', 'zh_cn': f'抵达 Level {lvl}', 'en_us': f'Reach Level {lvl}'}[lang])}"]
         with open(os.path.join(OUT, "lang", f"{lang}.snbt"), "w", encoding="utf-8") as f:
             f.write("{\n" + "\n".join(out) + "\n}\n")
-    print("quests ok:", len(QUESTS))
+    print("quests ok:", len(HANDBOOK), "handbook,", len(ARCHIVE), "archive")
 
 
 if __name__ == "__main__":
