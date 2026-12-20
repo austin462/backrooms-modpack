@@ -45,5 +45,5 @@
 
 ## 參考圖片
 - Wiki 每一頁都有圖片，做層級、物品、實體前要先看圖，不要只讀文字
-- Wiki 的圖放在 backrooms-wiki-cn.wdfiles.com 和 i.imgur.com，開發環境目前連不到，要開放這兩個網址才能看
-- 連不到的話，作者可以把圖放進 repo 的 `docs/reference/`（例如 `docs/reference/level_0/1.png`）
+- Wiki 的圖放在 backrooms-wiki-cn.wdfiles.com 和 i.imgur.com，這兩個網址已在開發環境開放（2026-12-20），可以直接下載來看
+- 萬一某張圖連不到，作者可以把圖放進 repo 的 `docs/reference/`（例如 `docs/reference/level_0/1.png`）
