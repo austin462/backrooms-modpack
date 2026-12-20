@@ -1,12 +1,16 @@
 {
   "dimension": "backrooms:level_0",
-  "_note": "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。（沒有門）",
-  "doors": [],
-  "thresholds": [],
-  "noclip": [
+  "_note": "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。",
+  "exits": [
     {
+      "how": "noclip",
       "to": "backrooms:level_1",
-      "weight": 1
+      "desc": "切出 Level 0（切出裂縫、掉出地板）"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "朝任一方向走極長的距離，找到馬尼拉房間（死路）"
     }
   ]
 }

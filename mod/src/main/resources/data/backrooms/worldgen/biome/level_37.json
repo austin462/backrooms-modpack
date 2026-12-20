@@ -7,13 +7,14 @@
     "sky_color": 12575722,
     "water_color": 8378600,
     "water_fog_color": 10479856,
-    "ambient_sound": "backrooms:ambient.level_37",
+    "grass_color": 9087072,
     "mood_sound": {
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
       "offset": 2.0
-    }
+    },
+    "ambient_sound": "backrooms:ambient.level_37"
   },
   "spawners": {},
   "spawn_costs": {},

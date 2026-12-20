@@ -3,6 +3,10 @@
 import json
 import os
 
+from opencc import OpenCC
+
+T2S = OpenCC("t2s").convert
+
 RES = os.path.join(os.path.dirname(__file__), "..", "mod", "src", "main", "resources")
 NS = "backrooms"
 
@@ -17,12 +21,25 @@ def w(path, obj):
 
 # ---------- 層級 ----------
 LEVELS = {
-    # id: (dimension_type, fog_color, ambient)
+    # id: (dimension_type, fog_color)
     "level_0": ("liminal", 0x6B6237),
     "level_1": ("liminal", 0x2A2C2E),
     "level_2": ("liminal", 0x1C120C),
+    "level_3": ("liminal", 0x2B2620),
+    "level_4": ("liminal", 0x8A8F94),
+    "level_5": ("liminal", 0x3A1A14),
+    "level_6": ("liminal", 0x000000),
+    "level_7": ("liminal", 0x0E2A3A),
+    "level_8": ("liminal", 0x070707),
+    "level_9": ("outdoor_night", 0x0B0D18),
+    "level_10": ("outdoor_day", 0xD8C890),
+    "level_11": ("outdoor_day", 0xB8C4D0),
     "level_37": ("poolrooms", 0xBFE3EA),
 }
+# 環境音：沒有自己的就借用相近的，None = 只有洞穴氛圍音
+AMBIENT = {"level_0": "level_0", "level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
+           "level_3": "level_2", "level_4": "level_1", "level_5": "level_0", "level_7": "level_37"}
+WATER = {"level_37": (0x7FD8E8, 0x9FE8F0), "level_7": (0x1E4A6A, 0x0A1E2E), "level_10": (0x4A7AA8, 0x30506A)}
 
 
 def dim_type(ambient):
@@ -40,6 +57,16 @@ def dim_type(ambient):
 w(f"data/{NS}/dimension_type/liminal.json", dim_type(0.0))
 w(f"data/{NS}/dimension_type/poolrooms.json", dim_type(0.3))
 
+
+def outdoor_type(time):
+    d = dim_type(0.0)
+    d.update({"has_skylight": True, "has_ceiling": False, "fixed_time": time})
+    return d
+
+
+w(f"data/{NS}/dimension_type/outdoor_night.json", outdoor_type(18000))
+w(f"data/{NS}/dimension_type/outdoor_day.json", outdoor_type(6000))
+
 for lid, (dtype, fog) in LEVELS.items():
     w(f"data/{NS}/dimension/{lid}.json", {
         "type": f"{NS}:{dtype}",
@@ -49,23 +76,27 @@ for lid, (dtype, fog) in LEVELS.items():
             "layout": lid,
         },
     })
+    effects = {
+        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8}.get(lid, fog),
+        "water_color": WATER.get(lid, (0x3F5A4A, 0))[0],
+        "water_fog_color": WATER.get(lid, (0, 0x1A2A22))[1],
+        "grass_color": 0x4A5A3A if lid == "level_9" else 0x8AA860,
+        "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000,
+                       "block_search_extent": 8, "offset": 2.0},
+    }
+    if lid in AMBIENT:
+        effects["ambient_sound"] = f"{NS}:ambient.{AMBIENT[lid]}"
     w(f"data/{NS}/worldgen/biome/{lid}.json", {
         "has_precipitation": False, "temperature": 0.8, "downfall": 0.0,
-        "effects": {
-            "fog_color": fog, "sky_color": fog,
-            "water_color": 0x7FD8E8 if lid == "level_37" else 0x3F5A4A,
-            "water_fog_color": 0x9FE8F0 if lid == "level_37" else 0x1A2A22,
-            "ambient_sound": f"{NS}:ambient.{lid}",
-            "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000,
-                           "block_search_extent": 8, "offset": 2.0},
-        },
+        "effects": effects,
         "spawners": {}, "spawn_costs": {}, "carvers": {}, "features": [],
     })
 
 # ---------- 方塊 ----------
 SIMPLE = ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "rusty_pipes",
           "dim_bulb", "pool_tile", "pool_light", "noclip_block", "exit_door", "exit_sign",
-          "wooden_door", "white_door", "glass_door", "elevator_door"]
+          "wooden_door", "white_door", "glass_door", "elevator_door", "stairwell_door", "dark_wood_door",
+          "vent_grate", "office_carpet", "hotel_wallpaper", "hotel_carpet"]
 w(f"assets/{NS}/blockstates/threshold.json", {"variants": {"": {"model": f"{NS}:block/threshold"}}})
 w(f"assets/{NS}/models/block/threshold.json", {"textures": {"particle": f"{NS}:block/noclip_block"}})
 w(f"assets/{NS}/models/item/threshold.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/exit_sign"}})
@@ -86,7 +117,7 @@ w(f"assets/{NS}/models/item/almond_water.json", {"parent": "minecraft:item/gener
 
 # 可以撿起來的方塊掉落自己（切出方塊、出口門、出口標誌無法破壞）
 for b in ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "flickering_light",
-          "rusty_pipes", "dim_bulb", "pool_tile", "pool_light"]:
+          "rusty_pipes", "dim_bulb", "pool_tile", "pool_light", "office_carpet", "hotel_wallpaper", "hotel_carpet"]:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
@@ -160,14 +191,174 @@ adv("almond_water", "root", f"{NS}:almond_water",
     {"drink": {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": f"{NS}:almond_water"}}}})
 adv("level_1", "root", f"{NS}:fluorescent_light", to(f"{NS}:level_1"))
 adv("level_2", "level_1", f"{NS}:rusty_pipes", to(f"{NS}:level_2"))
-adv("level_37", "level_2", f"{NS}:pool_tile", to(f"{NS}:level_37"))
+for lvl, parent, icon in [("level_3", "level_2", "minecraft:iron_block"), ("level_4", "level_2", f"{NS}:office_carpet"),
+                          ("level_5", "level_4", f"{NS}:hotel_wallpaper"), ("level_6", "level_5", "minecraft:black_concrete"),
+                          ("level_7", "level_6", "minecraft:water_bucket"), ("level_8", "level_7", "minecraft:glow_lichen"),
+                          ("level_9", "level_5", "minecraft:spruce_planks"), ("level_10", "level_9", "minecraft:wheat"),
+                          ("level_11", "level_9", "minecraft:light_blue_stained_glass")]:
+    adv(lvl, parent, icon, to(f"{NS}:{lvl}"))
+adv("level_37", "level_11", f"{NS}:pool_tile", to(f"{NS}:level_37"))
 adv("escape", "level_37", f"{NS}:exit_door", to("minecraft:overworld", f"{NS}:level_37"), frame="challenge")
 
 # ---------- 音效 ----------
-sounds = {f"ambient.{l}": {"sounds": [{"name": f"{NS}:ambient/{l}", "stream": True}]} for l in LEVELS}
+sounds = {f"ambient.{l}": {"sounds": [{"name": f"{NS}:ambient/{l}", "stream": True}]}
+          for l in ("level_0", "level_1", "level_2", "level_37")}
 sounds["noclip"] = {"sounds": [f"{NS}:noclip"], "subtitle": f"subtitles.{NS}.noclip"}
 sounds["light_buzz"] = {"sounds": [f"{NS}:light_buzz"], "subtitle": f"subtitles.{NS}.light_buzz"}
 w(f"assets/{NS}/sounds.json", sounds)
+
+# ---------- 層級連結圖（依後室 Wiki 中文分部，2026-12 查閱） ----------
+# 每一層列出 Wiki 上主要的出口。目的地模組包裡還沒有的，只會出現在「出口說明」裡，標成尚未開放。
+# how: door（門，style 決定外觀）/ threshold（平滑閾界）/ noclip（切出）/ other（只有說明，還沒實作）
+# "_note" 只是給人看的說明，模組不會讀它。
+EN_DESC = {}
+
+
+def E(how, to, zh, en, style=None, weight=1):
+    to = to if ":" in to else f"backrooms:{to}"
+    e = {"how": how, "to": to, "desc": zh}
+    if style:
+        e["style"] = style
+    if weight != 1:
+        e["weight"] = weight
+    return e, en
+
+
+def node(name, dim, note, *exits):
+    EN_DESC[name] = [en for _, en in exits]
+    return {"dimension": dim, "_note": note, "exits": [e for e, _ in exits]}
+
+
+GRAPH = {
+    "overworld": node("overworld", "minecraft:overworld",
+        "前廳。Wiki：意外切出是進入 Level 0 最普遍的方式；Level 2 頁面：也有流浪者直接從前廳切入 Level 2。",
+        E("noclip", "level_0", "在現實中卡進牆裡、切出現實", "Glitch into a wall and noclip out of reality", weight=9),
+        E("noclip", "level_2", "少數人會直接切入更深的地方", "A few wanderers noclip straight into somewhere deeper")),
+    "level_0": node("level_0", "backrooms:level_0",
+        "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。",
+        E("noclip", "level_1", "切出 Level 0（切出裂縫、掉出地板）", "Noclip out of Level 0 (noclip rifts, falling through the floor)"),
+        E("other", "level_0", "朝任一方向走極長的距離，找到馬尼拉房間（死路）", "Walk extremely far in any direction to find the Manila Room (a dead end)")),
+    "level_1": node("level_1", "backrooms:level_1",
+        "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。",
+        E("threshold", "level_2", "沿著管道與儀表盤逐漸顯現的方向走", "Follow the direction where pipes and gauges start to appear"),
+        E("door", "level_22", "玻璃門", "A glass door", style="glass"),
+        E("door", "level_154", "日光燈走廊盡頭、帶有獨特符號的門", "A door with a unique symbol at the end of a fluorescent-lit hallway"),
+        E("door", "level_159", "結冰的金屬門", "A frozen metal door"),
+        E("door", "level_218", "掩體門", "A bunker door"),
+        E("door", "level_389", "出現在莫名其妙位置的木門", "A wooden door in a nonsensical place", style="wooden"),
+        E("door", "level_998", "像電梯一樣的雙開鐵門", "Double iron doors that look like an elevator", style="elevator"),
+        E("door", "level_998_2", "純白木門", "A pure white wooden door", style="white"),
+        E("other", "the_hub", "依特定順序穿過門與走廊", "Pass through doors and hallways in a specific order"),
+        E("threshold", "level_19", "爬進天花板上的洞", "Climb into a hole in the ceiling"),
+        E("threshold", "level_38", "走在一條故障逐漸加劇的小徑上", "Walk a path that glitches more and more"),
+        E("threshold", "level_128", "牆上呈現出室外景色的缺口", "Gaps in the wall that show the outdoors"),
+        E("threshold", "level_800", "爬進開放的通風管道", "Crawl into an open air vent")),
+    "level_2": node("level_2", "backrooms:level_2",
+        "Wiki：最常用的出口是通往 Level 1、3、4 的未上鎖的門（旁邊的牆上通常留有流浪者的記號）；返回顏色較白的走廊可回到 Level 1。",
+        E("door", "level_1", "牆上留有記號的未上鎖出口門", "An unlocked exit door with wanderers' marks on the wall", style="metal"),
+        E("door", "level_3", "牆上留有記號的未上鎖出口門", "An unlocked exit door with wanderers' marks on the wall", style="metal"),
+        E("door", "level_4", "牆上留有記號的未上鎖出口門", "An unlocked exit door with wanderers' marks on the wall", style="metal"),
+        E("threshold", "level_1", "走回顏色較白、較乾淨的走廊", "Walk back toward the whiter, cleaner hallways"),
+        E("door", "level_31", "膠合板做的門", "A plywood door", style="wooden"),
+        E("door", "level_137", "看起來老舊的木門", "An old-looking wooden door", style="wooden"),
+        E("door", "level_70", "刻著「70」、比一般門大得多的門", "An oversized door engraved with \"70\""),
+        E("door", "level_283", "漆成彩虹色、比一般門大得多的門", "An oversized door painted in rainbow colors"),
+        E("door", "level_175", "藍色的門", "A blue door"),
+        E("door", "level_997", "粉紅色的門", "A pink door"),
+        E("door", "level_998", "電梯門外觀的門徑", "A doorway that looks like an elevator door", style="elevator"),
+        E("other", "the_hub", "用和 Level 1 一樣的方法切入", "Use the same method as in Level 1")),
+    "level_3": node("level_3", "backrooms:level_3",
+        "Wiki：搭乘 Level 3 裡的電梯通常可以前往 Level 4 和 Level 55；木門通向 Level 31。",
+        E("door", "level_4", "搭乘電梯", "Take an elevator", style="elevator", weight=2),
+        E("door", "level_55", "搭乘電梯", "Take an elevator", style="elevator"),
+        E("door", "level_31", "木門", "A wooden door", style="wooden"),
+        E("other", "level_69", "坐上電力房裡汽車的前座，失去知覺", "Sit in the front seat of a car in a power room and pass out")),
+    "level_4": node("level_4", "backrooms:level_4",
+        "Wiki：出口大多是辦公室風格的樓梯間（通往 Level 5、6），有時是通往 Level 3 的電梯；很少見的地下室樓梯通往 Level 71。",
+        E("door", "level_5", "辦公室風格的樓梯間", "An office-style stairwell", style="stairwell", weight=2),
+        E("door", "level_6", "辦公室風格的樓梯間", "An office-style stairwell", style="stairwell"),
+        E("door", "level_3", "電梯", "An elevator", style="elevator"),
+        E("door", "level_71", "通往地下室的樓梯", "Stairs leading down to a basement", style="stairwell")),
+    "level_5": node("level_5", "backrooms:level_5",
+        "Wiki 出口：樓梯回 Level 4、電梯回 Level 3、深入鍋爐房到 Level 6、深色木門到 Level 9，以及許多通往更遠層級的門。",
+        E("door", "level_4", "轉身走回帶你來的樓梯", "Turn back to the stairs that brought you here", style="stairwell"),
+        E("door", "level_3", "回到電梯", "Go back to the elevator", style="elevator"),
+        E("threshold", "level_6", "深入鍋爐房（極度高溫，非常不建議）", "Go deep into the boiler room (extremely hot, not recommended)"),
+        E("door", "level_9", "打開一扇深色木門", "Open a dark wooden door", style="dark_wood"),
+        E("door", "level_63", "牆、地板或天花板上一扇開著、顯現出森林景象的門", "An open door in a wall, floor or ceiling showing a forest"),
+        E("door", "level_98", "主廳裡的金屬門", "A metal door in the main hall", style="metal"),
+        E("door", "level_427", "周圍燈光同時閃爍時出現的木門", "A wooden door that appears when all the lights flicker at once", style="wooden"),
+        E("other", "level_40", "在鍋爐房玩街機遊戲機", "Play an arcade machine in the boiler room"),
+        E("door", "level_78", "鍋爐房裡像氣閘門一樣的大門", "An airlock-like door in the boiler room"),
+        E("door", "level_84", "貝弗莉室裡巨大的木製大門", "A giant wooden gate in the Beverly Room"),
+        E("other", "level_171", "旅館裡被 M.E.G. 看守的那一側", "The side of the hotel guarded by the M.E.G.")),
+    "level_6": node("level_6", "backrooms:level_6",
+        "Wiki：深入就能找到往下通往 Level 7 的樓梯井（留意微弱的海浪聲）；轉錯彎也可能阻斷回 Level 5 的路。",
+        E("door", "level_7", "往下的樓梯井（留意微弱的海浪聲）", "A stairwell leading down (listen for faint waves)", style="stairwell"),
+        E("threshold", "level_5", "摸黑走回鍋爐房的方向", "Feel your way back toward the boiler room"),
+        E("door", "level_129", "一扇令人感到極冷的巨大鐵門", "A huge iron door that feels freezing cold"),
+        E("other", "level_6_1", "意外被電線絆倒", "Trip over a wire")),
+    "level_7": node("level_7", "backrooms:level_7",
+        "Wiki：最知名的出口是午夜帶底部海底山側面的岩洞（通往 Level 8）；入口房間西側水下有一扇通往 Level 9 的木門。"
+        "模組包：海沒有底，潛到最深處就會進入 Level 8。",
+        E("noclip", "level_8", "一直往下潛，潛進海底山的岩洞", "Dive down and down, into the cave in the undersea mountain"),
+        E("door", "level_9", "水下石台上的木門（小心棲息在附近的東西）", "A wooden door on an underwater stone platform (beware what lives nearby)", style="wooden"),
+        E("other", "level_83", "潛入深淵帶，讓自己陷入昏迷", "Dive into the abyssal zone and lose consciousness"),
+        E("other", "level_880", "從入口房間划船向西移動極遠的距離", "Row a boat extremely far west from the entrance room")),
+    "level_8": node("level_8", "backrooms:level_8",
+        "Wiki：「第九大道」是離開 Level 8 最好的路線，直通 Level 9；洞頂的通風管道據稱通往 Level 2（有大量屍鼠）。",
+        E("threshold", "level_9", "跟著第九大道的道標走", "Follow the Ninth Avenue waymarkers"),
+        E("door", "level_2", "洞頂的通風管道（棲息著大量屍鼠）", "Air vents in the cave ceiling (infested with corpse rats)", style="vent"),
+        E("other", "level_41", "掉進焦油坑", "Fall into a tar pit"),
+        E("other", "level_75", "被銀色物質包裹的狹窄隧道", "A narrow tunnel coated in a silver substance"),
+        E("noclip", "level_93", "從特定洞穴的牆壁切出", "Noclip through the walls of certain caves"),
+        E("door", "level_203", "哈莫茲四號營地附近洞穴裡的一扇門（沒有出口）", "A door in a cave near Hamoz Camp 4 (Level 203 has no exits)"),
+        E("noclip", "level_205", "抱著明確的目的從洞頂切出", "Noclip through the cave ceiling with clear intent"),
+        E("noclip", "level_69", "從地面掉出去", "Fall through the ground")),
+    "level_9": node("level_9", "backrooms:level_9",
+        "Wiki：沿著箭頭路牌走 100～200 英里會抵達 Level 11；通往草地的步道通往 Level 9.1 或 Level 10。",
+        E("threshold", "level_11", "沿著箭頭路牌一直走", "Keep following the arrow road signs", weight=2),
+        E("threshold", "level_10", "走上通往草地的步道", "Take the walkway that leads into the grass", weight=2),
+        E("threshold", "level_9_1", "走上通往草地的步道", "Take the walkway that leads into the grass"),
+        E("noclip", "level_60", "切入街道的地面", "Noclip into the street"),
+        E("door", "level_53", "走進房屋（隨機）", "Enter a house (random)"),
+        E("other", "level_113", "沿著輸電線走", "Walk along the power lines"),
+        E("other", "level_36", "走路牌途中找到的機場", "An airport found along the road signs"),
+        E("other", "level_283", "爬過遊樂場裡有白色發光窗戶的管道", "Crawl through a playground tube with glowing white windows")),
+    "level_10": node("level_10", "backrooms:level_10",
+        "Wiki：找到一條小徑並沿著它長時間行走，最終會到達 Level 11。",
+        E("threshold", "level_11", "找到一條小徑，沿著它走很久", "Find a path and follow it for a long time"),
+        E("other", "level_184", "在小麥中找到一片芥花田並走進去", "Find a patch of canola among the wheat and walk into it"),
+        E("other", "level_7", "在湖中游泳（會進入水域層級，研究中）", "Swim in a lake (leads to water levels; still being researched)")),
+    "level_11": node("level_11", "backrooms:level_11",
+        "Wiki：一些建築會通往 Level 0、1、2、3、4；大公園的草地通往 Level 37；街道旁的偏僻小道可以回到 Level 10。",
+        E("door", "level_0", "走進某些建築", "Enter certain buildings", style="glass"),
+        E("door", "level_1", "走進某些建築", "Enter certain buildings", style="glass"),
+        E("door", "level_2", "走進某些建築", "Enter certain buildings", style="glass"),
+        E("door", "level_3", "走進某些建築", "Enter certain buildings", style="glass"),
+        E("door", "level_4", "走進某些建築", "Enter certain buildings", style="glass"),
+        E("threshold", "level_37", "找到一座大公園，在草地上滾上幾個小時", "Find a large park and roll around on the grass for hours"),
+        E("threshold", "level_10", "街道旁的一條偏僻小道", "A secluded trail beside certain streets"),
+        E("other", "level_12", "某些特定的窗戶", "Certain specific windows"),
+        E("other", "level_13", "某棟公寓樓", "A certain apartment building"),
+        E("other", "level_33", "找到一座商場", "Find a shopping mall"),
+        E("other", "level_34", "鑽進下水道的排水口", "Go into a sewer drain"),
+        E("other", "level_43", "坐上一輛計程車（有機會）", "Get in a taxi (sometimes)"),
+        E("other", "level_55", "找到一條小巷子（有機會）", "Find an alleyway (sometimes)"),
+        E("other", "level_59", "走進地下地鐵站", "Enter an underground subway station"),
+        E("other", "level_60", "走進任何一間洗衣店", "Enter any laundromat"),
+        E("door", "level_98", "一扇奇怪的金屬門", "A strange metal door", style="metal"),
+        E("other", "level_171", "標有「Defratton City Hotel」的旅館", "A hotel marked \"Defratton City Hotel\""),
+        E("other", "level_205", "爬過通往空曠地帶的鐵絲網", "Climb a chain-link fence into an empty area")),
+    "level_37": node("level_37", "backrooms:level_37",
+        "Wiki：出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。【非 Wiki】純白木門通往現實是本模組包自己的結局設計。",
+        E("door", "minecraft:overworld", "純白木門（本模組包的結局，非 Wiki 內容）", "A pure white wooden door (this modpack's ending, not from the Wiki)", style="white"),
+        E("other", "level_130", "浸入水中", "Submerge yourself in the water"),
+        E("other", "level_43", "封閉、陰暗的隧道", "Enclosed, dark tunnels"),
+        E("other", "level_233", "走廊有小機率連到 Level 233 相同的走廊", "Hallways sometimes connect to identical hallways in Level 233")),
+}
+for name, obj in GRAPH.items():
+    w(f"data/{NS}/backrooms_levels/{name}.json", obj)
 
 # ---------- 語言 ----------
 BLOCK_NAMES = {
@@ -186,6 +377,12 @@ BLOCK_NAMES = {
     "white_door": ("White Wooden Door", "純白木門", "纯白木门"),
     "glass_door": ("Glass Door", "玻璃門", "玻璃门"),
     "elevator_door": ("Elevator Door", "電梯門", "电梯门"),
+    "stairwell_door": ("Stairwell Door", "樓梯間門", "楼梯间门"),
+    "dark_wood_door": ("Dark Wooden Door", "深色木門", "深色木门"),
+    "vent_grate": ("Vent Grate", "通風口格柵", "通风口格栅"),
+    "office_carpet": ("Office Carpet", "辦公室地毯", "办公室地毯"),
+    "hotel_wallpaper": ("Hotel Wallpaper", "旅館壁紙", "旅馆壁纸"),
+    "hotel_carpet": ("Hotel Carpet", "旅館地毯", "旅馆地毯"),
     "threshold": ("Threshold", "閾界", "阈界"),
     "exit_sign": ("Exit Sign", "出口標誌", "出口标志"),
 }
@@ -193,7 +390,19 @@ LEVEL_NAMES = {
     "level_0": ("Level 0 — The Lobby", "Level 0 —「大廳」", "Level 0 —「大厅」"),
     "level_1": ("Level 1 — Habitable Zone", "Level 1 —「適居地帶」", "Level 1 —「宜居地带」"),
     "level_2": ("Level 2 — Pipe Dreams", "Level 2 —「管道夢境」", "Level 2 —「管道梦境」"),
+    "level_3": ("Level 3 — Electrical Station", "Level 3 —「發電站」", "Level 3 —「发电站」"),
+    "level_4": ("Level 4 — Abandoned Office", "Level 4 —「廢棄辦公室」", "Level 4 —「废弃办公室」"),
+    "level_5": ("Level 5 — Terror Hotel", "Level 5 —「恐怖旅館」", "Level 5 —「恐怖旅馆」"),
+    "level_6": ("Level 6 — Lights Out", "Level 6 —「熄燈之時」", "Level 6 —「熄灯之时」"),
+    "level_7": ("Level 7 — Thalassophobia", "Level 7 —「深海恐懼症」", "Level 7 —「深海恐惧症」"),
+    "level_8": ("Level 8 — Cave System", "Level 8 —「岩洞系統」", "Level 8 —「岩洞系统」"),
+    "level_9": ("Level 9 — The Suburbs", "Level 9 —「郊區」", "Level 9 —「郊区」"),
+    "level_10": ("Level 10 — Field of Wheat", "Level 10 —「豐裕」", "Level 10 —「丰裕」"),
+    "level_11": ("Level 11 — The Endless City", "Level 11 —「無垠城市」", "Level 11 —「无垠城市」"),
     "level_37": ("Level 37 — The Poolrooms", "Level 37 —「泳池房」", "Level 37 —「泳池房」"),
+    # 尚未做出來、但會出現在出口說明裡的地方
+    "overworld": ("Reality (the Frontrooms)", "現實（前廳）", "现实（前厅）"),
+    "the_hub": ("The Hub", "樞紐", "枢纽"),
 }
 ADV = {
     "root": (("The Backrooms", "If you're not careful and you noclip out of reality..."),
@@ -203,6 +412,15 @@ ADV = {
     "level_1": (("Habitable Zone", "Find an exit out of Level 0."),
                 ("適居地帶", "找到 Level 0 的出口。"), ("宜居地带", "找到 Level 0 的出口。")),
     "level_2": (("Pipe Dreams", "Go deeper."), ("管道夢境", "再往深處走。"), ("管道梦境", "再往深处走。")),
+    "level_3": (("Electrical Station", "Take a marked door out of Level 2."), ("發電站", "穿過 Level 2 有記號的門。"), ("发电站", "穿过 Level 2 有记号的门。")),
+    "level_4": (("Abandoned Office", "Nobody comes to work anymore."), ("廢棄辦公室", "再也沒有人來上班了。"), ("废弃办公室", "再也没有人来上班了。")),
+    "level_5": (("Terror Hotel", "Check in. Never check out."), ("恐怖旅館", "入住，然後永遠不退房。"), ("恐怖旅馆", "入住，然后永远不退房。")),
+    "level_6": (("Lights Out", "There is nothing here."), ("熄燈之時", "這裡什麼都沒有。"), ("熄灯之时", "这里什么都没有。")),
+    "level_7": (("Thalassophobia", "The sea has no bottom."), ("深海恐懼症", "海沒有底。"), ("深海恐惧症", "海没有底。")),
+    "level_8": (("Cave System", "Stay on Ninth Avenue."), ("岩洞系統", "別離開第九大道。"), ("岩洞系统", "别离开第九大道。")),
+    "level_9": (("The Suburbs", "Endless night."), ("郊區", "永遠的夜晚。"), ("郊区", "永远的夜晚。")),
+    "level_10": (("Field of Wheat", "The wheat is always ripe."), ("豐裕", "麥子永遠是熟的。"), ("丰裕", "麦子永远是熟的。")),
+    "level_11": (("The Endless City", "Follow the road signs out of the suburbs."), ("無垠城市", "沿著路牌走出郊區。"), ("无垠城市", "沿着路牌走出郊区。")),
     "level_37": (("The Poolrooms", "It's quiet here. Too quiet."),
                  ("泳池房", "這裡很安靜。太安靜了。"), ("泳池房", "这里很安静。太安静了。")),
     "escape": (("Back to Reality?", "Escape the Backrooms through Level 37's exit."),
@@ -218,6 +436,15 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
         L[f"{NS}.level.{l}"] = names[idx]
     L[f"{NS}.escaped"] = ("You woke up. Was it all a dream?", "你醒了過來。那一切都是夢嗎？", "你醒了过来。那一切都是梦吗？")[idx]
     L[f"{NS}.door.locked"] = ("It's locked.", "門鎖住了。", "门锁住了。")[idx]
+    L[f"{NS}.exits.header"] = ("Known exits (M.E.G. records):", "已知出口（M.E.G. 紀錄）：", "已知出口（M.E.G. 记录）：")[idx]
+    L[f"{NS}.exits.none"] = ("No known exits.", "沒有已知的出口。", "没有已知的出口。")[idx]
+    L[f"{NS}.exits.closed"] = (" (not yet open)", "（尚未開放）", "（尚未开放）")[idx]
+    for how, names in {"door": ("[Door]", "[門]", "[门]"), "threshold": ("[Threshold]", "[閾界]", "[阈界]"),
+                       "noclip": ("[Noclip]", "[切出]", "[切出]"), "other": ("[Other]", "[其他]", "[其他]")}.items():
+        L[f"{NS}.exits.how.{how}"] = names[idx]
+    for lvl, obj in GRAPH.items():
+        for i, e in enumerate(obj["exits"]):
+            L[f"{NS}.exit.{lvl}.{i}"] = e["desc"] if idx == 1 else (EN_DESC[lvl][i] if idx == 0 else T2S(e["desc"]))
     L[f"{NS}.hud.sanity"] = ("Sanity %s", "理智 %s", "理智 %s")[idx]
     L[f"subtitles.{NS}.noclip"] = ("Reality tears", "現實撕裂", "现实撕裂")[idx]
     L[f"subtitles.{NS}.light_buzz"] = ("Light buzzes", "燈管嗡嗡作響", "灯管嗡嗡作响")[idx]
@@ -226,38 +453,5 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
         L[f"advancements.{NS}.{a}.description"] = names[idx][1]
     w(f"assets/{NS}/lang/{lang}.json", L)
 
-# ---------- 層級連結圖（依後室 Wiki 中文分部，2026-12 查閱） ----------
-# "_note" 只是給人看的說明，模組不會讀它。
-def node(dim, note, doors=(), thresholds=(), noclip=()):
-    return {"dimension": dim, "_note": note,
-            "doors": [{"style": st, "to": to, "weight": wt} for st, to, wt in doors],
-            "thresholds": [{"to": to, "weight": wt} for to, wt in thresholds],
-            "noclip": [{"to": to, "weight": wt} for to, wt in noclip]}
-
-
-GRAPH = {
-    "overworld": node("minecraft:overworld",
-                      "前廳。Wiki：意外切出是進入 Level 0 最普遍的方式；Level 2 頁面：許多流浪者也直接從前廳切入 Level 2。",
-                      noclip=[("backrooms:level_0", 9), ("backrooms:level_2", 1)]),
-    "level_0": node("backrooms:level_0",
-                    "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。（沒有門）",
-                    noclip=[("backrooms:level_1", 1)]),
-    "level_1": node("backrooms:level_1",
-                    "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。"
-                    "Level 1 的門通往的層級（22、154、159…）模組包還沒有，所以暫時沒有門出口。",
-                    thresholds=[("backrooms:level_2", 1)]),
-    "level_2": node("backrooms:level_2",
-                    "Wiki：最常用的出口是通往 Level 1、3、4 的未上鎖的門；返回顏色較白的走廊可回到 Level 1（平滑閾界）。"
-                    "【非 Wiki】切出到 Level 37 是暫時連結，等 Level 233 / 130 加入後移除。",
-                    doors=[("metal", "backrooms:level_1", 1)],
-                    thresholds=[("backrooms:level_1", 1)],
-                    noclip=[("backrooms:level_37", 1)]),
-    "level_37": node("backrooms:level_37",
-                     "Wiki：入口在 Level 58 / 119 / 233 / 130，出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。"
-                     "【非 Wiki】純白木門通往現實是本模組包自己的結局設計。",
-                     doors=[("white", "minecraft:overworld", 1)]),
-}
-for name, obj in GRAPH.items():
-    w(f"data/{NS}/backrooms_levels/{name}.json", obj)
 
 print("data ok")

@@ -280,11 +280,84 @@ def elevator_door():
     save(a, os.path.join(BLOCK, "elevator_door.png"))
 
 
+def stairwell_door():
+    a = base((150, 60, 48), 3, 16)                    # 紅色防火門
+    a[:, 0] *= 0.6; a[:, 15] *= 0.6; a[0, :] *= 0.6
+    a[2:6, 6:10] = (40, 44, 48); a[2, 6:10] = (120, 130, 136)   # 小窗
+    a[8, 3:13] = (190, 190, 180)                      # 推桿
+    for i in range(4):                                # 樓梯圖示
+        a[13 - i, 4 + i * 2:6 + i * 2] = (235, 235, 225)
+        a[13 - i:14, 4 + i * 2] = (235, 235, 225)
+    save(a, os.path.join(BLOCK, "stairwell_door.png"))
+
+
+def dark_wood_door():
+    a = base((58, 38, 24), 3, 17)
+    for x in range(16):
+        a[:, x] *= 1 + 0.05 * np.sin(x * 2.3)
+    for (y0, y1) in ((2, 7), (9, 14)):
+        a[y0, 3:13] *= 0.7
+        a[y0:y1, 3] *= 0.7
+        a[y1 - 1, 3:13] *= 1.15
+        a[y0:y1, 12] *= 1.15
+    a[8, 11:13] = (176, 140, 60)
+    a[:, 0] *= 0.55; a[:, 15] *= 0.55; a[0, :] *= 0.55
+    save(a, os.path.join(BLOCK, "dark_wood_door.png"))
+
+
+def vent_grate():
+    a = base((92, 88, 82), 4, 18)
+    a[:, :] *= 0.9
+    for y in range(2, 14, 2):
+        a[y, 2:14] = (30, 28, 26)                      # 柵縫
+        a[y + 1, 2:14] *= 1.15
+    a[0:2, :] = (70, 66, 60); a[14:16, :] = (70, 66, 60); a[:, 0:2] = (70, 66, 60); a[:, 14:16] = (70, 66, 60)
+    for (y, x) in ((1, 1), (1, 14), (14, 1), (14, 14)):
+        a[y, x] = (160, 150, 130)                      # 螺絲
+    r = rng(19)
+    rust = r.random((16, 16)) < 0.18
+    a[rust] = a[rust] * 0.6 + np.array((120, 60, 30)) * 0.4
+    save(a, os.path.join(BLOCK, "vent_grate.png"))
+
+
+def hotel_wallpaper():
+    a = base((96, 22, 28), 3, 20)
+    for y in range(16):
+        for x in range(16):
+            if (x + (y // 4) * 2) % 8 in (0, 1) and y % 4 == 1:
+                a[y, x] = (150, 120, 60)              # 金色花紋
+    a[:, 7] *= 0.9
+    save(a, os.path.join(BLOCK, "hotel_wallpaper.png"))
+
+
+def hotel_carpet():
+    a = base((70, 20, 30), 4, 21)
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 8 == 0 or (x - y) % 8 == 0:
+                a[y, x] = (140, 110, 50)
+    save(a, os.path.join(BLOCK, "hotel_carpet.png"))
+
+
+def office_carpet():
+    a = base((88, 92, 98), 5, 22)
+    r = rng(23)
+    dots = r.random((16, 16)) < 0.12
+    a[dots] *= 0.8
+    save(a, os.path.join(BLOCK, "office_carpet.png"))
+
+
 if __name__ == "__main__":
     wooden_door()
     white_door()
     glass_door()
     elevator_door()
+    stairwell_door()
+    dark_wood_door()
+    vent_grate()
+    hotel_wallpaper()
+    hotel_carpet()
+    office_carpet()
     random.seed(0)
     yellow_wallpaper()
     damp_carpet()

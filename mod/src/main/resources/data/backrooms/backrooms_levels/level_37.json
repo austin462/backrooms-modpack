@@ -1,13 +1,27 @@
 {
   "dimension": "backrooms:level_37",
-  "_note": "Wiki：入口在 Level 58 / 119 / 233 / 130，出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。【非 Wiki】純白木門通往現實是本模組包自己的結局設計。",
-  "doors": [
+  "_note": "Wiki：出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。【非 Wiki】純白木門通往現實是本模組包自己的結局設計。",
+  "exits": [
     {
-      "style": "white",
+      "how": "door",
       "to": "minecraft:overworld",
-      "weight": 1
+      "desc": "純白木門（本模組包的結局，非 Wiki 內容）",
+      "style": "white"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_130",
+      "desc": "浸入水中"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_43",
+      "desc": "封閉、陰暗的隧道"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_233",
+      "desc": "走廊有小機率連到 Level 233 相同的走廊"
     }
-  ],
-  "thresholds": [],
-  "noclip": []
+  ]
 }

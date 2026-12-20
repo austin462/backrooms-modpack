@@ -40,11 +40,20 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
         GENERATORS.register("backrooms", () -> CODEC);
     }
 
-    private static final Map<String, Supplier<Layout>> LAYOUTS = Map.of(
-            "level_0", Level0Layout::new,
-            "level_1", Level1Layout::new,
-            "level_2", Level2Layout::new,
-            "level_37", Level37Layout::new);
+    private static final Map<String, Supplier<Layout>> LAYOUTS = Map.ofEntries(
+            Map.entry("level_0", Level0Layout::new),
+            Map.entry("level_1", Level1Layout::new),
+            Map.entry("level_2", Level2Layout::new),
+            Map.entry("level_3", Level3Layout::new),
+            Map.entry("level_4", Level4Layout::new),
+            Map.entry("level_5", Level5Layout::new),
+            Map.entry("level_6", Level6Layout::new),
+            Map.entry("level_7", Level7Layout::new),
+            Map.entry("level_8", Level8Layout::new),
+            Map.entry("level_9", Level9Layout::new),
+            Map.entry("level_10", Level10Layout::new),
+            Map.entry("level_11", Level11Layout::new),
+            Map.entry("level_37", Level37Layout::new));
 
     private final String layoutName;
     private Layout layout;

@@ -44,7 +44,8 @@ public final class Noclip {
         RandomSource r = player.getRandom();
         BlockPos spot = findSafe(target, r.nextInt(40000) - 20000, r.nextInt(40000) - 20000, r);
         arrive(player, target, spot, mode);
-        player.displayClientMessage(Component.translatable("backrooms.level." + to.location().getPath()), true);
+        player.displayClientMessage(dev.backrooms.graph.ExitInfo.levelName(to), true);
+        dev.backrooms.graph.ExitInfo.send(player, to);
     }
 
     /** 舊的呼叫方式（指令用） */
@@ -75,6 +76,8 @@ public final class Noclip {
 
     /** 在目標點附近找一個「腳下有地板、頭上兩格是空氣、上方有天花板」的位置。 */
     public static BlockPos findSafe(ServerLevel level, int x, int z, RandomSource r) {
+        Levels.Info info = Levels.of(level.dimension());
+        boolean indoor = info == null || info.indoor();
         for (int attempt = 0; attempt < 64; attempt++) {
             int px = x + (attempt == 0 ? 0 : r.nextInt(33) - 16);
             int pz = z + (attempt == 0 ? 0 : r.nextInt(33) - 16);
@@ -84,8 +87,10 @@ public final class Noclip {
             for (int y = level.getMinBuildHeight() + 1; y < level.getMaxBuildHeight() - 2; y++) {
                 BlockState below = level.getBlockState(p.set(px, y - 1, pz));
                 if (!below.isSolid() || below.is(ModBlocks.NOCLIP_BLOCK.get())) continue;
+                // 室外層：只落在地面（不上屋頂）
+                if (!indoor && y != dev.backrooms.gen.Layout.FLOOR + 1) continue;
                 if (level.getBlockState(p.set(px, y, pz)).isAir() && level.getBlockState(p.set(px, y + 1, pz)).isAir()
-                        && hasCeiling(level, p, px, y + 2, pz)) {
+                        && (!indoor || hasCeiling(level, p, px, y + 2, pz))) {
                     candidates.add(y);
                 }
             }

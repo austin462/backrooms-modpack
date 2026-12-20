@@ -25,6 +25,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
+ * /backrooms info                列出這一層的出口（所有人都能用）
  * /backrooms go <層|home>        傳送（測試用）
  * /backrooms noclip              立刻隨機切出
  * /backrooms sanity <0-100>      設定理智值
@@ -37,11 +38,17 @@ public final class BackroomsCommand {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
-        d.register(Commands.literal("backrooms").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("go").then(Commands.argument("level", StringArgumentType.word())
+        d.register(Commands.literal("backrooms")
+                // 所有人都能用：再看一次這一層的出口說明
+                .then(Commands.literal("info").executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    dev.backrooms.graph.ExitInfo.send(p, p.level().dimension());
+                    return 1;
+                }))
+                .then(Commands.literal("go").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(true), b))
                         .executes(BackroomsCommand::go)))
-                .then(Commands.literal("threshold").then(Commands.argument("level", StringArgumentType.word())
+                .then(Commands.literal("threshold").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
                         .executes(c -> {
                             Levels.Info info = find(StringArgumentType.getString(c, "level"));
@@ -56,21 +63,21 @@ public final class BackroomsCommand {
                             c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
                             return 1;
                         })))
-                .then(Commands.literal("noclip").executes(c -> {
+                .then(Commands.literal("noclip").requires(s -> s.hasPermission(2)).executes(c -> {
                     Noclip.randomJump(c.getSource().getPlayerOrException());
                     return 1;
                 }))
-                .then(Commands.literal("sanity").then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
+                .then(Commands.literal("sanity").requires(s -> s.hasPermission(2)).then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
                         .executes(c -> {
                             Sanity.set(c.getSource().getPlayerOrException(), FloatArgumentType.getFloat(c, "value"));
                             return 1;
                         })))
-                .then(Commands.literal("map").then(Commands.argument("level", StringArgumentType.word())
+                .then(Commands.literal("map").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(1, 64))
                                 .then(Commands.argument("y", IntegerArgumentType.integer(0, 255))
                                         .executes(BackroomsCommand::map)))))
-                .then(Commands.literal("slice").then(Commands.argument("level", StringArgumentType.word())
+                .then(Commands.literal("slice").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
                         .then(Commands.argument("length", IntegerArgumentType.integer(16, 1024))
                                 .then(Commands.argument("z", IntegerArgumentType.integer())

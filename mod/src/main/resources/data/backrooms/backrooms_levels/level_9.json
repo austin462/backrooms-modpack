@@ -1,0 +1,48 @@
+{
+  "dimension": "backrooms:level_9",
+  "_note": "Wiki：沿著箭頭路牌走 100～200 英里會抵達 Level 11；通往草地的步道通往 Level 9.1 或 Level 10。",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "沿著箭頭路牌一直走",
+      "weight": 2
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "走上通往草地的步道",
+      "weight": 2
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_9_1",
+      "desc": "走上通往草地的步道"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_60",
+      "desc": "切入街道的地面"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_53",
+      "desc": "走進房屋（隨機）"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_113",
+      "desc": "沿著輸電線走"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_36",
+      "desc": "走路牌途中找到的機場"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_283",
+      "desc": "爬過遊樂場裡有白色發光窗戶的管道"
+    }
+  ]
+}

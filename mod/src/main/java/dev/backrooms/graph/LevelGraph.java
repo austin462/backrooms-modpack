@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.backrooms.BackroomsMod;
+import dev.backrooms.Levels;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,22 +23,33 @@ import net.minecraft.world.level.Level;
  * 每一層一個 JSON：data/<命名空間>/backrooms_levels/<名字>.json
  * <pre>
  * {
- *   "dimension": "backrooms:level_1",
- *   "doors":      [ {"style": "metal", "to": "backrooms:level_2", "weight": 3} ],
- *   "thresholds": [ {"to": "backrooms:level_37", "weight": 1} ],
- *   "noclip":     [ {"to": "backrooms:level_0", "weight": 1} ]
+ *   "dimension": "backrooms:level_5",
+ *   "exits": [
+ *     {"how": "door", "style": "dark_wood", "to": "backrooms:level_9", "desc": "打開一扇深色木門"},
+ *     {"how": "threshold", "to": "backrooms:level_6", "desc": "深入鍋爐房"},
+ *     {"how": "other", "to": "backrooms:level_63", "desc": "找到一扇顯現出森林景象的門"}
+ *   ]
  * }
  * </pre>
- * - doors：門。門的樣式（style）決定它通往哪裡，玩家可以從外觀認出目的地。
- * - thresholds：平滑閾界。一條逐漸「故障」成目標層樣貌的走廊，走到底就無縫進入目標層。
- * - noclip：切出。切出方塊、掉出地板、主世界卡牆窒息時，只會去這些地方。
- * 列表是空的，代表這一層沒有那種出口（某些層就只能從特定地方進來）。
+ * how：
+ * - door：門。門的樣式（style）決定它通往哪裡，玩家可以從外觀認出目的地。
+ * - threshold：平滑閾界。一條逐漸「故障」成目標層樣貌的走廊，走到底就無縫進入目標層。
+ * - noclip：切出。切出方塊、掉出地板（或沉到海底）時，只會去這些地方。
+ * - other：只寫在說明裡、還沒有實作的方式。
+ * 目的地模組包裡還沒有的出口不會生成，只會在進入層級時的「出口說明」裡標成「尚未開放」。
+ * desc 是說明文字；語言檔裡有 backrooms.exit.<層>.<序號> 的話會優先用翻譯。
  */
 public final class LevelGraph extends SimpleJsonResourceReloadListener {
-    public record Exit(String style, ResourceKey<Level> to, int weight) {}
+    public enum How { DOOR, THRESHOLD, NOCLIP, OTHER }
 
-    public record Node(List<Exit> doors, List<Exit> thresholds, List<Exit> noclip) {
-        public static final Node EMPTY = new Node(List.of(), List.of(), List.of());
+    public record Exit(How how, String style, ResourceKey<Level> to, int weight, String desc, int index) {
+        /** 這個出口現在真的能用嗎？ */
+        public boolean open() { return how != How.OTHER && Levels.isBuilt(to); }
+    }
+
+    /** doors / thresholds / noclip 只放能用的出口；all 是完整的說明清單。 */
+    public record Node(List<Exit> doors, List<Exit> thresholds, List<Exit> noclip, List<Exit> all) {
+        public static final Node EMPTY = new Node(List.of(), List.of(), List.of(), List.of());
     }
 
     private static volatile Map<ResourceKey<Level>, Node> nodes = Map.of();
@@ -76,7 +88,13 @@ public final class LevelGraph extends SimpleJsonResourceReloadListener {
             try {
                 JsonObject o = json.getAsJsonObject();
                 ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(o.get("dimension").getAsString()));
-                map.put(dim, new Node(list(o, "doors"), list(o, "thresholds"), list(o, "noclip")));
+                List<Exit> all = new ArrayList<>();
+                if (o.has("exits")) for (JsonElement el : o.getAsJsonArray("exits")) all.add(exit(el.getAsJsonObject(), null, all.size()));
+                // 舊格式相容
+                legacy(o, "doors", How.DOOR, all);
+                legacy(o, "thresholds", How.THRESHOLD, all);
+                legacy(o, "noclip", How.NOCLIP, all);
+                map.put(dim, new Node(open(all, How.DOOR), open(all, How.THRESHOLD), open(all, How.NOCLIP), List.copyOf(all)));
             } catch (Exception e) {
                 BackroomsMod.LOGGER.error("Bad backrooms level file {}: {}", id, e.toString());
             }
@@ -85,17 +103,25 @@ public final class LevelGraph extends SimpleJsonResourceReloadListener {
         BackroomsMod.LOGGER.info("Loaded {} backrooms level nodes", map.size());
     }
 
-    private static List<Exit> list(JsonObject o, String key) {
+    private static List<Exit> open(List<Exit> all, How how) {
         List<Exit> out = new ArrayList<>();
-        if (!o.has(key)) return out;
-        JsonArray arr = o.getAsJsonArray(key);
-        for (JsonElement el : arr) {
-            JsonObject e = el.getAsJsonObject();
-            out.add(new Exit(
-                    e.has("style") ? e.get("style").getAsString() : "",
-                    ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(e.get("to").getAsString())),
-                    e.has("weight") ? e.get("weight").getAsInt() : 1));
-        }
+        for (Exit e : all) if (e.how() == how && e.open()) out.add(e);
         return List.copyOf(out);
+    }
+
+    private static void legacy(JsonObject o, String key, How how, List<Exit> all) {
+        if (!o.has(key)) return;
+        JsonArray arr = o.getAsJsonArray(key);
+        for (JsonElement el : arr) all.add(exit(el.getAsJsonObject(), how, all.size()));
+    }
+
+    private static Exit exit(JsonObject e, How forced, int index) {
+        How how = forced != null ? forced : How.valueOf(e.get("how").getAsString().toUpperCase(java.util.Locale.ROOT));
+        return new Exit(how,
+                e.has("style") ? e.get("style").getAsString() : "",
+                ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(e.get("to").getAsString())),
+                e.has("weight") ? e.get("weight").getAsInt() : 1,
+                e.has("desc") ? e.get("desc").getAsString() : "",
+                index);
     }
 }

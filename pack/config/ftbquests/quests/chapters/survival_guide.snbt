@@ -67,12 +67,102 @@
 			rewards: [{ id: "E4EAEBB29E27F54A", type: "item", item: { count: 2, id: "backrooms:almond_water" } }]
 		}
 		{
+			id: "90AB24D1C34D9472"
+			icon: { id: "minecraft:iron_block" }
+			shape: "circle"
+			x: 4.5d
+			y: -1.5d
+			dependencies: ["EDDA87ACDB7B8C5F"]
+			tasks: [{ id: "5FD292CFEF637291", type: "dimension", dimension: "backrooms:level_3" }]
+			rewards: [{ id: "B12CFABEBA7C8346", type: "item", item: { count: 4, id: "minecraft:iron_ingot" } }]
+		}
+		{
+			id: "96ED66EE581307CF"
+			icon: { id: "backrooms:office_carpet" }
+			shape: "circle"
+			x: 4.5d
+			y: 1.5d
+			dependencies: ["EDDA87ACDB7B8C5F"]
+			tasks: [{ id: "3BBCB24718592130", type: "dimension", dimension: "backrooms:level_4" }]
+			rewards: [{ id: "216A31BC03F6E59A", type: "item", item: { count: 6, id: "minecraft:bread" } }]
+		}
+		{
+			id: "42790947A8CBC086"
+			icon: { id: "backrooms:hotel_wallpaper" }
+			shape: "circle"
+			x: 6d
+			y: 1.5d
+			dependencies: ["96ED66EE581307CF"]
+			tasks: [{ id: "83E6AD8BDCFBBAC5", type: "dimension", dimension: "backrooms:level_5" }]
+			rewards: [{ id: "9F4A46FBB3632E17", type: "item", item: { count: 1, id: "minecraft:lantern" } }]
+		}
+		{
+			id: "EFC0D65570FB41FD"
+			icon: { id: "minecraft:black_concrete" }
+			shape: "circle"
+			x: 7.5d
+			y: 3d
+			dependencies: ["42790947A8CBC086"]
+			tasks: [{ id: "D8ABA76BEE15634E", type: "dimension", dimension: "backrooms:level_6" }]
+			rewards: [{ id: "C6008F64B9094C41", type: "item", item: { count: 16, id: "minecraft:torch" } }]
+		}
+		{
+			id: "376E514DB5D04B74"
+			icon: { id: "minecraft:water_bucket" }
+			shape: "circle"
+			x: 9d
+			y: 3d
+			dependencies: ["EFC0D65570FB41FD"]
+			tasks: [{ id: "6951A61434A1F98C", type: "dimension", dimension: "backrooms:level_7" }]
+			rewards: [{ id: "5BABB2BE53A85001", type: "item", item: { count: 4, id: "minecraft:cod" } }]
+		}
+		{
+			id: "66E12B62D898D47B"
+			icon: { id: "minecraft:glow_lichen" }
+			shape: "circle"
+			x: 10.5d
+			y: 3d
+			dependencies: ["376E514DB5D04B74"]
+			tasks: [{ id: "A8BC41CB82BFF23E", type: "dimension", dimension: "backrooms:level_8" }]
+			rewards: [{ id: "79F22803EDD52810", type: "item", item: { count: 16, id: "minecraft:torch" } }]
+		}
+		{
+			id: "BA1764243EBA4CF0"
+			icon: { id: "minecraft:spruce_planks" }
+			shape: "circle"
+			x: 12d
+			y: 1.5d
+			dependencies: ["42790947A8CBC086"]
+			tasks: [{ id: "3C3C1772E09C43AB", type: "dimension", dimension: "backrooms:level_9" }]
+			rewards: [{ id: "BEFF02F522ECD543", type: "item", item: { count: 4, id: "minecraft:cooked_beef" } }]
+		}
+		{
+			id: "4A1A39B7D3689EDB"
+			icon: { id: "minecraft:wheat" }
+			shape: "circle"
+			x: 13.5d
+			y: 3d
+			dependencies: ["BA1764243EBA4CF0"]
+			tasks: [{ id: "A2372B646681624B", type: "dimension", dimension: "backrooms:level_10" }]
+			rewards: [{ id: "F9C2698E87BE1A82", type: "item", item: { count: 8, id: "minecraft:bread" } }]
+		}
+		{
+			id: "B56495700E31CCFA"
+			icon: { id: "minecraft:light_blue_stained_glass" }
+			shape: "circle"
+			x: 13.5d
+			y: 0d
+			dependencies: ["BA1764243EBA4CF0"]
+			tasks: [{ id: "9349B345FBF37C43", type: "dimension", dimension: "backrooms:level_11" }]
+			rewards: [{ id: "C46E03ABB2BFE76E", type: "item", item: { count: 4, id: "minecraft:golden_carrot" } }]
+		}
+		{
 			id: "BBD00CA78BB7F365"
 			icon: { id: "backrooms:pool_tile" }
 			shape: "circle"
-			x: 4.5d
+			x: 15d
 			y: 0d
-			dependencies: ["EDDA87ACDB7B8C5F"]
+			dependencies: ["B56495700E31CCFA"]
 			tasks: [{ id: "A9D4650CEBB8B011", type: "dimension", dimension: "backrooms:level_37" }]
 			rewards: [{ id: "0BE28C1C7652F25E", type: "item", item: { count: 1, id: "minecraft:golden_apple" } }]
 		}
@@ -80,7 +170,7 @@
 			id: "BD66A59A409423E0"
 			icon: { id: "backrooms:white_door" }
 			shape: "gear"
-			x: 6d
+			x: 16.5d
 			y: 0d
 			dependencies: ["BBD00CA78BB7F365"]
 			tasks: [{ id: "EE5CA5F0AD9EC08E", type: "advancement", advancement: "backrooms:escape", criterion: "" }]

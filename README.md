@@ -4,15 +4,30 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 
 ## 內容
 
-| 層級 | 特色 | 出口（依後室 Wiki 中文分部） |
+前十二大層（Level 0–11）加上 Level 37 都已經可以走。Level 3 以後的層級目前是**暫時版本**：地形簡單，但連結已經照 Wiki 接好。
+
+每次進入一個層級，聊天欄會列出這一層的**出口說明**（像 Wiki 的「出口」段落）：綠色是能走的，灰色是目的地還沒做、標成「尚未開放」。隨時可以用 `/backrooms info` 再看一次。
+
+| 層級 | 地形 | 能走的出口（依後室 Wiki 中文分部） |
 |---|---|---|
 | 前廳（主世界） | — | 切出 → Level 0（大多數）或 Level 2 |
-| Level 0「大廳」 | 無限黃色房間：一般房間／密集迷宮／柱廳／挑高 24 格巨廳 | 只能切出 → Level 1（沒有門） |
+| Level 0「大廳」 | 無限黃色房間：一般房間／密集迷宮／柱廳／挑高 24 格巨廳 | 切出 → Level 1 |
 | Level 1「適居地帶」 | 六層樓混凝土倉庫，60 格高中庭、梯子、補給箱 | 平滑閾界（管道與儀表板漸漸出現）→ Level 2 |
-| Level 2「管道夢境」 | 窄走廊網、鍋爐大廳（管線森林） | 金屬門、平滑閾界（走廊變白）→ Level 1；切出 → Level 37 ※ |
+| Level 2「管道夢境」 | 窄走廊網、鍋爐大廳（管線森林） | 有記號的出口門 → Level 1 / 3 / 4；閾界（走廊變白）→ Level 1 |
+| Level 3「發電站」 | 磚牆走廊、管線、機房 | 電梯 → Level 4 |
+| Level 4「廢棄辦公室」 | 開放式辦公室、辦公桌 | 樓梯間門 → Level 5 / 6；電梯 → Level 3 |
+| Level 5「恐怖旅館」 | 深紅壁紙的走廊與房間 | 樓梯間門 → Level 4；電梯 → Level 3；深色木門 → Level 9；閾界（鍋爐房）→ Level 6 |
+| Level 6「熄燈之時」 | 完全的黑暗 | 樓梯間門 → Level 7；閾界 → Level 5 |
+| Level 7「深海恐懼症」 | 天花板下的無底海、岩石小島 | 潛到最深處 → Level 8；水下木門 → Level 9 |
+| Level 8「岩洞系統」 | 無盡的天然溶洞 | 閾界（第九大道）→ Level 9；洞頂通風口 → Level 2 |
+| Level 9「郊區」 | 永夜的郊區街道與房子 | 閾界 → Level 11 / Level 10 |
+| Level 10「豐裕」 | 陰天下的麥田、小徑、穀倉、湖 | 閾界（小徑）→ Level 11 |
+| Level 11「無垠城市」 | 城市街區與高樓 | 大樓玻璃門 → Level 0–4；閾界 → Level 10 / Level 37（大公園） |
 | Level 37「泳池房」 | 白磁磚房間、泳池、28 格高大泳池廳 | 純白木門 → 現實（逃出）※ |
 
-※ 非 Wiki 的暫時連結：Wiki 上 Level 37 只和 Level 58、119、233、130、43 相連。等這些層加入後就改回來。逃出現實是模組包自己的結局設計。
+※ 逃出現實是模組包自己的結局設計，不是 Wiki 內容。每層還有許多 Wiki 上的出口通往尚未加入的層級（例如 Level 3 的電梯也通往 Level 55），它們會出現在出口說明裡，等那些層做出來就會自動開通。
+
+主線：Level 0 → 1 → 2 → 3／4 → 5 → 9（或 5 → 6 → 7 → 8 → 9）→ 11 → 37 → 逃出。
 
 系統：理智值（越暗掉越快，低時畫面變暗、出現幻聽）、杏仁水、補給箱（原版物資）、進度成就。
 
@@ -26,16 +41,20 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 
 ```json
 {
-  "dimension": "backrooms:level_1",
-  "doors":      [ {"style": "metal", "to": "backrooms:level_2", "weight": 1} ],
-  "thresholds": [ {"to": "backrooms:level_37", "weight": 1} ],
-  "noclip":     [ {"to": "backrooms:level_0", "weight": 1} ]
+  "dimension": "backrooms:level_5",
+  "exits": [
+    {"how": "door", "style": "dark_wood", "to": "backrooms:level_9", "desc": "打開一扇深色木門"},
+    {"how": "threshold", "to": "backrooms:level_6", "desc": "深入鍋爐房"},
+    {"how": "other", "to": "backrooms:level_63", "desc": "找到一扇顯現出森林景象的門"}
+  ]
 }
 ```
 
-- **doors 門**：樣式 `metal` / `wooden` / `white` / `glass` / `elevator`。門的外觀決定目的地；這層沒設定的樣式就是鎖住的門。
-- **thresholds 平滑閾界**：一條越走越「故障」、慢慢變成目標層樣貌的走廊，走到底無縫進入。
-- **noclip 切出**：切出方塊、掉出地板時只會去這些地方。列表留空 = 這層無法用這種方式離開。
+- **door 門**：樣式 `metal` / `wooden` / `white` / `glass` / `elevator` / `stairwell` / `dark_wood` / `vent`。門的外觀決定目的地；這層沒設定（或目的地還沒做）的樣式就是鎖住的門。
+- **threshold 平滑閾界**：一條越走越「故障」、慢慢變成目標層樣貌的走廊，走到底無縫進入。
+- **noclip 切出**：切出方塊、掉出地板（Level 7 是潛到海底）時只會去這些地方。
+- **other**：只寫在出口說明裡、還沒有實作的方式。
+- `desc` 是出口說明的文字；`weight` 是權重（預設 1）。目的地不存在的出口不會生成，只會顯示「尚未開放」。
 
 ## 專案結構
 
@@ -48,11 +67,12 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 
 ```bash
 cd mod && ./gradlew build          # 模組 jar → mod/build/libs/
+pip install numpy pillow opencc-python-reimplemented   # 產生器需要（opencc 用來把繁中轉成簡中）
 python3 tools/gen_data.py          # 重新產生 JSON
 python3 tools/gen_quests.py          # 重新產生任務
 cd pack && packwiz refresh && packwiz curseforge export
 ```
 
-測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`。
+所有人都能用：`/backrooms info`（再看一次這層的出口說明）。測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`。
 
 層級設定參考 [Backrooms Wiki 中文分部](https://backrooms-wiki-cn.wikidot.com/)（CC BY-SA 3.0）。

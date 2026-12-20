@@ -1,0 +1,21 @@
+{
+  "dimension": "backrooms:level_10",
+  "_note": "Wiki：找到一條小徑並沿著它長時間行走，最終會到達 Level 11。",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "找到一條小徑，沿著它走很久"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_184",
+      "desc": "在小麥中找到一片芥花田並走進去"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_7",
+      "desc": "在湖中游泳（會進入水域層級，研究中）"
+    }
+  ]
+}

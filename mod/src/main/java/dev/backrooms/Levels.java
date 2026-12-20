@@ -5,19 +5,32 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
-/** 所有層級，以及主線流程：前廳(主世界) → 0 → 1 → 2 → 37 → 逃出 */
+/**
+ * 所有已經做出來的層級。連結（誰能去哪）不在這裡，在 data/backrooms/backrooms_levels/*.json。
+ * indoor = 有天花板（傳送時要找天花板下的位置）；室外層一律落在地面。
+ */
 public final class Levels {
-    public record Info(ResourceKey<Level> key, String id, float sanityDrain, int fogFar, int fogColor) {}
+    public record Info(ResourceKey<Level> key, String id, float sanityDrain, int fogFar, int fogColor, boolean indoor) {}
 
-    public static final Info LEVEL_0 = make("level_0", 0.08f, 56, 0x6b6237);
-    public static final Info LEVEL_1 = make("level_1", 0.04f, 120, 0x2a2c2e);
-    public static final Info LEVEL_2 = make("level_2", 0.15f, 48, 0x24170f);
-    public static final Info LEVEL_37 = make("level_37", 0.02f, 96, 0xbfe3ea);
+    public static final Info LEVEL_0 = make("level_0", 0.08f, 56, 0x6b6237, true);
+    public static final Info LEVEL_1 = make("level_1", 0.04f, 120, 0x2a2c2e, true);
+    public static final Info LEVEL_2 = make("level_2", 0.15f, 48, 0x24170f, true);
+    public static final Info LEVEL_3 = make("level_3", 0.12f, 48, 0x2b2620, true);
+    public static final Info LEVEL_4 = make("level_4", 0.03f, 96, 0x8a8f94, true);
+    public static final Info LEVEL_5 = make("level_5", 0.10f, 56, 0x3a1a14, true);
+    public static final Info LEVEL_6 = make("level_6", 0.25f, 10, 0x000000, true);
+    public static final Info LEVEL_7 = make("level_7", 0.10f, 72, 0x0e2a3a, true);
+    public static final Info LEVEL_8 = make("level_8", 0.15f, 28, 0x070707, true);
+    public static final Info LEVEL_9 = make("level_9", 0.08f, 64, 0x0b0d18, false);
+    public static final Info LEVEL_10 = make("level_10", 0.01f, 160, 0xd8c890, false);
+    public static final Info LEVEL_11 = make("level_11", 0.005f, 192, 0xb8c4d0, false);
+    public static final Info LEVEL_37 = make("level_37", 0.02f, 96, 0xbfe3ea, true);
 
-    public static final List<Info> ALL = List.of(LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_37);
+    public static final List<Info> ALL = List.of(LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, LEVEL_5, LEVEL_6,
+            LEVEL_7, LEVEL_8, LEVEL_9, LEVEL_10, LEVEL_11, LEVEL_37);
 
-    private static Info make(String id, float drain, int fog, int fogColor) {
-        return new Info(ResourceKey.create(Registries.DIMENSION, BackroomsMod.id(id)), id, drain, fog, fogColor);
+    private static Info make(String id, float drain, int fog, int fogColor, boolean indoor) {
+        return new Info(ResourceKey.create(Registries.DIMENSION, BackroomsMod.id(id)), id, drain, fog, fogColor, indoor);
     }
 
     public static Info of(ResourceKey<Level> key) {
@@ -27,6 +40,11 @@ public final class Levels {
 
     public static boolean isBackrooms(ResourceKey<Level> key) {
         return of(key) != null;
+    }
+
+    /** 這個目的地模組包裡有沒有？（沒有的出口只會寫在說明裡，標成「尚未開放」） */
+    public static boolean isBuilt(ResourceKey<Level> key) {
+        return key == Level.OVERWORLD || isBackrooms(key);
     }
 
     private Levels() {}

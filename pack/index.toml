@@ -6,7 +6,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/survival_guide.snbt"
-hash = "15eb22a5d0baf0d9c2e334841ad33a1173f9d7f0a08c3a3609f1e7c679f74d8c"
+hash = "1a2117f0f97097fa98ea21bbff3732234575574b256cf5bc65a97aed7aa94763"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -14,15 +14,15 @@ hash = "646f5b29dbc6cbc4d641ccd01bfc28c5fade293cd92b6163a9e74b7433abadcc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "5758ede825a1bb6f2c60d5fca7914655519ce7a641f16000796040bb8f523e62"
+hash = "3bf91633edd92382d307275dbf000b385093d8a22e758652e34f49845832222b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "dcff03418de50d6b4a83b2e029de726e0c8dbbcc0c3c490420718205ed66e395"
+hash = "e4a42d84523a2fb58db86b11bfd99354ce45565b645d538cc7361240761151e8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "8fab7b884669cdeb466541290c3c903c21225307dffd332ced9de30357dae836"
+hash = "b843f9ee13f85590e289e4bb3d4f112c06d0003def9cf15befc81812c6da6fa6"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -35,7 +35,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "f762595bb9074ce845ca8caab2d6d20a1bc9139556d8c7fd05ed44122453dae8"
+hash = "bdc6232be4d097db0b63d9581cd3b041d10766894b851df8212dd528afbb07c5"
 
 [[files]]
 file = "mods/ferritecore.pw.toml"

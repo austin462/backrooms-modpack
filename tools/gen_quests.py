@@ -14,6 +14,17 @@ def qid(name):
 
 CHAPTER = qid("chapter:survival_guide")
 
+from opencc import OpenCC  # noqa: E402
+
+T2S = OpenCC("t2s").convert
+
+
+def Q(key, x, y, icon, deps, rewards, zh, en):
+    """一個「抵達某層」的任務；簡體由繁體自動轉換。"""
+    cn = (T2S(zh[0]), T2S(zh[1]), [T2S(l) for l in zh[2]])
+    return (key, x, y, icon, deps, [("dimension", f"backrooms:{key}")], [r if r[0] == "xp" else ("item",) + r[1:] for r in rewards],
+            "circle", {"zh_tw": zh, "zh_cn": cn, "en_us": en})
+
 # (key, x, y, icon, deps, tasks, rewards, shape, text)
 # text = {lang: (title, subtitle, [description lines])}
 QUESTS = [
@@ -100,23 +111,66 @@ QUESTS = [
          "Keep walking where &epipes and gauges&r start to appear on the walls. This is a &esmooth threshold&r.",
          "", "&6Level 2&r is hot, narrow and dark. Walk back toward the whiter corridors to return to Level 1."])}),
 
-    ("level_37", 4.5, 0, "backrooms:pool_tile", ["level_2"],
-     [("dimension", "backrooms:level_37")],
-     [("item", "minecraft:golden_apple", 1)], "circle",
-     {"zh_tw": ("泳池房", "掉進一個很安靜的地方。", [
-         "在 Level 2 找到&e錯掉的牆面&r切出去，偶爾會醒在一個明亮、潮濕、白色的地方。",
-         "", "&6Level 37&r 很安靜。太安靜了。",
-         "", "&7（這條路是模組包暫時的連結。Wiki 上 Level 37 的入口在 Level 58、119、233、130。）"]),
-      "zh_cn": ("泳池房", "掉进一个很安静的地方。", [
-         "在 Level 2 找到&e错掉的墙面&r切出去，偶尔会醒在一个明亮、潮湿、白色的地方。",
-         "", "&6Level 37&r 很安静。太安静了。",
-         "", "&7（这条路是整合包暂时的连结。Wiki 上 Level 37 的入口在 Level 58、119、233、130。）"]),
-      "en_us": ("The Poolrooms", "Somewhere very quiet.", [
-         "Noclip through a &ewrong-looking wall&r in Level 2 and you may wake somewhere bright, damp and white.",
-         "", "&6Level 37&r is quiet. Too quiet.",
-         "", "&7(This route is a temporary modpack link. On the wiki, Level 37 is entered from Levels 58, 119, 233 and 130.)"])}),
-
-    ("escape", 6, 0, "backrooms:white_door", ["level_37"],
+    *[Q(*args) for args in [
+        ("level_3", 4.5, -1.5, "minecraft:iron_block", ["level_2"], [("item", "minecraft:iron_ingot", 4)],
+         ("發電站", "機器的轟鳴。", ["Level 2 牆上留有&e記號&r的未上鎖出口門，有些通往&6Level 3「發電站」&r。",
+                                  "這裡又熱又吵，到處是磚牆和機器。", "", "搭乘&e電梯&r可以前往 Level 4。"]),
+         ("Electrical Station", "The hum of machines.", ["Some of the &emarked&r unlocked exit doors in Level 2 lead to &6Level 3 - Electrical Station&r.",
+                                  "It is hot and loud, full of brick walls and machinery.", "", "Take an &eelevator&r to reach Level 4."])),
+        ("level_4", 4.5, 1.5, "backrooms:office_carpet", ["level_2"], [("item", "minecraft:bread", 6)],
+         ("廢棄辦公室", "空無一人的辦公室。", ["從 Level 2 的出口門或 Level 3 的電梯都能來到&6Level 4&r。",
+                                  "這裡相對安全，燈光充足。", "", "辦公室風格的&e樓梯間門&r通往 Level 5 或 Level 6。"]),
+         ("Abandoned Office", "An office with no one in it.", ["Level 2's exit doors and Level 3's elevators both lead to &6Level 4&r.",
+                                  "It is relatively safe and well lit.", "", "Office-style &estairwell doors&r lead to Level 5 or Level 6."])),
+        ("level_5", 6, 1.5, "backrooms:hotel_wallpaper", ["level_4"], [("item", "minecraft:lantern", 1)],
+         ("恐怖旅館", "歡迎光臨。請勿久留。", ["&6Level 5&r 是一座無盡的舊旅館。",
+                                  "&e深色木門&r通往 Level 9；深入&e鍋爐房&r則會走進 Level 6（不建議）。",
+                                  "", "樓梯回 Level 4，電梯回 Level 3。"]),
+         ("Terror Hotel", "Welcome. Don't stay long.", ["&6Level 5&r is an endless old hotel.",
+                                  "A &edark wooden door&r leads to Level 9; going deep into the &eboiler room&r leads to Level 6 (not recommended).",
+                                  "", "The stairs lead back to Level 4, the elevators back to Level 3."])),
+        ("level_6", 7.5, 3, "minecraft:black_concrete", ["level_5"], [("item", "minecraft:torch", 16)],
+         ("熄燈之時", "這裡什麼都沒有。", ["&6Level 6&r 完全沒有光。帶上火把，理智會掉得很快。",
+                                  "", "仔細聽：有微弱海浪聲的方向，有一道往下的&e樓梯間門&r。"]),
+         ("Lights Out", "There is nothing here.", ["&6Level 6&r has no light at all. Bring torches; your sanity drains fast.",
+                                  "", "Listen: where you hear faint waves, a &estairwell door&r leads down."])),
+        ("level_7", 9, 3, "minecraft:water_bucket", ["level_6"], [("item", "minecraft:cod", 4)],
+         ("深海恐懼症", "海沒有底。", ["&6Level 7&r 是天花板下的一片海，只有零星的岩石小島。",
+                                  "有些島的&e水下側面&r嵌著一扇木門（通往 Level 9）。",
+                                  "", "或者，一直往下潛……潛到最深處，你會掉進 Level 8 的岩洞。"]),
+         ("Thalassophobia", "The sea has no bottom.", ["&6Level 7&r is a sea under a concrete ceiling, dotted with barren rock islands.",
+                                  "Some islands hide a wooden door &eunderwater&r (to Level 9).",
+                                  "", "Or keep diving... at the very bottom you fall into the caves of Level 8."])),
+        ("level_8", 10.5, 3, "minecraft:glow_lichen", ["level_7"], [("item", "minecraft:torch", 16)],
+         ("岩洞系統", "跟著道標走。", ["&6Level 8&r 是無盡的天然溶洞，寒冷又黑暗。",
+                                  "找到「&e第九大道&r」——岩石逐漸變成柏油路的地方——就能走到 Level 9。",
+                                  "", "洞頂偶爾有通風口格柵，通往 Level 2。"]),
+         ("Cave System", "Follow the waymarkers.", ["&6Level 8&r is an endless natural cave system, cold and dark.",
+                                  "Find &eNinth Avenue&r, where the rock slowly turns into asphalt, and follow it to Level 9.",
+                                  "", "Vent grates in the cave ceiling lead back to Level 2."])),
+        ("level_9", 12, 1.5, "minecraft:spruce_planks", ["level_5"], [("item", "minecraft:cooked_beef", 4)],
+         ("郊區", "永遠的夜晚。", ["&6Level 9&r 是永夜下無盡的郊區。從 Level 5 的深色木門、Level 7 的水下木門或 Level 8 的第九大道都能來到這裡。",
+                                  "", "沿著路一直走：一邊通往 &6Level 11&r，一邊通往麥田 &6Level 10&r（平滑閾界）。"]),
+         ("The Suburbs", "Endless night.", ["&6Level 9&r is an endless suburb under a permanent night sky. Level 5's dark wooden doors, Level 7's underwater door and Level 8's Ninth Avenue all lead here.",
+                                  "", "Keep following the roads: one way leads to &6Level 11&r, another to the wheat fields of &6Level 10&r (smooth thresholds)."])),
+        ("level_10", 13.5, 3, "minecraft:wheat", ["level_9"], [("item", "minecraft:bread", 8)],
+         ("豐裕", "麥子永遠是熟的。", ["&6Level 10&r 是陰天下無邊無際的麥田，非常安全。", "", "沿著小徑走很久，最終會到達 Level 11。"]),
+         ("Field of Wheat", "The wheat is always ripe.", ["&6Level 10&r is an endless wheat field under an overcast sky. It is very safe.",
+                                  "", "Follow a path for a long time and you will reach Level 11."])),
+        ("level_11", 13.5, 0, "minecraft:light_blue_stained_glass", ["level_9"], [("item", "minecraft:golden_carrot", 4)],
+         ("無垠城市", "一座沒有盡頭的城市。", ["&6Level 11&r 是後室裡最安全的地方之一。",
+                                  "有些大樓的&e玻璃門&r會把你送回 Level 0～4。",
+                                  "", "找到一座&e大公園&r，在草地上滾上幾個小時……據說會到泳池房。"]),
+         ("The Endless City", "A city without end.", ["&6Level 11&r is one of the safest places in the Backrooms.",
+                                  "The &eglass doors&r of some buildings send you back to Levels 0-4.",
+                                  "", "Find a &elarge park&r and roll around on the grass for hours... they say it leads to the Poolrooms."])),
+        ("level_37", 15, 0, "backrooms:pool_tile", ["level_11"], [("item", "minecraft:golden_apple", 1)],
+         ("泳池房", "掉進一個很安靜的地方。", ["從 Level 11 的大公園走過去，景色會慢慢變成明亮、潮濕、白色的磁磚。",
+                                  "", "&6Level 37&r 很安靜。太安靜了。"]),
+         ("The Poolrooms", "Somewhere very quiet.", ["Walk across the large park in Level 11 and the scenery slowly turns into bright, damp, white tiles.",
+                                  "", "&6Level 37&r is quiet. Too quiet."])),
+    ]],
+    ("escape", 16.5, 0, "backrooms:white_door", ["level_37"],
      [("advancement", "backrooms:escape")],
      [("item", "minecraft:golden_apple", 2), ("xp", 500)], "gear",
      {"zh_tw": ("回到現實？", "純白的木門。", [
@@ -132,6 +186,12 @@ TASK_NAMES = {
     "backrooms:level_0": {"zh_tw": "抵達 Level 0「大廳」", "zh_cn": "抵达 Level 0「大厅」", "en_us": "Reach Level 0 - The Lobby"},
     "backrooms:level_1": {"zh_tw": "抵達 Level 1「適居地帶」", "zh_cn": "抵达 Level 1「宜居地带」", "en_us": "Reach Level 1 - Habitable Zone"},
     "backrooms:level_2": {"zh_tw": "抵達 Level 2「管道夢境」", "zh_cn": "抵达 Level 2「管道梦境」", "en_us": "Reach Level 2 - Pipe Dreams"},
+    **{f"backrooms:level_{n}": {"zh_tw": f"抵達 Level {n}「{tw}」", "zh_cn": f"抵达 Level {n}「{cn}」", "en_us": f"Reach Level {n} - {en}"}
+       for n, tw, cn, en in [(3, "發電站", "发电站", "Electrical Station"), (4, "廢棄辦公室", "废弃办公室", "Abandoned Office"),
+                             (5, "恐怖旅館", "恐怖旅馆", "Terror Hotel"), (6, "熄燈之時", "熄灯之时", "Lights Out"),
+                             (7, "深海恐懼症", "深海恐惧症", "Thalassophobia"), (8, "岩洞系統", "岩洞系统", "Cave System"),
+                             (9, "郊區", "郊区", "The Suburbs"), (10, "豐裕", "丰裕", "Field of Wheat"),
+                             (11, "無垠城市", "无垠城市", "The Endless City")]},
     "backrooms:level_37": {"zh_tw": "抵達 Level 37「泳池房」", "zh_cn": "抵达 Level 37「泳池房」", "en_us": "Reach Level 37 - The Poolrooms"},
     "backrooms:almond_water": {"zh_tw": "喝下杏仁水", "zh_cn": "喝下杏仁水", "en_us": "Drink Almond Water"},
     "backrooms:escape": {"zh_tw": "從 Level 37 逃出", "zh_cn": "从 Level 37 逃出", "en_us": "Escape through Level 37"},

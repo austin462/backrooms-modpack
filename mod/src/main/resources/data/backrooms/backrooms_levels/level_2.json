@@ -1,23 +1,72 @@
 {
   "dimension": "backrooms:level_2",
-  "_note": "Wiki：最常用的出口是通往 Level 1、3、4 的未上鎖的門；返回顏色較白的走廊可回到 Level 1（平滑閾界）。【非 Wiki】切出到 Level 37 是暫時連結，等 Level 233 / 130 加入後移除。",
-  "doors": [
+  "_note": "Wiki：最常用的出口是通往 Level 1、3、4 的未上鎖的門（旁邊的牆上通常留有流浪者的記號）；返回顏色較白的走廊可回到 Level 1。",
+  "exits": [
     {
-      "style": "metal",
+      "how": "door",
       "to": "backrooms:level_1",
-      "weight": 1
-    }
-  ],
-  "thresholds": [
+      "desc": "牆上留有記號的未上鎖出口門",
+      "style": "metal"
+    },
     {
+      "how": "door",
+      "to": "backrooms:level_3",
+      "desc": "牆上留有記號的未上鎖出口門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "牆上留有記號的未上鎖出口門",
+      "style": "metal"
+    },
+    {
+      "how": "threshold",
       "to": "backrooms:level_1",
-      "weight": 1
-    }
-  ],
-  "noclip": [
+      "desc": "走回顏色較白、較乾淨的走廊"
+    },
     {
-      "to": "backrooms:level_37",
-      "weight": 1
+      "how": "door",
+      "to": "backrooms:level_31",
+      "desc": "膠合板做的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_137",
+      "desc": "看起來老舊的木門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_70",
+      "desc": "刻著「70」、比一般門大得多的門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_283",
+      "desc": "漆成彩虹色、比一般門大得多的門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_175",
+      "desc": "藍色的門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_997",
+      "desc": "粉紅色的門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_998",
+      "desc": "電梯門外觀的門徑",
+      "style": "elevator"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:the_hub",
+      "desc": "用和 Level 1 一樣的方法切入"
     }
   ]
 }

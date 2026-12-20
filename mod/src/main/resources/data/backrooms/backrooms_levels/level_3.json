@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_3",
+  "_note": "Wiki：搭乘 Level 3 裡的電梯通常可以前往 Level 4 和 Level 55；木門通向 Level 31。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "搭乘電梯",
+      "style": "elevator",
+      "weight": 2
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_55",
+      "desc": "搭乘電梯",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_31",
+      "desc": "木門",
+      "style": "wooden"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_69",
+      "desc": "坐上電力房裡汽車的前座，失去知覺"
+    }
+  ]
+}

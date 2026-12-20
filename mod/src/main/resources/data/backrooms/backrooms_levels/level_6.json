@@ -1,0 +1,27 @@
+{
+  "dimension": "backrooms:level_6",
+  "_note": "Wiki：深入就能找到往下通往 Level 7 的樓梯井（留意微弱的海浪聲）；轉錯彎也可能阻斷回 Level 5 的路。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_7",
+      "desc": "往下的樓梯井（留意微弱的海浪聲）",
+      "style": "stairwell"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_5",
+      "desc": "摸黑走回鍋爐房的方向"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_129",
+      "desc": "一扇令人感到極冷的巨大鐵門"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_6_1",
+      "desc": "意外被電線絆倒"
+    }
+  ]
+}

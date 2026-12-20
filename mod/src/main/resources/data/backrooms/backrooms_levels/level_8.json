@@ -1,0 +1,47 @@
+{
+  "dimension": "backrooms:level_8",
+  "_note": "Wiki：「第九大道」是離開 Level 8 最好的路線，直通 Level 9；洞頂的通風管道據稱通往 Level 2（有大量屍鼠）。",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_9",
+      "desc": "跟著第九大道的道標走"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "洞頂的通風管道（棲息著大量屍鼠）",
+      "style": "vent"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_41",
+      "desc": "掉進焦油坑"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_75",
+      "desc": "被銀色物質包裹的狹窄隧道"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_93",
+      "desc": "從特定洞穴的牆壁切出"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_203",
+      "desc": "哈莫茲四號營地附近洞穴裡的一扇門（沒有出口）"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_205",
+      "desc": "抱著明確的目的從洞頂切出"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_69",
+      "desc": "從地面掉出去"
+    }
+  ]
+}

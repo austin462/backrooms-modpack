@@ -18,9 +18,36 @@
 	quest.EDDA87ACDB7B8C5F.title: "Pipe Dreams"
 	quest.EDDA87ACDB7B8C5F.quest_subtitle: "Follow the pipes."
 	quest.EDDA87ACDB7B8C5F.quest_desc: ["Some corridors in Level 1 run longer than the rest.", "Keep walking where &epipes and gauges&r start to appear on the walls. This is a &esmooth threshold&r.", "", "&6Level 2&r is hot, narrow and dark. Walk back toward the whiter corridors to return to Level 1."]
+	quest.90AB24D1C34D9472.title: "Electrical Station"
+	quest.90AB24D1C34D9472.quest_subtitle: "The hum of machines."
+	quest.90AB24D1C34D9472.quest_desc: ["Some of the &emarked&r unlocked exit doors in Level 2 lead to &6Level 3 - Electrical Station&r.", "It is hot and loud, full of brick walls and machinery.", "", "Take an &eelevator&r to reach Level 4."]
+	quest.96ED66EE581307CF.title: "Abandoned Office"
+	quest.96ED66EE581307CF.quest_subtitle: "An office with no one in it."
+	quest.96ED66EE581307CF.quest_desc: ["Level 2's exit doors and Level 3's elevators both lead to &6Level 4&r.", "It is relatively safe and well lit.", "", "Office-style &estairwell doors&r lead to Level 5 or Level 6."]
+	quest.42790947A8CBC086.title: "Terror Hotel"
+	quest.42790947A8CBC086.quest_subtitle: "Welcome. Don't stay long."
+	quest.42790947A8CBC086.quest_desc: ["&6Level 5&r is an endless old hotel.", "A &edark wooden door&r leads to Level 9; going deep into the &eboiler room&r leads to Level 6 (not recommended).", "", "The stairs lead back to Level 4, the elevators back to Level 3."]
+	quest.EFC0D65570FB41FD.title: "Lights Out"
+	quest.EFC0D65570FB41FD.quest_subtitle: "There is nothing here."
+	quest.EFC0D65570FB41FD.quest_desc: ["&6Level 6&r has no light at all. Bring torches; your sanity drains fast.", "", "Listen: where you hear faint waves, a &estairwell door&r leads down."]
+	quest.376E514DB5D04B74.title: "Thalassophobia"
+	quest.376E514DB5D04B74.quest_subtitle: "The sea has no bottom."
+	quest.376E514DB5D04B74.quest_desc: ["&6Level 7&r is a sea under a concrete ceiling, dotted with barren rock islands.", "Some islands hide a wooden door &eunderwater&r (to Level 9).", "", "Or keep diving... at the very bottom you fall into the caves of Level 8."]
+	quest.66E12B62D898D47B.title: "Cave System"
+	quest.66E12B62D898D47B.quest_subtitle: "Follow the waymarkers."
+	quest.66E12B62D898D47B.quest_desc: ["&6Level 8&r is an endless natural cave system, cold and dark.", "Find &eNinth Avenue&r, where the rock slowly turns into asphalt, and follow it to Level 9.", "", "Vent grates in the cave ceiling lead back to Level 2."]
+	quest.BA1764243EBA4CF0.title: "The Suburbs"
+	quest.BA1764243EBA4CF0.quest_subtitle: "Endless night."
+	quest.BA1764243EBA4CF0.quest_desc: ["&6Level 9&r is an endless suburb under a permanent night sky. Level 5's dark wooden doors, Level 7's underwater door and Level 8's Ninth Avenue all lead here.", "", "Keep following the roads: one way leads to &6Level 11&r, another to the wheat fields of &6Level 10&r (smooth thresholds)."]
+	quest.4A1A39B7D3689EDB.title: "Field of Wheat"
+	quest.4A1A39B7D3689EDB.quest_subtitle: "The wheat is always ripe."
+	quest.4A1A39B7D3689EDB.quest_desc: ["&6Level 10&r is an endless wheat field under an overcast sky. It is very safe.", "", "Follow a path for a long time and you will reach Level 11."]
+	quest.B56495700E31CCFA.title: "The Endless City"
+	quest.B56495700E31CCFA.quest_subtitle: "A city without end."
+	quest.B56495700E31CCFA.quest_desc: ["&6Level 11&r is one of the safest places in the Backrooms.", "The &eglass doors&r of some buildings send you back to Levels 0-4.", "", "Find a &elarge park&r and roll around on the grass for hours... they say it leads to the Poolrooms."]
 	quest.BBD00CA78BB7F365.title: "The Poolrooms"
 	quest.BBD00CA78BB7F365.quest_subtitle: "Somewhere very quiet."
-	quest.BBD00CA78BB7F365.quest_desc: ["Noclip through a &ewrong-looking wall&r in Level 2 and you may wake somewhere bright, damp and white.", "", "&6Level 37&r is quiet. Too quiet.", "", "&7(This route is a temporary modpack link. On the wiki, Level 37 is entered from Levels 58, 119, 233 and 130.)"]
+	quest.BBD00CA78BB7F365.quest_desc: ["Walk across the large park in Level 11 and the scenery slowly turns into bright, damp, white tiles.", "", "&6Level 37&r is quiet. Too quiet."]
 	quest.BD66A59A409423E0.title: "Back to Reality?"
 	quest.BD66A59A409423E0.quest_subtitle: "A pure white door."
 	quest.BD66A59A409423E0.quest_desc: ["Somewhere on the poolroom walls is a &fpure white wooden door&r.", "Open it.", "", "You wake up. Was it all a dream?"]
@@ -28,6 +55,15 @@
 	task.24DAF3E1DE5B7FA9.title: "Drink Almond Water"
 	task.ABBD821CA4581618.title: "Reach Level 1 - Habitable Zone"
 	task.8A3BF96706BC18D4.title: "Reach Level 2 - Pipe Dreams"
+	task.5FD292CFEF637291.title: "Reach Level 3 - Electrical Station"
+	task.3BBCB24718592130.title: "Reach Level 4 - Abandoned Office"
+	task.83E6AD8BDCFBBAC5.title: "Reach Level 5 - Terror Hotel"
+	task.D8ABA76BEE15634E.title: "Reach Level 6 - Lights Out"
+	task.6951A61434A1F98C.title: "Reach Level 7 - Thalassophobia"
+	task.A8BC41CB82BFF23E.title: "Reach Level 8 - Cave System"
+	task.3C3C1772E09C43AB.title: "Reach Level 9 - The Suburbs"
+	task.A2372B646681624B.title: "Reach Level 10 - Field of Wheat"
+	task.9349B345FBF37C43.title: "Reach Level 11 - The Endless City"
 	task.A9D4650CEBB8B011.title: "Reach Level 37 - The Poolrooms"
 	task.EE5CA5F0AD9EC08E.title: "Escape through Level 37"
 }

@@ -33,6 +33,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> POOL_TILE = BLOCKS.registerSimpleBlock("pool_tile", solid(MapColor.SNOW, SoundType.STONE));
     public static final DeferredBlock<Block> POOL_LIGHT = BLOCKS.registerSimpleBlock("pool_light",
             solid(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
+    // Level 4 / 5
+    public static final DeferredBlock<Block> OFFICE_CARPET = BLOCKS.registerSimpleBlock("office_carpet", solid(MapColor.COLOR_GRAY, SoundType.WOOL));
+    public static final DeferredBlock<Block> HOTEL_WALLPAPER = BLOCKS.registerSimpleBlock("hotel_wallpaper", solid(MapColor.COLOR_RED, SoundType.WOOL));
+    public static final DeferredBlock<Block> HOTEL_CARPET = BLOCKS.registerSimpleBlock("hotel_carpet", solid(MapColor.CRIMSON_NYLIUM, SoundType.WOOL));
     // Special
     public static final DeferredBlock<NoclipBlock> NOCLIP_BLOCK = BLOCKS.registerBlock("noclip_block", NoclipBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(-1f, 3600000f)
@@ -43,8 +47,12 @@ public final class ModBlocks {
     public static final DeferredBlock<ExitDoorBlock> WHITE_DOOR = door("white_door", "white", MapColor.SNOW, SoundType.WOOD);
     public static final DeferredBlock<ExitDoorBlock> GLASS_DOOR = door("glass_door", "glass", MapColor.COLOR_LIGHT_BLUE, SoundType.GLASS);
     public static final DeferredBlock<ExitDoorBlock> ELEVATOR_DOOR = door("elevator_door", "elevator", MapColor.METAL, SoundType.METAL);
+    public static final DeferredBlock<ExitDoorBlock> STAIRWELL_DOOR = door("stairwell_door", "stairwell", MapColor.COLOR_RED, SoundType.METAL);
+    public static final DeferredBlock<ExitDoorBlock> DARK_WOOD_DOOR = door("dark_wood_door", "dark_wood", MapColor.COLOR_BROWN, SoundType.WOOD);
+    public static final DeferredBlock<ExitDoorBlock> VENT_GRATE = door("vent_grate", "vent", MapColor.METAL, SoundType.METAL);
     public static final java.util.Map<String, DeferredBlock<ExitDoorBlock>> DOORS_BY_STYLE = java.util.Map.of(
-            "metal", EXIT_DOOR, "wooden", WOODEN_DOOR, "white", WHITE_DOOR, "glass", GLASS_DOOR, "elevator", ELEVATOR_DOOR);
+            "metal", EXIT_DOOR, "wooden", WOODEN_DOOR, "white", WHITE_DOOR, "glass", GLASS_DOOR, "elevator", ELEVATOR_DOOR,
+            "stairwell", STAIRWELL_DOOR, "dark_wood", DARK_WOOD_DOOR, "vent", VENT_GRATE);
 
     public static final DeferredBlock<dev.backrooms.block.ThresholdBlock> THRESHOLD = BLOCKS.registerBlock("threshold",
             dev.backrooms.block.ThresholdBlock::new,

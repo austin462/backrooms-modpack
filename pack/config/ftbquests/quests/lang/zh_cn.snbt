@@ -18,9 +18,36 @@
 	quest.EDDA87ACDB7B8C5F.title: "管道梦境"
 	quest.EDDA87ACDB7B8C5F.quest_subtitle: "跟着管线走。"
 	quest.EDDA87ACDB7B8C5F.quest_desc: ["Level 1 有些走廊会比别的更长。", "往墙上开始出现&e管道与仪表板&r的方向一直走——这是一道&e平滑阈界&r。", "", "&6Level 2&r 又热、又窄、又暗。走回颜色比较白的走廊，就能回到 Level 1。"]
+	quest.90AB24D1C34D9472.title: "发电站"
+	quest.90AB24D1C34D9472.quest_subtitle: "机器的轰鸣。"
+	quest.90AB24D1C34D9472.quest_desc: ["Level 2 墙上留有&e记号&r的未上锁出口门，有些通往&6Level 3「发电站」&r。", "这里又热又吵，到处是砖墙和机器。", "", "搭乘&e电梯&r可以前往 Level 4。"]
+	quest.96ED66EE581307CF.title: "废弃办公室"
+	quest.96ED66EE581307CF.quest_subtitle: "空无一人的办公室。"
+	quest.96ED66EE581307CF.quest_desc: ["从 Level 2 的出口门或 Level 3 的电梯都能来到&6Level 4&r。", "这里相对安全，灯光充足。", "", "办公室风格的&e楼梯间门&r通往 Level 5 或 Level 6。"]
+	quest.42790947A8CBC086.title: "恐怖旅馆"
+	quest.42790947A8CBC086.quest_subtitle: "欢迎光临。请勿久留。"
+	quest.42790947A8CBC086.quest_desc: ["&6Level 5&r 是一座无尽的旧旅馆。", "&e深色木门&r通往 Level 9；深入&e锅炉房&r则会走进 Level 6（不建议）。", "", "楼梯回 Level 4，电梯回 Level 3。"]
+	quest.EFC0D65570FB41FD.title: "熄灯之时"
+	quest.EFC0D65570FB41FD.quest_subtitle: "这里什么都没有。"
+	quest.EFC0D65570FB41FD.quest_desc: ["&6Level 6&r 完全没有光。带上火把，理智会掉得很快。", "", "仔细听：有微弱海浪声的方向，有一道往下的&e楼梯间门&r。"]
+	quest.376E514DB5D04B74.title: "深海恐惧症"
+	quest.376E514DB5D04B74.quest_subtitle: "海没有底。"
+	quest.376E514DB5D04B74.quest_desc: ["&6Level 7&r 是天花板下的一片海，只有零星的岩石小岛。", "有些岛的&e水下侧面&r嵌著一扇木门（通往 Level 9）。", "", "或者，一直往下潜……潜到最深处，你会掉进 Level 8 的岩洞。"]
+	quest.66E12B62D898D47B.title: "岩洞系统"
+	quest.66E12B62D898D47B.quest_subtitle: "跟著道标走。"
+	quest.66E12B62D898D47B.quest_desc: ["&6Level 8&r 是无尽的天然溶洞，寒冷又黑暗。", "找到「&e第九大道&r」——岩石逐渐变成柏油路的地方——就能走到 Level 9。", "", "洞顶偶尔有通风口格栅，通往 Level 2。"]
+	quest.BA1764243EBA4CF0.title: "郊区"
+	quest.BA1764243EBA4CF0.quest_subtitle: "永远的夜晚。"
+	quest.BA1764243EBA4CF0.quest_desc: ["&6Level 9&r 是永夜下无尽的郊区。从 Level 5 的深色木门、Level 7 的水下木门或 Level 8 的第九大道都能来到这里。", "", "沿著路一直走：一边通往 &6Level 11&r，一边通往麦田 &6Level 10&r（平滑阈界）。"]
+	quest.4A1A39B7D3689EDB.title: "丰裕"
+	quest.4A1A39B7D3689EDB.quest_subtitle: "麦子永远是熟的。"
+	quest.4A1A39B7D3689EDB.quest_desc: ["&6Level 10&r 是阴天下无边无际的麦田，非常安全。", "", "沿著小径走很久，最终会到达 Level 11。"]
+	quest.B56495700E31CCFA.title: "无垠城市"
+	quest.B56495700E31CCFA.quest_subtitle: "一座没有尽头的城市。"
+	quest.B56495700E31CCFA.quest_desc: ["&6Level 11&r 是后室里最安全的地方之一。", "有些大楼的&e玻璃门&r会把你送回 Level 0～4。", "", "找到一座&e大公园&r，在草地上滚上几个小时……据说会到泳池房。"]
 	quest.BBD00CA78BB7F365.title: "泳池房"
 	quest.BBD00CA78BB7F365.quest_subtitle: "掉进一个很安静的地方。"
-	quest.BBD00CA78BB7F365.quest_desc: ["在 Level 2 找到&e错掉的墙面&r切出去，偶尔会醒在一个明亮、潮湿、白色的地方。", "", "&6Level 37&r 很安静。太安静了。", "", "&7（这条路是整合包暂时的连结。Wiki 上 Level 37 的入口在 Level 58、119、233、130。）"]
+	quest.BBD00CA78BB7F365.quest_desc: ["从 Level 11 的大公园走过去，景色会慢慢变成明亮、潮湿、白色的磁砖。", "", "&6Level 37&r 很安静。太安静了。"]
 	quest.BD66A59A409423E0.title: "回到现实？"
 	quest.BD66A59A409423E0.quest_subtitle: "纯白的木门。"
 	quest.BD66A59A409423E0.quest_desc: ["泳池房的墙上，偶尔有一扇&f纯白木门&r。", "推开它。", "", "你醒了过来。那一切都是梦吗？"]
@@ -28,6 +55,15 @@
 	task.24DAF3E1DE5B7FA9.title: "喝下杏仁水"
 	task.ABBD821CA4581618.title: "抵达 Level 1「宜居地带」"
 	task.8A3BF96706BC18D4.title: "抵达 Level 2「管道梦境」"
+	task.5FD292CFEF637291.title: "抵达 Level 3「发电站」"
+	task.3BBCB24718592130.title: "抵达 Level 4「废弃办公室」"
+	task.83E6AD8BDCFBBAC5.title: "抵达 Level 5「恐怖旅馆」"
+	task.D8ABA76BEE15634E.title: "抵达 Level 6「熄灯之时」"
+	task.6951A61434A1F98C.title: "抵达 Level 7「深海恐惧症」"
+	task.A8BC41CB82BFF23E.title: "抵达 Level 8「岩洞系统」"
+	task.3C3C1772E09C43AB.title: "抵达 Level 9「郊区」"
+	task.A2372B646681624B.title: "抵达 Level 10「丰裕」"
+	task.9349B345FBF37C43.title: "抵达 Level 11「无垠城市」"
 	task.A9D4650CEBB8B011.title: "抵达 Level 37「泳池房」"
 	task.EE5CA5F0AD9EC08E.title: "从 Level 37 逃出"
 }

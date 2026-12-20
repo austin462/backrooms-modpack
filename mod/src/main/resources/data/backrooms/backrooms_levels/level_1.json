@@ -1,12 +1,75 @@
 {
   "dimension": "backrooms:level_1",
-  "_note": "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。Level 1 的門通往的層級（22、154、159…）模組包還沒有，所以暫時沒有門出口。",
-  "doors": [],
-  "thresholds": [
+  "_note": "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。",
+  "exits": [
     {
+      "how": "threshold",
       "to": "backrooms:level_2",
-      "weight": 1
+      "desc": "沿著管道與儀表盤逐漸顯現的方向走"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_22",
+      "desc": "玻璃門",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_154",
+      "desc": "日光燈走廊盡頭、帶有獨特符號的門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_159",
+      "desc": "結冰的金屬門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_218",
+      "desc": "掩體門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_389",
+      "desc": "出現在莫名其妙位置的木門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_998",
+      "desc": "像電梯一樣的雙開鐵門",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_998_2",
+      "desc": "純白木門",
+      "style": "white"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:the_hub",
+      "desc": "依特定順序穿過門與走廊"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_19",
+      "desc": "爬進天花板上的洞"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_38",
+      "desc": "走在一條故障逐漸加劇的小徑上"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_128",
+      "desc": "牆上呈現出室外景色的缺口"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_800",
+      "desc": "爬進開放的通風管道"
     }
-  ],
-  "noclip": []
+  ]
 }

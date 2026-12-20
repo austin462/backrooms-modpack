@@ -1,0 +1,102 @@
+{
+  "dimension": "backrooms:level_11",
+  "_note": "Wiki：一些建築會通往 Level 0、1、2、3、4；大公園的草地通往 Level 37；街道旁的偏僻小道可以回到 Level 10。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "走進某些建築",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "走進某些建築",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "走進某些建築",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_3",
+      "desc": "走進某些建築",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "走進某些建築",
+      "style": "glass"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_37",
+      "desc": "找到一座大公園，在草地上滾上幾個小時"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "街道旁的一條偏僻小道"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_12",
+      "desc": "某些特定的窗戶"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_13",
+      "desc": "某棟公寓樓"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_33",
+      "desc": "找到一座商場"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_34",
+      "desc": "鑽進下水道的排水口"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_43",
+      "desc": "坐上一輛計程車（有機會）"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_55",
+      "desc": "找到一條小巷子（有機會）"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_59",
+      "desc": "走進地下地鐵站"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_60",
+      "desc": "走進任何一間洗衣店"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_98",
+      "desc": "一扇奇怪的金屬門",
+      "style": "metal"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_171",
+      "desc": "標有「Defratton City Hotel」的旅館"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_205",
+      "desc": "爬過通往空曠地帶的鐵絲網"
+    }
+  ]
+}

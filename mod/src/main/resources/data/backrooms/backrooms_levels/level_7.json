@@ -1,0 +1,27 @@
+{
+  "dimension": "backrooms:level_7",
+  "_note": "Wiki：最知名的出口是午夜帶底部海底山側面的岩洞（通往 Level 8）；入口房間西側水下有一扇通往 Level 9 的木門。模組包：海沒有底，潛到最深處就會進入 Level 8。",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_8",
+      "desc": "一直往下潛，潛進海底山的岩洞"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_9",
+      "desc": "水下石台上的木門（小心棲息在附近的東西）",
+      "style": "wooden"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_83",
+      "desc": "潛入深淵帶，讓自己陷入昏迷"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_880",
+      "desc": "從入口房間划船向西移動極遠的距離"
+    }
+  ]
+}
