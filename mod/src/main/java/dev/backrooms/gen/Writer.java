@@ -20,10 +20,32 @@ public final class Writer {
     private final BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
     private final int minY, maxY;
 
-    public Writer(ChunkAccess chunk) {
+    private final ResourceKey<LootTable> loot;
+
+    public Writer(ChunkAccess chunk) { this(chunk, SUPPLY); }
+
+    /** loot：這一層補給箱的戰利品表（有專屬物品的層用 chests/levels/<層>）。 */
+    public Writer(ChunkAccess chunk, ResourceKey<LootTable> loot) {
         this.chunk = chunk;
+        this.loot = loot;
         this.minY = chunk.getMinBuildHeight();
         this.maxY = chunk.getMaxBuildHeight();
+    }
+
+    private static final java.util.Set<String> LEVEL_LOOT = loadLevelLoot();
+
+    private static java.util.Set<String> loadLevelLoot() {
+        var in = Writer.class.getResourceAsStream("/backrooms_object_loot.json");
+        if (in == null) return java.util.Set.of();
+        var set = new java.util.HashSet<String>();
+        com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                .getAsJsonArray().forEach(e -> set.add(e.getAsString()));
+        return set;
+    }
+
+    /** 某一層的補給箱戰利品表。 */
+    public static ResourceKey<LootTable> lootFor(String levelId) {
+        return LEVEL_LOOT.contains(levelId) ? ResourceKey.create(Registries.LOOT_TABLE, BackroomsMod.id("chests/levels/" + levelId)) : SUPPLY;
     }
 
     public void set(int x, int y, int z, BlockState s) {
@@ -40,7 +62,7 @@ public final class Writer {
         BlockState st = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing);
         set(x, y, z, st);
         ChestBlockEntity be = new ChestBlockEntity(new BlockPos(x, y, z), st);
-        be.setLootTable(SUPPLY, lootSeed);
+        be.setLootTable(loot, lootSeed);
         chunk.setBlockEntity(be);
     }
 }

@@ -15,6 +15,8 @@ public class BackroomsMod {
         ModItems.ITEMS.register(modBus);
         ModItems.TABS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
+        ModEffects.EFFECTS.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         BackroomsChunkGenerator.GENERATORS.register(modBus);
     }

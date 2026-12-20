@@ -22,6 +22,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class CommonEvents {
 
     @SubscribeEvent
+    public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        dev.backrooms.item.ObjectItem.onRightClickBlock(e);
+    }
+
+    @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Levels.Info here = Levels.of(player.level().dimension());
@@ -32,6 +37,12 @@ public final class CommonEvents {
             return;
         }
 
+        if (player.tickCount % 100 == 0) dev.backrooms.item.ObjectItem.record(player);
+        if (player.tickCount % 20 == 0)
+            for (var slot : new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
+                    net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.FEET})
+                if (player.getItemBySlot(slot).getItem() instanceof dev.backrooms.item.ObjectItem o && o.wearable()) o.wornTick(player);
+
         if (player.tickCount % 20 != 0 || player.isCreative() || player.isSpectator()) return;
 
         float sanity = Sanity.get(player);
@@ -41,7 +52,7 @@ public final class CommonEvents {
         }
         float drain = here.sanityDrain();
         BlockPos eye = BlockPos.containing(player.getEyePosition());
-        if (player.level().getBrightness(LightLayer.BLOCK, eye) < 4) drain += 0.12f; // 待在黑暗裡掉更快
+        if (player.level().getBrightness(LightLayer.BLOCK, eye) < 4 && !dev.backrooms.item.ObjectItem.holdsLight(player)) drain += 0.12f; // 待在黑暗裡掉更快
         Sanity.add(player, -drain);
         sanity = Sanity.get(player);
 

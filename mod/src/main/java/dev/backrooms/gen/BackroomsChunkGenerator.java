@@ -92,7 +92,7 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState, StructureManager structures, ChunkAccess chunk) {
-        Writer w = new Writer(chunk);
+        Writer w = new Writer(chunk, Writer.lootFor(layoutName));
         long seed = seed(randomState);
         layout().generate(w, chunk.getPos().x, chunk.getPos().z, seed);
         ThresholdOverlay.apply(w, layoutName, chunk.getPos().x, chunk.getPos().z, seed);

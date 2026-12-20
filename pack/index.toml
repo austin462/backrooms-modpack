@@ -39,7 +39,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "3bf39bdb81dd3c5acf643fda41f4cfeabaaf79f294dd305160b0a3603cf39dff"
+hash = "7ee55bd7cc8b784724af462eda8e35bf867565c6a8de0d8e92690b91fac39e9a"
 
 [[files]]
 file = "mods/ferritecore.pw.toml"

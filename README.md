@@ -54,6 +54,16 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 
 **自製方塊**：為了盡量還原，牆、地板、天花板、燈大多是模組自己的方塊與貼圖（黃色壁紙、潮濕地毯、倉庫混凝土、工業鋼板、煙燻磚、石膏板、公寓壁紙、油氈地板、實驗室牆板、艙壁鋼板、巧拼地墊、閣樓舊木板、霓虹燈……共 50 多種），原版方塊主要用在家具與小擺設。
 
+**物品（Object）**：Wiki 上有紀錄的物品做了 86 種（`tools/objects_def.py`），每一種都有自己的像素貼圖、說明與用途，例如：
+- 喝的、吃的：杏仁水、幸運豆奶、腰果水（危險）、皇家口糧、星形糖、遷躍漿果（吃了會瞬移）
+- 光源：小檯燈、幽鬼燈光、光纖（拿在手上，在黑暗裡理智不會掉得那麼快）
+- 丟出去用的：火鹽、壓縮立方、氙彈珠、瓶裝閃電
+- 裝置：反歐幾里得裝置（穿過牆）、時之神格（回到 15 秒前）、萬物機器、深紅地圖（列出出口）
+- 層級鑰匙：對著任何一扇門使用，門會通往鑰匙對應的層
+- 可以穿戴的：3D 視覺眼鏡、牆面具、仿衣、吵個不停的拖鞋
+
+物品照 Wiki 寫的地點出現在該層的補給箱裡（`chests/levels/<層>`），到處都有的物品出現在一般補給箱。
+
 系統：理智值（越暗掉越快，低時畫面變暗、出現幻聽）、杏仁水、補給箱（原版物資）、進度成就。
 
 任務書（FTB Quests，繁中／簡中／英文，由 `tools/gen_quests.py` 產生）——不是通關清單，沒有前置條件也沒有獎勵（物資只能照原版方式拿）：
@@ -96,7 +106,8 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 ```bash
 cd mod && ./gradlew build          # 模組 jar → mod/build/libs/
 pip install numpy pillow opencc-python-reimplemented   # 產生器需要（opencc 用來把繁中轉成簡中）
-python3 tools/gen_textures.py      # 重新產生貼圖
+python3 tools/gen_textures.py      # 重新產生方塊貼圖
+python3 tools/gen_object_textures.py   # 重新產生物品貼圖
 python3 tools/parse_wiki.py <中文頁資料夾> <英文頁資料夾>   # 從下載的 Wiki 頁面整理佔位層（產生 tools/wiki_levels.json）
 python3 tools/gen_data.py          # 重新產生 JSON（新方塊列在 tools/blocks2.json）
 python3 tools/gen_quests.py          # 重新產生任務

@@ -149,7 +149,7 @@ def item(name, weight, lo=1, hi=1):
     return e
 
 
-w(f"data/{NS}/loot_table/chests/supply.json", {"type": "minecraft:chest", "pools": [{
+SUPPLY_POOL = {
     "rolls": {"type": "minecraft:uniform", "min": 2, "max": 5},
     "entries": [
         item(f"{NS}:almond_water", 14, 1, 2),
@@ -163,7 +163,11 @@ w(f"data/{NS}/loot_table/chests/supply.json", {"type": "minecraft:chest", "pools
         item("minecraft:compass", 1),
         item("minecraft:golden_apple", 1),
         item(f"{NS}:noclip_block", 1),
-    ]}]})
+    ]}
+
+# 物品（Object）：模型、戰利品表、語言（見 tools/gen_objects.py）
+import gen_objects  # noqa: E402
+OBJ_LANG = gen_objects.write(w, SUPPLY_POOL)
 
 # ---------- 配方 ----------
 # 切出方塊不能合成：進入後室只能是意外（見 Entry.java）。後室裡的補給箱偶爾找得到。
@@ -627,6 +631,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     for a, names in ADV.items():
         L[f"advancements.{NS}.{a}.title"] = names[idx][0]
         L[f"advancements.{NS}.{a}.description"] = names[idx][1]
+    L.update(OBJ_LANG[idx])
     w(f"assets/{NS}/lang/{lang}.json", L)
 
 

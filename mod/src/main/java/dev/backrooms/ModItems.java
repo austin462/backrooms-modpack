@@ -24,6 +24,23 @@ public final class ModItems {
         ModBlocks.BLOCKS.getEntries().forEach(b -> ITEMS.registerSimpleBlockItem(b));
     }
 
+    /** 後室 Wiki 的物品：Object N → backrooms:object_N */
+    public static final java.util.Map<Integer, DeferredItem<dev.backrooms.item.ObjectItem>> OBJECTS = new java.util.LinkedHashMap<>();
+
+    static {
+        dev.backrooms.item.ObjectDef.ALL.values().forEach(d -> OBJECTS.put(d.n(), ITEMS.registerItem("object_" + d.n(), props -> {
+            props.stacksTo(d.stack()).rarity(switch (d.rarity()) {
+                case "u" -> net.minecraft.world.item.Rarity.UNCOMMON;
+                case "r" -> net.minecraft.world.item.Rarity.RARE;
+                case "e" -> net.minecraft.world.item.Rarity.EPIC;
+                default -> net.minecraft.world.item.Rarity.COMMON;
+            });
+            if (d.weapon() > 0) props.attributes(net.minecraft.world.item.SwordItem.createAttributes(
+                    net.minecraft.world.item.Tiers.IRON, Math.round(d.weapon()) - 3, -2.4f));
+            return new dev.backrooms.item.ObjectItem(d, props);
+        })));
+    }
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.backrooms"))
             .icon(() -> new ItemStack(ModBlocks.YELLOW_WALLPAPER.get()))
