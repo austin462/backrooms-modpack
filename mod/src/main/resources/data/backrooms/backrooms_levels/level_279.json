@@ -1,0 +1,31 @@
+{
+  "dimension": "backrooms:level_279",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_57",
+      "desc": "位于各种绿色“出口”标志下方的门都将使流浪者前往Level 57",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_57_1",
+      "desc": "再独特的梦都无法让我准备好去面对Level 57.1中骇人的梦魇",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_57",
+      "desc": "Level 57的延伸——它肯定不会很可怕吧?",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_321",
+      "desc": "只是Level 321中的那群讨厌鬼一直在和我说的另一种“灵魂出窍体验”",
+      "weight": 3
+    }
+  ]
+}

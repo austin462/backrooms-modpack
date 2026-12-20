@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_210",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_0",
+      "desc": "但当流浪者第二次被“我们”视为抱有敌意时，“我们”将使流浪者从地面切出至Lev…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "触碰其或与其互动并无危害，但尝试破坏屏障将使流浪者从地面切出并来到Level …",
+      "weight": 3
+    }
+  ]
+}

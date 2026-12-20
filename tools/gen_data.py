@@ -6,6 +6,7 @@ import os
 from opencc import OpenCC
 
 T2S = OpenCC("t2s").convert
+S2T = OpenCC("s2t").convert
 
 RES = os.path.join(os.path.dirname(__file__), "..", "mod", "src", "main", "resources")
 NS = "backrooms"
@@ -34,7 +35,7 @@ LEVELS = {
     "level_9": ("outdoor_night", 0x0B0D18),
     "level_10": ("outdoor_day", 0xD8C890),
     "level_11": ("outdoor_day", 0xB8C4D0),
-    "level_12": ("liminal", 0x031A08),
+    "level_12": ("bright", 0xEDEDED),
     "level_13": ("liminal", 0x6E6250),
     "level_14": ("outdoor_night", 0x5A6058),
     "level_15": ("liminal", 0xD8DDE2),
@@ -66,6 +67,7 @@ def dim_type(ambient):
 
 w(f"data/{NS}/dimension_type/liminal.json", dim_type(0.0))
 w(f"data/{NS}/dimension_type/poolrooms.json", dim_type(0.3))
+w(f"data/{NS}/dimension_type/bright.json", dim_type(0.9))   # Level 12：明亮的白色，沒有可見的光源
 
 
 def outdoor_type(time):
@@ -103,10 +105,11 @@ for lid, (dtype, fog) in LEVELS.items():
     })
 
 # ---------- 方塊 ----------
+BLOCKS2 = json.load(open(os.path.join(os.path.dirname(__file__), "blocks2.json"), encoding="utf-8"))
 SIMPLE = ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "rusty_pipes",
           "dim_bulb", "pool_tile", "pool_light", "noclip_block", "exit_door", "exit_sign",
           "wooden_door", "white_door", "glass_door", "elevator_door", "stairwell_door", "dark_wood_door",
-          "vent_grate", "blue_door", "office_carpet", "hotel_wallpaper", "hotel_carpet"]
+          "vent_grate", "blue_door", "office_carpet", "hotel_wallpaper", "hotel_carpet"] + [b[0] for b in BLOCKS2]
 w(f"assets/{NS}/blockstates/threshold.json", {"variants": {"": {"model": f"{NS}:block/threshold"}}})
 w(f"assets/{NS}/models/block/threshold.json", {"textures": {"particle": f"{NS}:block/noclip_block"}})
 w(f"assets/{NS}/models/item/threshold.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/exit_sign"}})
@@ -127,14 +130,15 @@ w(f"assets/{NS}/models/item/almond_water.json", {"parent": "minecraft:item/gener
 
 # 可以撿起來的方塊掉落自己（切出方塊、出口門、出口標誌無法破壞）
 for b in ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "flickering_light",
-          "rusty_pipes", "dim_bulb", "pool_tile", "pool_light", "office_carpet", "hotel_wallpaper", "hotel_carpet"]:
+          "rusty_pipes", "dim_bulb", "pool_tile", "pool_light", "office_carpet", "hotel_wallpaper", "hotel_carpet"] + [b[0] for b in BLOCKS2]:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
 w(f"data/minecraft/tags/block/mineable/pickaxe.json", {"values": [
     f"{NS}:ceiling_tile", f"{NS}:rusty_pipes", f"{NS}:pool_tile", f"{NS}:fluorescent_light",
-    f"{NS}:flickering_light", f"{NS}:dim_bulb", f"{NS}:pool_light"]})
+    f"{NS}:flickering_light", f"{NS}:dim_bulb", f"{NS}:pool_light"] + [f"{NS}:{b[0]}" for b in BLOCKS2 if b[7]]})
+w(f"data/minecraft/tags/block/mineable/axe.json", {"values": [f"{NS}:{b[0]}" for b in BLOCKS2 if not b[7] and b[5] == "WOOD"]})
 
 
 # ---------- 補給箱 ----------
@@ -430,6 +434,76 @@ GRAPH = {
 for name, obj in GRAPH.items():
     w(f"data/{NS}/backrooms_levels/{name}.json", obj)
 
+# ---------- 佔位層級 Level 21–999（由 tools/parse_wiki.py 從 Wiki 整理成 tools/wiki_levels.json） ----------
+WIKI = json.load(open(os.path.join(os.path.dirname(__file__), "wiki_levels.json"), encoding="utf-8"))
+FOG_BY_KIND = {"LIMINAL": 0x6B6237, "OFFICE": 0x8A8F94, "HOTEL": 0x3A1A14, "MALL": 0xC8C8C8, "SCHOOL": 0x8A8F84,
+               "HOSPITAL": 0xC8D4D4, "WAREHOUSE": 0x2E2E2E, "INDUSTRIAL": 0x1C120C, "POOL": 0xBFE3EA, "HOUSE": 0x6E6250,
+               "LIBRARY": 0x3A2410, "DARK": 0x000000, "CAVE": 0x070707, "CONCRETE": 0x4A4A4A, "FIELD": 0xB8C4D0,
+               "FOREST": 0x5A6058, "DESERT": 0xD8C890, "SNOW": 0xE0E8F0, "OCEAN": 0x0E2A3A, "CITY": 0xB8C4D0}
+FAR_BY_KIND = {"DARK": 14, "CAVE": 28, "WAREHOUSE": 64, "MALL": 96, "FIELD": 160, "DESERT": 128, "OCEAN": 96,
+               "CITY": 160, "SNOW": 64, "FOREST": 48}
+STYLE_EN = {"metal": "A metal door", "wooden": "A wooden door", "white": "A white door", "glass": "A glass door",
+            "elevator": "An elevator", "stairwell": "A stairwell door", "dark_wood": "A dark wooden door",
+            "vent": "A vent", "blue": "A blue door", "": "A door"}
+HOW_EN = {"noclip": "Noclip out (as recorded on the wiki)", "threshold": "Walk on until the surroundings change",
+          "other": "Another way (see the wiki)"}
+PLACEHOLDERS = {}
+PH_NAMES = {}
+PH_EXIT_LANG = {}
+
+
+def jitter(color, n):
+    r, g, b = (color >> 16) & 255, (color >> 8) & 255, color & 255
+    d = (n * 37) % 21 - 10
+    return (max(0, min(255, r + d)) << 16) | (max(0, min(255, g + d // 2)) << 8) | max(0, min(255, b - d))
+
+
+for lid, r in WIKI.items():
+    n = r["n"]
+    kind = r["kind"] if r["lang"] != "none" else "LIMINAL"
+    outdoor = kind in ("OCEAN", "FOREST", "DESERT", "SNOW", "CITY", "FIELD")
+    dtype = ("outdoor_night" if r["night"] else "outdoor_day") if outdoor else "liminal"
+    fog = jitter(FOG_BY_KIND[kind], n)
+    cls = r["class"]
+    PLACEHOLDERS[lid] = {"kind": kind, "variant": n, "fog": fog, "far": FAR_BY_KIND.get(kind, 64),
+                         "drain": round(0.08 if cls < 0 else 0.02 + 0.03 * cls, 3)}
+    w(f"data/{NS}/dimension/{lid}.json", {
+        "type": f"{NS}:{dtype}",
+        "generator": {"type": f"{NS}:backrooms", "biome_source": {"type": "minecraft:fixed", "biome": f"{NS}:{lid}"}, "layout": lid},
+    })
+    w(f"data/{NS}/worldgen/biome/{lid}.json", {
+        "has_precipitation": False, "temperature": 0.8, "downfall": 0.0,
+        "effects": {"fog_color": fog, "sky_color": 0x9CB8D8 if outdoor and not r["night"] else fog,
+                    "water_color": 0x3F5A4A, "water_fog_color": 0x1A2A22, "grass_color": 0x8AA860,
+                    "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}},
+        "spawners": {}, "spawn_costs": {}, "carvers": {}, "features": [],
+    })
+    exits = []
+    for i, e in enumerate(r["exits"]):
+        ex = {"how": e["how"], "to": f"{NS}:{e['to']}", "desc": e["desc"]}
+        if e["how"] == "door":
+            ex["style"] = e["style"] or "metal"
+        if e["weight"] != 1:
+            ex["weight"] = e["weight"]
+        exits.append(ex)
+        if r["lang"] == "en":
+            PH_EXIT_LANG[(lid, i)] = (e["desc"], e["desc"], e["desc"])
+        else:
+            en = STYLE_EN.get(e["style"], "A door") if e["how"] == "door" else HOW_EN[e["how"]]
+            PH_EXIT_LANG[(lid, i)] = (en, S2T(e["desc"]), e["desc"])
+    w(f"data/{NS}/backrooms_levels/{lid}.json", {"dimension": f"{NS}:{lid}", "_note": "由 Wiki 自動整理（佔位層級）", "exits": exits})
+    name = r["name"]
+    if r["lang"] == "none":
+        PH_NAMES[lid] = (f"Level {n} (unrecorded)", f"Level {n}（尚無紀錄）", f"Level {n}（尚无记录）")
+    elif r["lang"] == "en":
+        PH_NAMES[lid] = (f"Level {n} — \"{name}\"" if name else f"Level {n}", f"Level {n} —「{name}」" if name else f"Level {n}",
+                         f"Level {n} —「{name}」" if name else f"Level {n}")
+    else:
+        PH_NAMES[lid] = (f"Level {n}", f"Level {n} —「{S2T(name)}」" if name else f"Level {n}", f"Level {n} —「{name}」" if name else f"Level {n}")
+
+with open(os.path.join(RES, "backrooms_placeholders.json"), "w", encoding="utf-8") as f:
+    json.dump(PLACEHOLDERS, f, separators=(",", ":"))
+
 # ---------- 語言 ----------
 BLOCK_NAMES = {
     "yellow_wallpaper": ("Yellow Wallpaper", "黃色壁紙", "黄色壁纸"),
@@ -457,6 +531,8 @@ BLOCK_NAMES = {
     "threshold": ("Threshold", "閾界", "阈界"),
     "exit_sign": ("Exit Sign", "出口標誌", "出口标志"),
 }
+for b in BLOCKS2:
+    BLOCK_NAMES[b[0]] = (b[1], b[2], b[3])
 LEVEL_NAMES = {
     "level_0": ("Level 0 — The Lobby", "Level 0 —「大廳」", "Level 0 —「大厅」"),
     "level_1": ("Level 1 — Habitable Zone", "Level 1 —「適居地帶」", "Level 1 —「宜居地带」"),
@@ -538,6 +614,10 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     for how, names in {"door": ("[Door]", "[門]", "[门]"), "threshold": ("[Threshold]", "[閾界]", "[阈界]"),
                        "noclip": ("[Noclip]", "[切出]", "[切出]"), "other": ("[Other]", "[其他]", "[其他]")}.items():
         L[f"{NS}.exits.how.{how}"] = names[idx]
+    for lid, names in PH_NAMES.items():
+        L[f"{NS}.level.{lid}"] = names[idx]
+    for (lid, i), texts in PH_EXIT_LANG.items():
+        L[f"{NS}.exit.{lid}.{i}"] = texts[idx]
     for lvl, obj in GRAPH.items():
         for i, e in enumerate(obj["exits"]):
             L[f"{NS}.exit.{lvl}.{i}"] = e["desc"] if idx == 1 else (EN_DESC[lvl][i] if idx == 0 else T2S(e["desc"]))

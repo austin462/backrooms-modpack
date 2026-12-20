@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_371",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_96",
+      "desc": "沿着墙壁的踢脚线进入任何的空气管道将来到Level 96",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_280",
+      "desc": "任何向上的楼梯将来到Level 280",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_149",
+      "desc": "在进入虚空的开口处中间找到由桥梁连接到地面的草岛，就能进入Level 149，…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_756",
+      "desc": "在进入虚空的开口处中间找到由桥梁连接到地面的草岛，就能进入Level 149，…",
+      "weight": 3
+    }
+  ]
+}

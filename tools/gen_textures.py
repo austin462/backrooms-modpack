@@ -360,6 +360,327 @@ def blue_door():
     save(a, os.path.join(BLOCK, "blue_door.png"))
 
 
+# ================= 第二批：各層級的牆／地／天花板 =================
+def T(name, a):
+    save(a, os.path.join(BLOCK, name + ".png"))
+
+
+def grid_lines(a, step, col, off=0, axis="both"):
+    for i in range(off, 16, step):
+        if axis in ("both", "h"):
+            a[i, :] = col
+        if axis in ("both", "v"):
+            a[:, i] = col
+
+
+def stains(a, seed, n, rad, k):
+    r = rng(seed)
+    for _ in range(n):
+        cx, cy = r.uniform(0, 16, 2)
+        rr = r.uniform(rad * 0.6, rad)
+        for y in range(16):
+            for x in range(16):
+                dx = min(abs(x - cx), 16 - abs(x - cx)); dy = min(abs(y - cy), 16 - abs(y - cy))
+                if (dx * dx + dy * dy) ** 0.5 < rr:
+                    a[y, x] *= k
+
+
+def drywall():
+    a = base((226, 222, 210), 2.0, 301)
+    a[:, 15] *= 0.93                                    # 板縫
+    T("drywall", a)
+
+
+def stained_drywall():
+    a = base((214, 206, 186), 2.5, 302)
+    a[:, 15] *= 0.92
+    stains(a, 303, 3, 3.5, 0.9)
+    for y in range(9, 16):                              # 往下流的水痕
+        a[y, 4] *= 0.92; a[y, 11] *= 0.95
+    T("stained_drywall", a)
+
+
+def warehouse_concrete():
+    a = base((128, 128, 124), 5, 304)
+    stains(a, 305, 4, 2.5, 0.94)
+    for (y, x) in ((3, 3), (3, 12), (12, 3), (12, 12)):  # 模板孔
+        a[y, x] = (82, 82, 80); a[y, x + 1] = (100, 100, 98)
+    a[0, :] *= 0.86
+    T("warehouse_concrete", a)
+
+
+def concrete_floor():
+    a = base((150, 148, 142), 3.5, 306)
+    stains(a, 307, 2, 4, 0.95)                          # 油漬
+    r = rng(308)
+    x, y = 2, 3
+    for _ in range(6):                                   # 細小裂縫
+        a[y % 16, x % 16] *= 0.86
+        y += 1; x += int(r.integers(-1, 2))
+    T("concrete_floor", a)
+
+
+def hazard_stripe():
+    a = np.zeros((16, 16, 3))
+    for y in range(16):
+        for x in range(16):
+            a[y, x] = (222, 180, 30) if ((x + y) // 4) % 2 == 0 else (30, 28, 26)
+    a += rng(309).normal(0, 6, (16, 16, 1))
+    stains(a, 310, 3, 2, 0.8)                           # 磨損
+    T("hazard_stripe", a)
+
+
+def industrial_panel():
+    a = base((52, 54, 56), 3, 311)
+    grid_lines(a, 8, (30, 31, 33))
+    for y in (2, 13):
+        for x in (2, 5, 10, 13):
+            a[y, x] = (96, 98, 100)                     # 鉚釘
+    stains(a, 312, 3, 2.5, 0.85)
+    r = rng(313)
+    rust = r.random((16, 16)) < 0.04
+    a[rust] = a[rust] * 0.5 + np.array((110, 62, 34)) * 0.5
+    T("industrial_panel", a)
+
+
+def metal_grating():
+    a = base((70, 72, 74), 3, 314)
+    for y in range(16):
+        for x in range(16):
+            if x % 4 == 1 or y % 4 == 1:
+                a[y, x] = (16, 16, 18)                  # 網格孔
+    T("metal_grating", a)
+
+
+def grimy_brick():
+    a = base((86, 60, 48), 5, 315)
+    for y in range(16):
+        if y % 4 == 3:
+            a[y, :] = (48, 44, 40)
+        off = 0 if (y // 4) % 2 == 0 else 4
+        a[y, (np.arange(16) % 8) == off] = (48, 44, 40)
+    stains(a, 316, 3, 4, 0.75)                           # 煙燻
+    T("grimy_brick", a)
+
+
+def breaker_panel():
+    a = base((120, 124, 120), 2.5, 317)
+    a[0, :] = a[15, :] = (70, 72, 70); a[:, 0] = a[:, 15] = (70, 72, 70)
+    for row in (3, 7, 11):
+        a[row:row + 2, 3:13] = (40, 40, 40)
+        for x in range(3, 13, 2):
+            a[row, x] = (200, 200, 190)                 # 斷路器開關
+    a[2, 12] = (220, 40, 30)                            # 紅色指示燈
+    a[2, 10] = (60, 210, 60)
+    T("breaker_panel", a)
+
+
+def hotel_wainscot():
+    a = base((62, 34, 22), 3, 318)
+    for x in range(16):
+        a[:, x] *= 1 + 0.05 * np.sin(x * 1.9)
+    a[0:2, :] = (92, 58, 34)                            # 頂飾條
+    a[4:14, 2] *= 0.7; a[4:14, 13] *= 1.2; a[4, 2:14] *= 0.7; a[13, 2:14] *= 1.2
+    T("hotel_wainscot", a)
+
+
+def black_plaster():
+    a = base((22, 22, 24), 3.5, 319)
+    stains(a, 320, 4, 3, 0.8)
+    T("black_plaster", a)
+
+
+def wet_concrete():
+    a = base((92, 100, 104), 4, 321)
+    stains(a, 322, 4, 3.5, 0.85)
+    r = rng(323)
+    for _ in range(6):
+        x, y = r.integers(0, 16, 2)
+        a[y, x] = (150, 170, 176)                       # 水光
+    T("wet_concrete", a)
+
+
+def vinyl_siding():
+    a = base((206, 204, 192), 2, 324)
+    for y in range(16):
+        if y % 4 == 3:
+            a[y, :] *= 0.78
+        elif y % 4 == 0:
+            a[y, :] *= 1.04
+    stains(a, 325, 2, 3, 0.95)
+    T("vinyl_siding", a)
+
+
+def asphalt():
+    a = base((46, 46, 48), 7, 326)
+    r = rng(327)
+    pts = r.random((16, 16)) < 0.1
+    a[pts] += 30
+    T("asphalt", a)
+
+
+def sidewalk():
+    a = base((168, 166, 158), 4, 328)
+    a[0, :] *= 0.7; a[:, 0] *= 0.7
+    stains(a, 329, 2, 2, 0.9)
+    T("sidewalk", a)
+
+
+def curtain_wall():
+    a = base((70, 104, 128), 3, 330)
+    for i in range(16):
+        for j in range(16):
+            if (i + j) % 11 in (0, 1):
+                a[i, j] = np.minimum(a[i, j] + 40, 255)      # 反光
+    a[:, 0] = a[0, :] = (150, 156, 160)                 # 窗框
+    a[8, :] = (110, 116, 120)
+    T("curtain_wall", a)
+
+
+def void_white():
+    a = base((246, 246, 244), 0.8, 331)
+    T("void_white", a)
+
+
+def apartment_wallpaper():
+    a = base((212, 196, 164), 2.5, 332)
+    for x in range(16):
+        if x % 8 in (0, 1):
+            a[:, x] *= 0.93
+        if x % 8 == 4:
+            for y in range(1, 16, 4):
+                a[y, x] = (176, 150, 112); a[y + 1, x] = (186, 160, 120)
+    T("apartment_wallpaper", a)
+
+
+def hallway_carpet():
+    a = base((98, 44, 40), 5, 333)
+    for y in range(16):
+        for x in range(16):
+            if (x in (1, 14)) or (abs(x - 7.5) + abs((y % 8) - 3.5) < 2.2):
+                a[y, x] = (164, 132, 72)
+    T("hallway_carpet", a)
+
+
+def linoleum():
+    a = np.zeros((16, 16, 3))
+    for y in range(16):
+        for x in range(16):
+            a[y, x] = (224, 222, 214) if ((x // 4) + (y // 4)) % 2 == 0 else (150, 152, 156)
+    a += rng(334).normal(0, 3, (16, 16, 1))
+    stains(a, 335, 2, 3, 0.93)
+    T("linoleum", a)
+
+
+def lab_panel():
+    a = base((236, 238, 240), 1.6, 336)
+    a[:, 0] = (196, 200, 204); a[0, :] = (204, 208, 212)
+    a[7, 2:14] = (222, 226, 230)
+    T("lab_panel", a)
+
+
+def lab_floor():
+    a = base((214, 220, 222), 2.5, 337)
+    r = rng(338)
+    flecks = r.random((16, 16)) < 0.12
+    a[flecks] = (150, 160, 168)
+    a[0, :] *= 0.9; a[:, 0] *= 0.9
+    T("lab_floor", a)
+
+
+def bulkhead_steel():
+    a = base((132, 138, 136), 3, 339)
+    a[0, :] = (96, 100, 98); a[:, 0] = (96, 100, 98)
+    for x in range(2, 16, 3):
+        a[2, x] = (176, 180, 176); a[3, x] = (90, 94, 92)  # 鉚釘
+    stains(a, 340, 2, 2.5, 0.9)
+    T("bulkhead_steel", a)
+
+
+def deck_plate():
+    a = base((104, 106, 108), 3, 341)
+    for y in range(16):
+        for x in range(16):
+            if (y % 4 == 0 and x % 4 in (0, 1)) or (y % 4 == 2 and x % 4 in (2, 3)):
+                a[y, x] = (150, 152, 154)              # 花紋鋼板
+    T("deck_plate", a)
+
+
+def foam_mat():
+    cols = [(232, 90, 80), (80, 160, 230), (250, 210, 70), (110, 200, 110)]
+    a = np.zeros((16, 16, 3))
+    for y in range(16):
+        for x in range(16):
+            a[y, x] = cols[((x // 8) + 2 * (y // 8)) % 4]
+    for i in (7, 8):                                    # 拼圖接縫
+        a[i, :] *= 0.85; a[:, i] *= 0.85
+    a[3:5, 7:9] = a[3:5, 5:7]; a[11:13, 7:9] = a[11:13, 10:12]
+    a += rng(342).normal(0, 3, (16, 16, 1))
+    T("foam_mat", a)
+
+
+def nursery_wallpaper():
+    a = base((236, 222, 230), 2, 343)
+    star = [(0, 1), (1, 0), (1, 1), (1, 2), (2, 1)]
+    for (cy, cx, col) in ((3, 3, (250, 220, 120)), (11, 10, (150, 200, 240)), (5, 12, (180, 230, 170)), (12, 2, (250, 170, 170))):
+        for dy, dx in star:
+            a[(cy + dy) % 16, (cx + dx) % 16] = col
+    T("nursery_wallpaper", a)
+
+
+def attic_planks():
+    a = base((106, 82, 58), 4, 344)
+    for y in range(16):
+        if y % 4 == 0:
+            a[y, :] *= 0.68
+    r = rng(345)
+    for row in range(4):
+        x = r.integers(0, 16)
+        a[row * 4 + 1:row * 4 + 4, x] *= 0.75           # 接頭
+    a = a * 0.85 + 30                                  # 灰塵
+    T("attic_planks", a)
+
+
+def insulation():
+    a = base((232, 150, 160), 9, 346)
+    for y in range(16):
+        a[y, :] *= (1 + 0.06 * np.sin(y * 1.3 + np.arange(16) * 0.7))[:, None]
+    T("insulation", a)
+
+
+def waiting_tile():
+    a = base((232, 230, 224), 2, 347)
+    a[0, :] = (190, 188, 182); a[:, 0] = (190, 188, 182)
+    a[8, :] *= 0.96; a[:, 8] *= 0.96
+    T("waiting_tile", a)
+
+
+def waiting_carpet():
+    a = base((104, 74, 52), 5, 348)
+    for y in range(16):
+        for x in range(16):
+            if (x % 8 == 3 and y % 2 == 0) or (y % 8 == 3 and x % 2 == 0):
+                a[y, x] = (150, 106, 64)
+    T("waiting_carpet", a)
+
+
+def neon(name, col):
+    a = np.zeros((16, 16, 3))
+    a[:, :] = (20, 18, 24)
+    c = np.array(col, dtype=float)
+    a[1:15, 1:15] = c * 0.6
+    a[3:13, 3:13] = c
+    a[6:10, 2:14] = np.minimum(c + 70, 255)
+    T(name, a)
+
+
+SECOND = [drywall, stained_drywall, warehouse_concrete, concrete_floor, hazard_stripe, industrial_panel,
+          metal_grating, grimy_brick, breaker_panel, hotel_wainscot, black_plaster, wet_concrete, vinyl_siding,
+          asphalt, sidewalk, curtain_wall, void_white, apartment_wallpaper, hallway_carpet, linoleum, lab_panel,
+          lab_floor, bulkhead_steel, deck_plate, foam_mat, nursery_wallpaper, attic_planks, insulation,
+          waiting_tile, waiting_carpet]
+
+
 if __name__ == "__main__":
     wooden_door()
     white_door()
@@ -387,4 +708,8 @@ if __name__ == "__main__":
     exit_sign()
     noclip_block()
     almond_water()
+    for fn in SECOND:
+        fn()
+    neon("neon_pink", (255, 70, 190)); neon("neon_cyan", (60, 230, 255))
+    neon("neon_green", (90, 255, 110)); neon("neon_orange", (255, 150, 40))
     print("textures ok")

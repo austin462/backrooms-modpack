@@ -1,0 +1,31 @@
+{
+  "dimension": "backrooms:level_890",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_448",
+      "desc": "进入此门便会到达 Level 448",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_122",
+      "desc": "另外一种离开的方法是切入写有“商场”的彩色的墙，从而回到 Level 122",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_448",
+      "desc": "其尸体在 Level 448 被找到",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_448",
+      "desc": "尚不知道尸体进入 Level 448 的原因，正在尽力进行调查",
+      "weight": 3
+    }
+  ]
+}

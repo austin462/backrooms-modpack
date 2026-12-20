@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_448",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_377",
+      "desc": "泥质平原中的洞穴通往Level 377",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_155",
+      "desc": "监狱中的一些门通往Level 155",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "backrooms:level_156",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_52",
+      "desc": "出口一般会带你到Level 52，但它也有很小的几率会带你到Level 117"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_117",
+      "desc": "出口一般会带你到Level 52，但它也有很小的几率会带你到Level 117"
+    }
+  ]
+}

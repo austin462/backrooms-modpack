@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_195",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_230",
+      "desc": "打开一扇嵌在树上的金属门将通往 Level 230",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_46",
+      "desc": "触摸金子做的鸟巢将通向 Level 46",
+      "weight": 3
+    }
+  ]
+}

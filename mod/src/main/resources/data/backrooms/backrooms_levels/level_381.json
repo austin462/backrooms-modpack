@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_381",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "如果需要外出获取补给，只需切入公寓入口走廊尽头的门即可抵达Level 5",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "“……就要这间吧，可以用它来放东西，我Level 11还有些东西没地方放",
+      "weight": 3
+    }
+  ]
+}

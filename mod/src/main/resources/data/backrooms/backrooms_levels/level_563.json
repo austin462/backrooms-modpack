@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_563",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "向这些摩天大楼的方向走去，即可到达 Level 11",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "进入无尽之地，行走 100 英里后到达 Level 10",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_280",
+      "desc": "走入其中将到达 Level 280",
+      "weight": 3
+    }
+  ]
+}

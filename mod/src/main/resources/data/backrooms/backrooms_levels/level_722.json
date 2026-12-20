@@ -1,0 +1,31 @@
+{
+  "dimension": "backrooms:level_722",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "Level 722 有几处出口，但多不稳定：该层级最简单的离开方式便是走回进来…",
+      "style": "metal",
+      "weight": 6
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_827",
+      "desc": "在该事件前，若流浪者在“忧伤室”中的床铺上入睡，可能会随机在 Level 82…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_3",
+      "desc": "另一出口位于“奴役室”中，流浪者拉动其中一台机器的拉杆后，可能会随机切入 Le…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_57",
+      "desc": "最后，在“嫉妒室”中，偶尔能发现一幅画，画中的“画家”伸出一只手，仿佛想帮助流…",
+      "weight": 3
+    }
+  ]
+}

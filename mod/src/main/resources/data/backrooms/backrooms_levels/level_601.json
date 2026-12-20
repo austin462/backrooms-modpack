@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_601",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "一个从小岛延展到锡安1再回到Level 0的笑容",
+      "weight": 3
+    }
+  ]
+}

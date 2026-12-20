@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_310",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_255",
+      "desc": "离开该层级最稳妥有效的方式，是找到并利用允许切入的不稳定区域，这能直接到达 L…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_34",
+      "desc": "若无法实现此方法，则可选择下水道井盖作为替代出口，通往 Level 34 或 …",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_76",
+      "desc": "若无法实现此方法，则可选择下水道井盖作为替代出口，通往 Level 34 或 …",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "显然，如果你不服从他们，他们就能强迫你离开你在 Level 11 的定居点",
+      "weight": 3
+    }
+  ]
+}

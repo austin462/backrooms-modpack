@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_33",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_22",
+      "desc": "如果你来自 Level 22，请从你身后的楼梯返回",
+      "weight": 3
+    }
+  ]
+}

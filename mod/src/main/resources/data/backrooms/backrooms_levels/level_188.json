@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_188",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_283",
+      "desc": "有关其通往Level 283或是Level 11之“捷径”的传言皆完全未经证实",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "有关其通往Level 283或是Level 11之“捷径”的传言皆完全未经证实",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1_5",
+      "desc": "除了最初的切入点外，空置的窗户则据信可通往Level 1.5",
+      "weight": 3
+    }
+  ]
+}

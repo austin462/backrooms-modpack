@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_225",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "沿着本层级中分散的“出口”标志走，最后会看到一扇贴着绿色宽标签的门，进入这扇门…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_60",
+      "desc": "第7循环期间，你可能会找到一扇明显与本层级中的其它门不同的米色门，进入这扇门将…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

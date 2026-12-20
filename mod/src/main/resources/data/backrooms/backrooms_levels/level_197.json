@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_197",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_108",
+      "desc": "有传言说区域1有一条昏暗的路可以通往Level 108，但尚未证实",
+      "weight": 3
+    }
+  ]
+}

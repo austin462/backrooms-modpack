@@ -1,0 +1,53 @@
+{
+  "dimension": "backrooms:level_608",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_797",
+      "desc": "一辆英国铁路401级列车的车头部位，亦称为2-BIL型列车，在画面中，远处有一…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_566",
+      "desc": "踏入任何散发着明亮白光的开放式棚屋泊位，依据开口处对应的标识提示，便能通向Le…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_153",
+      "desc": "而那些较小且发光的出口，诸如敞开的门道或者拱门，则会通往Level 153、L…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_284",
+      "desc": "而那些较小且发光的出口，诸如敞开的门道或者拱门，则会通往Level 153、L…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_699",
+      "desc": "而那些较小且发光的出口，诸如敞开的门道或者拱门，则会通往Level 153、L…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_374",
+      "desc": "该层级剩余的出口，即通向Level 374与Level 402的通道，均可借助…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_402",
+      "desc": "该层级剩余的出口，即通向Level 374与Level 402的通道，均可借助…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

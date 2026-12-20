@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_46",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "也有可能，废墟中的一道办公室的门会把你带到 Level 4",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_149",
+      "desc": "在 Level 46 中，有些重力明显较低的地方，你会在这里逐渐地进入到位于 …",
+      "weight": 3
+    }
+  ]
+}

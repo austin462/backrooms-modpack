@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_147",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "进入它，并穿越内部的过道迷宫，将会使你到达 Level 4 或 Level 0",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_0",
+      "desc": "进入它，并穿越内部的过道迷宫，将会使你到达 Level 4 或 Level 0",
+      "weight": 3
+    }
+  ]
+}

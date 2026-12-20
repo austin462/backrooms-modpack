@@ -53,15 +53,15 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
             Map.entry("level_9", Level9Layout::new),
             Map.entry("level_10", Level10Layout::new),
             Map.entry("level_11", Level11Layout::new),
-            Map.entry("level_12", () -> Placeholders.rooms("level_12")),
-            Map.entry("level_13", () -> Placeholders.rooms("level_13")),
+            Map.entry("level_12", Level12Layout::new),
+            Map.entry("level_13", Level13Layout::new),
             Map.entry("level_14", () -> new WildLayout(WildLayout.Kind.FOREST)),
-            Map.entry("level_15", () -> Placeholders.rooms("level_15")),
+            Map.entry("level_15", Level15Layout::new),
             Map.entry("level_16", () -> new WildLayout(WildLayout.Kind.DUNES)),
-            Map.entry("level_17", () -> Placeholders.rooms("level_17")),
-            Map.entry("level_18", () -> Placeholders.rooms("level_18")),
-            Map.entry("level_19", () -> Placeholders.rooms("level_19")),
-            Map.entry("level_20", () -> Placeholders.rooms("level_20")),
+            Map.entry("level_17", Level17Layout::new),
+            Map.entry("level_18", Level18Layout::new),
+            Map.entry("level_19", Level19Layout::new),
+            Map.entry("level_20", Level20Layout::new),
             Map.entry("level_37", Level37Layout::new));
 
     private final String layoutName;
@@ -75,6 +75,8 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
     private Layout layout() {
         if (layout == null) {
             Supplier<Layout> s = LAYOUTS.get(layoutName);
+            var ph = dev.backrooms.Levels.PLACEHOLDERS.get(layoutName);
+            if (s == null && ph != null) s = () -> PlaceholderLayout.create(ph);
             if (s == null) throw new IllegalArgumentException("Unknown backrooms layout: " + layoutName);
             layout = s.get();
         }

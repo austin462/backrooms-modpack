@@ -1,0 +1,48 @@
+{
+  "dimension": "backrooms:level_67",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_31",
+      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_57",
+      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_98",
+      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "直接离开店面会把人领回要么Level 11或Level 122",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_122",
+      "desc": "直接离开店面会把人领回要么Level 11或Level 122",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_153",
+      "desc": "找到一本标题是《起源》的书并携带之走出入口会引向Level 153的外部",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_688",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_827",
+      "desc": "在上面入睡者将会被传送至Level 827",
+      "weight": 3
+    }
+  ]
+}

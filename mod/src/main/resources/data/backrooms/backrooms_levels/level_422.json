@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_422",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_291",
+      "desc": "在深水区中潜水可能会把你带到Level 291",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_628",
+      "desc": "进入沙州城中的洞穴会把你带到Level 628中的沙漠",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_39",
+      "desc": "在浅水区昏迷，你可能会在Level 39的水坑中醒来",
+      "weight": 3
+    }
+  ]
+}

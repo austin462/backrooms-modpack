@@ -1,5 +1,7 @@
 package dev.backrooms.gen;
 
+import dev.backrooms.ModBlocks;
+
 import static dev.backrooms.gen.G.*;
 
 import net.minecraft.world.level.block.Blocks;
@@ -11,8 +13,8 @@ final class Outdoor {
     static final int F = Layout.FLOOR;
     static final BlockState DIRT = Blocks.DIRT.defaultBlockState(), STONE = Blocks.STONE.defaultBlockState(),
             BEDROCK = Blocks.BEDROCK.defaultBlockState(), GRASS = Blocks.GRASS_BLOCK.defaultBlockState(),
-            ASPHALT = Blocks.BLACK_CONCRETE.defaultBlockState(), LINE = Blocks.YELLOW_CONCRETE.defaultBlockState(),
-            WHITE_LINE = Blocks.WHITE_CONCRETE.defaultBlockState(), SIDEWALK = Blocks.SMOOTH_STONE.defaultBlockState(),
+            ASPHALT = ModBlocks.st(ModBlocks.ASPHALT), LINE = Blocks.YELLOW_CONCRETE.defaultBlockState(),
+            WHITE_LINE = Blocks.WHITE_CONCRETE.defaultBlockState(), SIDEWALK = ModBlocks.st(ModBlocks.SIDEWALK),
             FENCE = Blocks.SPRUCE_FENCE.defaultBlockState(), LAMP = Blocks.SHROOMLIGHT.defaultBlockState(),
             LOG = Blocks.OAK_LOG.defaultBlockState(),
             LEAVES = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);

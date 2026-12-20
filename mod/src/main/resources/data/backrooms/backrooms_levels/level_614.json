@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_614",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_699",
+      "desc": "进入位于该层级中心的石碑中央，可通往 Level 699",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_910",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_135",
+      "desc": "[我们找到了许多进入这个层级的其他方法，为什么我可以从Level 135进入一…",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_93",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_135",
+      "desc": "据称一位流浪者走下了Level 93并着陆到了Level 135，但此方法并未…",
+      "weight": 3
+    }
+  ]
+}

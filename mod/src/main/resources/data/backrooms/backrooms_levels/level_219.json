@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_219",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "我前脚才在Level 11内休息，在我转身的下一刻我便发现自己身在这个素不相熟…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "与Level 0相似，本层级会阻隔任何活物间的联系",
+      "weight": 3
+    }
+  ]
+}

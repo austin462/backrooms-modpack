@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_241",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_726",
+      "desc": "如此行动通常会使你置身Level 726，或是M.E.G.位于Level 1的…",
+      "weight": 6
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "如此行动通常会使你置身Level 726，或是M.E.G.位于Level 1的…",
+      "weight": 6
+    }
+  ]
+}

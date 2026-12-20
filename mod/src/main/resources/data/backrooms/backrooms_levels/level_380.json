@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_380",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_3",
+      "desc": "进入渡路客营地旁的变电站，即可抵达 Level 3",
+      "weight": 3
+    }
+  ]
+}

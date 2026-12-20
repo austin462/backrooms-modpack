@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_345",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_148",
+      "desc": "在游戏中作弊或在游乐场表现出破坏行为会将你传送到Level 148",
+      "weight": 3
+    }
+  ]
+}

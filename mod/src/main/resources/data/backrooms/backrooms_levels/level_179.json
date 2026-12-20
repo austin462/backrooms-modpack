@@ -1,0 +1,26 @@
+{
+  "dimension": "backrooms:level_179",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_102",
+      "desc": "打开Level 102或Level 224内一家写有“慈善店”的已打烊商铺的正…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_224",
+      "desc": "打开Level 102或Level 224内一家写有“慈善店”的已打烊商铺的正…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_209",
+      "desc": "在Level 209内主要炸鱼薯条店附近处的北方有着疑似正在经营的慈善店，该店…",
+      "weight": 3
+    }
+  ]
+}

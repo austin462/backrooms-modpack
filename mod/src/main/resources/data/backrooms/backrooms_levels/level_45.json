@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_45",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_90",
+      "desc": "Level 90中在橡树附近的出口可能会通向这里",
+      "weight": 3
+    }
+  ]
+}

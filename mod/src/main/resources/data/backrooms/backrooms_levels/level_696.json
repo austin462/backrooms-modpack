@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_696",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "如果你在该层级中死亡，你将来到Level 0",
+      "weight": 3
+    }
+  ]
+}

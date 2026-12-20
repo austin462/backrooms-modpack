@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_729",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_283",
+      "desc": "在Level 729中走动时，你偶尔会遇到通往Level 283的门",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

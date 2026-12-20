@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_23",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_7",
+      "desc": "在进入层级核心的水库后，将随机切入Level 7 或Level 121的海洋中间",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_121",
+      "desc": "在进入层级核心的水库后，将随机切入Level 7 或Level 121的海洋中间",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_43",
+      "desc": "还有机会切入Level 43 的一个展品中",
+      "weight": 3
+    }
+  ]
+}

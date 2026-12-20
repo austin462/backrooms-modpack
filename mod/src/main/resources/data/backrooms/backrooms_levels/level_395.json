@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_395",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_6",
+      "desc": "躲在一张黄色的床底下闭上眼睛屏住呼吸30秒，便可以到达Level 6",
+      "weight": 3
+    }
+  ]
+}

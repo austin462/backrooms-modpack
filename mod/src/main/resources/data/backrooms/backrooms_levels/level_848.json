@@ -1,0 +1,37 @@
+{
+  "dimension": "backrooms:level_848",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_847",
+      "desc": "玻璃门通往Level 847",
+      "style": "glass",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_849",
+      "desc": "走下粉红色楼梯，可以回到Level 849",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_9",
+      "desc": "虽不违反规定，但若不愿此事传入尊夫人耳中，请即刻开展达尔文计划在Level 9…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_81",
+      "desc": "虽不违反规定，但若不愿此事传入尊夫人耳中，请即刻开展达尔文计划在Level 9…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_650",
+      "desc": "虽不违反规定，但若不愿此事传入尊夫人耳中，请即刻开展达尔文计划在Level 9…",
+      "weight": 3
+    }
+  ]
+}

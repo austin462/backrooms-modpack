@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_209",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_34",
+      "desc": "坠入此检查井以来到Level 34",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_20",
+      "desc": "顺着通风管道行进至其末端可让流浪者自天花板处坠落至Level 20内的随机一个…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_69",
+      "desc": "跟随它们进入迷雾的边际，可让流浪者在Level 69内醒来",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "dimension": "backrooms:level_667",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_611",
+      "desc": "在此层级的商场内找到一家牛排店，牛排店的后厨内有着鲜血涂抹的墙壁，切入此墙壁会…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_628",
+      "desc": "在一处有着蓝色标记的防腐层上凿开入口，拨开这层防腐层切入其下层的紫花沙会使你切…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_277",
+      "desc": "找到四联尖塔内随机出现一处表面写有数字“277”的员工休息室，携带手机等通讯设…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

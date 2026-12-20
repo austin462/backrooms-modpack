@@ -1,0 +1,43 @@
+{
+  "dimension": "backrooms:level_374",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_34",
+      "desc": "在子弹头列车上进入一扇开着的门会来到Level 34",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_141",
+      "desc": "沿着维修隧道的分支走廊行走会来到Level 141或Level 5的锅炉房",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_5",
+      "desc": "沿着维修隧道的分支走廊行走会来到Level 141或Level 5的锅炉房",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_990",
+      "desc": "切入灌木丛会来到Level 990",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_414",
+      "desc": "穿过墙上一个被闪闪发光的藤蔓覆盖着的洞会来到Level 414",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_182",
+      "desc": "切入地板会来到Level 182的室外部分",
+      "weight": 3
+    }
+  ]
+}

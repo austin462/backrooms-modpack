@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_311",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1",
+      "desc": "Level 311可通过以10mph（英里/时）/16.09344kmph（千…",
+      "weight": 3
+    }
+  ]
+}

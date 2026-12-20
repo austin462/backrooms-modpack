@@ -1,0 +1,31 @@
+{
+  "dimension": "backrooms:level_307",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_81",
+      "desc": "进入Level 81建筑大厅的洗手间将通往Level 307",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_162",
+      "desc": "进入Level 162的黑色门有概率抵达Level 307",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_2",
+      "desc": "于03/01████（日/月/年），一名M.E.G.特工向Alpha基地汇报称…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "于03/01/████，一名M.E.G.特工返回Level 1的Alpha基地…",
+      "weight": 3
+    }
+  ]
+}

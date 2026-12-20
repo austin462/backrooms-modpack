@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_707",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "在本层级中陷入睡眠、昏迷或因失温等死亡（自杀除外）——如在衣物不足的情况下切入…",
+      "weight": 3
+    }
+  ]
+}

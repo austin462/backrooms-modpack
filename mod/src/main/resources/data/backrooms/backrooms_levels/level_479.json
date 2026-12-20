@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_479",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "如若发现有迷失的流浪者表现出任何被描述为在Level 479中遇害了的症状，我…",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_916",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "通过底层木门返回Level 2",
+      "style": "wooden",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_9",
+      "desc": "切入通往外界的门会坠入Level 9（强烈冲击，不推荐）",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

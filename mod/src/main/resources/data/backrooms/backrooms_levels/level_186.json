@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_186",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_60",
+      "desc": "如上所述，于火车站乘坐“山谷快车”将会把流浪者带至Level 60的火车站",
+      "weight": 3
+    }
+  ]
+}

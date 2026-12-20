@@ -1,0 +1,74 @@
+{
+  "dimension": "backrooms:level_196",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_725",
+      "desc": "门上标有类似 \"-> | <-\" 图案的门往往通往 Level 725 的第一…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_7",
+      "desc": "所有绘制有静止平坦水面的蓝色标志都代表着 Level 7 的入口",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_7",
+      "desc": "进入绘有波浪等花纹16的门不会使你来到 Level 7，而是通往对应的世界",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_197",
+      "desc": "如果一扇门的标志上没有任何图像或文字，那么其周围一定存在一扇连通 Level …",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_202",
+      "desc": "Level 202 可以通过一扇标志绘有粉笔的门进入",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_202",
+      "desc": "这种标志上通常会在粉笔周围绘制一圈线条来模仿光环，可以通过此特点区分 Leve…",
+      "weight": 6
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_368",
+      "desc": "最后，绘有火焰、花朵、水滴、云朵剪影的门分别通往 Level 368、Leve…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_369",
+      "desc": "最后，绘有火焰、花朵、水滴、云朵剪影的门分别通往 Level 368、Leve…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_37",
+      "desc": "最后，绘有火焰、花朵、水滴、云朵剪影的门分别通往 Level 368、Leve…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_371",
+      "desc": "最后，绘有火焰、花朵、水滴、云朵剪影的门分别通往 Level 368、Leve…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

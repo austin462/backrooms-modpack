@@ -26,7 +26,7 @@ public class Level4Layout extends RoomsLayout {
     final BlockState lamp = ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState();
 
     public Level4Layout() {
-        super("level_4", 14, 4, ModBlocks.OFFICE_CARPET.get().defaultBlockState(), Blocks.WHITE_CONCRETE.defaultBlockState(),
+        super("level_4", 14, 4, ModBlocks.OFFICE_CARPET.get().defaultBlockState(), ModBlocks.st(ModBlocks.DRYWALL),
                 ModBlocks.CEILING_TILE.get().defaultBlockState(), ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState());
         openChance = 0.6; missingChance = 0.3; lightStep = 4; lightChance = 0.9; doorChance = 0.08; chestChance = 0.02;
     }
@@ -38,7 +38,7 @@ public class Level4Layout extends RoomsLayout {
 
     @Override
     protected BlockState wallAt(int x, int y, int z, long seed, long segment) {
-        if (y == F + 1) return Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        if (y == F + 1) return ModBlocks.st(ModBlocks.STAINED_DRYWALL);
         // 窗戶：大多被塗黑；極少數是透明的（陷阱）
         if ((segment & 7) < 3 && (y == F + 2 || y == F + 3) && fm(x + z, 3) != 0)
             return u(seed, x, z, 61) < 0.03 ? clearWindow : blackWindow;

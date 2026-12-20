@@ -1,0 +1,56 @@
+{
+  "dimension": "backrooms:level_511",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "Level 11",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "穿过这些门即可来到Level 11的一家医院，也可用其重新返回该层级",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_44",
+      "desc": "Level 44",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_88",
+      "desc": "Level 88",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_44",
+      "desc": "与离开Level 44的方式性质相近，在形似Level 88的长廊中闲居过久会…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_88",
+      "desc": "与离开Level 44的方式性质相近，在形似Level 88的长廊中闲居过久会…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_109",
+      "desc": "Level 109",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_109",
+      "desc": "一些门上标着难以辨识的胡言乱语，随机进入其中即可去往Level 109",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

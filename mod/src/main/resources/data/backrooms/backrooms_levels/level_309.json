@@ -1,0 +1,42 @@
+{
+  "dimension": "backrooms:level_309",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_46",
+      "desc": "行走半英里可能会将流浪者传送至 Level 46",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "行走一英里以上会将流浪者传送至 Level 10",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_2",
+      "desc": "行走三英里以上会将流浪者传送至 Level 2",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_2",
+      "desc": "值得注意的是，以此方法切入 Level 2 的流浪者会发现自己距离工作室 EL…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_474",
+      "desc": "行走五英里以上会将流浪者传送至 Level 474",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_39",
+      "desc": "攀爬这棵树就会将流浪者传送至 Level 39 的一棵树上",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_76",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_10",
+      "desc": "在查伍德丘陵深处找到一条砾石小径并沿其前行一段时间，将会把流浪者传送至Leve…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_607",
+      "desc": "穿过一道生锈的金属拱门会将流浪者传送至Level 607，尽管极不建议使用此出口",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

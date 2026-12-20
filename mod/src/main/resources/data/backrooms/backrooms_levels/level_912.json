@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_912",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_611",
+      "desc": "从任何一只蟑螂切出可来到Level 611",
+      "weight": 3
+    }
+  ]
+}

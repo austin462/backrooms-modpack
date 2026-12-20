@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_471",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_34",
+      "desc": "这会将流浪者引向Level 34",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_9",
+      "desc": "试图破坏标牌会将流浪者传送到Level 9",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_78",
+      "desc": "从高速公路上掉落会将流浪者引向Level 78",
+      "weight": 3
+    }
+  ]
+}

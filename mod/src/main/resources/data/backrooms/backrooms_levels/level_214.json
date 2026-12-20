@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_214",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_371",
+      "desc": "自Level 214跳下并坠入天空盒内会将流浪者带至蓝色通道或是Level 3…",
+      "weight": 3
+    }
+  ]
+}

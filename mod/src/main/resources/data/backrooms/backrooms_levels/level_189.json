@@ -1,0 +1,25 @@
+{
+  "dimension": "backrooms:level_189",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "穿过前门的双开门离开会回到 Level 11",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_3",
+      "desc": "储存点的消防出口通向 Level 3 或 Level 141",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_141",
+      "desc": "储存点的消防出口通向 Level 3 或 Level 141",
+      "weight": 3
+    }
+  ]
+}

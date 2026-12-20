@@ -1,0 +1,26 @@
+{
+  "dimension": "backrooms:level_31",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_40",
+      "desc": "在游戏厅切入任何一台正在运行的游戏机，即可传送至 Level 40",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_70",
+      "desc": "在该层级中找到一扇刻有数字 70 的白色门扉，即可通往 Level 70",
+      "style": "white",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_232",
+      "desc": "”的门，即可抵达 Level 232",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

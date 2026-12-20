@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_400",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_119",
+      "desc": "滑下 Level 119 的绿色滑梯也可以抵达",
+      "weight": 3
+    }
+  ]
+}

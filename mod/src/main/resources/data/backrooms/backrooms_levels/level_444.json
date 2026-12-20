@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_444",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_176",
+      "desc": "一旦你进入了此门，你会发现你正处于Level 176的休息室",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

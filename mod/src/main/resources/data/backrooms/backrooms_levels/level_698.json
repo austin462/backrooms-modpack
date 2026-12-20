@@ -1,0 +1,32 @@
+{
+  "dimension": "backrooms:level_698",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_24",
+      "desc": "在盯着它的同时找到并掐住一个塑料制土星会导致其光环增长并包裹你，将你送到Lev…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "只需打开门并穿过它，你就会离开我们的领地而后直直把你送回Level 1",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_78",
+      "desc": "找到一个无论你从哪个方向过去，似乎总是会从气闸一侧面向你的空间站，以任何方式进…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_45",
+      "desc": "在虚空中找到一扇消防逃生门并进入它，将把你送入一处位于Level 45内部的摩…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

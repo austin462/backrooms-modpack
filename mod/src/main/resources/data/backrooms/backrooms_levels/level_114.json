@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_114",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_9",
+      "desc": "在这个房间中睡着，你就会在Level 9的一条街道上醒来",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_25",
+      "desc": "用沉闷的声音说“我好无聊……”就会让你到达Level 25",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_6",
+      "desc": "我听过太多关于Level 6的事，知道不能冒那个险",
+      "weight": 3
+    }
+  ]
+}

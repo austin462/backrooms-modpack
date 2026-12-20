@@ -1,0 +1,76 @@
+{
+  "dimension": "backrooms:level_40",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_9",
+      "desc": "要离开十分容易，只需要找到上文提到的旋转门，就可以到达 Level 9，Lev…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_10",
+      "desc": "要离开十分容易，只需要找到上文提到的旋转门，就可以到达 Level 9，Lev…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "要离开十分容易，只需要找到上文提到的旋转门，就可以到达 Level 9，Lev…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_0",
+      "desc": "找到一片仅供职员使用区域并进入以到达 Level 0",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_98",
+      "desc": "找到一个垃圾桶并走进去，可以到达 Level 98",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_176",
+      "desc": "在储藏室坐得太久会到达 Level 176",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_81",
+      "desc": "找到一台动物主题的游戏街机“动物饲养员”并游玩，这会让你到达 Level 81",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_5",
+      "desc": "找到一段生锈的旧楼梯会把你带向 Level 5 的锅炉房",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "找到一扇生锈的金属门可以到达 Level 1",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_302",
+      "desc": "游玩一个包含宽阔的土路、湖泊和高山的未命名街机游戏并使用切出可以到达 Leve…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_121",
+      "desc": "在 Level 40 中找到一个被藤蔓和污渍所覆盖的游戏机会将你带向 Leve…",
+      "weight": 3
+    }
+  ]
+}

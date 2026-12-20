@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_280",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_8",
+      "desc": "进入洞穴将通向 Level 8",
+      "weight": 3
+    }
+  ]
+}

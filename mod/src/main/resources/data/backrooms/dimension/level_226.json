@@ -1,0 +1,11 @@
+{
+  "type": "backrooms:outdoor_day",
+  "generator": {
+    "type": "backrooms:backrooms",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "backrooms:level_226"
+    },
+    "layout": "level_226"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_41",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_515",
+      "desc": "Level 515",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_612",
+      "desc": "Level 612",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_626",
+      "desc": "Level 626",
+      "weight": 3
+    }
+  ]
+}

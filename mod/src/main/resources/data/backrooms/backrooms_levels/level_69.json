@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_69",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "这条隧道通向Level 11",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_22",
+      "desc": "如果你真的成功了，你会出现在Level 22，你的车停在其中一个停车位上",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_4",
+      "desc": "有传言说，有人在不坐车的情况下通过其中一面墙切出，最后出现在Level 4，但…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_0",
+      "desc": "最后一个未经证实的出口是，你在被“来自上方的存在”掳走后会失去意识，然后醒来时…",
+      "weight": 3
+    }
+  ]
+}

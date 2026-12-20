@@ -1,0 +1,74 @@
+{
+  "dimension": "backrooms:level_70",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "建筑物内的某些门有概率将流浪者领至Level 0、Level 13、Level…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_13",
+      "desc": "建筑物内的某些门有概率将流浪者领至Level 0、Level 13、Level…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_37",
+      "desc": "建筑物内的某些门有概率将流浪者领至Level 0、Level 13、Level…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_120",
+      "desc": "建筑物内的某些门有概率将流浪者领至Level 0、Level 13、Level…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_427",
+      "desc": "建筑物内的某些门有概率将流浪者领至Level 0、Level 13、Level…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_369",
+      "desc": "在这些房间内睡觉将会导致流浪者在Level 369醒来",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_410_1",
+      "desc": "在办公楼地下室内能够找到一扇标注着仅限员工进入的门，其通向Level 410.1",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_540",
+      "desc": "切入树木会导致流浪者出现在Level 540的林地展区",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_571",
+      "desc": "金属门有时通向Level 571",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_859",
+      "desc": "通向餐厅的门有时通向Level 859，然而此出口仅在本层级处于冬季时启用",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

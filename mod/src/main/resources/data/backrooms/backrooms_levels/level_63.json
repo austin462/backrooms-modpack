@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_63",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_797",
+      "desc": "无论您是意外的还是故意的，所有可能在您跌倒时阻碍您的路径都将开始移开，在此期间…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_39",
+      "desc": "无论您是意外的还是故意的，所有可能在您跌倒时阻碍您的路径都将开始移开，在此期间…",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_510",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_15",
+      "desc": "穿过这些走廊可通往 Level 15",
+      "weight": 3
+    }
+  ]
+}

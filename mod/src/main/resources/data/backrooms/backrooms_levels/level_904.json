@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_904",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "他带着轻度烧伤和多处伤口出现在Level 0",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_3",
+      "desc": "此外，Galena曾不可思议地被发现以精神错乱的状态出现在Level 3，详见…",
+      "weight": 3
+    }
+  ]
+}

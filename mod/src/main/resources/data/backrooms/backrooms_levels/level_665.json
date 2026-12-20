@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_665",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_129",
+      "desc": "在 Level 665 中长时间行走可能会抵达 Level 129",
+      "weight": 3
+    }
+  ]
+}

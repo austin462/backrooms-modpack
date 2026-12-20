@@ -1,0 +1,26 @@
+{
+  "dimension": "backrooms:level_68",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_94",
+      "desc": "切入荧幕将会带你去往Level 94",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_117",
+      "desc": "本层中存在一些位于拐落处的门扉，它们之中一些红色的门与Level 117中的一…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_74",
+      "desc": "穿过这些门会带你去往Level 74",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

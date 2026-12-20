@@ -1,0 +1,25 @@
+{
+  "dimension": "backrooms:level_302",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "Level 8 - 岩洞系统：在Level 302的入口处攀入同一座隧道",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_93",
+      "desc": "Level 93 - 顶峰：爬上Level 302的山巅将到达Level 93…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_998",
+      "desc": "Level 998 - 此路向死，或向远方：进入一扇类似电梯的金属双开门将进入…",
+      "style": "elevator",
+      "weight": 3
+    }
+  ]
+}

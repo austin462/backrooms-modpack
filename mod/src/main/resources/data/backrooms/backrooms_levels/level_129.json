@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_129",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_130",
+      "desc": "找到一扇奇怪的黑门可以通向Level 130，但有风险",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11_1",
+      "desc": "这会回到Level 11.1",
+      "weight": 3
+    }
+  ]
+}

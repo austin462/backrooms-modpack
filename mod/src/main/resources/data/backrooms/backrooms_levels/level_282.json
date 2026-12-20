@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_282",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_711",
+      "desc": "一种离开的方法是在水流中切出，这最后会带你来到Level 711或者是leve…",
+      "weight": 3
+    }
+  ]
+}

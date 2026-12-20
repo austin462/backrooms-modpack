@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_988",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_149",
+      "desc": "在雪天前哨站附近地上有一个沙子埋着的洞，它通向Level 149",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_213",
+      "desc": "吃在快照87里找到的汉堡会把你切出到Level 213",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_69",
+      "desc": "进入快照672的小货车会把你带到Level 69",
+      "weight": 3
+    }
+  ]
+}

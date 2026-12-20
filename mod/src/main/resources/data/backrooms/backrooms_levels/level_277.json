@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_277",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "（Level 11内琥珀营前哨内储存日志的抄本）",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "（在Level 8内寻得的一台手机上的音频日志抄本）",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_230",
+      "desc": "（一份由Level 230的家园酒店的员工于街道上拾取的日志抄本）8",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_5",
+      "desc": "[16:50:06] 海德克： 我们在Level 5",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_6",
+      "desc": "我当然还记得我在Level 6像无头苍蝇一样四处乱撞的那番光景",
+      "weight": 3
+    }
+  ]
+}

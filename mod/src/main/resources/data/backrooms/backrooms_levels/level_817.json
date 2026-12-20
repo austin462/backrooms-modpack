@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_817",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1",
+      "desc": "从该层级的任意金属墙切出可能会到达Level 1",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_9",
+      "desc": "走到高速公路的任意末端可到达Level 9",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_797",
+      "desc": "探索龙骷峰的洞穴可能会到达Level 797，极为少见的情况下会到达level…",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_599",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_78",
+      "desc": "这是我最后一次警告你，Aida，你需要他妈停止在 Level 78 的工作，我…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_78",
+      "desc": "一个持续进行核聚变的超热等离子海洋，正因如此，该层级无法安全进入，只可以透过 …",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "Aida解释说录音设备是在Level 11从舷窗可见的同时关闭的",
+      "weight": 3
+    }
+  ]
+}

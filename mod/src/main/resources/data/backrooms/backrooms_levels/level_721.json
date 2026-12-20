@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_721",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_57",
+      "desc": "之后，你会出现在Level 57",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_94",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_7",
+      "desc": "要退出，你必须通过“王”的考验，并被传送到随机主要层级，或者层级里有些房子也通…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_9",
+      "desc": "要退出，你必须通过“王”的考验，并被传送到随机主要层级，或者层级里有些房子也通…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_53",
+      "desc": "要退出，你必须通过“王”的考验，并被传送到随机主要层级，或者层级里有些房子也通…",
+      "weight": 3
+    }
+  ]
+}

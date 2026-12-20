@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_164",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_130",
+      "desc": "Level 164 里的顾客应当得到安全保障，所以不幸的是，如果一个人喝到断片…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_490",
+      "desc": "在尼腓人堡垒民地盘上，从锦鲤池切出，会通往 Level 490，不过当地居民会…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_402",
+      "desc": "进入 Level 164 上层一家精心布置的主题商店，有可能会通向远没那么刺激…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_186",
+      "desc": "触摸一幅画着群山环绕河流的画，你大概也没法被传送到 Level 186，因为那…",
+      "weight": 3
+    }
+  ]
+}

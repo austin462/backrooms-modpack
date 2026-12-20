@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_432",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_0",
+      "desc": "如果窗户外是白色的，打破窗口将进入 Level 0",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_5",
+      "desc": "我当时正穿过 Level 5 并掉进了一个洞里，然后我就在这儿了，这可真是 太…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_5",
+      "desc": "未知：Level 5，所以我该从窗户出去吗？",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_5",
+      "desc": "不要走进 Level 5 的洞，否则*笑*你会像我一样玩完了",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "我逃出了这个层级然后我了 Level 0",
+      "weight": 3
+    }
+  ]
+}

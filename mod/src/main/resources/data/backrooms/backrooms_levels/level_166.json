@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_166",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_183",
+      "desc": "Level 166的检修孔可能会打开一段时间，进入这些检修孔将带你来到Leve…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_104",
+      "desc": "进入这所房屋将来到Level 104",
+      "weight": 3
+    }
+  ]
+}

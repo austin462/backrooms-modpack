@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_930",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_3",
+      "desc": "正因如此，现在通往Level 3、Level 903与铸造厂的通道均会通往Le…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_903",
+      "desc": "正因如此，现在通往Level 3、Level 903与铸造厂的通道均会通往Le…",
+      "weight": 3
+    }
+  ]
+}

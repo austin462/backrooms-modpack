@@ -1,0 +1,11 @@
+{
+  "dimension": "backrooms:level_149",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_37",
+      "desc": "走进屏障深处，有极小概率可切出到Level 37 或level-140"
+    }
+  ]
+}

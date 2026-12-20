@@ -1,0 +1,40 @@
+{
+  "dimension": "backrooms:level_97",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_100",
+      "desc": "穿过帆船上的某些墙壁可以到达 Level 100",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_372",
+      "desc": "船上还有一扇门，可以通往 Level 372",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_17",
+      "desc": "Level 97 可以通过 Level 17 随机一个门或穿过 Level 5…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_532",
+      "desc": "Level 97 可以通过 Level 17 随机一个门或穿过 Level 5…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_522",
+      "desc": "在灯塔的废墟上还有一个舱门，可以通往 Level 522",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

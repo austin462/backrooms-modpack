@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_92",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_2",
+      "desc": "长长的隧道会将你不经意间带入Level 2或Level 3",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_3",
+      "desc": "长长的隧道会将你不经意间带入Level 2或Level 3",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_170",
+      "desc": "有时隧道墙上会存在开口，穿过这些开口将使你来到Level 170的水泥箱中",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_170",
+      "desc": "此出口很容易被发现，因为Level 170的天空会照亮这些开口",
+      "weight": 3
+    }
+  ]
+}

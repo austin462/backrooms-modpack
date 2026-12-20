@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class Level7Layout implements Layout {
     static final int F = FLOOR, CEIL = F + 14, CELL = 28;
     final BlockState water = Blocks.WATER.defaultBlockState();
-    final BlockState concrete = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+    final BlockState concrete = ModBlocks.st(ModBlocks.WET_CONCRETE);
     final BlockState rock = Blocks.TUFF.defaultBlockState();
     final BlockState top = Blocks.SMOOTH_STONE.defaultBlockState();
     final BlockState lamp = Blocks.SEA_LANTERN.defaultBlockState();

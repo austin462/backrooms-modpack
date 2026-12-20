@@ -14,6 +14,13 @@ public final class Exits {
         return block.get().defaultBlockState();
     }
 
+    /** 指定樣式的門：這一層的連結圖裡有這種門才回傳（例如 Level 20 等待廳的員工專用門）。 */
+    public static BlockState styled(String levelId, String style) {
+        if (LevelGraph.withStyle(LevelGraph.get(levelId).doors(), style).isEmpty()) return null;
+        var block = ModBlocks.DOORS_BY_STYLE.get(style);
+        return block == null ? null : block.get().defaultBlockState();
+    }
+
     /** 這一層可以切出嗎？不行的話就不生成切出裂縫。 */
     public static boolean noclip(String levelId) {
         return !LevelGraph.get(levelId).noclip().isEmpty();

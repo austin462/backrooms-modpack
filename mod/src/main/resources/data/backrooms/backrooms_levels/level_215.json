@@ -1,0 +1,55 @@
+{
+  "dimension": "backrooms:level_215",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_9",
+      "desc": "在Level 215边缘处的雾中行走有概率来到Level 9",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_167",
+      "desc": "在进入港畔球场的大门时偶尔将流浪者带到Level 167",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_974",
+      "desc": "港畔酒店的房间有时会通向Level 974，或者将流浪者带到Level 13",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_13",
+      "desc": "港畔酒店的房间有时会通向Level 974，或者将流浪者带到Level 13",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_9",
+      "desc": "离开“多快好省”杂货店有时会切入Level 9，Level 11或者level…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "离开“多快好省”杂货店有时会切入Level 9，Level 11或者level…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_1",
+      "desc": "当流浪者进入本档案未提及的其他建筑时，有概率来到Level 1，52或者109",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_100",
+      "desc": "有Jodi组织的人传言说跳进港口的水中可以切入Level 100",
+      "weight": 3
+    }
+  ]
+}

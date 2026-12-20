@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_735",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_8",
+      "desc": "在不稳定区域内的某些岛屿下方存在一个开口，进入此类开口通常能够抵达Level …",
+      "weight": 6
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_60",
+      "desc": "在不稳定区域内的某些岛屿下方存在一个开口，进入此类开口通常能够抵达Level …",
+      "weight": 6
+    }
+  ]
+}

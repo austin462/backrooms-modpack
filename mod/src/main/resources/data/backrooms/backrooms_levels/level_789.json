@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_789",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_440",
+      "desc": "撕开大型纸质结构体有机会把你送去Level 440或Level 137",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_137",
+      "desc": "撕开大型纸质结构体有机会把你送去Level 440或Level 137",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_522",
+      "desc": "特定的数字展品会把你送到Level 522或Level 25",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_25",
+      "desc": "特定的数字展品会把你送到Level 522或Level 25",
+      "weight": 3
+    }
+  ]
+}

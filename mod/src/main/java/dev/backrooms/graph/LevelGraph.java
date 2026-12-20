@@ -118,7 +118,8 @@ public final class LevelGraph extends SimpleJsonResourceReloadListener {
     private static Exit exit(JsonObject e, How forced, int index) {
         How how = forced != null ? forced : How.valueOf(e.get("how").getAsString().toUpperCase(java.util.Locale.ROOT));
         return new Exit(how,
-                e.has("style") ? e.get("style").getAsString() : "",
+                // 沒寫樣式的門就是一般的金屬出口門
+                e.has("style") ? e.get("style").getAsString() : how == How.DOOR ? "metal" : "",
                 ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(e.get("to").getAsString())),
                 e.has("weight") ? e.get("weight").getAsInt() : 1,
                 e.has("desc") ? e.get("desc").getAsString() : "",

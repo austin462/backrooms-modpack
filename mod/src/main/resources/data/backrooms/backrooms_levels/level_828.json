@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_828",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "从同一衣柜离开，便会回到Level 11",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_18",
+      "desc": "但若强行尝试则会被传送到Level 18或Level 63",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_63",
+      "desc": "但若强行尝试则会被传送到Level 18或Level 63",
+      "weight": 3
+    }
+  ]
+}

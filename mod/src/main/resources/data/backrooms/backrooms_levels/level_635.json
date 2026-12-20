@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_635",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_48",
+      "desc": "流浪者可以打破石英柱子，然后把自己埋在尘土里，这样就会切出到 Level 48…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_9",
+      "desc": "掉进岛屿之间的天空盒中会将流浪者传送到 Level 9 内某栋房屋的楼顶",
+      "weight": 3
+    }
+  ]
+}

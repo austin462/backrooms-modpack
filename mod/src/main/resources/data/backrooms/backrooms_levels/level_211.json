@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_211",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "探索洞穴系统外的森林有可能进入Level 10",
+      "weight": 3
+    }
+  ]
+}

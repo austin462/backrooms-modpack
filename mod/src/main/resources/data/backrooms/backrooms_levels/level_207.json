@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_207",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "进入任一“纽约”里的建筑废墟之内将会来到Level 11",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_9",
+      "desc": "进入此房屋会来到Level 9",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_990",
+      "desc": "进入此建筑将会来到Level 990",
+      "weight": 3
+    }
+  ]
+}

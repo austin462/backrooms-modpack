@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_154",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "取下挂旗会将流浪者带回 Level 1 中与其离开房间对应的门前",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

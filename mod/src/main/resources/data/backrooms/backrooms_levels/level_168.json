@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_168",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_227",
+      "desc": "徒步翻越环绕Level 168的群山，会到达Level 227",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "某些洞穴可能会将人送往Level 8",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_93",
+      "desc": "在雪崩中尝试切出可能会切入Level 93",
+      "weight": 3
+    }
+  ]
+}

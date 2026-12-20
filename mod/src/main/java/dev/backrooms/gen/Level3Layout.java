@@ -22,14 +22,14 @@ public class Level3Layout implements Layout {
     static final String ID = "level_3";
     enum Kind { MAZE, ROOMS, PRISON, HALL }
 
-    final BlockState brick = Blocks.MUD_BRICKS.defaultBlockState();
+    final BlockState brick = ModBlocks.st(ModBlocks.GRIMY_BRICK);
     final BlockState brick2 = Blocks.PACKED_MUD.defaultBlockState();
-    final BlockState floor = Blocks.POLISHED_ANDESITE.defaultBlockState();
+    final BlockState floor = ModBlocks.st(ModBlocks.CONCRETE_FLOOR);
     final BlockState metal = Blocks.IRON_BLOCK.defaultBlockState();
     final BlockState bars = Blocks.IRON_BARS.defaultBlockState();
     final BlockState bulb = ModBlocks.DIM_BULB.get().defaultBlockState();
     final BlockState copper = Blocks.WAXED_CUT_COPPER.defaultBlockState();
-    final BlockState grate = Blocks.WAXED_COPPER_GRATE.defaultBlockState();
+    final BlockState grate = ModBlocks.st(ModBlocks.METAL_GRATING);
     final BlockState chain = Blocks.CHAIN.defaultBlockState();
     final BlockState furnace = Blocks.BLAST_FURNACE.defaultBlockState().setValue(FurnaceBlock.LIT, true);
     final BlockState air = Blocks.AIR.defaultBlockState();

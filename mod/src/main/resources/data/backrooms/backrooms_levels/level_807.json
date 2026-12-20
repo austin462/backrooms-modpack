@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_807",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_16",
+      "desc": "然而，若流浪者切入时Level 16并不处于雨林状态，则流浪者会被送到Leve…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_182",
+      "desc": "然而，若流浪者切入时Level 16并不处于雨林状态，则流浪者会被送到Leve…",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_294",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "穿过一幅画着一座大型城市的油画会通往Level 11",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_74",
+      "desc": "有意地切出观众席最下层的地板会通往Level 74",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1",
+      "desc": "有意地从主厅的墙面切出会将人带往Level 1或Level 4",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_4",
+      "desc": "有意地从主厅的墙面切出会将人带往Level 1或Level 4",
+      "weight": 3
+    }
+  ]
+}

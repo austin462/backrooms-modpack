@@ -130,7 +130,7 @@
 		}
 		{
 			id: "4F570273C29324C8"
-			icon: { id: "minecraft:verdant_froglight" }
+			icon: { id: "backrooms:void_white" }
 			shape: "circle"
 			x: 7.5d
 			y: 1.5d

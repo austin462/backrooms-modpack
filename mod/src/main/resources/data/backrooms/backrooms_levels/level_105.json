@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_105",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "穿过主门即可回到Level 11",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_7",
+      "desc": "将手部浸入小型喷泉内过深将会让流浪者直接切入Level 7",
+      "weight": 3
+    }
+  ]
+}

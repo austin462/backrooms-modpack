@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_22",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_21",
+      "desc": "可以通过前文提到的 Level 21 和 Level 23 的入口离开 Lev…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_23",
+      "desc": "可以通过前文提到的 Level 21 和 Level 23 的入口离开 Lev…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_817",
+      "desc": "没有找到 Level 22 倒塌前存在的原始出口，但是，通过汽车或瓦砾成功切出…",
+      "weight": 3
+    }
+  ]
+}

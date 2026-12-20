@@ -1,0 +1,31 @@
+{
+  "dimension": "backrooms:level_499",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_62",
+      "desc": "虽然很难确定穿越的确切位置，但有流浪者报告说进入了Level 499的某些森林…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_648",
+      "desc": "一些隧道通向大沙漠，这些沙漠是Level 648的一部分",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_39",
+      "desc": "在Level 499的部分森林的天花板上，有一些洞在流浪者爬过时会通向Leve…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_499_1",
+      "desc": "一条用红棕色泥砖建造的走廊会包含一扇通往Level 499.1的门",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

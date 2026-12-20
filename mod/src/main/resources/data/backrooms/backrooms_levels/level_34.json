@@ -1,0 +1,58 @@
+{
+  "dimension": "backrooms:level_34",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_7",
+      "desc": "如果你最终进入了一个有两条隧道交汇的连结室Junction Room，你可以游…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_9",
+      "desc": "如果你尝试从下水道栅爬上去，最常见的情况是你将进入Level 9、Level …",
+      "weight": 6
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_87",
+      "desc": "如果你尝试从下水道栅爬上去，最常见的情况是你将进入Level 9、Level …",
+      "weight": 6
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "如果你尝试从下水道栅爬上去，最常见的情况是你将进入Level 9、Level …",
+      "weight": 6
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "然而，在极少数情况下，你可以爬上下水道栅并最终穿过地毯进入Level 4或Le…"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_0",
+      "desc": "然而，在极少数情况下，你可以爬上下水道栅并最终穿过地毯进入Level 4或Le…"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_3",
+      "desc": "但极偶尔时你可能会最终进入Level 3-1以上的层级：“笑室The Smil…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_99",
+      "desc": "另一个出口是找到一个窗户（可能性极小）并穿过它以到达Level 99"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_138",
+      "desc": "找到通往上方舱口的梯子将把你引向Level 138",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

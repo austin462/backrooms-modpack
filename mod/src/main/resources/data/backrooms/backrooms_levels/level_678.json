@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_678",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_105",
+      "desc": "进入或离开教堂时，有极微小的概率将流浪者传送至Level 105",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_165",
+      "desc": "从主门离开会去往Level 165",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

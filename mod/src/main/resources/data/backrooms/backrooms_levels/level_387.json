@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_387",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_388",
+      "desc": "自本层级切出通常会将流浪者传送至Level 388",
+      "weight": 6
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_13",
+      "desc": "进入Level 387内的任一套房内会有极小的几率令你切出至Level 13内…"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_15",
+      "desc": "公寓楼地下室内一扇积满尘埃的未来风格门扇会将流浪者带至Level 15",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_826",
+      "desc": "渐变与黑化效果主要受了 CutTheBirch的Level 826之启发",
+      "weight": 3
+    }
+  ]
+}

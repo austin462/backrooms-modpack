@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_557",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_195",
+      "desc": "切出通常会来到Level 195，Level 365或者Level 725",
+      "weight": 6
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_365",
+      "desc": "切出通常会来到Level 195，Level 365或者Level 725",
+      "weight": 6
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_725",
+      "desc": "切出通常会来到Level 195，Level 365或者Level 725",
+      "weight": 6
+    }
+  ]
+}

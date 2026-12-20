@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_175",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "在他的案例中，爬进一辆矿车并拉动其刹车杆触发了前往 Level 11 的切行",
+      "weight": 3
+    }
+  ]
+}

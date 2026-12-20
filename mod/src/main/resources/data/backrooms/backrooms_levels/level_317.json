@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_317",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_158",
+      "desc": "在大厅浴室的镜子上画一个倒五角星将使你来到Level 158",
+      "weight": 3
+    }
+  ]
+}

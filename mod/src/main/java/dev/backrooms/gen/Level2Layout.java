@@ -18,9 +18,9 @@ import net.minecraft.core.Direction.Axis;
 public class Level2Layout implements Layout {
     static final int F = FLOOR, CEIL = F + 5, HALL_CEIL = F + 16, GRID = 12;
 
-    final BlockState floor = Blocks.DEEPSLATE_TILES.defaultBlockState();
-    final BlockState wall = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
-    final BlockState ceiling = Blocks.POLISHED_BASALT.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Axis.Y);
+    final BlockState floor = ModBlocks.st(ModBlocks.METAL_GRATING);
+    final BlockState wall = ModBlocks.st(ModBlocks.INDUSTRIAL_PANEL);
+    final BlockState ceiling = ModBlocks.st(ModBlocks.INDUSTRIAL_PANEL);
     final BlockState pipes = ModBlocks.RUSTY_PIPES.get().defaultBlockState();
     final BlockState bulb = ModBlocks.DIM_BULB.get().defaultBlockState();
     final BlockState grate = Blocks.IRON_BARS.defaultBlockState();

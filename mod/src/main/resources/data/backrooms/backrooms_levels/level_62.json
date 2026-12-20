@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_62",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_445",
+      "desc": "若于这片森林中持续停留一周，你将会被传送至Level 445",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_37",
+      "desc": "走进棚屋内，采用从Level 37进入本层级的相同方式，便会将你送至Level…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "走进棚屋内，采用从Level 37进入本层级的相同方式，便会将你送至Level…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "走进棚屋内，采用从Level 37进入本层级的相同方式，便会将你送至Level…",
+      "weight": 3
+    }
+  ]
+}

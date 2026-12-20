@@ -1,0 +1,78 @@
+{
+  "dimension": "backrooms:level_141",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_3",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_6",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_102",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_65",
+      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "style": "elevator"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_401",
+      "desc": "据说曾有一人抵达了Level 401，但该报道未经证实",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_5",
+      "desc": "在休息室内穿过开放管道不仅能使你抵达Level 5，亦可让你切入Level 2",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_2",
+      "desc": "在休息室内穿过开放管道不仅能使你抵达Level 5，亦可让你切入Level 2",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_2",
+      "desc": "这会使你来到Level 2或Level 14",
+      "weight": 3
+    }
+  ]
+}

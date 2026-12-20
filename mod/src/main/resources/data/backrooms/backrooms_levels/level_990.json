@@ -1,0 +1,23 @@
+{
+  "dimension": "backrooms:level_990",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "与进入时非常类似，Level 990可以通过探索罕见的建筑退出，这些建筑似乎未…"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_34",
+      "desc": "长期待在下水道内有可能会将你传送到Level 34",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_76",
+      "desc": "在洪水事件期间待在下水道中有机会在溺水前被传送到Level 76",
+      "weight": 3
+    }
+  ]
+}

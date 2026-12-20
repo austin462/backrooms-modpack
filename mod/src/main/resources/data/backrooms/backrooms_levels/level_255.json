@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_255",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_238",
+      "desc": "钻进此处的一辆卡车，常能将人带至 Level 238",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_2",
+      "desc": "若有人试图进入本层的工厂房间，往往会被传送至 Level 2 和 Level 3",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_3",
+      "desc": "若有人试图进入本层的工厂房间，往往会被传送至 Level 2 和 Level 3",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_216",
+      "desc": "或者，也可以到 Level 216 的 I.M.B.H",
+      "weight": 3
+    }
+  ]
+}

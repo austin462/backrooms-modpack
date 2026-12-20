@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_852",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "找到促销层并获取两瓶杏仁水将使流浪者抵达 Level 1",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_853",
+      "desc": "切行穿过电梯的地板将使流浪者抵达 Level 853",
+      "style": "elevator",
+      "weight": 3
+    }
+  ]
+}

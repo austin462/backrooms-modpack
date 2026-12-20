@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_711",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "向大型岛屿的洞穴深处探索可以让流浪者被送至Level 8",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_817",
+      "desc": "找到任意小型的单引擎飞机，并坐在其驾驶位有较低概率将流浪者送至Level 817",
+      "weight": 3
+    }
+  ]
+}

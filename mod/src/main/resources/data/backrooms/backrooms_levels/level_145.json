@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_145",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_563",
+      "desc": "目前Level 145唯一已知的出口通向Level 563，而这个出口则会将流…",
+      "weight": 3
+    }
+  ]
+}

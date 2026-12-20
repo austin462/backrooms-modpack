@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_184",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "跟着路标顺着一条路走最终可前往Level 11",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "Level 11",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4",
+      "desc": "Level 4",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_10",
+      "desc": "Level 10",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_602",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_688",
+      "desc": "Level 602仅能通过Level 688表面岩石处的一扇活板门到达",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

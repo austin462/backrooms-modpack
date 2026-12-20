@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_588",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_37",
+      "desc": "若在该层级的一座金字塔状结构体顶端的床铺上入睡，将进入Level 37",
+      "weight": 3
+    }
+  ]
+}

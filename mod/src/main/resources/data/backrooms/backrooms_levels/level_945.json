@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_945",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_62",
+      "desc": "在岛上停留一周将进入 Level 62",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_944",
+      "desc": "水下屏住呼吸两分钟将进入 Level 944",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "逆该层级洋流行驶将进入 Level 4",
+      "weight": 3
+    }
+  ]
+}

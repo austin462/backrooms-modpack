@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_436",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_7",
+      "desc": "通过潜入海中，通常当水正在它的最冷温度时可能使你进入Level 7，进入任何一…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_5",
+      "desc": "通过潜入海中，通常当水正在它的最冷温度时可能使你进入Level 7，进入任何一…",
+      "weight": 3
+    }
+  ]
+}

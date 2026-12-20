@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_305",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_304",
+      "desc": "在棚屋中找到一个烤箱，从中切入 Level 304",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1",
+      "desc": "在 Level 305 中切入一棵树会抵达 Level 1 或 Level 11",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "在 Level 305 中切入一棵树会抵达 Level 1 或 Level 11",
+      "weight": 3
+    }
+  ]
+}

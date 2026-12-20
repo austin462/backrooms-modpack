@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_127",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "从Level 127红色走廊楼层的吊顶天花板坠落，总会随机进入Level 11…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "Level 127内有少量房门可以通往Level 4的空置办公室",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

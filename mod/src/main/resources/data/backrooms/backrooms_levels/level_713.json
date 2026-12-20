@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_713",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_901",
+      "desc": "最值得提到的两个出口通往 Level 901 和 Level 997，分别需要…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_997",
+      "desc": "最值得提到的两个出口通往 Level 901 和 Level 997，分别需要…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_943",
+      "desc": "此外，进入任意一被木板封住的建筑通向 Level 943，找到任意一座城市建筑…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_990",
+      "desc": "此外，进入任意一被木板封住的建筑通向 Level 943，找到任意一座城市建筑…",
+      "weight": 3
+    }
+  ]
+}

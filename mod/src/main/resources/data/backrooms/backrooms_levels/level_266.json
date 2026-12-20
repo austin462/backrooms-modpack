@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_266",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "之后它会从此层级内切出，在Level 11内的某栋公寓楼内出现",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_148",
+      "desc": "找到一面在层级中心附近的不沽的壁镜并从此切出会将流浪者带至Level 148",
+      "weight": 3
+    }
+  ]
+}

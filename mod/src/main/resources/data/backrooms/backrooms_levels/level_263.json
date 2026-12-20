@@ -1,0 +1,42 @@
+{
+  "dimension": "backrooms:level_263",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "在Level 11有入口吗？",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "不过，入口也零星地出现在其他许多层级中，包括（但不限于）Level 0、Lev…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_5",
+      "desc": "不过，入口也零星地出现在其他许多层级中，包括（但不限于）Level 0、Lev…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_37",
+      "desc": "不过，入口也零星地出现在其他许多层级中，包括（但不限于）Level 0、Lev…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_141",
+      "desc": "不过，入口也零星地出现在其他许多层级中，包括（但不限于）Level 0、Lev…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_389",
+      "desc": "不过，入口也零星地出现在其他许多层级中，包括（但不限于）Level 0、Lev…",
+      "weight": 3
+    }
+  ]
+}

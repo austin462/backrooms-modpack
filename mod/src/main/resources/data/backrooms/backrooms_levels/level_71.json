@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_71",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_4",
+      "desc": "在 Level 4 找到一个地下室会让你通向 Level 71",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_213",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "Ollie餐馆的唯一出口则是流浪者来时所走的同一扇门，进入此门要么会将其带至枢…",
+      "style": "metal"
+    }
+  ]
+}

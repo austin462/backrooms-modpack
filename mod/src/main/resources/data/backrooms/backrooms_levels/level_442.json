@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_442",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_10",
+      "desc": "一座风化的石拱门，周围环绕着高草丛，可从 Level 10 通往 Level …",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

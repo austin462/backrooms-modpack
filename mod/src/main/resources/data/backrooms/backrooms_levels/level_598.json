@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_598",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_7",
+      "desc": "藉由对在层级内的自然水体切出会到达以水为主的层级，像是Level 7与leve…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11_3",
+      "desc": "藉由层级内闪烁着红光的建筑到达Level 11.3",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_711",
+      "desc": "藉由层级内的废弃船骸可以进入Level 711",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_197",
+      "desc": "在该层级内发现绿松石水晶，即可在这里切入Level 197的绿松石水晶区",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_260",
+      "desc": "如果在光源呈现某种类似极光的幽绿色调时，进行切出并成功会到达Level 260",
+      "weight": 3
+    }
+  ]
+}

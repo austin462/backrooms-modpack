@@ -1,0 +1,17 @@
+{
+  "dimension": "backrooms:level_502",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_195",
+      "desc": "尝试访问服务器有小概率进入Level 195"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_400",
+      "desc": "掉入方尖碑周围的洞会进入Level 400",
+      "weight": 3
+    }
+  ]
+}

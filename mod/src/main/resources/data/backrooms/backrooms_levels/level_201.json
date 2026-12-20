@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_201",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_25",
+      "desc": "切入一台街机也可能来到Level 25或Level 40",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_40",
+      "desc": "切入一台街机也可能来到Level 25或Level 40",
+      "weight": 3
+    }
+  ]
+}

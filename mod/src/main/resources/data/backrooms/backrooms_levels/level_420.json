@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_420",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_790",
+      "desc": "有理论称暴风雪偶然会将流浪者送至 Level 790，不过目前没有支持这一观点…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_9",
+      "desc": "Level 9 中的入口在 Level 420 中同样生效",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_75",
+      "desc": "这种镓的洞穴会使你来到 Level 75",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_515",
+      "desc": "在此情况发生时，自山上一跃而下，你将切入 Level 515",
+      "weight": 3
+    }
+  ]
+}

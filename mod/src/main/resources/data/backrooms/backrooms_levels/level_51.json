@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_51",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "进入迷宫中天花板的一个洞，这样会把你带到Level 10或Level 20",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_20",
+      "desc": "进入迷宫中天花板的一个洞，这样会把你带到Level 10或Level 20",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "dimension": "backrooms:level_924",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "从11往Level 4走",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4",
+      "desc": "请带我去Level 4…然—后—凭着我的狗屎运我抵达了Level 5！",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_5",
+      "desc": "请带我去Level 4…然—后—凭着我的狗屎运我抵达了Level 5！",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "他们让我去Level 1的Alpha基地找找看",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "Level 4的条目还没有更新，但据说这层的电梯或楼梯可以通向Level 3",
+      "style": "elevator",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_3",
+      "desc": "Level 4的条目还没有更新，但据说这层的电梯或楼梯可以通向Level 3",
+      "style": "elevator",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "凭运气我在24小时之内找到了一扇通往Level 2的门！",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "第十六天：找到通往Level 1的另一扇门！",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

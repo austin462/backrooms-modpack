@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_350",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_174",
+      "desc": "触碰任何种类的放射性物质都会将流浪者送至Level 174，通常会来到核爆震源…",
+      "weight": 6
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_4",
+      "desc": "如果有流浪者发现了一台电脑并将其启动，他们与身上的物品似乎就会『从空气中切出』…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_133",
+      "desc": "在层级中极度黑暗的地方入睡，流浪者必然会在Level 133 醒来",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4402",
+      "desc": "覆没于一片流沙里，最后将会横尸于Level 4402",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_117",
+      "desc": "从一数到十会神秘地使一座大型学校出现，进入其中会来到 Level 117",
+      "weight": 3
+    }
+  ]
+}

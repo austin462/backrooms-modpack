@@ -1,0 +1,26 @@
+{
+  "dimension": "backrooms:level_248",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "走廊中的某扇门可供切行，从而返回Level 5",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "乘坐电梯并按下无数字标记的按钮可返回Level 0",
+      "style": "elevator",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_5",
+      "desc": "目前已经有两个层级连接至此，那么这座看似平平无奇的宾馆走廊，也许还向更多的层级…",
+      "weight": 3
+    }
+  ]
+}

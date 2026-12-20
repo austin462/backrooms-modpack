@@ -1,0 +1,88 @@
+{
+  "dimension": "backrooms:level_54",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_9",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_17",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_21",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_34",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_43",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_58",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_280",
+      "desc": "若要离开，进入上锁的门会来到 Level 1、Level 4、Level 5、…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_33",
+      "desc": "另一个出口是找到灰尘覆盖的旧商店招牌，触碰后会立即来到 Level 33",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_61",
+      "desc": "你也可以通过进入撞到墙壁中的火车进入 Level 61",
+      "weight": 3
+    }
+  ]
+}

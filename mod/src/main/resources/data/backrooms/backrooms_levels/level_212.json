@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_212",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11_3",
+      "desc": "自航站楼的一扇门离开将会使流浪者来到Level 11.3内",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

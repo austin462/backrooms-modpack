@@ -1,0 +1,25 @@
+{
+  "dimension": "backrooms:level_854",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_855",
+      "desc": "● 结构前门指向Level 855",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_902",
+      "desc": "● 从壁炉处切出将去往Level 902",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_217",
+      "desc": "● “女人”逃离时，若紧随其后，则将去往Level 217",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_224",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_35",
+      "desc": "流浪者会被丢到多种不同的层级，根据已知记录记载，包括但不限于Level 35、…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_102",
+      "desc": "流浪者会被丢到多种不同的层级，根据已知记录记载，包括但不限于Level 35、…",
+      "weight": 3
+    }
+  ]
+}

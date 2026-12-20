@@ -1,0 +1,35 @@
+{
+  "dimension": "backrooms:level_864",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_50",
+      "desc": "Level 50，于沙漠外景处",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_125",
+      "desc": "Level 125，于标有“66号公路”或“道路尽头”的标志处",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_69",
+      "desc": "Level 69，于天色成一片漆黑，车头灯下露出浓雾处",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_80",
+      "desc": "Level 80，于沙漠中，远处是喜马拉雅山脉处",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_238",
+      "desc": "在极少数情况下，在车辆的驾驶座上睡着会导致于Level 238中醒来"
+    }
+  ]
+}

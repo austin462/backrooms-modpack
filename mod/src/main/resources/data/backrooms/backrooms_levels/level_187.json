@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_187",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_52",
+      "desc": "那便是完全吃下层级内的任一异常建筑，这将会把流浪者完全带至Level 52或l…",
+      "weight": 3
+    }
+  ]
+}

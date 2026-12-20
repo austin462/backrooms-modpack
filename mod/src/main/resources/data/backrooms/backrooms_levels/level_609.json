@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_609",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_165",
+      "desc": "你也可以在餐厅内找到一扇通往Level 165的大门离开这一层级",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_486",
+      "desc": "要离开衰变带，你可以找到一些门，或是打破窗户，它们都通往Level 486",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

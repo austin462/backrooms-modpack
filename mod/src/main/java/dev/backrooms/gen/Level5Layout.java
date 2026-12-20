@@ -30,7 +30,7 @@ public class Level5Layout implements Layout {
 
     final BlockState paper = ModBlocks.HOTEL_WALLPAPER.get().defaultBlockState();
     final BlockState carpet = ModBlocks.HOTEL_CARPET.get().defaultBlockState();
-    final BlockState wood = Blocks.DARK_OAK_PLANKS.defaultBlockState();
+    final BlockState wood = ModBlocks.st(ModBlocks.HOTEL_WAINSCOT);
     final BlockState walnut = Blocks.STRIPPED_DARK_OAK_WOOD.defaultBlockState();
     final BlockState marble = Blocks.SMOOTH_QUARTZ.defaultBlockState();
     final BlockState marbleDark = Blocks.POLISHED_BLACKSTONE.defaultBlockState();

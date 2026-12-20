@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_902",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_230",
+      "desc": "为离开Level 902，流浪者可切入一个板条箱并来到Level 230的码头…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1",
+      "desc": "为离开Level 902，流浪者可切入一个板条箱并来到Level 230的码头…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_3",
+      "desc": "为离开Level 902，流浪者可切入一个板条箱并来到Level 230的码头…",
+      "weight": 3
+    }
+  ]
+}

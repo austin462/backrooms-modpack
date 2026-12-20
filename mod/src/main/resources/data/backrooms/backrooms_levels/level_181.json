@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_181",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_43",
+      "desc": "找到一个水坑，跳入其中，你将去往Level 43",
+      "weight": 3
+    }
+  ]
+}

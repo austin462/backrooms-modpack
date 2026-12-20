@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_153",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_906",
+      "desc": "用你的食指从左到右扫过Blanche的签名，会把你带到Level 906",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_10",
+      "desc": "尝试攻击布洛克维奇会导致流浪者被踢出书店至Level 10之前的随机层级",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_520",
+      "desc": "从一扇面对着玩偶店的窗户切出6会将人带到Level 520",
+      "weight": 3
+    }
+  ]
+}

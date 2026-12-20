@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_606",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "目前，所有有关伪层级的信息都来自于出现在Level 0到Level 8的躯体身…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "目前，所有有关伪层级的信息都来自于出现在Level 0到Level 8的躯体身…",
+      "weight": 3
+    }
+  ]
+}

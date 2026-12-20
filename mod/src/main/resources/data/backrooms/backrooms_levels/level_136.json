@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_136",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "如果你对这里挺了解，请先把信息交给M.E.G.，如果没有办法交给M.E.G.的…",
+      "weight": 3
+    }
+  ]
+}

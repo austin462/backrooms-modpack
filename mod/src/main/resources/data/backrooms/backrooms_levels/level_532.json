@@ -1,0 +1,41 @@
+{
+  "dimension": "backrooms:level_532",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_78",
+      "desc": "标有星星图案的门通向Level 78",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_117",
+      "desc": "标有书籍图像的门通向Level 117",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_112",
+      "desc": "一扇标有被划掉的大脑图像的门通向Level 112",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_584",
+      "desc": "标有十字图形的门通向Level 584",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_404",
+      "desc": "一扇没有标记的门通向 level 404",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

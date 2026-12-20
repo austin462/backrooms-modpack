@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_98",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_6",
+      "desc": "你可以通过这条街道那很远的尽头处的一条巷道离开并来到Level 6，亦或是在它…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_103",
+      "desc": "你也可以进入小餐馆中的卫生间，这会带你到Level 103",
+      "weight": 3
+    }
+  ]
+}

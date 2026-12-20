@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_612",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_153",
+      "desc": "一扇深棕色红木制成的高门，通往 Level 153",
+      "style": "wooden",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_89",
+      "desc": "一扇雕刻华丽的樱桃木门，通往 Level 89",
+      "style": "wooden",
+      "weight": 3
+    }
+  ]
+}

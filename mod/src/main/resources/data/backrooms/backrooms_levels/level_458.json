@@ -1,0 +1,32 @@
+{
+  "dimension": "backrooms:level_458",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_255",
+      "desc": "如果你发现一个天花板滴着蓝色油漆的走廊，请沿着走廊一直前进，直到发现一扇被同样…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_189",
+      "desc": "闯入门上刻有「已有人」字样的上锁洗手间可以进入 Level 189",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_696",
+      "desc": "在洗手间的镜子里切出可以到达 Level 696",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_64",
+      "desc": "在一个完全黑暗的储藏室内走的足够深将进入 Level 64",
+      "weight": 3
+    }
+  ]
+}

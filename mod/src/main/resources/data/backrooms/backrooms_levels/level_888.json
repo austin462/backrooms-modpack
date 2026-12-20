@@ -1,0 +1,22 @@
+{
+  "dimension": "backrooms:level_888",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_63",
+      "desc": "击杀一只将你作为猎物的负蚤织工或骸布潜行者，可使你切入Level 63",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "目前，对于这种极其罕见的情况，记录在案的终点有Level 11和Level 9…"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_974",
+      "desc": "目前，对于这种极其罕见的情况，记录在案的终点有Level 11和Level 9…"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "dimension": "backrooms:level_611",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "Level 11 中存在着诸多严禁通行的检修通道，而她正站其中一处能通向 Le…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_3_1",
+      "desc": "[Indah 切入了新层级，事后该层级被确认为 Level 3.1，但她不慎将…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_817",
+      "desc": "执行任务前“重金属”小组在 Level 817 的指定区域内对该武器进行了总共…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_566",
+      "desc": "[摄像机于 Level 566 的内部启动，镜头对准铁釜炮",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_420",
+      "desc": "层级的过渡让视频和音频有点卡顿，而最终两人也发现自己身处一片雪地里，事后经确认…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "就在研究员们编写他们的尸检报告时，Juned 前往了他那间位于 Level 1…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_452",
+      "desc": "因此委员会给予了副监督者 Gavin Mason （她在于 2023 年加入监…",
+      "weight": 3
+    }
+  ]
+}

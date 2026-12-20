@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_925",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_63",
+      "desc": "他们会制造一个带有三个按钮的电梯，分别写着Level 63，Level 998…",
+      "style": "elevator",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_998",
+      "desc": "他们会制造一个带有三个按钮的电梯，分别写着Level 63，Level 998…",
+      "style": "elevator",
+      "weight": 3
+    }
+  ]
+}

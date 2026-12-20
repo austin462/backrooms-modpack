@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_111",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_52",
+      "desc": "要离开层级，你可以找到通往Level 52的门，或者切出至绝缘层",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_9",
+      "desc": "另一种离开的方式是找到通往Level 9的大型门",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

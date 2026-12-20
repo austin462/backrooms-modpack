@@ -19,8 +19,8 @@ public final class Placeholders {
 
     public static final Map<String, Rooms> ROOMS = Map.of(
             // Level 12「矩陣」：黑色空間、綠色的光
-            "level_12", new Rooms(10, 5, Blocks.BLACK_CONCRETE::defaultBlockState, Blocks.BLACK_CONCRETE::defaultBlockState,
-                    Blocks.BLACK_CONCRETE::defaultBlockState, Blocks.VERDANT_FROGLIGHT::defaultBlockState, 0.6, 0.25, 5, 0.7, 0.06),
+            "level_12", new Rooms(10, 5, Blocks.WHITE_CONCRETE::defaultBlockState, Blocks.WHITE_CONCRETE::defaultBlockState,
+                    Blocks.WHITE_CONCRETE::defaultBlockState, Blocks.WHITE_CONCRETE::defaultBlockState, 0.6, 0.25, 5, 0.7, 0.06),
             // Level 13「溫水煮青蛙」：舒適、無盡的公寓
             "level_13", new Rooms(7, 4, Blocks.OAK_PLANKS::defaultBlockState, Blocks.SMOOTH_SANDSTONE::defaultBlockState,
                     Blocks.WHITE_CONCRETE::defaultBlockState, () -> ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState(), 0.75, 0.1, 3, 0.8, 0.06),
@@ -51,8 +51,6 @@ public final class Placeholders {
     }
 
     public static Palette palette(String id) {
-        Rooms r = ROOMS.get(id);
-        if (r != null) return r.palette();
         return switch (id) {
             case "level_14" -> new Palette(Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DARK_OAK_LOG.defaultBlockState(),
                     Blocks.DARK_OAK_LEAVES.defaultBlockState(), Blocks.OCHRE_FROGLIGHT.defaultBlockState());

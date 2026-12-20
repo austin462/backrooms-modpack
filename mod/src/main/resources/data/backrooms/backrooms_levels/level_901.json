@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_901",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_11",
+      "desc": "这种洞穴可以轻松地进入 Level 11，任何由此进入的流浪者，连同任何资源或…",
+      "weight": 3
+    }
+  ]
+}

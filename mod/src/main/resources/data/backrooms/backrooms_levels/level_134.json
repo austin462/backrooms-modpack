@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_134",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_121",
+      "desc": "如果潜入超过 2 英尺（0.61 米）深的部分的水域，则有可能将流浪者带入 L…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_233",
+      "desc": "登上这些自动扶梯，顺着它们走，就会把流浪者带到 Level 233",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_499",
+      "desc": "在看似随机的情况下，海床里有可能中途出现开口，并通过这些开口将开口下方的海水输…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_880",
+      "desc": "抓住这些潜望镜，让自己被它们拉到水下面，流浪者将进入 Level 880",
+      "weight": 3
+    }
+  ]
+}

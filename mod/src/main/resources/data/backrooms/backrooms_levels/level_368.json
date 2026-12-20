@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_368",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_73",
+      "desc": "进入任何似乎开放或者室外的区域将来到Level 73",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_92",
+      "desc": "使用Level 368内的任何一个楼梯都将使人员切出至Level 92",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_940",
+      "desc": "沐浴在少见随机出现的红色聚光灯下，最终将来到Level 940",
+      "weight": 3
+    }
+  ]
+}

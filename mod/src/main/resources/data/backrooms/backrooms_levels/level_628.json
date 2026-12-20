@@ -1,0 +1,42 @@
+{
+  "dimension": "backrooms:level_628",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_18",
+      "desc": "如上所述，只要被极光蛇咬伤，你便可以在level-18Level 18内醒来",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_7",
+      "desc": "汪洋最稳定的入口是Level 7内有时能被找到的一个有着浅紫色墙纸，入口处有着…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "另一个进入方式是可在Level 4内使用，有时你能在一个浅紫色容器内找到一瓶杏…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4",
+      "desc": "而你若是与他人一同行动，或呆在原地，那么你仍会停留在Level 4内",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_7",
+      "desc": "进入汪洋内的这些气泡空间后你可以保持一段时间的呼吸，使你能在Level 7内苏醒",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_777",
+      "desc": "若如此你应乘坐首席航船离开小岛，入睡后你会再次在Level 777中醒来",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_415",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_39",
+      "desc": "Level 39",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_60",
+      "desc": "Level 60",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_77",
+      "desc": "Level 77",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_469",
+      "desc": "Level 469",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_901",
+      "desc": "Level 901",
+      "weight": 3
+    }
+  ]
+}

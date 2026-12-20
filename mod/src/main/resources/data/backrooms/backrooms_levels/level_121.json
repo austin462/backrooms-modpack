@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_121",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_23",
+      "desc": "通往 Level 23 的出口",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_85",
+      "desc": "潜入海洋可能将人切入 Level 85 的船体附近或 Level 97 的岛屿…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_97",
+      "desc": "潜入海洋可能将人切入 Level 85 的船体附近或 Level 97 的岛屿…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_125",
+      "desc": "横渡海洋最终将带人来到 Level 125 的海岸",
+      "weight": 3
+    }
+  ]
+}

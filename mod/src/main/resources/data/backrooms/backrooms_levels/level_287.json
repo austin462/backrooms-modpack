@@ -1,0 +1,34 @@
+{
+  "dimension": "backrooms:level_287",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_289",
+      "desc": "要出去的话，可以任意选一个门前往 Level 289、Level 0，Leve…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "要出去的话，可以任意选一个门前往 Level 289、Level 0，Leve…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_484",
+      "desc": "要出去的话，可以任意选一个门前往 Level 289、Level 0，Leve…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "要出去的话，可以任意选一个门前往 Level 289、Level 0，Leve…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

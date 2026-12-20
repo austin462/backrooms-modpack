@@ -1,0 +1,76 @@
+{
+  "dimension": "backrooms:level_370",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "穿过灰色、黑色、白色或黄色的荧光门分别会进入Level 11、Level 64…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_64",
+      "desc": "穿过灰色、黑色、白色或黄色的荧光门分别会进入Level 11、Level 64…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_218",
+      "desc": "穿过灰色、黑色、白色或黄色的荧光门分别会进入Level 11、Level 64…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_54",
+      "desc": "走上任意一段阶梯都会进入Level 54",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_215",
+      "desc": "进入任意被腐蚀的生锈6的橱柜会进入Level 215",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_808",
+      "desc": "同时充满明亮的霓虹光的橱柜通向Level 808",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_224",
+      "desc": "穿过其上的门会进入Level 224",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_309",
+      "desc": "切入任何可以看到树木的窗户会进入Level 309，而具有更类似郊区的景观的窗…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_995",
+      "desc": "切入任何可以看到树木的窗户会进入Level 309，而具有更类似郊区的景观的窗…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_480",
+      "desc": "切入Level 370的任何看起来类似商店的岛形书架的书架会进入level-4…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_37",
+      "desc": "一开始，我觉得来到这里是个错误：我出发的时候，Adalyn可能就已经走了，甚至…",
+      "weight": 3
+    }
+  ]
+}

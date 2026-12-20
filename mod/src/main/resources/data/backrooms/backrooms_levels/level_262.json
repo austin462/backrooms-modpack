@@ -1,0 +1,47 @@
+{
+  "dimension": "backrooms:level_262",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_52",
+      "desc": "在“惩罚”的精确概念区域入睡通常会导致在Level 52醒来，坐在这一层级其中…",
+      "weight": 6
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_448",
+      "desc": "在这种情况下会有极小的机会让入睡者在Level 448覆盖草地的岛屿上醒来"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_12",
+      "desc": "在“隐私”的精确概念区域入睡将导致在Level 12醒来",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_78",
+      "desc": "在“空间”的精确概念区入睡通常会被带到Level 78",
+      "weight": 6
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_20",
+      "desc": "有一次，探险家被传送到Level 20",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_63",
+      "desc": "在“和平”的精确概念区入睡会让你在Level 63醒来",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_2",
+      "desc": "他成功让自己回到Level 2",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_726",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_1",
+      "desc": "从与 Level 726 相连的其他房间走出，就能离开该层级，通常流浪者会回到…",
+      "weight": 6
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_39",
+      "desc": "从与 Level 726 相连的其他房间走出，就能离开该层级，通常流浪者会回到…",
+      "weight": 6
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_39",
+      "desc": "此外，翻出窗户也会切入 Level 39",
+      "weight": 3
+    }
+  ]
+}

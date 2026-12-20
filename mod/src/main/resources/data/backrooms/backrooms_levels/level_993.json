@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_993",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "返回洞穴内部将回到Level 8",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "在Level 993中冻僵，将在达到致命临界点之前自动将人传送至Level 1",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_260",
+      "desc": "切入树木或大型岩石，会分别将你送至Level 260或Level 557",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_557",
+      "desc": "切入树木或大型岩石，会分别将你送至Level 260或Level 557",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "dimension": "backrooms:level_859",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "找到一扇白色的门，穿过后将抵达 Level 4 内的红色门",
+      "style": "white",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_8",
+      "desc": "掉入地面上的大洞会坠入 Level 8",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_0",
+      "desc": "触摸散发着黄色光芒的窗户会使你进入 Level 0",
+      "weight": 3
+    }
+  ]
+}

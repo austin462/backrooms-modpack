@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_128",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_19",
+      "desc": "你说你是从Level 19来的，我有点想知道故事的其它部分",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4",
+      "desc": "就先到这里吧，然后你准备好去Level 4",
+      "weight": 3
+    }
+  ]
+}

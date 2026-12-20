@@ -1,0 +1,72 @@
+{
+  "dimension": "backrooms:level_414",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_10",
+      "desc": "Level 10, Level 29",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_29",
+      "desc": "Level 10, Level 29",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "Level 11, Level 125",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_125",
+      "desc": "Level 11, Level 125",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_48",
+      "desc": "Level 48, Level 149",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_149",
+      "desc": "Level 48, Level 149",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_63",
+      "desc": "Level 63",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_90",
+      "desc": "Level 90, Level 186",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_186",
+      "desc": "Level 90, Level 186",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_178",
+      "desc": "Level 178",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_224",
+      "desc": "Level 224",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_159",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "进入一个甜品店会去往 Level 11",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_40",
+      "desc": "”字样的拱廊建筑，将去往 Level 40",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_34",
+      "desc": "进入Level 159内的沙井，进入Level 34",
+      "weight": 3
+    }
+  ]
+}

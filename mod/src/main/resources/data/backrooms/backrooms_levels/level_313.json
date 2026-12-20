@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_313",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_474",
+      "desc": "突然丧失意识可能意味着进入Level 474或level-911，此前很多流浪…",
+      "weight": 3
+    }
+  ]
+}

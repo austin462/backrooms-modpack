@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_291",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_17",
+      "desc": "进入这些舱门即可来到 Level 17",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_37",
+      "desc": "尝试切入无法打开的集装箱可以传送至 Level 37",
+      "weight": 3
+    }
+  ]
+}

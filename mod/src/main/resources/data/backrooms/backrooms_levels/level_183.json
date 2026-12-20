@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_183",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_183_1",
+      "desc": "在没有被其他流浪者看到的情况下，在Level 183吃任何垃圾都会让你切出本层…",
+      "weight": 3
+    }
+  ]
+}

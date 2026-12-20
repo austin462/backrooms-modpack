@@ -1,0 +1,50 @@
+{
+  "dimension": "backrooms:level_595",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_103",
+      "desc": "找到“大坝”侧边的一扇防水门即可通往Level 103 - “航空母舰”",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_650",
+      "desc": "找到“森林”内一扇标有“波维塔”的金属对开门便会来到Level 650 - “…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_39",
+      "desc": "穿行林间，直到寻得一条通往Level 39 - “魔法森林”的泥路",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_323",
+      "desc": "在层级内的一座岛上漫步即有几率抵达Level 323 - “岛屿使用政策”处",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_422",
+      "desc": "以任何方式穿行于“湖泊”处有几率会抵达Level 422 - “慌不择陆”",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_657",
+      "desc": "找到一个购物车并与其交互将会去到Level 657 - “小岛上只生活着一辆购…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_365",
+      "desc": "碰见一面镜子，并切入其中将会把你送至Level 365 - “你最大的敌人”处",
+      "weight": 3
+    }
+  ]
+}

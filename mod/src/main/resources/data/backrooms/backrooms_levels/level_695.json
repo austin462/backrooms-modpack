@@ -1,0 +1,50 @@
+{
+  "dimension": "backrooms:level_695",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "通过此方法最有可能到达Level 11，但也可能通往任何包含道路或小径的层级",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_69",
+      "desc": "若在抵达目的地层级前入睡，醒来时将会身处Level 69或Level 238",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_238",
+      "desc": "若在抵达目的地层级前入睡，醒来时将会身处Level 69或Level 238",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "这些门由混凝土制成，通往各类室内层级，常见如Level 1或Level 2",
+      "style": "metal",
+      "weight": 6
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "这些门由混凝土制成，通往各类室内层级，常见如Level 1或Level 2",
+      "style": "metal",
+      "weight": 6
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_39",
+      "desc": "6此外，流浪者若选择任意岔路前行，最终将抵达随机的户外层级，例如Level 3…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_380",
+      "desc": "6此外，流浪者若选择任意岔路前行，最终将抵达随机的户外层级，例如Level 3…",
+      "weight": 3
+    }
+  ]
+}

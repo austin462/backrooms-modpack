@@ -1,0 +1,79 @@
+{
+  "dimension": "backrooms:level_369",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_165",
+      "desc": "穿过看起来像是窗帘的墙壁会进入Level 165",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_194",
+      "desc": "走入漆黑一片的死胡同会进入Level 194、Level 260或是Level…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_260",
+      "desc": "走入漆黑一片的死胡同会进入Level 194、Level 260或是Level…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_302",
+      "desc": "走入漆黑一片的死胡同会进入Level 194、Level 260或是Level…",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_414",
+      "desc": "葡萄藤和花朵组成的巨大拱门通向Level 414",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_37",
+      "desc": "很大一部分灵感来自于 egglord的强强level 37，还从那拿了一大堆C…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_150",
+      "desc": "也从Fandom那边的Level 150那里吸取了灵感，作者是0Gominho",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_2",
+      "desc": "Level 2 | Level 4.4 | Level 11 | Level …",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4_4",
+      "desc": "Level 2 | Level 4.4 | Level 11 | Level …",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "Level 2 | Level 4.4 | Level 11 | Level …",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_13",
+      "desc": "Level 2 | Level 4.4 | Level 11 | Level …",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_19",
+      "desc": "Level 2 | Level 4.4 | Level 11 | Level …",
+      "weight": 3
+    }
+  ]
+}

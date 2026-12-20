@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_60",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_7",
+      "desc": "跳入处于“状态二”的“海”，就有机会到达 Level 7",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_61",
+      "desc": "有种假说称，如果在 Level 60 的上层区域睡着，就会在 Level 61…",
+      "weight": 3
+    }
+  ]
+}

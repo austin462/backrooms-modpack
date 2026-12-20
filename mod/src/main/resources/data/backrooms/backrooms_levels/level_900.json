@@ -1,0 +1,78 @@
+{
+  "dimension": "backrooms:level_900",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_91",
+      "desc": "不加任何牛奶（或奶油）：Level 91",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_817",
+      "desc": "一勺糖：Level 817",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_512",
+      "desc": "两勺糖：Level 512",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_6",
+      "desc": "三勺或更多的糖：Level 6",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_153",
+      "desc": "一袋奶：Level 153",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_6_1",
+      "desc": "两袋奶：Level 6.1",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_176",
+      "desc": "一勺奶油：Level 176",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "三勺或更多奶油：Level 0",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_98",
+      "desc": "一袋奶，一勺糖：Level 98",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_67",
+      "desc": "两袋奶，两勺糖：Level 67",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_480",
+      "desc": "一勺奶油，一勺糖：Level 480",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_11",
+      "desc": "要从这里离开 Level 900，你必须睡在该床垫上，醒来后你会发现自己身处 …",
+      "weight": 3
+    }
+  ]
+}

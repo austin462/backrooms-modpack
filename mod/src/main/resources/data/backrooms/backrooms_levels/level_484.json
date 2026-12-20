@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_484",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_287",
+      "desc": "茫白景象可通过在“Level 287”两侧找到的门径轻易抵达",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

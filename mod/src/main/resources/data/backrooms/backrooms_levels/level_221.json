@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_221",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_101",
+      "desc": "在靠近虚空的任何地方切出都有可能到达Level 101",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_994",
+      "desc": "走过一扇刻着单词“存在”的铁门会进入Level 994",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

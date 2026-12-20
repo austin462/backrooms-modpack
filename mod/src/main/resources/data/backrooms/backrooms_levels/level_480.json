@@ -1,0 +1,26 @@
+{
+  "dimension": "backrooms:level_480",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_122",
+      "desc": "某些门和店铺可以返回Level 122",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_2",
+      "desc": "连接商店的走廊有时引向Level 2",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "6此类走廊较易辨别，其特征为Level 480的门扉不再出现，且走廊本身被Le…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

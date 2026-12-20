@@ -1,0 +1,27 @@
+{
+  "dimension": "backrooms:level_99",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_7",
+      "desc": "在食尸鬼镇的西北方向，大约两公里处有一扇标着“游泳池”的门，它将通往Level…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_85",
+      "desc": "食尸鬼镇以南约三公里处有一扇标着“尘土”的门，它通向Level 85",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_389",
+      "desc": "\"的门，它通向Level 389",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

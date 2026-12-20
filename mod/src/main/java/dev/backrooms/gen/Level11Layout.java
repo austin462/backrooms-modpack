@@ -1,5 +1,7 @@
 package dev.backrooms.gen;
 
+import dev.backrooms.ModBlocks;
+
 import static dev.backrooms.gen.G.*;
 import static dev.backrooms.gen.Outdoor.*;
 
@@ -13,12 +15,12 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class Level11Layout implements Layout {
     static final int BLOCK = 64, ROAD = 10, WALK = 3, LOT = 26;
-    static final BlockState[] WALLS = {Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState(),
+    static final BlockState[] WALLS = {Blocks.WHITE_CONCRETE.defaultBlockState(), ModBlocks.st(ModBlocks.CURTAIN_WALL),
             Blocks.CYAN_TERRACOTTA.defaultBlockState(), Blocks.BRICKS.defaultBlockState(), Blocks.SMOOTH_SANDSTONE.defaultBlockState(),
-            Blocks.GRAY_CONCRETE.defaultBlockState()};
-    final BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+            ModBlocks.st(ModBlocks.WAREHOUSE_CONCRETE)};
+    final BlockState glass = ModBlocks.st(ModBlocks.CURTAIN_WALL);
     final BlockState lobby = Blocks.GLASS.defaultBlockState();
-    final BlockState slab = Blocks.SMOOTH_STONE.defaultBlockState();
+    final BlockState slab = ModBlocks.st(ModBlocks.CONCRETE_FLOOR);
     final BlockState air = Blocks.AIR.defaultBlockState();
     final BlockState sign = dev.backrooms.ModBlocks.EXIT_SIGN.get().defaultBlockState();
 

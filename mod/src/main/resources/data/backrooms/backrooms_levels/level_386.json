@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_386",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_387",
+      "desc": "这些门通常通往Level 387或Level 9，但一些其它层级也可能通过这些…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_9",
+      "desc": "这些门通常通往Level 387或Level 9，但一些其它层级也可能通过这些…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

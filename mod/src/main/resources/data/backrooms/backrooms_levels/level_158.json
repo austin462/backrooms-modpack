@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_158",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "双鱼站的楼梯将通往Level 11",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_2",
+      "desc": "在列车到达前进入将可能通往Level 2",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_317",
+      "desc": "在卫生间的镜子上画一个钻石将来到Level 317",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_714",
+      "desc": "使用信息亭的“声音测试”将轻松访问Level 714",
+      "weight": 3
+    }
+  ]
+}

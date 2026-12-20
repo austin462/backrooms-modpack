@@ -1,0 +1,19 @@
+{
+  "dimension": "backrooms:level_104",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_73",
+      "desc": "在避世所内穿过一扇带有“🜛”标志的门将会把流浪者带至Level 73的银色城堡内",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_183",
+      "desc": "逐步穿过避世所的较为清洁处，这些地点与Level 183相连通",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_621",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_0",
+      "desc": "第一次正式尝试于2020年12月4日完成，我们极大程度上改变了Level 0的…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_90",
+      "desc": "但是即便如此，我们依旧相信可以用该物品使一些层级安全化，例如我们的下一个实验对…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_57",
+      "desc": "在那个可以从Level 57内的垃圾桶进入的未命名层级中，我们已设立了一些巡逻队",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_174",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_494",
+      "desc": "level-140、Level 494和Level 648 - 抵达本层级的边…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_648",
+      "desc": "level-140、Level 494和Level 648 - 抵达本层级的边…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_170",
+      "desc": "Level 170 - 3型水泥箱可作为切入Level 174的路口，它们亦在…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_420",
+      "desc": "Level 420 - 进入一处中部存在核反应堆冷却塔的水体内",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_566",
+      "desc": "Level 566 - 进入一个以枯草为边界的工厂内",
+      "weight": 3
+    }
+  ]
+}

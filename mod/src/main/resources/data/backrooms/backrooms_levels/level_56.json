@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_56",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_57",
+      "desc": "Level 56中唯一已知的出口由一个加宽的洞穴组成，其中有白雪覆盖的地形，这…",
+      "weight": 3
+    }
+  ]
+}

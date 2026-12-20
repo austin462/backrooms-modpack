@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_850",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_273",
+      "desc": "这样做通常可以进入 Level 273",
+      "weight": 6
+    }
+  ]
+}

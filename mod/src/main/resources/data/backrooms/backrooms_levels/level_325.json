@@ -1,0 +1,26 @@
+{
+  "dimension": "backrooms:level_325",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_2",
+      "desc": "进入设有地下室的建筑并沿楼梯向下前往地下室，通常会通向Level 2，但极少情…"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_71",
+      "desc": "进入设有地下室的建筑并沿楼梯向下前往地下室，通常会通向Level 2，但极少情…"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_9",
+      "desc": "找到并进入一辆罕见的冰淇淋车，会将流浪者切出至Level 9"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_69",
+      "desc": "进入车内有极小的几率切出至Level 69，在此情况下，流浪者进入的车辆会成为…"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_911",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_67",
+      "desc": "待在它们旁边的流浪者会切入Level 67，偶尔也会到达其他没有颤丝的层级",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "dimension": "backrooms:level_178",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_66",
+      "desc": "包括在温泉中停留足够久，直到入睡，这会使你在 Level 66 或 Level…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_132",
+      "desc": "包括在温泉中停留足够久，直到入睡，这会使你在 Level 66 或 Level…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_138",
+      "desc": "另一种方式是在层级中穿行数周，寻找一个标有出口标志的小房间，从中可以进入 Le…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_178_1",
+      "desc": "如果你在一个温泉中向下游，将抵达 Level 178.1",
+      "weight": 3
+    }
+  ]
+}

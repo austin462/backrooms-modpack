@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_813",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "一个拱门坐落于靠近M.E.G.的Omiron基地的海岸线上，导向Level 11",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

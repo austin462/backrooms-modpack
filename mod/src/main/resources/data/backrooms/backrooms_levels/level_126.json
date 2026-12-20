@@ -1,0 +1,20 @@
+{
+  "dimension": "backrooms:level_126",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "在Level 11进入一栋门上方写着“霍洛韦先生的盛大展览”的建筑将会到达Le…",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_230",
+      "desc": "在Level 230进入一扇写着“哈迪·霍洛的勤勉之厅”的门也可到达Level…",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_139",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "这将通向一个安全且很可能有人存在的层级，如 Level 11 或 Level 1",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_1",
+      "desc": "这将通向一个安全且很可能有人存在的层级，如 Level 11 或 Level 1",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "dimension": "backrooms:level_979",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "走出此层级的主门会将流浪者带到Level 11",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_37",
+      "desc": "切入此层级内的水池可能会将流浪者带到Level 37",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_370",
+      "desc": "切入任意一张台球桌会将流浪者带至Level 370",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "我们是在Level 11认识的，当时我正处于一个低的吓人的低谷，我们就这样成了…",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "dimension": "backrooms:level_515",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "从Level 0进入Level 1后，再前往Level 2找到一扇巨大的彩色的门",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "从Level 0进入Level 1后，再前往Level 2找到一扇巨大的彩色的门",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "从Level 0进入Level 1后，再前往Level 2找到一扇巨大的彩色的门",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_57",
+      "desc": "找到一幅哭泣的小丑的画像以进入Level 57，然后找一幅画着破旧通道的画像通…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_611",
+      "desc": "找到一幅哭泣的小丑的画像以进入Level 57，然后找一幅画着破旧通道的画像通…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_611",
+      "desc": "在Level 611中找到出口的流浪者到达以下三个地方则有机会继续",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_444",
+      "desc": "若到达了Level 444，流浪者可以继续他们的旅程，直到去往Level 176",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_176",
+      "desc": "若到达了Level 444，流浪者可以继续他们的旅程，直到去往Level 176",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_317",
+      "desc": "若到达了Level 317，最佳方法则是找到一部电梯，然后按下楼层树按钮，然后…",
+      "style": "elevator",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_420",
+      "desc": "若是到达Level 420，想要来到Level 515是非常困难的，从以下几点…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_420",
+      "desc": "当进入Level 420后，首先要找到基地，进入一栋建筑后等待暴风雪的降临，这…",
+      "weight": 3
+    }
+  ]
+}

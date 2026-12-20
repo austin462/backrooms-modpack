@@ -1,0 +1,45 @@
+{
+  "dimension": "backrooms:level_49",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_14",
+      "desc": "地堡中某些生锈的门可以通往Level 14、Level 65或Level 50",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_65",
+      "desc": "地堡中某些生锈的门可以通往Level 14、Level 65或Level 50",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_50",
+      "desc": "地堡中某些生锈的门可以通往Level 14、Level 65或Level 50",
+      "style": "metal",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_3",
+      "desc": "在暴雨现象中被闪电击中将立即切出至Level 3",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_6",
+      "desc": "在暴雨现象造成的严重水灾期间，可能会出现一个可进入的、充满水的隧洞，沿着隧洞会…",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_666",
+      "desc": "在本层级杀死另一名流浪者将立即切出至Level 666",
+      "weight": 3
+    }
+  ]
+}

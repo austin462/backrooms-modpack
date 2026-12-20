@@ -19,11 +19,11 @@ public class Level1Layout implements Layout {
     static final int F = FLOOR, STORY = 10, STORIES = 6;
     static final int TOP = F + STORIES * STORY; // 屋頂樓板頂面
 
-    final BlockState floorTop = Blocks.SMOOTH_STONE.defaultBlockState();
-    final BlockState slab = Blocks.GRAY_CONCRETE.defaultBlockState();
-    final BlockState pillar = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
-    final BlockState hazard = Blocks.YELLOW_CONCRETE.defaultBlockState();
-    final BlockState wall = Blocks.GRAY_CONCRETE.defaultBlockState();
+    final BlockState floorTop = ModBlocks.st(ModBlocks.CONCRETE_FLOOR);
+    final BlockState slab = ModBlocks.st(ModBlocks.WAREHOUSE_CONCRETE);
+    final BlockState pillar = ModBlocks.st(ModBlocks.WAREHOUSE_CONCRETE);
+    final BlockState hazard = ModBlocks.st(ModBlocks.HAZARD_STRIPE);
+    final BlockState wall = ModBlocks.st(ModBlocks.WAREHOUSE_CONCRETE);
     final BlockState rail = Blocks.IRON_BARS.defaultBlockState();
     final BlockState chain = Blocks.CHAIN.defaultBlockState();
     final BlockState barrel = Blocks.BARREL.defaultBlockState();

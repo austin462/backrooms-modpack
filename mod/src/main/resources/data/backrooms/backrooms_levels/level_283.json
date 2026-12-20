@@ -1,0 +1,36 @@
+{
+  "dimension": "backrooms:level_283",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "在堡垒内找到一面散发霉味儿、未作装饰的木门，切入Level 0",
+      "style": "wooden",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_57",
+      "desc": "在休息区内找到一副描绘忧虑小丑的画作，尝试移动它会将你送入Level 57",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_8",
+      "desc": "在管道中爬行，直到管道内的地形变成锯齿状岩石洞穴，就抵达了Level 8",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_4",
+      "desc": "掉入海洋球池后，有很小概率从Level 4的天花板中掉出"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_1",
+      "desc": "在休息区的地板直接切出，到达Level 1",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_995",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_63",
+      "desc": "若流浪者能找到到一栋蓝色涂装的、构造与Level 995的其他住宅相似的房子，…",
+      "weight": 3
+    }
+  ]
+}

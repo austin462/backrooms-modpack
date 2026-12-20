@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_228",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_11",
+      "desc": "想要找又快又安全的出口，那你可以去 Level 11",
+      "weight": 3
+    }
+  ]
+}

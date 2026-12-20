@@ -1,0 +1,24 @@
+{
+  "dimension": "backrooms:level_132",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_302",
+      "desc": "也可以通过在 level 302 中的森林中长时间行走抵达 Level 132",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "在中心广场可以找到巨大的空心树干，进入其内的流浪者会被送往 Level 10 …",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_121",
+      "desc": "在中心广场可以找到巨大的空心树干，进入其内的流浪者会被送往 Level 10 …",
+      "weight": 3
+    }
+  ]
+}

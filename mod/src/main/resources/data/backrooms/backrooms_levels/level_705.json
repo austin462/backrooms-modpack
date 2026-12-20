@@ -1,0 +1,59 @@
+{
+  "dimension": "backrooms:level_705",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_605",
+      "desc": "它通向Level 605",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_901",
+      "desc": "切入大桥会抵达Level 901",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_369",
+      "desc": "其中不时出现的藤蔓隧道通往Level 369或Level 414",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_414",
+      "desc": "其中不时出现的藤蔓隧道通往Level 369或Level 414",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_22",
+      "desc": "1名流浪者声称其在Level 22切出后来到了此区域",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_990",
+      "desc": "流浪者可以在Level 990的”洪水“事件中切出从而进入此区域",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_395",
+      "desc": "流浪者可以在Level 395中发现一个放置有各种建筑工具的房间",
+      "weight": 3
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_854",
+      "desc": "在一座形状相对正常的建筑周围切出可以进入Level 854",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_688",
+      "desc": "流浪者有极小概率于瓦砾碎片下发现一个下水道入口，它通往Level 688"
+    }
+  ]
+}

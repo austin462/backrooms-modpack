@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_718",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_719",
+      "desc": "Level 718有三个已知的出口，一是进入离 Entity 440 约 1k…",
+      "weight": 3
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_717",
+      "desc": "二是穿过进入层级的白雾回到 Level 717",
+      "weight": 3
+    }
+  ]
+}

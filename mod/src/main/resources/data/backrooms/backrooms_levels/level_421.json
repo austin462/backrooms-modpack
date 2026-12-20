@@ -1,0 +1,12 @@
+{
+  "dimension": "backrooms:level_421",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_729",
+      "desc": "有的人说存在通往Level 729的出口，并且只能通过从一片颜色单一的塑料球中…",
+      "weight": 3
+    }
+  ]
+}

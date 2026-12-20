@@ -1,5 +1,7 @@
 package dev.backrooms.gen;
 
+import dev.backrooms.ModBlocks;
+
 import static dev.backrooms.gen.G.*;
 import static dev.backrooms.gen.Outdoor.*;
 
@@ -13,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class Level9Layout implements Layout {
     static final int BLOCK = 48, ROAD = 7, LOT = 20;
-    static final BlockState[] WALLS = {Blocks.SPRUCE_PLANKS.defaultBlockState(), Blocks.WHITE_TERRACOTTA.defaultBlockState(),
-            Blocks.BIRCH_PLANKS.defaultBlockState(), Blocks.LIGHT_GRAY_TERRACOTTA.defaultBlockState()};
+    static final BlockState[] WALLS = {Blocks.SPRUCE_PLANKS.defaultBlockState(), ModBlocks.st(ModBlocks.VINYL_SIDING),
+            Blocks.BIRCH_PLANKS.defaultBlockState(), ModBlocks.st(ModBlocks.VINYL_SIDING)};
     final BlockState roof = Blocks.DARK_OAK_PLANKS.defaultBlockState();
     final BlockState window = Blocks.YELLOW_STAINED_GLASS.defaultBlockState();
     final BlockState darkWindow = Blocks.BLACK_STAINED_GLASS.defaultBlockState();

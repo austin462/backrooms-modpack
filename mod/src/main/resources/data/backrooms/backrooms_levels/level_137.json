@@ -1,0 +1,18 @@
+{
+  "dimension": "backrooms:level_137",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_19",
+      "desc": "据称，Level 137直通Level 19，但也有至少两位探险者通过Leve…",
+      "weight": 3
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_24",
+      "desc": "据称，Level 137直通Level 19，但也有至少两位探险者通过Leve…",
+      "weight": 3
+    }
+  ]
+}

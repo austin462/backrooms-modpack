@@ -1,0 +1,13 @@
+{
+  "dimension": "backrooms:level_470",
+  "_note": "由 Wiki 自動整理（佔位層級）",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "这扇门通往 Level 11",
+      "style": "metal",
+      "weight": 3
+    }
+  ]
+}
