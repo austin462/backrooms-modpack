@@ -468,6 +468,7 @@ public class ObjectItem extends Item implements Equipable {
     public static boolean holdsLight(Player p) {
         for (InteractionHand h : InteractionHand.values())
             if (p.getItemInHand(h).getItem() instanceof ObjectItem o && o.def.light()) return true;
+            else if (p.getItemInHand(h).getItem() instanceof FlashlightItem && FlashlightItem.isOn(p.getItemInHand(h))) return true;
         return false;
     }
 

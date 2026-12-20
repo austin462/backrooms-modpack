@@ -15,5 +15,12 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModEntities.OBJECT_PROJECTILE.get(), ThrownItemRenderer::new);
     }
 
+    @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(dev.backrooms.ModItems.FLASHLIGHT.get(),
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(BackroomsMod.MODID, "on"),
+                (stack, level, entity, seed) -> dev.backrooms.item.FlashlightItem.isOn(stack) ? 1f : 0f));
+    }
+
     private ClientModEvents() {}
 }

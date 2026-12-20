@@ -127,6 +127,13 @@ for m in ("flickering_light", "flickering_light_off"):
 w(f"assets/{NS}/models/item/flickering_light.json", {"parent": f"{NS}:block/flickering_light"})
 w(f"assets/{NS}/models/item/almond_water.json", {"parent": "minecraft:item/generated",
                                                  "textures": {"layer0": f"{NS}:item/almond_water"}})
+# 手電筒（開著換貼圖）、電池、手電筒光束（看不見的方塊，只要粒子貼圖）
+w(f"assets/{NS}/models/item/flashlight.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/flashlight"},
+                                               "overrides": [{"predicate": {f"{NS}:on": 1}, "model": f"{NS}:item/flashlight_on"}]})
+w(f"assets/{NS}/models/item/flashlight_on.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/flashlight_on"}})
+w(f"assets/{NS}/models/item/battery.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/battery"}})
+w(f"assets/{NS}/models/block/flashlight_beam.json", {"textures": {"particle": f"{NS}:item/flashlight_on"}})
+w(f"assets/{NS}/blockstates/flashlight_beam.json", {"variants": {"": {"model": f"{NS}:block/flashlight_beam"}}})
 
 # 可以撿起來的方塊掉落自己（切出方塊、出口門、出口標誌無法破壞）
 for b in ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "flickering_light",
@@ -163,6 +170,8 @@ SUPPLY_POOL = {
         item("minecraft:compass", 1),
         item("minecraft:golden_apple", 1),
         item(f"{NS}:noclip_block", 1),
+        item(f"{NS}:battery", 6, 1, 2),
+        item(f"{NS}:flashlight", 2),
     ]}
 
 # 物品（Object）：模型、戰利品表、語言（見 tools/gen_objects.py）
@@ -170,6 +179,15 @@ import gen_objects  # noqa: E402
 OBJ_LANG = gen_objects.write(w, SUPPLY_POOL)
 
 # ---------- 配方 ----------
+# 手電筒與電池：原版材料就做得出來（照原版的取得方式），後室的補給箱裡也找得到
+w(f"data/{NS}/recipe/flashlight.json", {
+    "type": "minecraft:crafting_shaped", "category": "tools", "pattern": ["G", "R", "I"],
+    "key": {"G": {"item": "minecraft:glass_pane"}, "R": {"item": "minecraft:redstone_torch"}, "I": {"item": "minecraft:iron_ingot"}},
+    "result": {"id": f"{NS}:flashlight", "count": 1}})
+w(f"data/{NS}/recipe/battery.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
+    "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
+    "result": {"id": f"{NS}:battery", "count": 2}})
 # 切出方塊不能合成：進入後室只能是意外（見 Entry.java）。後室裡的補給箱偶爾找得到。
 w(f"data/{NS}/recipe/almond_water.json", {
     "type": "minecraft:crafting_shapeless", "category": "misc",
@@ -601,6 +619,16 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     for b, names in BLOCK_NAMES.items():
         L[f"block.{NS}.{b}"] = names[idx]
     L[f"item.{NS}.almond_water"] = ("Almond Water", "杏仁水", "杏仁水")[idx]
+    L[f"item.{NS}.flashlight"] = ("Flashlight", "手電筒", "手电筒")[idx]
+    L[f"item.{NS}.battery"] = ("Battery", "電池", "电池")[idx]
+    L[f"block.{NS}.flashlight_beam"] = ("Flashlight Beam", "手電筒光", "手电筒光")[idx]
+    L[f"{NS}.flashlight.charge"] = ("Charge: %s:%s", "電量：%s:%s", "电量：%s:%s")[idx]
+    L[f"{NS}.flashlight.tip"] = ("Use: on/off · Sneak + use: recharge with a battery",
+                                 "右鍵開關 · 潛行右鍵用電池充電", "右键开关 · 潜行右键用电池充电")[idx]
+    L[f"{NS}.flashlight.dead"] = ("The flashlight is out of battery.", "手電筒沒電了。", "手电筒没电了。")[idx]
+    L[f"{NS}.flashlight.full"] = ("The battery is already full.", "電量已經是滿的。", "电量已经是满的。")[idx]
+    L[f"{NS}.flashlight.no_battery"] = ("You have no batteries.", "你身上沒有電池。", "你身上没有电池。")[idx]
+    L[f"{NS}.flashlight.charged"] = ("New battery in.", "換上了新電池。", "换上了新电池。")[idx]
     L[f"itemGroup.{NS}"] = ("Backrooms", "後室", "后室")[idx]
     for l, names in LEVEL_NAMES.items():
         L[f"{NS}.level.{l}"] = names[idx]

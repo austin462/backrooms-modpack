@@ -20,8 +20,13 @@ public final class ModItems {
             new Item.Properties().stacksTo(16)
                     .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible().build()));
 
+    /** 手電筒：直線光源，耐久就是電量（秒）。電池充電。 */
+    public static final DeferredItem<dev.backrooms.item.FlashlightItem> FLASHLIGHT = ITEMS.registerItem("flashlight",
+            dev.backrooms.item.FlashlightItem::new, new Item.Properties().stacksTo(1).durability(dev.backrooms.item.FlashlightItem.CAPACITY));
+    public static final DeferredItem<Item> BATTERY = ITEMS.registerSimpleItem("battery", new Item.Properties().stacksTo(16));
+
     static {
-        ModBlocks.BLOCKS.getEntries().forEach(b -> ITEMS.registerSimpleBlockItem(b));
+        ModBlocks.BLOCKS.getEntries().forEach(b -> { if (b != ModBlocks.FLASHLIGHT_BEAM) ITEMS.registerSimpleBlockItem(b); });
     }
 
     /** 後室 Wiki 的物品：Object N → backrooms:object_N */

@@ -42,7 +42,9 @@ public final class ClientEvents {
         Levels.Info info = current();
         if (info == null) return;
         float sanityFactor = 0.45f + 0.55f * (ClientSanity.value / 100f);
-        float far = Math.min(event.getFarPlaneDistance(), info.fogFar() * sanityFactor);
+        var player = Minecraft.getInstance().player;
+        boolean torch = player != null && dev.backrooms.item.ObjectItem.holdsLight(player); // 手電筒開著時看得比較遠
+        float far = Math.min(event.getFarPlaneDistance(), info.fogFar() * sanityFactor * (torch ? 1.6f : 1f));
         event.setNearPlaneDistance(far * 0.1f);
         event.setFarPlaneDistance(far);
         event.setCanceled(true);

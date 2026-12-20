@@ -41,6 +41,12 @@ public final class ModBlocks {
     public static final DeferredBlock<NoclipBlock> NOCLIP_BLOCK = BLOCKS.registerBlock("noclip_block", NoclipBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(-1f, 3600000f)
                     .noCollission().noLootTable().lightLevel(s -> 4).sound(SoundType.AMETHYST));
+    /** 手電筒照到的地方的暫時光源（沒有物品形式）。 */
+    public static final DeferredBlock<dev.backrooms.block.FlashlightBeamBlock> FLASHLIGHT_BEAM = BLOCKS.registerBlock("flashlight_beam",
+            dev.backrooms.block.FlashlightBeamBlock::new,
+            BlockBehaviour.Properties.of().replaceable().noCollission().noLootTable().instabreak().noOcclusion()
+                    .lightLevel(s -> s.getValue(dev.backrooms.block.FlashlightBeamBlock.LEVEL))
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
     // 門：樣式決定目的地（見 data/backrooms/backrooms_levels/*.json）
     public static final DeferredBlock<ExitDoorBlock> EXIT_DOOR = door("exit_door", "metal", MapColor.COLOR_GRAY, SoundType.METAL);
     public static final DeferredBlock<ExitDoorBlock> WOODEN_DOOR = door("wooden_door", "wooden", MapColor.WOOD, SoundType.WOOD);
