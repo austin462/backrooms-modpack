@@ -9,6 +9,8 @@ public record Palette(BlockState floor, BlockState wall, BlockState ceiling, Blo
     private static Palette p(BlockState f, BlockState w, BlockState c, BlockState l) { return new Palette(f, w, c, l); }
 
     public static Palette of(String id) {
+        Palette ph = Placeholders.palette(id);
+        if (ph != null) return ph;
         return switch (id) {
             case "level_1" -> p(Blocks.SMOOTH_STONE.defaultBlockState(), Blocks.GRAY_CONCRETE.defaultBlockState(),
                     Blocks.GRAY_CONCRETE.defaultBlockState(), ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState());

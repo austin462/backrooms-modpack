@@ -50,7 +50,14 @@
     {
       "how": "door",
       "to": "backrooms:level_175",
-      "desc": "藍色的門"
+      "desc": "藍色的門",
+      "style": "blue"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_20",
+      "desc": "寫著「娛樂區」的藍色門",
+      "style": "blue"
     },
     {
       "how": "door",

@@ -53,6 +53,15 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
             Map.entry("level_9", Level9Layout::new),
             Map.entry("level_10", Level10Layout::new),
             Map.entry("level_11", Level11Layout::new),
+            Map.entry("level_12", () -> Placeholders.rooms("level_12")),
+            Map.entry("level_13", () -> Placeholders.rooms("level_13")),
+            Map.entry("level_14", () -> new WildLayout(WildLayout.Kind.FOREST)),
+            Map.entry("level_15", () -> Placeholders.rooms("level_15")),
+            Map.entry("level_16", () -> new WildLayout(WildLayout.Kind.DUNES)),
+            Map.entry("level_17", () -> Placeholders.rooms("level_17")),
+            Map.entry("level_18", () -> Placeholders.rooms("level_18")),
+            Map.entry("level_19", () -> Placeholders.rooms("level_19")),
+            Map.entry("level_20", () -> Placeholders.rooms("level_20")),
             Map.entry("level_37", Level37Layout::new));
 
     private final String layoutName;

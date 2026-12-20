@@ -47,10 +47,19 @@
 	quest.B56495700E31CCFA.quest_desc: ["&6Level 11&r 是后室里最安全的地方之一。", "有些大楼的&e玻璃门&r会把你送回 Level 0～4。", "", "找到一座&e大公园&r，在草地上滚上几个小时……据说会到泳池房。"]
 	quest.BBD00CA78BB7F365.title: "泳池房"
 	quest.BBD00CA78BB7F365.quest_subtitle: "掉进一个很安静的地方。"
-	quest.BBD00CA78BB7F365.quest_desc: ["从 Level 11 的大公园走过去，景色会慢慢变成明亮、潮湿、白色的磁砖。", "", "&6Level 37&r 很安静。太安静了。"]
-	quest.BD66A59A409423E0.title: "回到现实？"
-	quest.BD66A59A409423E0.quest_subtitle: "纯白的木门。"
-	quest.BD66A59A409423E0.quest_desc: ["泳池房的墙上，偶尔有一扇&f纯白木门&r。", "推开它。", "", "你醒了过来。那一切都是梦吗？"]
+	quest.BBD00CA78BB7F365.quest_desc: ["从 Level 11 的大公园走过去，景色会慢慢变成明亮、潮湿、白色的磁砖。", "", "&6Level 37&r 很安静。太安静了。", "", "&7这里没有回到现实的门。后室没有出口。"]
+	quest.0C5A358696FB3A3D.title: "矩阵"
+	quest.0C5A358696FB3A3D.quest_subtitle: "以窗户为导向标。"
+	quest.0C5A358696FB3A3D.quest_desc: ["Level 11 某些大楼一楼的玻璃窗里藏著&e切出裂缝&r，可以安全地切入&6Level 12「矩阵」&r。", "", "这里有探险队留下的&e逃生路线&r（平滑阈界），通往 Level 1、4、10、19。", "平淡无奇的木门则通往 Level 13。"]
+	quest.BC2201CA5E81E543.title: "温水煮青蛙"
+	quest.BC2201CA5E81E543.quest_subtitle: "这里好舒服，舒服到不想走。"
+	quest.BC2201CA5E81E543.quest_desc: ["&6Level 13&r 是无尽的公寓，非常安全。从 Level 12 的木门或 Level 11 的公寓楼都能进来。", "", "但别待太久。单调、不显眼的木门可以带你回到 Level 0。"]
+	quest.385CFAD9393278EA.title: "阁楼"
+	quest.385CFAD9393278EA.quest_subtitle: "别爬进那个发光的洞。"
+	quest.385CFAD9393278EA.quest_desc: ["Level 1 天花板上有个发著&6橙光的洞&r。M.E.G. 刻意隐藏了它的资讯。", "", "&6Level 19&r 没有出口的纪录。只有极少数&e破损的门&r通往 Level 20。"]
+	quest.E55BC94AB688CF3A.title: "玻瑞阿斯的建筑"
+	quest.E55BC94AB688CF3A.quest_subtitle: "写著「娱乐区」的蓝色门。"
+	quest.E55BC94AB688CF3A.quest_desc: ["Level 2 里写著「娱乐区」的&9蓝色门&r通往&6Level 20&r。", "", "等待厅里的&e员工专用门&r（金属门）是最推荐的出口，会带你回 Level 2。", "不要在霓虹区输掉游戏。"]
 	task.5AFDCA2E71508925.title: "抵达 Level 0「大厅」"
 	task.24DAF3E1DE5B7FA9.title: "喝下杏仁水"
 	task.ABBD821CA4581618.title: "抵达 Level 1「宜居地带」"
@@ -65,5 +74,8 @@
 	task.A2372B646681624B.title: "抵达 Level 10「丰裕」"
 	task.9349B345FBF37C43.title: "抵达 Level 11「无垠城市」"
 	task.A9D4650CEBB8B011.title: "抵达 Level 37「泳池房」"
-	task.EE5CA5F0AD9EC08E.title: "从 Level 37 逃出"
+	task.C6C569CB46DB2319.title: "抵达 Level 12「矩阵」"
+	task.829CBD733DDF3010.title: "抵达 Level 13「温水煮青蛙」"
+	task.CF99995BC627CFBE.title: "抵达 Level 19「阁楼」"
+	task.9C786CC3534CD2F0.title: "抵达 Level 20「玻瑞阿斯的建筑」"
 }

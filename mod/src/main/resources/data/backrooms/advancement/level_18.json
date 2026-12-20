@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:birch_planks"
+    },
+    "title": {
+      "translate": "advancements.backrooms.level_18.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms.level_18.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "go": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "backrooms:level_18"
+      }
+    }
+  },
+  "parent": "backrooms:level_17"
+}

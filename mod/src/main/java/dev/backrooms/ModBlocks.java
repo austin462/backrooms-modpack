@@ -50,9 +50,10 @@ public final class ModBlocks {
     public static final DeferredBlock<ExitDoorBlock> STAIRWELL_DOOR = door("stairwell_door", "stairwell", MapColor.COLOR_RED, SoundType.METAL);
     public static final DeferredBlock<ExitDoorBlock> DARK_WOOD_DOOR = door("dark_wood_door", "dark_wood", MapColor.COLOR_BROWN, SoundType.WOOD);
     public static final DeferredBlock<ExitDoorBlock> VENT_GRATE = door("vent_grate", "vent", MapColor.METAL, SoundType.METAL);
+    public static final DeferredBlock<ExitDoorBlock> BLUE_DOOR = door("blue_door", "blue", MapColor.COLOR_BLUE, SoundType.WOOD);
     public static final java.util.Map<String, DeferredBlock<ExitDoorBlock>> DOORS_BY_STYLE = java.util.Map.of(
             "metal", EXIT_DOOR, "wooden", WOODEN_DOOR, "white", WHITE_DOOR, "glass", GLASS_DOOR, "elevator", ELEVATOR_DOOR,
-            "stairwell", STAIRWELL_DOOR, "dark_wood", DARK_WOOD_DOOR, "vent", VENT_GRATE);
+            "stairwell", STAIRWELL_DOOR, "dark_wood", DARK_WOOD_DOOR, "vent", VENT_GRATE, "blue", BLUE_DOOR);
 
     public static final DeferredBlock<dev.backrooms.block.ThresholdBlock> THRESHOLD = BLOCKS.registerBlock("threshold",
             dev.backrooms.block.ThresholdBlock::new,

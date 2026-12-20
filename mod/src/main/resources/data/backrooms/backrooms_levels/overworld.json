@@ -5,13 +5,13 @@
     {
       "how": "noclip",
       "to": "backrooms:level_0",
-      "desc": "在現實中卡進牆裡、切出現實",
+      "desc": "在現實中卡進牆裡、切出現實（最常見）",
       "weight": 9
     },
     {
       "how": "noclip",
       "to": "backrooms:level_2",
-      "desc": "少數人會直接切入更深的地方"
+      "desc": "不少流浪者直接切入更深的地方"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "dimension": "backrooms:level_16",
+  "_note": "Wiki：找到並爬上一棵覆蓋著沙子的樹會通往 Level 46；Level 20 頁面：在 Level 16 寒冷的時候看向天空，有機率被傳送到 Level 20。",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:level_46",
+      "desc": "找到並爬上一棵覆蓋著沙子的樹"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_20",
+      "desc": "天氣寒冷時看向天空（有機率）"
+    }
+  ]
+}

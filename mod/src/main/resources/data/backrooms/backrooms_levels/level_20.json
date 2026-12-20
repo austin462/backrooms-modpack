@@ -1,0 +1,46 @@
+{
+  "dimension": "backrooms:level_20",
+  "_note": "Wiki：最快、最推薦的出口是等待廳的員工專用門（通往 Level 2）；切入窗戶到 24 / 78；霓虹區遊戲的門有極小機率通往 4 / 21 / 36。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_2",
+      "desc": "等待廳裡的員工專用門（最推薦）",
+      "style": "metal",
+      "weight": 6
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_24",
+      "desc": "切入等待廳的窗戶"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_78",
+      "desc": "切入等待廳的窗戶"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "（極小機率）霓虹區遊戲的門，附近總有出口標誌",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_21",
+      "desc": "（極小機率）霓虹區遊戲的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_36",
+      "desc": "（極小機率）霓虹區遊戲的門",
+      "style": "wooden"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:dangerous",
+      "desc": "在霓虹區輸掉遊戲（一定會去到危險的層級）"
+    }
+  ]
+}

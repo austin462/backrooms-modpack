@@ -40,17 +40,25 @@
     {
       "how": "threshold",
       "to": "backrooms:level_10",
-      "desc": "街道旁的一條偏僻小道"
+      "desc": "街道旁的一條偏僻小道",
+      "weight": 2
     },
     {
-      "how": "other",
+      "how": "noclip",
       "to": "backrooms:level_12",
-      "desc": "某些特定的窗戶"
+      "desc": "以某些特定的窗戶為導向標切入（安全）"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_13",
-      "desc": "某棟公寓樓"
+      "desc": "走進某棟公寓樓",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_20",
+      "desc": "走進名為「娛樂區」的建築",
+      "style": "blue"
     },
     {
       "how": "other",

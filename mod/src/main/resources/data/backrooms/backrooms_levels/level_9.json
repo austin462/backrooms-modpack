@@ -11,8 +11,7 @@
     {
       "how": "threshold",
       "to": "backrooms:level_10",
-      "desc": "走上通往草地的步道",
-      "weight": 2
+      "desc": "走上通往草地的步道"
     },
     {
       "how": "threshold",

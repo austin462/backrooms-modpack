@@ -24,10 +24,20 @@ public final class Levels {
     public static final Info LEVEL_9 = make("level_9", 0.08f, 64, 0x0b0d18, false);
     public static final Info LEVEL_10 = make("level_10", 0.01f, 160, 0xd8c890, false);
     public static final Info LEVEL_11 = make("level_11", 0.005f, 192, 0xb8c4d0, false);
+    public static final Info LEVEL_12 = make("level_12", 0.10f, 64, 0x031a08, true);
+    public static final Info LEVEL_13 = make("level_13", 0.0f, 80, 0x6e6250, true);
+    public static final Info LEVEL_14 = make("level_14", 0.0f, 48, 0x5a6058, false);
+    public static final Info LEVEL_15 = make("level_15", 0.06f, 96, 0xd8dde2, true);
+    public static final Info LEVEL_16 = make("level_16", 0.05f, 72, 0xc8d4e0, false);
+    public static final Info LEVEL_17 = make("level_17", 0.12f, 40, 0x2c3034, true);
+    public static final Info LEVEL_18 = make("level_18", 0.03f, 64, 0x8a7458, true);
+    public static final Info LEVEL_19 = make("level_19", 0.14f, 32, 0x3a2410, true);
+    public static final Info LEVEL_20 = make("level_20", 0.08f, 72, 0x1a0a28, true);
     public static final Info LEVEL_37 = make("level_37", 0.02f, 96, 0xbfe3ea, true);
 
     public static final List<Info> ALL = List.of(LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, LEVEL_5, LEVEL_6,
-            LEVEL_7, LEVEL_8, LEVEL_9, LEVEL_10, LEVEL_11, LEVEL_37);
+            LEVEL_7, LEVEL_8, LEVEL_9, LEVEL_10, LEVEL_11, LEVEL_12, LEVEL_13, LEVEL_14, LEVEL_15, LEVEL_16, LEVEL_17, LEVEL_18,
+            LEVEL_19, LEVEL_20, LEVEL_37);
 
     private static Info make(String id, float drain, int fog, int fogColor, boolean indoor) {
         return new Info(ResourceKey.create(Registries.DIMENSION, BackroomsMod.id(id)), id, drain, fog, fogColor, indoor);

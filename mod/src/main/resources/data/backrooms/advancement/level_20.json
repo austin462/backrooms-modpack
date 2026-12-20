@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:blue_door"
+    },
+    "title": {
+      "translate": "advancements.backrooms.level_20.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms.level_20.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "go": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "backrooms:level_20"
+      }
+    }
+  },
+  "parent": "backrooms:level_2"
+}

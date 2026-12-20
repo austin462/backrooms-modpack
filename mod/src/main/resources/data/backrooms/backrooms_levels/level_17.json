@@ -1,0 +1,17 @@
+{
+  "dimension": "backrooms:level_17",
+  "_note": "Wiki：唯一已知的出入口是穿過一間不起眼的儲存室；Level 18 頁面：Level 17 有一個通往 Level 18 的入口，但很罕見。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_18",
+      "desc": "（罕見）一扇加固的艙壁門",
+      "style": "metal"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "穿過一間不起眼的儲存室"
+    }
+  ]
+}

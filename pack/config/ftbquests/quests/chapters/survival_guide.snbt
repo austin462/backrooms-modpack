@@ -167,14 +167,44 @@
 			rewards: [{ id: "0BE28C1C7652F25E", type: "item", item: { count: 1, id: "minecraft:golden_apple" } }]
 		}
 		{
-			id: "BD66A59A409423E0"
-			icon: { id: "backrooms:white_door" }
-			shape: "gear"
+			id: "0C5A358696FB3A3D"
+			icon: { id: "minecraft:verdant_froglight" }
+			shape: "circle"
+			x: 15d
+			y: -1.5d
+			dependencies: ["B56495700E31CCFA"]
+			tasks: [{ id: "C6C569CB46DB2319", type: "dimension", dimension: "backrooms:level_12" }]
+			rewards: [{ id: "FB6B0DD336C59A3A", type: "item", item: { count: 2, id: "minecraft:ender_pearl" } }]
+		}
+		{
+			id: "BC2201CA5E81E543"
+			icon: { id: "minecraft:oak_door" }
+			shape: "circle"
 			x: 16.5d
-			y: 0d
-			dependencies: ["BBD00CA78BB7F365"]
-			tasks: [{ id: "EE5CA5F0AD9EC08E", type: "advancement", advancement: "backrooms:escape", criterion: "" }]
-			rewards: [{ id: "2524564460C6F9D2", type: "item", item: { count: 2, id: "minecraft:golden_apple" } }, { id: "F2912F2930E5F3C0", type: "xp", xp: 500 }]
+			y: -1.5d
+			dependencies: ["0C5A358696FB3A3D"]
+			tasks: [{ id: "829CBD733DDF3010", type: "dimension", dimension: "backrooms:level_13" }]
+			rewards: [{ id: "692250FDC7990706", type: "item", item: { count: 6, id: "minecraft:cooked_chicken" } }]
+		}
+		{
+			id: "385CFAD9393278EA"
+			icon: { id: "minecraft:shroomlight" }
+			shape: "circle"
+			x: 1.5d
+			y: 1.5d
+			dependencies: ["A35A393E37695F59"]
+			tasks: [{ id: "CF99995BC627CFBE", type: "dimension", dimension: "backrooms:level_19" }]
+			rewards: [{ id: "4276F1302A900BFF", type: "item", item: { count: 8, id: "minecraft:torch" } }]
+		}
+		{
+			id: "E55BC94AB688CF3A"
+			icon: { id: "backrooms:blue_door" }
+			shape: "circle"
+			x: 4.5d
+			y: -3d
+			dependencies: ["EDDA87ACDB7B8C5F"]
+			tasks: [{ id: "9C786CC3534CD2F0", type: "dimension", dimension: "backrooms:level_20" }]
+			rewards: [{ id: "025900B187E1DA93", type: "item", item: { count: 8, id: "minecraft:glowstone_dust" } }]
 		}
 	]
 }

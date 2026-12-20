@@ -1,0 +1,16 @@
+{
+  "dimension": "backrooms:level_18",
+  "_note": "Wiki：最簡單的方法是轉身離開，會來到 Level 19；跟著毛絨恐龍走一段時間，會到你想去的層級。",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_19",
+      "desc": "轉身離開"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:anywhere",
+      "desc": "跟著毛絨恐龍走一段時間（有時要很久）"
+    }
+  ]
+}

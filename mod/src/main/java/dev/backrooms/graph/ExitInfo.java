@@ -35,8 +35,30 @@ public final class ExitInfo {
                     .append(Component.literal(" → ").withStyle(ChatFormatting.DARK_GRAY))
                     .append(levelName(e.to()).withStyle(open ? ChatFormatting.AQUA : ChatFormatting.GRAY));
             if (!open) line.append(Component.translatable("backrooms.exits.closed").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+            else {
+                int pct = percent(node, e);
+                if (pct < 100) line.append(Component.translatable("backrooms.exits.chance", pct).withStyle(ChatFormatting.GOLD));
+            }
             player.sendSystemMessage(line);
         }
+        if (node.noclip().isEmpty())
+            player.sendSystemMessage(Component.translatable("backrooms.exits.no_noclip").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+    }
+
+    /**
+     * 同一種方式（同一種門的樣式／閾界／切出）通往不同地方時，各自的機率。
+     * Wiki 沒有寫數字，權重是依照「一般／通常」「有時」「極少」這類用詞估的。
+     */
+    public static int percent(LevelGraph.Node node, LevelGraph.Exit e) {
+        java.util.List<LevelGraph.Exit> group = switch (e.how()) {
+            case DOOR -> LevelGraph.withStyle(node.doors(), e.style());
+            case THRESHOLD -> node.thresholds();
+            case NOCLIP -> node.noclip();
+            case OTHER -> java.util.List.of(e);
+        };
+        int total = 0;
+        for (LevelGraph.Exit g : group) total += g.weight();
+        return total == 0 ? 100 : Math.round(100f * e.weight() / total);
     }
 
     /** backrooms:level_6_1 → 「Level 6.1」；有翻譯就用翻譯。 */

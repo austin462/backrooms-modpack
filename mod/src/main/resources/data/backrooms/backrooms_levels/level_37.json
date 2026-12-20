@@ -1,13 +1,7 @@
 {
   "dimension": "backrooms:level_37",
-  "_note": "Wiki：出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。【非 Wiki】純白木門通往現實是本模組包自己的結局設計。",
+  "_note": "Wiki：出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。沒有回到現實的出口。",
   "exits": [
-    {
-      "how": "door",
-      "to": "minecraft:overworld",
-      "desc": "純白木門（本模組包的結局，非 Wiki 內容）",
-      "style": "white"
-    },
     {
       "how": "other",
       "to": "backrooms:level_130",

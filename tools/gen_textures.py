@@ -347,12 +347,26 @@ def office_carpet():
     save(a, os.path.join(BLOCK, "office_carpet.png"))
 
 
+
+def blue_door():
+    a = base((52, 92, 170), 3, 24)
+    for (y0, y1) in ((2, 7), (9, 14)):
+        a[y0, 3:13] *= 0.78
+        a[y0:y1, 3] *= 0.78
+        a[y1 - 1, 3:13] *= 1.12
+        a[y0:y1, 12] *= 1.12
+    a[8, 11:13] = (210, 210, 210)
+    a[:, 0] *= 0.6; a[:, 15] *= 0.6; a[0, :] *= 0.6
+    save(a, os.path.join(BLOCK, "blue_door.png"))
+
+
 if __name__ == "__main__":
     wooden_door()
     white_door()
     glass_door()
     elevator_door()
     stairwell_door()
+    blue_door()
     dark_wood_door()
     vent_grate()
     hotel_wallpaper()

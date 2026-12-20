@@ -6,8 +6,7 @@
       "how": "door",
       "to": "backrooms:level_4",
       "desc": "搭乘電梯",
-      "style": "elevator",
-      "weight": 2
+      "style": "elevator"
     },
     {
       "how": "door",

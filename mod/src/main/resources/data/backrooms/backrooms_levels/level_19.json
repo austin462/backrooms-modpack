@@ -1,0 +1,17 @@
+{
+  "dimension": "backrooms:level_19",
+  "_note": "Wiki：目前沒有出口的紀錄（「溫暖的光芒將會是你的出口」）；Level 20 頁面：Level 19 中破損的門有極小機率通往 Level 20。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_20",
+      "desc": "（極小機率）破損或被毀壞的門",
+      "style": "wooden"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "溫暖的光芒將會是你的出口"
+    }
+  ]
+}

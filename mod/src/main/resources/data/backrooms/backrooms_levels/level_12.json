@@ -1,0 +1,52 @@
+{
+  "dimension": "backrooms:level_12",
+  "_note": "Wiki：「矩陣」探險隊發現的逃生路線可以把流浪者送到 Level 1、4、10、19、23、25、34 或 287；Level 13 頁面：Level 12 中隨機、平淡無奇的門通向 Level 13。",
+  "exits": [
+    {
+      "how": "threshold",
+      "to": "backrooms:level_1",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_4",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_10",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_19",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_23",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_25",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_34",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "threshold",
+      "to": "backrooms:level_287",
+      "desc": "探險隊發現的逃生路線"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_13",
+      "desc": "隨機、平淡無奇的門",
+      "style": "wooden"
+    }
+  ]
+}

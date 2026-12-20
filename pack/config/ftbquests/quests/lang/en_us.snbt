@@ -47,10 +47,19 @@
 	quest.B56495700E31CCFA.quest_desc: ["&6Level 11&r is one of the safest places in the Backrooms.", "The &eglass doors&r of some buildings send you back to Levels 0-4.", "", "Find a &elarge park&r and roll around on the grass for hours... they say it leads to the Poolrooms."]
 	quest.BBD00CA78BB7F365.title: "The Poolrooms"
 	quest.BBD00CA78BB7F365.quest_subtitle: "Somewhere very quiet."
-	quest.BBD00CA78BB7F365.quest_desc: ["Walk across the large park in Level 11 and the scenery slowly turns into bright, damp, white tiles.", "", "&6Level 37&r is quiet. Too quiet."]
-	quest.BD66A59A409423E0.title: "Back to Reality?"
-	quest.BD66A59A409423E0.quest_subtitle: "A pure white door."
-	quest.BD66A59A409423E0.quest_desc: ["Somewhere on the poolroom walls is a &fpure white wooden door&r.", "Open it.", "", "You wake up. Was it all a dream?"]
+	quest.BBD00CA78BB7F365.quest_desc: ["Walk across the large park in Level 11 and the scenery slowly turns into bright, damp, white tiles.", "", "&6Level 37&r is quiet. Too quiet.", "", "&7There is no door back to reality here. The Backrooms have no way out."]
+	quest.0C5A358696FB3A3D.title: "Matrix"
+	quest.0C5A358696FB3A3D.quest_subtitle: "Use the windows as a beacon."
+	quest.0C5A358696FB3A3D.quest_desc: ["Some ground-floor windows in Level 11 hide a &enoclip rift&r that safely leads to &6Level 12 - Matrix&r.", "", "The expedition's &eescape routes&r (smooth thresholds) lead to Levels 1, 4, 10 and 19.", "Plain wooden doors lead to Level 13."]
+	quest.BC2201CA5E81E543.title: "Boiling Frog"
+	quest.BC2201CA5E81E543.quest_subtitle: "So comfortable you never want to leave."
+	quest.BC2201CA5E81E543.quest_desc: ["&6Level 13&r is an endless, very safe apartment complex. Level 12's wooden doors and Level 11's apartment buildings lead here.", "", "Don't stay too long. A plain, inconspicuous wooden door leads back to Level 0."]
+	quest.385CFAD9393278EA.title: "The Attic"
+	quest.385CFAD9393278EA.quest_subtitle: "Don't crawl into the glowing hole."
+	quest.385CFAD9393278EA.quest_desc: ["There is an &6orange-glowing hole&r in Level 1's ceiling. The M.E.G. hid its records on purpose.", "", "&6Level 19&r has no recorded exits. Only a few &ebroken doors&r lead to Level 20."]
+	quest.E55BC94AB688CF3A.title: "Boreas' Building"
+	quest.E55BC94AB688CF3A.quest_subtitle: "A blue door marked \"Recreation\"."
+	quest.E55BC94AB688CF3A.quest_desc: ["A &9blue door&r marked \"Recreation\" in Level 2 leads to &6Level 20&r.", "", "The &estaff-only doors&r (metal doors) in the waiting hall are the recommended exit back to Level 2.", "Do not lose a game in the Neon Zone."]
 	task.5AFDCA2E71508925.title: "Reach Level 0 - The Lobby"
 	task.24DAF3E1DE5B7FA9.title: "Drink Almond Water"
 	task.ABBD821CA4581618.title: "Reach Level 1 - Habitable Zone"
@@ -65,5 +74,8 @@
 	task.A2372B646681624B.title: "Reach Level 10 - Field of Wheat"
 	task.9349B345FBF37C43.title: "Reach Level 11 - The Endless City"
 	task.A9D4650CEBB8B011.title: "Reach Level 37 - The Poolrooms"
-	task.EE5CA5F0AD9EC08E.title: "Escape through Level 37"
+	task.C6C569CB46DB2319.title: "Reach Level 12 - Matrix"
+	task.829CBD733DDF3010.title: "Reach Level 13 - Boiling Frog"
+	task.CF99995BC627CFBE.title: "Reach Level 19 - The Attic"
+	task.9C786CC3534CD2F0.title: "Reach Level 20 - Boreas' Building"
 }

@@ -1,0 +1,78 @@
+{
+  "dimension": "backrooms:level_13",
+  "_note": "Wiki：出口通常不顯眼。單調、不顯眼的門通往 Level 0、114、327、395、410；底層往下通往 70 或 208。",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_0",
+      "desc": "單調、不顯眼的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_114",
+      "desc": "單調、不顯眼的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_327",
+      "desc": "單調、不顯眼的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_395",
+      "desc": "單調、不顯眼的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_410",
+      "desc": "單調、不顯眼的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_70",
+      "desc": "在底層透過樓梯或電梯往下",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_208",
+      "desc": "在底層透過樓梯或電梯往下",
+      "style": "stairwell"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_157",
+      "desc": "觸摸房間裡自然出現的西洋棋盤"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_235",
+      "desc": "標有「235」的門"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_275",
+      "desc": "紅色的門"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_289",
+      "desc": "切入壁紙顏色比較深黃的牆"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_387",
+      "desc": "進入任何公寓建築（幾乎沒有紀錄）"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_280",
+      "desc": "（罕見）樓梯開始沒有盡頭地往上延伸"
+    }
+  ]
+}

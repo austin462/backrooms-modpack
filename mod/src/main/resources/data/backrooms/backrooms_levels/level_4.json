@@ -6,8 +6,7 @@
       "how": "door",
       "to": "backrooms:level_5",
       "desc": "辦公室風格的樓梯間",
-      "style": "stairwell",
-      "weight": 2
+      "style": "stairwell"
     },
     {
       "how": "door",
@@ -24,7 +23,7 @@
     {
       "how": "door",
       "to": "backrooms:level_71",
-      "desc": "通往地下室的樓梯",
+      "desc": "通往地下室的樓梯（很少見）",
       "style": "stairwell"
     }
   ]

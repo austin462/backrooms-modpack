@@ -5,7 +5,8 @@
     {
       "how": "threshold",
       "to": "backrooms:level_2",
-      "desc": "沿著管道與儀表盤逐漸顯現的方向走"
+      "desc": "沿著管道與儀表盤逐漸顯現的方向走（非常穩定）",
+      "weight": 8
     },
     {
       "how": "door",
@@ -54,7 +55,7 @@
     {
       "how": "threshold",
       "to": "backrooms:level_19",
-      "desc": "爬進天花板上的洞"
+      "desc": "爬進天花板上發著橙光的洞"
     },
     {
       "how": "threshold",
@@ -70,6 +71,21 @@
       "how": "threshold",
       "to": "backrooms:level_800",
       "desc": "爬進開放的通風管道"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_128",
+      "desc": "切出某些牆"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_305",
+      "desc": "切入一棵枯樹"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_817",
+      "desc": "切入一個裝滿廢金屬的板條箱"
     }
   ]
 }
