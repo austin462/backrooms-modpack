@@ -73,6 +73,16 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 
 搭配模組：FTB Quests、JEI、Jade（已設定不顯示切出方塊、閾界、出口門的名字，避免爆雷）、ModernFix、FerriteCore、Sound Physics Remastered（巨廳回音）。
 
+優化、光影與氣氛（只裝在客戶端的會標 *）：
+- 優化：Sodium*、Lithium、Entity Culling*、ImmediatelyFast*、Sodium Extra*、Reese's Sodium Options*
+- 光影：Iris*＋Complementary Reimagined 光影包（**預設關閉**；在「選項 → 視訊設定 → 光影包」打開，吃顯卡）
+- 真實黑暗：More Darkness*（沒光的地方是全黑，Level 2 這種層要帶光源）
+- 動態光源：Sodium Dynamic Lights*（拿著火把、燈籠會照亮周圍）
+- 腳步聲：The Sound of Walking*（依地面材質發出不同腳步聲）
+- 第一人稱：First-person Model*＋Not Enough Animations*（低頭看得到自己的身體）
+
+Sodium 固定在 0.8.13，因為 Iris 只支援這版；Sodium Extra 與 Reese's 也配合選了對應版本，升級前要先確認 Iris 有跟上。
+
 ## 修改層級連結圖
 
 `mod/src/main/resources/data/backrooms/backrooms_levels/*.json`（由 `tools/gen_data.py` 產生，改那裡的 `GRAPH`）：
@@ -100,6 +110,7 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 - `pack/`：模組包（packwiz 格式）
 - `tools/`：貼圖、音效、JSON 產生器（全部程式生成，沒有外部素材）
 - `Backrooms-Liminal-Descent-0.1.0.zip`：匯出的模組包（CurseForge 格式），可直接匯入 CurseForge App / Prism / HMCL / PCL2
+- `Backrooms-Liminal-Descent-0.1.0.mrpack`：同一個模組包的 Modrinth 格式，可匯入 Modrinth App / Prism
 
 ## 建置
 
@@ -111,7 +122,7 @@ python3 tools/gen_object_textures.py   # 重新產生物品貼圖
 python3 tools/parse_wiki.py <中文頁資料夾> <英文頁資料夾>   # 從下載的 Wiki 頁面整理佔位層（產生 tools/wiki_levels.json）
 python3 tools/gen_data.py          # 重新產生 JSON（新方塊列在 tools/blocks2.json）
 python3 tools/gen_quests.py          # 重新產生任務
-cd pack && packwiz refresh && packwiz curseforge export
+cd pack && packwiz refresh && packwiz curseforge export && packwiz modrinth export
 ```
 
 所有人都能用：`/backrooms info`（再看一次這層的出口說明）。測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`。

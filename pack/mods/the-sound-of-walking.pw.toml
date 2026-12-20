@@ -1,0 +1,13 @@
+name = "The Sound Of Walking (A.K.A. Presence Footsteps Lite)"
+filename = "TheSoundOfWalking-neoforge-2.0.3+mc1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/hWJmdZnO/versions/MwQ3Pmz2/TheSoundOfWalking-neoforge-2.0.3%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "436dcf7ed8f5efd05c6254858af01e0e81e0ec5438e487c2137afd047eed105f1300f36d3e31aeaa93130940dd1a411906d8eb00b0dd295a42e2f2b7ab35cc56"
+
+[update]
+[update.modrinth]
+mod-id = "hWJmdZnO"
+version = "MwQ3Pmz2"
