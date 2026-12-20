@@ -25,6 +25,10 @@ public final class Noclip {
         LevelGraph.Exit exit = LevelGraph.pick(LevelGraph.get(player.level().dimension()).noclip(), player.getRandom().nextLong());
         if (exit != null) {
             travel(player, exit.to(), Mode.NOCLIP);
+        } else if (Levels.isBackrooms(player.level().dimension()) && LevelGraph.get(player.level().dimension()).all().isEmpty()) {
+            // 還沒整理出口的層級：切出時回到較前面的層，不會被困住
+            int r = player.getRandom().nextInt(10);
+            travel(player, (r < 6 ? Levels.LEVEL_0 : r < 8 ? Levels.LEVEL_1 : Levels.LEVEL_2).key(), Mode.NOCLIP);
         } else if (Levels.isBackrooms(player.level().dimension())) {
             // 這層切不出去：只會在同一層的別處醒來
             travel(player, player.level().dimension(), Mode.NOCLIP);

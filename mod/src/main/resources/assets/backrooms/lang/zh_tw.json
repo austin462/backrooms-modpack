@@ -100,7 +100,7 @@
   "backrooms.woke_up": "你在潮濕的地毯上醒來。你還在後室裡。",
   "backrooms.door.locked": "門鎖住了。",
   "backrooms.exits.header": "已知出口（M.E.G. 紀錄）：",
-  "backrooms.exits.none": "沒有已知的出口。",
+  "backrooms.exits.none": "沒有已知的出口。在這裡切出會回到 Level 0、1 或 2。",
   "backrooms.exits.chance": "（約 %s%%）",
   "backrooms.exits.no_noclip": "[切出] 這一層沒有已知的切出去處，只會在同一層的別處醒來。",
   "backrooms.exits.closed": "（尚未開放）",

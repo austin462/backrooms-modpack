@@ -642,7 +642,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"{NS}.woke_up"] = ("You wake up on damp carpet. You are still in the Backrooms.", "你在潮濕的地毯上醒來。你還在後室裡。", "你在潮湿的地毯上醒来。你还在后室里。")[idx]
     L[f"{NS}.door.locked"] = ("It's locked.", "門鎖住了。", "门锁住了。")[idx]
     L[f"{NS}.exits.header"] = ("Known exits (M.E.G. records):", "已知出口（M.E.G. 紀錄）：", "已知出口（M.E.G. 记录）：")[idx]
-    L[f"{NS}.exits.none"] = ("No known exits.", "沒有已知的出口。", "没有已知的出口。")[idx]
+    L[f"{NS}.exits.none"] = ("No known exits. Noclipping here wakes you in Level 0, 1 or 2.", "沒有已知的出口。在這裡切出會回到 Level 0、1 或 2。", "没有已知的出口。在这里切出会回到 Level 0、1 或 2。")[idx]
     L[f"{NS}.exits.chance"] = (" (~%s%%)", "（約 %s%%）", "（约 %s%%）")[idx]
     L[f"{NS}.exits.no_noclip"] = ("[Noclip] No known noclip destinations here: you only wake up elsewhere in this level.",
                                  "[切出] 這一層沒有已知的切出去處，只會在同一層的別處醒來。",
