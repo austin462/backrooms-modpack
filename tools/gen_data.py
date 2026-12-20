@@ -614,6 +614,11 @@ ADV = {
     "level_37": (("The Poolrooms", "It's quiet here. Too quiet."),
                  ("泳池房", "這裡很安靜。太安靜了。"), ("泳池房", "这里很安静。太安静了。")),
 }
+# 實體（見 tools/gen_entities.py）
+import gen_entities  # noqa: E402
+ENT_LANG = gen_entities.write(w, {f[:-5] for f in os.listdir(os.path.join(os.path.dirname(__file__), "..", "mod", "src", "main",
+                                                                          "resources", "data", NS, "dimension"))})
+
 for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L = {}
     for b, names in BLOCK_NAMES.items():
@@ -660,6 +665,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
         L[f"advancements.{NS}.{a}.title"] = names[idx][0]
         L[f"advancements.{NS}.{a}.description"] = names[idx][1]
     L.update(OBJ_LANG[idx])
+    L.update(ENT_LANG[idx])
     w(f"assets/{NS}/lang/{lang}.json", L)
 
 

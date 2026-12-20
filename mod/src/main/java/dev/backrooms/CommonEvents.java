@@ -30,6 +30,7 @@ public final class CommonEvents {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Levels.Info here = Levels.of(player.level().dimension());
+        dev.backrooms.entity.EntitySpawner.tick(player);
 
         // 掉出地板 → 不會死，而是切出到別的層
         if (here != null && player.getY() < player.level().getMinBuildHeight() + 2) {

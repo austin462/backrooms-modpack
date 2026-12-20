@@ -3,3 +3,4 @@ mod/build/
 mod/run/
 *.iml
 .idea/
+__pycache__/

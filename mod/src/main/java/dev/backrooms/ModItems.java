@@ -46,6 +46,13 @@ public final class ModItems {
         })));
     }
 
+    /** 實體的生怪蛋 */
+    static {
+        for (dev.backrooms.entity.EntityDef d : dev.backrooms.entity.EntityDef.ALL)
+            ITEMS.registerItem("e_" + d.n() + "_spawn_egg", props -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.MOBS.get(d.n()), 0xFF000000 | d.c1(), 0xFF000000 | d.c2(), props));
+    }
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.backrooms"))
             .icon(() -> new ItemStack(ModBlocks.YELLOW_WALLPAPER.get()))

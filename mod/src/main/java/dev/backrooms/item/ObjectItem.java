@@ -469,6 +469,8 @@ public class ObjectItem extends Item implements Equipable {
         for (InteractionHand h : InteractionHand.values())
             if (p.getItemInHand(h).getItem() instanceof ObjectItem o && o.def.light()) return true;
             else if (p.getItemInHand(h).getItem() instanceof FlashlightItem && FlashlightItem.isOn(p.getItemInHand(h))) return true;
+            else if (p.getItemInHand(h).getItem() instanceof net.minecraft.world.item.BlockItem bi
+                    && bi.getBlock().defaultBlockState().getLightEmission() > 0) return true; // 火把、燈籠、螢石…
         return false;
     }
 

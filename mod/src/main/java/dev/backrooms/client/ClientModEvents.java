@@ -13,6 +13,14 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.OBJECT_PROJECTILE.get(), ThrownItemRenderer::new);
+        for (dev.backrooms.entity.EntityDef d : dev.backrooms.entity.EntityDef.ALL)
+            event.registerEntityRenderer(ModEntities.MOBS.get(d.n()).get(), ctx -> new BackroomsEntityRenderer(ctx, d));
+    }
+
+    @SubscribeEvent
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        for (String arch : ArchModel.ARCH.keySet())
+            event.registerLayerDefinition(BackroomsEntityRenderer.layer(arch), () -> ArchModel.layer(arch));
     }
 
     @SubscribeEvent
