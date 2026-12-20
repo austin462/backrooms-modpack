@@ -39,7 +39,7 @@
 	task.5590774EC9C14C37.title: "读完了"
 	quest.528B7921FA29ADC4.title: "死路"
 	quest.528B7921FA29ADC4.quest_subtitle: "有些地方进得去，出不来。"
-	quest.528B7921FA29ADC4.quest_desc: ["照 Wiki 的记录，有些层级&c没有已知的出口&r（例如 Level 14、15），或出口通往还没被记录的地方（例如 Level 37）。", "进去之前，先看清楚 M.E.G. 纪录。", "", "&7（目前死亡后会在现实中醒来。）"]
+	quest.528B7921FA29ADC4.quest_desc: ["照 Wiki 的记录，有些层级&c没有已知的出口&r（例如 Level 14、15），或出口通往还没被记录的地方（例如 Level 37）。", "进去之前，先看清楚 M.E.G. 纪录。", "", "死亡也不是出口：在后室里死去的人，会在 &6Level 0&r 潮湿的地毯上醒来。"]
 	task.437D70A446C3B42B.title: "读完了"
 	quest.14735C7B6E6805AA.title: "Level 0「大厅」"
 	quest.14735C7B6E6805AA.quest_subtitle: "M.E.G. 层级记录"

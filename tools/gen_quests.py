@@ -132,11 +132,11 @@ HANDBOOK = [
         "死路", "有些地方進得去，出不來。", [
             "照 Wiki 的記錄，有些層級&c沒有已知的出口&r（例如 Level 14、15），或出口通往還沒被記錄的地方（例如 Level 37）。",
             "進去之前，先看清楚 M.E.G. 紀錄。",
-            "", "&7（目前死亡後會在現實中醒來。）"],
+            "", "死亡也不是出口：在後室裡死去的人，會在 &6Level 0&r 潮濕的地毯上醒來。"],
         "Dead Ends", "Some places let you in and never out.", [
             "According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).",
             "Read the M.E.G. records carefully before you go in.",
-            "", "&7(For now, dying wakes you up in reality.)"])),
+            "", "Death is not an exit either: those who die in the Backrooms wake up on the damp carpet of &6Level 0&r."])),
 ]
 
 # ---------- 第二章：層級檔案 ----------

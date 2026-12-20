@@ -526,6 +526,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
         L[f"{NS}.level.{l}"] = names[idx]
     L[f"{NS}.escaped"] = ("You woke up. Was it all a dream?", "你醒了過來。那一切都是夢嗎？", "你醒了过来。那一切都是梦吗？")[idx]
     L[f"{NS}.no_light"] = ("The light dies the moment you set it down.", "光源一放下就失去了作用。", "光源一放下就失去了作用。")[idx]
+    L[f"{NS}.woke_up"] = ("You wake up on damp carpet. You are still in the Backrooms.", "你在潮濕的地毯上醒來。你還在後室裡。", "你在潮湿的地毯上醒来。你还在后室里。")[idx]
     L[f"{NS}.door.locked"] = ("It's locked.", "門鎖住了。", "门锁住了。")[idx]
     L[f"{NS}.exits.header"] = ("Known exits (M.E.G. records):", "已知出口（M.E.G. 紀錄）：", "已知出口（M.E.G. 记录）：")[idx]
     L[f"{NS}.exits.none"] = ("No known exits.", "沒有已知的出口。", "没有已知的出口。")[idx]

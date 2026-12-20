@@ -39,7 +39,7 @@
 	task.5590774EC9C14C37.title: "Read it"
 	quest.528B7921FA29ADC4.title: "Dead Ends"
 	quest.528B7921FA29ADC4.quest_subtitle: "Some places let you in and never out."
-	quest.528B7921FA29ADC4.quest_desc: ["According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).", "Read the M.E.G. records carefully before you go in.", "", "&7(For now, dying wakes you up in reality.)"]
+	quest.528B7921FA29ADC4.quest_desc: ["According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).", "Read the M.E.G. records carefully before you go in.", "", "Death is not an exit either: those who die in the Backrooms wake up on the damp carpet of &6Level 0&r."]
 	task.437D70A446C3B42B.title: "Read it"
 	quest.14735C7B6E6805AA.title: "Level 0 - The Lobby"
 	quest.14735C7B6E6805AA.quest_subtitle: "M.E.G. level record"

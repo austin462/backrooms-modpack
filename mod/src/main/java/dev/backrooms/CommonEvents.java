@@ -58,6 +58,25 @@ public final class CommonEvents {
         }
     }
 
+    /** 在後室裡死掉的人（等重生後送回 Level 0）。 */
+    private static final java.util.Set<java.util.UUID> DIED_INSIDE = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** 後室沒有出口，死亡也不是：在後室死去的人會在 Level 0 的某處醒來。 */
+    @SubscribeEvent
+    public static void onClone(PlayerEvent.Clone event) {
+        if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer old && Levels.isBackrooms(old.level().dimension())) {
+            DIED_INSIDE.add(old.getUUID());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRespawnInside(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!DIED_INSIDE.remove(player.getUUID())) return;
+        Noclip.travel(player, Levels.LEVEL_0.key(), Noclip.Mode.NOCLIP);
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("backrooms.woke_up"), false);
+    }
+
     /** 主世界被卡在牆裡窒息時，有機率切出進入後室。 */
     @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
