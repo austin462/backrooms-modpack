@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms:block/stairwell_door"
+    "upper=false": {
+      "model": "backrooms:block/stairwell_door_bottom"
+    },
+    "upper=true": {
+      "model": "backrooms:block/stairwell_door_top"
     }
   }
 }

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms:block/exit_door"
+    "upper=false": {
+      "model": "backrooms:block/exit_door_bottom"
+    },
+    "upper=true": {
+      "model": "backrooms:block/exit_door_top"
     }
   }
 }

@@ -33,7 +33,7 @@ public final class ThinWalls {
         String id = level.dimension().location().getPath();
         // Wiki：Level 13 壁紙顏色比較深黃的牆、Level 11 的窗戶
         if (id.equals("level_13") && s.is(ModBlocks.YELLOW_WALLPAPER.get())) return true;
-        double p = id.equals("level_11") && s.getSoundType() == net.minecraft.world.level.block.SoundType.GLASS ? 0.35 : 0.07;
+        double p = id.equals("level_11") && s.getSoundType() == net.minecraft.world.level.block.SoundType.GLASS ? 0.35 : id.equals("level_0") ? 0.14 : 0.07;   // Level 0 只有這條路，多一點
         return G.u(id.hashCode(), G.fd(pos.getX(), CELL), G.fd(pos.getZ(), CELL), 900) < p;
     }
 
@@ -57,7 +57,7 @@ public final class ThinWalls {
         tag.putLong(KEY + "_t", now);
         tag.putInt(KEY, streak);
         if (streak >= 2) hint(player, at);
-        if (streak >= 3 && player.getRandom().nextInt(3) == 0) {
+        if (streak >= 3 && (streak >= 6 || player.getRandom().nextInt(3) == 0)) {
             tag.putInt(KEY, 0);
             Noclip.randomJump(player);
         }
@@ -66,8 +66,10 @@ public final class ThinWalls {
     private static void hint(ServerPlayer p, BlockPos at) {
         BlockState s = p.level().getBlockState(at);
         p.serverLevel().sendParticles(p, new BlockParticleOption(ParticleTypes.BLOCK, s), false,
-                at.getX() + 0.5, p.getY() + 1.2, at.getZ() + 0.5, 3, 0.45, 0.4, 0.45, 0);
-        p.playNotifySound(ModSounds.LIGHT_BUZZ.get(), SoundSource.AMBIENT, 0.12f, 0.8f + p.getRandom().nextFloat() * 0.4f);
+                at.getX() + 0.5, p.getY() + 1.2, at.getZ() + 0.5, 10, 0.5, 0.7, 0.5, 0);
+        // 聲音從那面牆傳出來，聽聲辨位
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.LIGHT_BUZZ.get()),
+                SoundSource.AMBIENT, at.getX() + 0.5, p.getEyeY(), at.getZ() + 0.5, 0.7f, 0.55f + p.getRandom().nextFloat() * 0.2f, p.getRandom().nextLong()));
     }
 
     /** 每秒一次：蹲在薄地面上會往下沉；附近有薄牆時偶爾給一點提示。 */
@@ -80,9 +82,9 @@ public final class ThinWalls {
             lean(p, thin(level, below, level.getBlockState(below)) ? below : null);
             return;
         }
-        if (p.getRandom().nextInt(5) != 0) return;
+        if (p.getRandom().nextInt(3) != 0) return;
         Collection<Direction> dirs = Direction.Plane.HORIZONTAL.stream().toList();
-        for (Direction d : dirs) for (int i = 1; i <= 4; i++) {
+        for (Direction d : dirs) for (int i = 1; i <= 8; i++) {
             BlockPos b = p.blockPosition().above().relative(d, i);
             BlockState s = level.getBlockState(b);
             if (s.isAir()) continue;

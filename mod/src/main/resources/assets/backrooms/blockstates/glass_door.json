@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms:block/glass_door"
+    "upper=false": {
+      "model": "backrooms:block/glass_door_bottom"
+    },
+    "upper=true": {
+      "model": "backrooms:block/glass_door_top"
     }
   }
 }

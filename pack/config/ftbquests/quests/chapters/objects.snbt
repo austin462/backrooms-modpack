@@ -14,6 +14,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "3CF3F9AC6BE04AAE", type: "item", item: { count: 1, id: "backrooms:almond_water" } }]
 			rewards: [ ]
 		}
@@ -23,6 +24,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "618EE929B4968E83", type: "item", item: { count: 1, id: "backrooms:object_2" } }]
 			rewards: [ ]
 		}
@@ -32,6 +34,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "0ABA031AE375BDEB", type: "item", item: { count: 1, id: "backrooms:object_3" } }]
 			rewards: [ ]
 		}
@@ -41,6 +44,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "32192BE0222CA826", type: "item", item: { count: 1, id: "backrooms:object_4" } }]
 			rewards: [ ]
 		}
@@ -50,6 +54,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "468995758C4AFB3F", type: "item", item: { count: 1, id: "backrooms:object_5" } }]
 			rewards: [ ]
 		}
@@ -59,7 +64,8 @@
 			shape: "square"
 			x: 7.5d
 			y: 0.0d
-			tasks: [{ id: "5CB3333C589F12B4", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "5CB3333C589F12B4", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_6" }]
 			rewards: [ ]
 		}
 		{
@@ -68,6 +74,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "324C6520A7F37213", type: "item", item: { count: 1, id: "backrooms:object_7" } }]
 			rewards: [ ]
 		}
@@ -77,6 +84,7 @@
 			shape: "circle"
 			x: 10.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "3AA1EF6E077D21C0", type: "item", item: { count: 1, id: "backrooms:object_8" } }]
 			rewards: [ ]
 		}
@@ -86,6 +94,7 @@
 			shape: "circle"
 			x: 12.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "070E43C8D226C229", type: "item", item: { count: 1, id: "backrooms:object_9" } }]
 			rewards: [ ]
 		}
@@ -95,7 +104,8 @@
 			shape: "square"
 			x: 13.5d
 			y: 0.0d
-			tasks: [{ id: "2481025970D0C3FB", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "2481025970D0C3FB", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_10" }]
 			rewards: [ ]
 		}
 		{
@@ -104,7 +114,8 @@
 			shape: "square"
 			x: 15.0d
 			y: 0.0d
-			tasks: [{ id: "01E9DD0722B5EF51", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "01E9DD0722B5EF51", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_11" }]
 			rewards: [ ]
 		}
 		{
@@ -113,6 +124,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "6DC253F49F386F52", type: "item", item: { count: 1, id: "backrooms:object_12" } }]
 			rewards: [ ]
 		}
@@ -122,6 +134,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "1F5B45CA4F341356", type: "item", item: { count: 1, id: "backrooms:object_14" } }]
 			rewards: [ ]
 		}
@@ -131,6 +144,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "378D14D1FFA211A2", type: "item", item: { count: 1, id: "backrooms:object_15" } }]
 			rewards: [ ]
 		}
@@ -140,6 +154,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "7B17BC02BBA4EB58", type: "item", item: { count: 1, id: "backrooms:object_16" } }]
 			rewards: [ ]
 		}
@@ -149,6 +164,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "3076449B9882F12A", type: "item", item: { count: 1, id: "backrooms:object_17" } }]
 			rewards: [ ]
 		}
@@ -158,7 +174,8 @@
 			shape: "square"
 			x: 6.0d
 			y: 1.5d
-			tasks: [{ id: "3CB5F6808E8318C2", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "3CB5F6808E8318C2", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_18" }]
 			rewards: [ ]
 		}
 		{
@@ -167,6 +184,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "36BA0B081087CBF6", type: "item", item: { count: 1, id: "backrooms:object_19" } }]
 			rewards: [ ]
 		}
@@ -176,6 +194,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "0984BA41D8C7BF87", type: "item", item: { count: 1, id: "backrooms:object_20" } }]
 			rewards: [ ]
 		}
@@ -185,7 +204,8 @@
 			shape: "square"
 			x: 10.5d
 			y: 1.5d
-			tasks: [{ id: "156313B68C03757E", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "156313B68C03757E", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:wifi_sign" }]
 			rewards: [ ]
 		}
 		{
@@ -194,7 +214,8 @@
 			shape: "square"
 			x: 12.0d
 			y: 1.5d
-			tasks: [{ id: "081520C2E9354AF3", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "081520C2E9354AF3", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_22" }]
 			rewards: [ ]
 		}
 		{
@@ -203,6 +224,7 @@
 			shape: "circle"
 			x: 13.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "52547417E14ED94D", type: "item", item: { count: 1, id: "backrooms:object_23" } }]
 			rewards: [ ]
 		}
@@ -212,6 +234,7 @@
 			shape: "circle"
 			x: 15.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "15ACFA51EAA3E931", type: "item", item: { count: 1, id: "backrooms:object_24" } }]
 			rewards: [ ]
 		}
@@ -221,6 +244,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "625A29EB50EB28D3", type: "item", item: { count: 1, id: "backrooms:object_25" } }]
 			rewards: [ ]
 		}
@@ -230,6 +254,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "433D6D57DABDF3B8", type: "item", item: { count: 1, id: "backrooms:object_26" } }]
 			rewards: [ ]
 		}
@@ -239,6 +264,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "2D92973B6E36BBC8", type: "item", item: { count: 1, id: "backrooms:object_27" } }]
 			rewards: [ ]
 		}
@@ -248,6 +274,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "45C9C8A246A926F4", type: "item", item: { count: 1, id: "backrooms:object_28" } }]
 			rewards: [ ]
 		}
@@ -257,6 +284,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "06E55A3978711876", type: "item", item: { count: 1, id: "backrooms:object_29" } }]
 			rewards: [ ]
 		}
@@ -266,6 +294,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "74B5E62D14D8D660", type: "item", item: { count: 1, id: "backrooms:object_30" } }]
 			rewards: [ ]
 		}
@@ -275,6 +304,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "6D87468CAD4B9C19", type: "item", item: { count: 1, id: "backrooms:object_31" } }]
 			rewards: [ ]
 		}
@@ -284,6 +314,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "012664DAE37B3C17", type: "item", item: { count: 1, id: "backrooms:object_32" } }]
 			rewards: [ ]
 		}
@@ -293,6 +324,7 @@
 			shape: "circle"
 			x: 10.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "106BD30EDF6E8EF1", type: "item", item: { count: 1, id: "backrooms:object_33" } }]
 			rewards: [ ]
 		}
@@ -302,6 +334,7 @@
 			shape: "circle"
 			x: 12.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "420ACA9FC7F1A125", type: "item", item: { count: 1, id: "backrooms:object_34" } }]
 			rewards: [ ]
 		}
@@ -311,6 +344,7 @@
 			shape: "circle"
 			x: 13.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "41EBDA172CBE23D6", type: "item", item: { count: 1, id: "backrooms:object_35" } }]
 			rewards: [ ]
 		}
@@ -320,6 +354,7 @@
 			shape: "circle"
 			x: 15.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "48BDEEC27217B101", type: "item", item: { count: 1, id: "backrooms:object_36" } }]
 			rewards: [ ]
 		}
@@ -329,6 +364,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "3701741FC133601B", type: "item", item: { count: 1, id: "backrooms:object_37" } }]
 			rewards: [ ]
 		}
@@ -338,6 +374,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "544B0FBFC64564C6", type: "item", item: { count: 1, id: "backrooms:object_38" } }]
 			rewards: [ ]
 		}
@@ -347,6 +384,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "3B1B829D106149CD", type: "item", item: { count: 1, id: "backrooms:object_39" } }]
 			rewards: [ ]
 		}
@@ -356,6 +394,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "15EE5F9BF1EAD4F1", type: "item", item: { count: 1, id: "backrooms:object_40" } }]
 			rewards: [ ]
 		}
@@ -365,7 +404,8 @@
 			shape: "square"
 			x: 4.5d
 			y: 4.5d
-			tasks: [{ id: "31821E4ED7F389C5", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "31821E4ED7F389C5", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_41" }]
 			rewards: [ ]
 		}
 		{
@@ -374,6 +414,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "23A299A2423F52BB", type: "item", item: { count: 1, id: "backrooms:object_42" } }]
 			rewards: [ ]
 		}
@@ -383,6 +424,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "147727F573624F4B", type: "item", item: { count: 1, id: "backrooms:object_43" } }]
 			rewards: [ ]
 		}
@@ -392,6 +434,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "01E98CB29A1710D6", type: "item", item: { count: 1, id: "backrooms:object_44" } }]
 			rewards: [ ]
 		}
@@ -401,6 +444,7 @@
 			shape: "circle"
 			x: 10.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "41452A1780FCE745", type: "item", item: { count: 1, id: "backrooms:object_45" } }]
 			rewards: [ ]
 		}
@@ -410,6 +454,7 @@
 			shape: "circle"
 			x: 12.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "28620BB6E2E79014", type: "item", item: { count: 1, id: "backrooms:object_46" } }]
 			rewards: [ ]
 		}
@@ -419,7 +464,8 @@
 			shape: "square"
 			x: 13.5d
 			y: 4.5d
-			tasks: [{ id: "62BF0E61229DEDAC", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "62BF0E61229DEDAC", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_47" }]
 			rewards: [ ]
 		}
 		{
@@ -428,6 +474,7 @@
 			shape: "circle"
 			x: 15.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "38E7777CB778ED56", type: "item", item: { count: 1, id: "backrooms:object_48" } }]
 			rewards: [ ]
 		}
@@ -437,6 +484,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "222ACCB2EF0FB31F", type: "item", item: { count: 1, id: "backrooms:object_49" } }]
 			rewards: [ ]
 		}
@@ -446,7 +494,8 @@
 			shape: "square"
 			x: 0.0d
 			y: 6.0d
-			tasks: [{ id: "73913F07DB493C5C", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "73913F07DB493C5C", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_50" }]
 			rewards: [ ]
 		}
 		{
@@ -455,6 +504,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "36B4032EA140833D", type: "item", item: { count: 1, id: "backrooms:object_51" } }]
 			rewards: [ ]
 		}
@@ -464,7 +514,8 @@
 			shape: "square"
 			x: 3.0d
 			y: 6.0d
-			tasks: [{ id: "346D8292EED8EC7C", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "346D8292EED8EC7C", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_52" }]
 			rewards: [ ]
 		}
 		{
@@ -473,6 +524,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "61547534EE4C2A10", type: "item", item: { count: 1, id: "backrooms:object_55" } }]
 			rewards: [ ]
 		}
@@ -482,6 +534,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "3FAADBAF82E01C55", type: "item", item: { count: 1, id: "backrooms:object_56" } }]
 			rewards: [ ]
 		}
@@ -491,6 +544,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "2D5AA1B21C1DA12B", type: "item", item: { count: 1, id: "backrooms:object_57" } }]
 			rewards: [ ]
 		}
@@ -500,6 +554,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "19FAAA95B045DC3C", type: "item", item: { count: 1, id: "backrooms:object_59" } }]
 			rewards: [ ]
 		}
@@ -509,7 +564,8 @@
 			shape: "square"
 			x: 10.5d
 			y: 6.0d
-			tasks: [{ id: "3BF92A488059B11C", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "3BF92A488059B11C", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_60" }]
 			rewards: [ ]
 		}
 		{
@@ -518,7 +574,8 @@
 			shape: "square"
 			x: 12.0d
 			y: 6.0d
-			tasks: [{ id: "40D4C45A406AC690", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "40D4C45A406AC690", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_61" }]
 			rewards: [ ]
 		}
 		{
@@ -527,6 +584,7 @@
 			shape: "circle"
 			x: 13.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "1ABA291D18C4BBE6", type: "item", item: { count: 1, id: "backrooms:object_63" } }]
 			rewards: [ ]
 		}
@@ -536,6 +594,7 @@
 			shape: "circle"
 			x: 15.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "075CCD8CE003D28B", type: "item", item: { count: 1, id: "backrooms:object_64" } }]
 			rewards: [ ]
 		}
@@ -545,7 +604,8 @@
 			shape: "square"
 			x: 16.5d
 			y: 6.0d
-			tasks: [{ id: "3688F28BCD79AADB", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "3688F28BCD79AADB", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_65" }]
 			rewards: [ ]
 		}
 		{
@@ -554,6 +614,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "613E52792C1228A6", type: "item", item: { count: 1, id: "backrooms:object_66" } }]
 			rewards: [ ]
 		}
@@ -563,6 +624,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "23D7FC7122391562", type: "item", item: { count: 1, id: "backrooms:object_67" } }]
 			rewards: [ ]
 		}
@@ -572,6 +634,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "60C620334246A2FD", type: "item", item: { count: 1, id: "backrooms:object_68" } }]
 			rewards: [ ]
 		}
@@ -581,6 +644,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "6411DC4437D8C3E4", type: "item", item: { count: 1, id: "backrooms:object_69" } }]
 			rewards: [ ]
 		}
@@ -590,7 +654,8 @@
 			shape: "square"
 			x: 6.0d
 			y: 7.5d
-			tasks: [{ id: "18AAB0AC3F0E50DB", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "18AAB0AC3F0E50DB", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_70" }]
 			rewards: [ ]
 		}
 		{
@@ -599,6 +664,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "74A2D0EE9B9267B3", type: "item", item: { count: 1, id: "backrooms:object_71" } }]
 			rewards: [ ]
 		}
@@ -608,6 +674,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "2F292714C4688ED0", type: "item", item: { count: 1, id: "backrooms:object_73" } }]
 			rewards: [ ]
 		}
@@ -617,6 +684,7 @@
 			shape: "circle"
 			x: 10.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "6E6E238D02A3FFA6", type: "item", item: { count: 1, id: "backrooms:object_74" } }]
 			rewards: [ ]
 		}
@@ -626,6 +694,7 @@
 			shape: "circle"
 			x: 12.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "3041657984C50BEB", type: "item", item: { count: 1, id: "backrooms:object_75" } }]
 			rewards: [ ]
 		}
@@ -635,6 +704,7 @@
 			shape: "circle"
 			x: 13.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "5DFF8A78449BF1CA", type: "item", item: { count: 1, id: "backrooms:object_77" } }]
 			rewards: [ ]
 		}
@@ -644,6 +714,7 @@
 			shape: "circle"
 			x: 15.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "286C614A740CC5C6", type: "item", item: { count: 1, id: "backrooms:object_78" } }]
 			rewards: [ ]
 		}
@@ -653,6 +724,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "39BE4B55EBB76F03", type: "item", item: { count: 1, id: "backrooms:object_79" } }]
 			rewards: [ ]
 		}
@@ -662,6 +734,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "0A1C48C86E5E5749", type: "item", item: { count: 1, id: "backrooms:object_80" } }]
 			rewards: [ ]
 		}
@@ -671,7 +744,8 @@
 			shape: "square"
 			x: 1.5d
 			y: 9.0d
-			tasks: [{ id: "206ECBCA7F43C618", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "206ECBCA7F43C618", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_81" }]
 			rewards: [ ]
 		}
 		{
@@ -680,6 +754,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "4BBB78814DDE42A1", type: "item", item: { count: 1, id: "backrooms:object_82" } }]
 			rewards: [ ]
 		}
@@ -689,7 +764,8 @@
 			shape: "square"
 			x: 4.5d
 			y: 9.0d
-			tasks: [{ id: "63E3A660F767B59A", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "63E3A660F767B59A", type: "item", item: { count: 1, id: "backrooms:dust_bin" } }]
 			rewards: [ ]
 		}
 		{
@@ -698,7 +774,8 @@
 			shape: "square"
 			x: 6.0d
 			y: 9.0d
-			tasks: [{ id: "458042AEFEFC9DD9", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "458042AEFEFC9DD9", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_84" }]
 			rewards: [ ]
 		}
 		{
@@ -707,6 +784,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "46FCF04DBB7DC76C", type: "item", item: { count: 1, id: "backrooms:object_85" } }]
 			rewards: [ ]
 		}
@@ -716,6 +794,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "2E328E86FA7C8DED", type: "item", item: { count: 1, id: "backrooms:object_86" } }]
 			rewards: [ ]
 		}
@@ -725,6 +804,7 @@
 			shape: "circle"
 			x: 10.5d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "48033A0AB3D4D379", type: "item", item: { count: 1, id: "backrooms:object_87" } }]
 			rewards: [ ]
 		}
@@ -734,6 +814,7 @@
 			shape: "circle"
 			x: 12.0d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "1B71B6555DEDEAC9", type: "item", item: { count: 1, id: "backrooms:object_88" } }]
 			rewards: [ ]
 		}
@@ -743,7 +824,8 @@
 			shape: "square"
 			x: 13.5d
 			y: 9.0d
-			tasks: [{ id: "05DD386FA855B544", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "05DD386FA855B544", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_89" }]
 			rewards: [ ]
 		}
 		{
@@ -752,7 +834,8 @@
 			shape: "square"
 			x: 15.0d
 			y: 9.0d
-			tasks: [{ id: "33B2306933FF22BA", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "33B2306933FF22BA", type: "observation", timer: 5L, observe_type: "block_tag", to_observe: "backrooms:object_90" }]
 			rewards: [ ]
 		}
 		{
@@ -761,6 +844,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 9.0d
+			invisible: true
 			tasks: [{ id: "6F693B29F242B79B", type: "item", item: { count: 1, id: "backrooms:object_91" } }]
 			rewards: [ ]
 		}
@@ -770,6 +854,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "6AEC14095DDC90A6", type: "item", item: { count: 1, id: "backrooms:object_92" } }]
 			rewards: [ ]
 		}
@@ -779,6 +864,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "13D303411FB9B854", type: "item", item: { count: 1, id: "backrooms:object_93" } }]
 			rewards: [ ]
 		}
@@ -788,6 +874,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "0F3F8825C1B3FF12", type: "item", item: { count: 1, id: "backrooms:object_94" } }]
 			rewards: [ ]
 		}
@@ -797,6 +884,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "22E251FFDE571DFC", type: "item", item: { count: 1, id: "backrooms:object_95" } }]
 			rewards: [ ]
 		}
@@ -806,6 +894,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "69FE7BAC07E3372C", type: "item", item: { count: 1, id: "backrooms:object_96" } }]
 			rewards: [ ]
 		}
@@ -815,7 +904,8 @@
 			shape: "square"
 			x: 7.5d
 			y: 10.5d
-			tasks: [{ id: "427864F7CB71A8BB", type: "checkmark" }]
+			invisible: true
+			tasks: [{ id: "427864F7CB71A8BB", type: "observation", timer: 5L, observe_type: "block", to_observe: "backrooms:object_97" }]
 			rewards: [ ]
 		}
 		{
@@ -824,6 +914,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "2EA273349FDBBAE9", type: "item", item: { count: 1, id: "backrooms:object_98" } }]
 			rewards: [ ]
 		}
@@ -833,6 +924,7 @@
 			shape: "circle"
 			x: 10.5d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "28DA288C374C1D83", type: "item", item: { count: 1, id: "backrooms:object_99" } }]
 			rewards: [ ]
 		}
@@ -842,6 +934,7 @@
 			shape: "circle"
 			x: 12.0d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "60901C9C72A08FD7", type: "item", item: { count: 1, id: "backrooms:object_100" } }]
 			rewards: [ ]
 		}
@@ -851,6 +944,7 @@
 			shape: "circle"
 			x: 13.5d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "7279252606A88B47", type: "item", item: { count: 1, id: "backrooms:object_101" } }]
 			rewards: [ ]
 		}
@@ -860,6 +954,7 @@
 			shape: "circle"
 			x: 15.0d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "4F503BB60804F30A", type: "item", item: { count: 1, id: "backrooms:object_201" } }]
 			rewards: [ ]
 		}
@@ -869,6 +964,7 @@
 			shape: "circle"
 			x: 16.5d
 			y: 10.5d
+			invisible: true
 			tasks: [{ id: "387092676EA57030", type: "item", item: { count: 1, id: "backrooms:object_216" } }]
 			rewards: [ ]
 		}
@@ -878,6 +974,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 12.0d
+			invisible: true
 			tasks: [{ id: "59302CA5ADCE1132", type: "item", item: { count: 1, id: "backrooms:object_365" } }]
 			rewards: [ ]
 		}
@@ -887,6 +984,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 12.0d
+			invisible: true
 			tasks: [{ id: "26E2070B6F0B2A7C", type: "item", item: { count: 1, id: "backrooms:object_666" } }]
 			rewards: [ ]
 		}

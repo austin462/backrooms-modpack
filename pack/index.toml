@@ -10,15 +10,15 @@ hash = "8a8da648a2719f8c37319d89b3a0b3d595d17ec3619ac0a7b6d6bb84e9b93caa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/handbook.snbt"
-hash = "f10427626bc6640263a67bee25438fea0581387c6d08378e40a8b14ecbaec0a5"
+hash = "2a7d8e214cd46233ccf162a143fe8c3817783c631cd0d0cd9335564781e3281e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/materials.snbt"
-hash = "ae26b2eda633231e9e20b89efd8eac37e929c26bdaa60f7cc63c96461e8c547c"
+hash = "84067f458d85525ab80ce6e126ab8af390bd4f4949f82b19e32ef5872348f4b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/objects.snbt"
-hash = "7e0d7f729f91ad26d3787a650c5736dbdd1e7859e3781d5acb342707d299fdf1"
+hash = "6a5d4adf94b63d2a589ed621cd351015f3bdb1e228ca64dff97aeb0612e08468"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -26,15 +26,15 @@ hash = "3dd7e7595a7e75428b8465f0118765f776f3d53557d61e06e8638902327336d7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "2116a7898777774dbaeb76cd438ec424c77584966547226eb98d786c9a45b557"
+hash = "79248da24ee90bf334ee97b8d2455264b95c62d94c53fda1cba75ed730cf7b0a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "7f5858e435ec5d9d4bfaecb2ca3caf1df1a33594411ffd7dda68b8bc1033ff26"
+hash = "0cccff99681783e67776dfdb275c86f9c34648f16795b672e401ad791ea0cdce"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "7cedfa23c213fa2a101553baeb5a0dc797b7a12e0f31bdee47f57faac24c0c2f"
+hash = "e9c89a752c1fb91c373aaab67b956021938d75fdf744d860c7a18094ddcdf0d4"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -55,7 +55,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "417568175fde98dfd690d407c62c61662769ba05ce08b802223388ef07ca4b84"
+hash = "fbcff76e156916a65d8a2db9285b9d73ef244bc8e94a57a40faa64c057b235c5"
 
 [[files]]
 file = "mods/entityculling.pw.toml"
@@ -125,6 +125,11 @@ metafile = true
 [[files]]
 file = "mods/more-darkness.pw.toml"
 hash = "fb7931b3a4acb5f6cff55e1e84bff75074db84e71baec2130ba1dc941cf98ffd"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "6bc414cc0f2d4c078fe83f384d786343f701f371d657c5279b5b0df1595804bd"
 metafile = true
 
 [[files]]

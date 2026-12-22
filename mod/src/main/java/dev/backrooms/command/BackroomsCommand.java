@@ -74,6 +74,11 @@ public final class BackroomsCommand {
                 .then(Commands.literal("halls").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .then(Commands.argument("radius", IntegerArgumentType.integer(16, 2000)).executes(c -> halls(c.getSource(),
                                 StringArgumentType.getString(c, "level"), IntegerArgumentType.getInteger(c, "radius"))))))
+                .then(Commands.literal("mirage").executes(c -> {
+                    boolean ok = dev.backrooms.Lobby.mirageNow(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("mirage: " + ok), false);
+                    return ok ? 1 : 0;
+                }))
                 .then(Commands.literal("dread").requires(s -> s.hasPermission(2)).then(Commands.argument("event", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(dev.backrooms.Dread.Event.values()).map(e -> e.name().toLowerCase(java.util.Locale.ROOT)), b))
                         .executes(c -> {
@@ -247,6 +252,7 @@ public final class BackroomsCommand {
         int r = IntegerArgumentType.getInteger(c, "radius"), n = r * 2;
         BlockState[][][] g = new BlockState[n][n][];
         for (int x = 0; x < n; x++) for (int z = 0; z < n; z++) g[x][z] = gen.probe(rs, x - r, z - r);
+        String firstDoor = "";
         int doors = 0, open = 0, leak = 0, void_ = 0, inside = 0, wet = 0;
         String openAt = "", leakAt = "", voidAt = "";
         for (int x = 1; x < n - 1; x++) for (int z = 1; z < n - 1; z++) {
@@ -255,7 +261,7 @@ public final class BackroomsCommand {
             while (top >= 0 && col[top] == null) top--;
             if (top < 0) { void_++; voidAt = (x - r) + "," + (z - r); continue; }
             for (int y = 1; y < 256; y++) {
-                if (col[y] != null && col[y].getBlock() instanceof dev.backrooms.block.ExitDoorBlock && (col[y - 1] == null || !(col[y - 1].getBlock() instanceof dev.backrooms.block.ExitDoorBlock))) doors++;
+                if (col[y] != null && col[y].getBlock() instanceof dev.backrooms.block.ExitDoorBlock && (col[y - 1] == null || !(col[y - 1].getBlock() instanceof dev.backrooms.block.ExitDoorBlock))) { if (doors++ == 0) firstDoor = "[" + (x - r) + "," + y + "," + (z - r) + "]"; }
                 if (col[y] == null || !col[y].is(net.minecraft.world.level.block.Blocks.WATER)) continue;
                 wet++;
                 if (col[y - 1] == null || g[x + 1][z][y] == null || g[x - 1][z][y] == null || g[x][z + 1][y] == null || g[x][z - 1][y] == null) {
@@ -292,7 +298,7 @@ public final class BackroomsCommand {
                 }
             }
         }
-        String msg = info.id() + ": open-top " + open + " [" + openAt + "], leaking water " + leak + " [" + leakAt + "], empty columns " + void_ + " [" + voidAt + "] (scanned " + inside + " interior, " + wet + " water), exits " + doors;
+        String msg = info.id() + ": open-top " + open + " [" + openAt + "], leaking water " + leak + " [" + leakAt + "], empty columns " + void_ + " [" + voidAt + "] (scanned " + inside + " interior, " + wet + " water), exits " + doors + " " + firstDoor;
         c.getSource().sendSuccess(() -> Component.literal(msg), false);
         return 1;
     }

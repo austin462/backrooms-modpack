@@ -64,6 +64,11 @@ public final class Writer {
     public void set(int x, int y, int z, BlockState s) {
         if (y < minY || y >= maxY) return;
         if (sink != null) { sink.set(x, y, z, s); return; }
+        if (s.getBlock() instanceof dev.backrooms.block.ExitDoorBlock) {
+            BlockState under = y > minY ? chunk.getBlockState(m.set(x, y - 1, z)) : null;
+            boolean upper = under != null && under.is(s.getBlock()) && !under.getValue(dev.backrooms.block.ExitDoorBlock.UPPER);
+            s = s.setValue(dev.backrooms.block.ExitDoorBlock.UPPER, upper);
+        }
         chunk.setBlockState(m.set(x, y, z), s, false);
         // 欄杆、玻璃片、柵欄：區塊完成時依鄰居連起來（跨區塊也會），和原版結構的做法一樣
         if (s.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock || s.getBlock() instanceof net.minecraft.world.level.block.WallBlock)

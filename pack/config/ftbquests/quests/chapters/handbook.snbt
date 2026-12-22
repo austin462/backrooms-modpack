@@ -23,6 +23,8 @@
 			shape: "square"
 			x: 1.5d
 			y: 0d
+			dependencies: ["39A84A42C383DD67"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "28F1544856831B07", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -32,6 +34,8 @@
 			shape: "square"
 			x: 3d
 			y: 0d
+			dependencies: ["7C87D82E325C2A2D"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "1043BE93619A2B0B", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -41,6 +45,8 @@
 			shape: "square"
 			x: 4.5d
 			y: 0d
+			dependencies: ["366D8C14F9BCE5AC"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "3A8026731554B4A6", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -50,6 +56,8 @@
 			shape: "square"
 			x: 0d
 			y: 1.5d
+			dependencies: ["74ED8B125E5D3DD6"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "09DEC92E409D12BF", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -59,6 +67,8 @@
 			shape: "square"
 			x: 1.5d
 			y: 1.5d
+			dependencies: ["2EDF1179A3BD8A61"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "5DEF1776941FAF0C", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -68,6 +78,8 @@
 			shape: "square"
 			x: 3d
 			y: 1.5d
+			dependencies: ["77D3C2A9B04B925C"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "6567D0C5A0EB7289", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -77,6 +89,8 @@
 			shape: "square"
 			x: 4.5d
 			y: 1.5d
+			dependencies: ["6CE95DC64AB280E3"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "485DFC569B858088", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -86,6 +100,8 @@
 			shape: "square"
 			x: 6d
 			y: 0d
+			dependencies: ["190366C2A544734E"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "5560EACC4E474A5F", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -95,6 +111,8 @@
 			shape: "square"
 			x: 6d
 			y: 1.5d
+			dependencies: ["74D208B8CBFC95DD"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "596758D0953ABD9D", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -104,6 +122,8 @@
 			shape: "square"
 			x: 0d
 			y: 3d
+			dependencies: ["04295E4DB3E0EB68"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "5590774EC9C14C37", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -113,6 +133,8 @@
 			shape: "square"
 			x: 1.5d
 			y: 3d
+			dependencies: ["699D422498ED3C8A"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "437D70A446C3B42B", type: "checkmark" }]
 			rewards: [ ]
 		}

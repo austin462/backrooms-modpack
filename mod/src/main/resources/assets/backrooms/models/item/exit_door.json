@@ -1,3 +1,6 @@
 {
-  "parent": "backrooms:block/exit_door"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "backrooms:block/exit_door_item"
+  }
 }

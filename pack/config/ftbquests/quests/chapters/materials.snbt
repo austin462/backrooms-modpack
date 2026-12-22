@@ -14,6 +14,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "2FE0D4DBF0E5F9B7", type: "item", item: { count: 1, id: "backrooms:almond_water_gray" } }]
 			rewards: [ ]
 		}
@@ -23,6 +24,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "3E1B479FF5ECDA8F", type: "item", item: { count: 1, id: "backrooms:almond_water_green" } }]
 			rewards: [ ]
 		}
@@ -32,6 +34,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "393B0B279600ED18", type: "item", item: { count: 1, id: "backrooms:almond_water_red" } }]
 			rewards: [ ]
 		}
@@ -41,6 +44,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "6D0FDA573DD751EA", type: "item", item: { count: 1, id: "backrooms:boiled_almond" } }]
 			rewards: [ ]
 		}
@@ -50,6 +54,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "60167B03A0AEA783", type: "item", item: { count: 1, id: "backrooms:great_salt" } }]
 			rewards: [ ]
 		}
@@ -59,6 +64,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "37032516B7DFAF60", type: "item", item: { count: 1, id: "backrooms:fire_oil" } }]
 			rewards: [ ]
 		}
@@ -68,6 +74,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 0.0d
+			invisible: true
 			tasks: [{ id: "721D426F01DB7DEF", type: "item", item: { count: 1, id: "backrooms:candy_gun" } }]
 			rewards: [ ]
 		}
@@ -77,6 +84,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "181991DAC673A103", type: "item", item: { count: 1, id: "backrooms:shotgun" } }]
 			rewards: [ ]
 		}
@@ -86,6 +94,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "59495C2A29C02A5E", type: "item", item: { count: 1, id: "backrooms:tarot_gun" } }]
 			rewards: [ ]
 		}
@@ -95,6 +104,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "62C5710B58C5108A", type: "item", item: { count: 1, id: "backrooms:scrap_steel" } }]
 			rewards: [ ]
 		}
@@ -104,6 +114,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "0246F4F9691F7F3A", type: "item", item: { count: 1, id: "backrooms:dust_bin" } }]
 			rewards: [ ]
 		}
@@ -113,6 +124,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "788E4C0E3507FC86", type: "item", item: { count: 1, id: "backrooms:cloth_bag" } }]
 			rewards: [ ]
 		}
@@ -122,6 +134,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "1C6BE936385EA0F8", type: "item", item: { count: 1, id: "backrooms:worn_bag" } }]
 			rewards: [ ]
 		}
@@ -131,6 +144,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 1.5d
+			invisible: true
 			tasks: [{ id: "029FCAC222C8840B", type: "item", item: { count: 1, id: "backrooms:gloves" } }]
 			rewards: [ ]
 		}
@@ -140,6 +154,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "2C007048E7F72660", type: "item", item: { count: 1, id: "backrooms:brain" } }]
 			rewards: [ ]
 		}
@@ -149,6 +164,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "66EEDA437CABD547", type: "item", item: { count: 1, id: "backrooms:memory_worm" } }]
 			rewards: [ ]
 		}
@@ -158,6 +174,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "2A24482167B198DB", type: "item", item: { count: 1, id: "backrooms:raw_memory" } }]
 			rewards: [ ]
 		}
@@ -167,6 +184,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "2F376178CE0CDDE9", type: "item", item: { count: 1, id: "backrooms:memory_juice" } }]
 			rewards: [ ]
 		}
@@ -176,6 +194,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "615A1AC749B609E4", type: "item", item: { count: 1, id: "backrooms:star_syrup" } }]
 			rewards: [ ]
 		}
@@ -185,6 +204,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "3779343D69486A90", type: "item", item: { count: 1, id: "backrooms:pain_water" } }]
 			rewards: [ ]
 		}
@@ -194,6 +214,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 3.0d
+			invisible: true
 			tasks: [{ id: "0506F5500406B710", type: "item", item: { count: 1, id: "backrooms:royal_shake" } }]
 			rewards: [ ]
 		}
@@ -203,6 +224,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "2C8B48683FA8AC9F", type: "item", item: { count: 1, id: "backrooms:salt_cocktail" } }]
 			rewards: [ ]
 		}
@@ -212,6 +234,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "75C6A63B53AA1B4B", type: "item", item: { count: 1, id: "backrooms:milk_icecream" } }]
 			rewards: [ ]
 		}
@@ -221,6 +244,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "472FF8F01B4FE78A", type: "item", item: { count: 1, id: "backrooms:fried_spider" } }]
 			rewards: [ ]
 		}
@@ -230,6 +254,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "3CF23D911B28AD1A", type: "item", item: { count: 1, id: "backrooms:blanche_perfume" } }]
 			rewards: [ ]
 		}
@@ -239,6 +264,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "0FA531E987B79497", type: "item", item: { count: 1, id: "backrooms:blanche_doll" } }]
 			rewards: [ ]
 		}
@@ -248,6 +274,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "432BD9074870DC47", type: "item", item: { count: 1, id: "backrooms:blanche_blanket" } }]
 			rewards: [ ]
 		}
@@ -257,6 +284,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 4.5d
+			invisible: true
 			tasks: [{ id: "2192D1BF56C58E9B", type: "item", item: { count: 1, id: "backrooms:blanche_bento" } }]
 			rewards: [ ]
 		}
@@ -266,6 +294,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "369236CE6EF802E2", type: "item", item: { count: 1, id: "backrooms:blanche_pendant" } }]
 			rewards: [ ]
 		}
@@ -275,6 +304,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "1E0194699CFDAB37", type: "item", item: { count: 1, id: "backrooms:tcg_card" } }]
 			rewards: [ ]
 		}
@@ -284,6 +314,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "363BB5E7FD1FE773", type: "item", item: { count: 1, id: "backrooms:warpberry_seeds" } }]
 			rewards: [ ]
 		}
@@ -293,6 +324,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "26E86C1DEF744E38", type: "item", item: { count: 1, id: "backrooms:crimson_bark" } }]
 			rewards: [ ]
 		}
@@ -302,6 +334,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "568581B9D7D0540F", type: "item", item: { count: 1, id: "backrooms:boiled_bark" } }]
 			rewards: [ ]
 		}
@@ -311,6 +344,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "16A9D40E28F2F419", type: "item", item: { count: 1, id: "backrooms:dried_bark" } }]
 			rewards: [ ]
 		}
@@ -320,6 +354,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 6.0d
+			invisible: true
 			tasks: [{ id: "4FD46FFE9A52153C", type: "item", item: { count: 1, id: "backrooms:blue_slurry" } }]
 			rewards: [ ]
 		}
@@ -329,6 +364,7 @@
 			shape: "circle"
 			x: 0.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "4EB15099BDAC6BCA", type: "item", item: { count: 1, id: "backrooms:wretch_sludge" } }]
 			rewards: [ ]
 		}
@@ -338,6 +374,7 @@
 			shape: "circle"
 			x: 1.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "23EFEA2AC2192FA8", type: "item", item: { count: 1, id: "backrooms:stealer_skin" } }]
 			rewards: [ ]
 		}
@@ -347,6 +384,7 @@
 			shape: "circle"
 			x: 3.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "756330CCA3E1273F", type: "item", item: { count: 1, id: "backrooms:deer_blood" } }]
 			rewards: [ ]
 		}
@@ -356,6 +394,7 @@
 			shape: "circle"
 			x: 4.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "4AC61A983D102ECF", type: "item", item: { count: 1, id: "backrooms:seer_husk" } }]
 			rewards: [ ]
 		}
@@ -365,6 +404,7 @@
 			shape: "circle"
 			x: 6.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "4D1F3BBECD2CD120", type: "item", item: { count: 1, id: "backrooms:power_outlet" } }]
 			rewards: [ ]
 		}
@@ -374,6 +414,7 @@
 			shape: "circle"
 			x: 7.5d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "20F8033091C22373", type: "item", item: { count: 1, id: "backrooms:cartridge" } }]
 			rewards: [ ]
 		}
@@ -383,6 +424,7 @@
 			shape: "circle"
 			x: 9.0d
 			y: 7.5d
+			invisible: true
 			tasks: [{ id: "60EAAFBC17BE38C9", type: "item", item: { count: 1, id: "backrooms:silent_boots" } }]
 			rewards: [ ]
 		}

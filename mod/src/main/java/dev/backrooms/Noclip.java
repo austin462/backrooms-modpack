@@ -22,6 +22,17 @@ public final class Noclip {
 
     /** 切出：只會去這一層連結圖裡 noclip 列出的地方。 */
     public static void randomJump(ServerPlayer player) {
+        // 第一次切出現實一定醒在 Level 0（Wiki：進入後室最統一的方式）；之後才有機會直接掉進更深的地方
+        if (player.level().dimension() == Level.OVERWORLD) {
+            var root = player.getPersistentData();
+            var kept = root.getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+            if (!kept.getBoolean("backrooms_been")) {
+                kept.putBoolean("backrooms_been", true);
+                root.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, kept);
+                travel(player, Levels.LEVEL_0.key(), Mode.NOCLIP);
+                return;
+            }
+        }
         LevelGraph.Exit exit = LevelGraph.pick(LevelGraph.get(player.level().dimension()).noclip(), player.getRandom().nextLong());
         if (exit != null) {
             travel(player, exit.to(), Mode.NOCLIP);

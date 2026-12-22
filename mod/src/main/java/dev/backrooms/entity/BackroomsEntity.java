@@ -161,6 +161,8 @@ public class BackroomsEntity extends Monster {
     }
 
     private boolean canHunt(Player p, double range) {
+        // Wiki「第 11 效應」：Level 11 的無面靈和獵犬像普通的行人和狗，不會主動攻擊
+        if ((def().n() == 8 || def().n() == 9) && level().dimension().location().getPath().equals("level_11")) return false;
         if ((p.hasEffect(ModEffects.REPELLENT) && def().n() == 3) || distanceTo(p) > range) return false;
         if (ObjectItem.wears(p, net.minecraft.world.entity.EquipmentSlot.FEET, "silent_boots") && !p.isSprinting() && distanceTo(p) > range * 0.3) return false; // 無聲鞋：聽不到腳步
         if ("smiler".equals(def().ai())) // 笑魘：被光和奔跑吸引；靠太近也會出手

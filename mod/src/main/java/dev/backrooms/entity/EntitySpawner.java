@@ -16,28 +16,36 @@ import java.util.List;
 
 /**
  * 自己的生成器（不用原版的自然生成）：節奏放慢，大部分時間是空的，偶爾才會遇到東西。
- * 每位玩家每 10 秒擲一次，從這一層的實體裡依權重挑一種，生在 16–36 格外、你沒在看的地方。
+ * 每位玩家每 10 秒擲一次（機率照這一層的 Wiki 生存難度，見 backrooms_spawn.json），從這一層的實體裡依權重挑一種，生在 16–36 格外、你沒在看的地方。
  */
 public final class EntitySpawner {
     private static final int HOSTILE_CAP = 2, TOTAL_CAP = 4;
+    private static final java.util.Map<String, Float> CHANCE = load();
+
+    private static java.util.Map<String, Float> load() {
+        var in = EntitySpawner.class.getResourceAsStream("/backrooms_spawn.json");
+        return in == null ? java.util.Map.of() : new com.google.gson.Gson().fromJson(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8),
+                new com.google.gson.reflect.TypeToken<java.util.Map<String, Float>>() {}.getType());
+    }
 
     public static void tick(ServerPlayer p) {
         if (p.tickCount % 200 != 37 || p.isSpectator() || !(p.level() instanceof ServerLevel level)) return;
         List<EntityDef> pool = EntityDef.BY_LEVEL.get(level.dimension().location().getPath());
         if (pool == null || pool.isEmpty() || !level.dimension().location().getNamespace().equals("backrooms")) return;
         RandomSource r = p.getRandom();
-        if (r.nextFloat() > 0.45f) return;
+        float chance = CHANCE.getOrDefault(level.dimension().location().getPath(), 0.04f);
+        if (r.nextFloat() > chance) return;
         List<BackroomsEntity> near = level.getEntitiesOfClass(BackroomsEntity.class, p.getBoundingBox().inflate(64));
         if (near.size() >= TOTAL_CAP) return;
         EntityDef d = pick(pool, r);
         if (d == null) return;
         boolean peaceful = level.getDifficulty() == Difficulty.PEACEFUL;
-        if (d.hostile() && (peaceful || near.stream().filter(e -> e.def().hostile()).count() >= HOSTILE_CAP)) return;
+        if (d.hostile() && (peaceful || near.stream().filter(e -> e.def().hostile()).count() >= (chance <= 0.02f ? 1 : HOSTILE_CAP))) return;
         EntityType<BackroomsEntity> type = ModEntities.MOBS.get(d.n()).get();
         if (d.uniq() && !level.getEntities(type, e -> true).isEmpty()) return;
         BlockPos at = findSpot(level, p, d, type, r);
         if (at == null) return;
-        int count = d.grp()[0] + r.nextInt(Math.max(1, d.grp()[1] - d.grp()[0] + 1));
+        int count = chance <= 0.02f ? 1 : d.grp()[0] + r.nextInt(Math.max(1, d.grp()[1] - d.grp()[0] + 1));
         for (int i = 0; i < count; i++) {
             BackroomsEntity e = type.create(level);
             if (e == null) return;

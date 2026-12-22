@@ -136,7 +136,34 @@ SIMPLE = ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light"
 w(f"assets/{NS}/blockstates/threshold.json", {"variants": {"": {"model": f"{NS}:block/threshold"}}})
 w(f"assets/{NS}/models/block/threshold.json", {"textures": {"particle": f"{NS}:block/noclip_block"}})
 w(f"assets/{NS}/models/item/threshold.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/exit_sign"}})
+# 出口門：兩格高的一扇門（門框突出、門板內縮、有門把），上下半各一個模型
+DOORS = ["exit_door", "wooden_door", "white_door", "glass_door", "elevator_door", "stairwell_door", "dark_wood_door", "blue_door"]
+
+
+def door_model(b, upper):
+    tex = f"{NS}:block/{b}_" + ("top" if upper else "bottom")
+    h = 14 if upper else 16
+    side = {"uv": [0, 2 if upper else 0, 16, 16], "texture": "#door"}
+    el = [{"from": [2, 0, 2], "to": [14, h, 14], "faces": {k: side for k in ("north", "south", "east", "west")}}]
+    post = lambda a, c: {"from": a, "to": c, "faces": {k: {"texture": "#frame"} for k in ("north", "south", "east", "west", "up", "down")}}
+    el += [post([x, 0, z], [x + 2, h, z + 2]) for x in (0, 14) for z in (0, 14)]
+    if upper:
+        el.append(post([0, 14, 0], [16, 16, 16]))
+    elif b in ("wooden_door", "white_door", "dark_wood_door", "blue_door"):
+        knob = lambda a, c: {"from": a, "to": c, "faces": {k: {"uv": [0, 0, 2, 2], "texture": "#knob"} for k in ("north", "south", "east", "west", "up", "down")}}
+        el += [knob([11, 13, 1], [13, 15, 2]), knob([3, 13, 14], [5, 15, 15]), knob([1, 13, 3], [2, 15, 5]), knob([14, 13, 11], [15, 15, 13])]
+    return {"parent": "minecraft:block/block", "textures": {"door": tex, "frame": f"{NS}:block/{b}_frame", "knob": f"{NS}:block/{b}_frame", "particle": tex}
+            | ({"knob": "minecraft:block/gold_block"} if b != "white_door" else {"knob": "minecraft:block/iron_block"}), "elements": el}
+
+
+for b in DOORS:
+    w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"upper=false": {"model": f"{NS}:block/{b}_bottom"}, "upper=true": {"model": f"{NS}:block/{b}_top"}}})
+    w(f"assets/{NS}/models/block/{b}_bottom.json", door_model(b, False))
+    w(f"assets/{NS}/models/block/{b}_top.json", door_model(b, True))
+    w(f"assets/{NS}/models/item/{b}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/{b}_item"}})
 for b in SIMPLE:
+    if b in DOORS:
+        continue
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all",
                                              "textures": {"all": f"{NS}:block/" + ("flickering_light_off" if b == "dead_light" else b)}})
@@ -204,10 +231,13 @@ COLORS = ["white", "red", "gray", "light_gray", "black", "yellow", "purple", "or
 NOT_STRUCTURE = set(LAMPS) | {"noclip_block", "exit_sign", "exit_door", "wooden_door", "white_door", "glass_door", "elevator_door",
                               "stairwell_door", "dark_wood_door", "vent_grate", "blue_door"}
 w(f"data/{NS}/tags/block/structure.json", {"values": [f"{NS}:object_50"] + [f"{NS}:{b}" for b in SIMPLE + ["damp_carpet_stairs"] if b not in NOT_STRUCTURE] + [f"minecraft:{c}_concrete" for c in COLORS] + [
-    "#minecraft:terracotta", "#minecraft:planks", "#minecraft:logs", "#c:glass_blocks"] + [f"minecraft:{b}" for b in (
-    "iron_block", "smooth_quartz", "quartz_block", "quartz_pillar", "stone", "deepslate", "tuff", "smooth_stone", "smooth_sandstone",
+    "#minecraft:terracotta", "#minecraft:planks", "#c:glass_blocks"] + [f"minecraft:{b}" for b in (
+    "smooth_quartz", "quartz_block", "quartz_pillar", "stone", "deepslate", "tuff", "smooth_stone", "smooth_sandstone",
     "sandstone", "polished_deepslate", "polished_andesite", "polished_blackstone", "polished_basalt", "blackstone", "stone_bricks",
-    "chiseled_stone_bricks", "bricks", "packed_mud", "packed_ice", "prismarine_bricks", "waxed_cut_copper", "gold_block", "iron_bars")]})
+    "chiseled_stone_bricks", "bricks", "packed_mud", "packed_ice", "prismarine_bricks")]})
+# 拆得下來做裝備的東西：機器、管件、欄杆（原木本來就能砍）
+w(f"data/{NS}/tags/block/salvage.json", {"values": [f"minecraft:{b}" for b in ("iron_block", "gold_block", "waxed_cut_copper", "iron_bars")]})
+w(f"data/{NS}/tags/block/object_90.json", {"values": [f"{NS}:object_90_{c}" for c in ("blue", "clear", "curved")]})
 
 
 # ---------- 補給箱 ----------
@@ -249,6 +279,11 @@ w(f"data/{NS}/recipe/battery.json", {
     "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
     "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
     "result": {"id": f"{NS}:battery", "count": 2}})
+# 沒有樹的層：把箱子、木桶拆成木板，才有第一把鎬
+for box in ("chest", "barrel"):
+    w(f"data/{NS}/recipe/planks_from_{box}.json", {
+        "type": "minecraft:crafting_shapeless", "category": "building", "ingredients": [{"item": f"minecraft:{box}"}],
+        "result": {"id": "minecraft:oak_planks", "count": 6}})
 # 切出方塊不能合成，也不再生成（切出見 ThinWalls.java、Bounds.java）。
 w(f"data/{NS}/recipe/almond_water.json", {
     "type": "minecraft:crafting_shapeless", "category": "misc",
@@ -557,7 +592,7 @@ for lid, r in WIKI.items():
     fog = jitter(FOG_BY_KIND[kind], n)
     cls = r["class"]
     PLACEHOLDERS[lid] = {"kind": kind, "variant": n, "fog": fog, "far": FAR_BY_KIND.get(kind, 120),
-                         "drain": round(0.08 if cls < 0 else 0.02 + 0.03 * cls, 3)}
+                         "drain": round(0.08 if cls < 0 else 0 if cls <= 1 else 0.02 + 0.03 * cls, 3)}
     w(f"data/{NS}/dimension/{lid}.json", {
         "type": f"{NS}:{dtype}",
         "generator": {"type": f"{NS}:backrooms", "biome_source": {"type": "minecraft:fixed", "biome": f"{NS}:{lid}"}, "layout": lid},

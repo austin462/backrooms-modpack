@@ -65,9 +65,7 @@
     "minecraft:blue_concrete",
     "#minecraft:terracotta",
     "#minecraft:planks",
-    "#minecraft:logs",
     "#c:glass_blocks",
-    "minecraft:iron_block",
     "minecraft:smooth_quartz",
     "minecraft:quartz_block",
     "minecraft:quartz_pillar",
@@ -87,9 +85,6 @@
     "minecraft:bricks",
     "minecraft:packed_mud",
     "minecraft:packed_ice",
-    "minecraft:prismarine_bricks",
-    "minecraft:waxed_cut_copper",
-    "minecraft:gold_block",
-    "minecraft:iron_bars"
+    "minecraft:prismarine_bricks"
   ]
 }

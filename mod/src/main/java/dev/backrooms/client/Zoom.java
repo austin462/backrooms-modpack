@@ -18,7 +18,8 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 public final class Zoom {
     static final KeyMapping KEY = new KeyMapping("key.backrooms.zoom", InputConstants.KEY_C, "key.categories.backrooms");
     private static final double DEFAULT = 4;
-    private static double wanted = DEFAULT, current = 1;
+    private static double wanted = DEFAULT, scrolled = DEFAULT, current = 1, progress, from = 1;
+    private static boolean wasHeld;
     private static long last;
 
     private static boolean held() {
@@ -30,12 +31,18 @@ public final class Zoom {
     public static void fov(ViewportEvent.ComputeFov event) {
         if (!event.usedConfiguredFov()) return; // 手持物品的視角不變
         boolean held = held();
-        if (!held) wanted = DEFAULT;
         long now = net.minecraft.Util.getMillis();
         float dt = Math.min((now - last) / 1000f, 0.1f);
         last = now;
-        current += ((held ? wanted : 1) - current) * (1 - Math.exp(-dt * 14));
-        if (!held && current < 1.01) current = 1;
+        // 和 Zoomify 預設一樣：拉近 1 秒、放開 0.5 秒，指數緩出；滾輪另外平滑
+        progress = Mth.clamp(progress + (held ? dt / 1.0 : -dt / 0.5), 0, 1);
+        if (progress == 0) { wanted = DEFAULT; scrolled = DEFAULT; }
+        scrolled += (wanted - scrolled) * (1 - Math.exp(-dt * 12));
+        double ease = held ? 1 - Math.pow(2, -10 * progress) : Math.pow(2, 10 * (progress - 1));
+        if (progress == 0) ease = 0;
+        if (held != wasHeld) { from = current; wasHeld = held; progress = held ? 0 : 1; ease = held ? 0 : 1; }
+        current = held ? from + (scrolled - from) * ease : 1 + (from - 1) * ease;
+        if (current < 1.005) current = 1;
         if (current != 1) event.setFOV(event.getFOV() / current);
     }
 

@@ -1,3 +1,6 @@
 {
-  "parent": "backrooms:block/stairwell_door"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "backrooms:block/stairwell_door_item"
+  }
 }

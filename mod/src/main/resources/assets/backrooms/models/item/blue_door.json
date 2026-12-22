@@ -1,3 +1,6 @@
 {
-  "parent": "backrooms:block/blue_door"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "backrooms:block/blue_door_item"
+  }
 }

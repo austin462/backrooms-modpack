@@ -115,6 +115,9 @@ public final class Lobby {
     }
 
     /** 幻覺：遠處的牆上出現一扇門（只送給這個玩家看），走近或過一陣子就不見。 */
+    /** 測試用：馬上在前方的牆上出現一扇假門。 */
+    public static boolean mirageNow(ServerPlayer p) { MIRAGES.remove(p.getUUID()); for (int i = 0; i < 4000 && !MIRAGES.containsKey(p.getUUID()); i++) mirage(p, p.serverLevel()); return MIRAGES.containsKey(p.getUUID()); }
+
     private static void mirage(ServerPlayer p, ServerLevel level) {
         Mirage cur = MIRAGES.get(p.getUUID());
         long now = level.getGameTime();
@@ -133,7 +136,7 @@ public final class Lobby {
             if (level.getBlockState(b).isAir()) continue;
             if (!level.getBlockState(b).is(Bounds.STRUCTURE) && !level.getBlockState(b).isCollisionShapeFullBlock(level, b)) return;
             BlockState door = ModBlocks.WOODEN_DOOR.get().defaultBlockState();
-            for (int i = 0; i < 2; i++) p.connection.send(new ClientboundBlockUpdatePacket(b.above(i), door));
+            for (int i = 0; i < 2; i++) p.connection.send(new ClientboundBlockUpdatePacket(b.above(i), door.setValue(dev.backrooms.block.ExitDoorBlock.UPPER, i == 1)));
             MIRAGES.put(p.getUUID(), new Mirage(b, now + 600));
             return;
         }

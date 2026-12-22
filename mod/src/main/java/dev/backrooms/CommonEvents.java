@@ -23,12 +23,6 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getLevel().getBlockState(e.getPos()).getBlock() instanceof dev.backrooms.block.ExitDoorBlock && dev.backrooms.obj.Props.doorsLocked(p)) {
-            dev.backrooms.obj.Obj.say(p, "phonograph.door");   // 留聲機還在響的時候，門打不開
-            e.setCanceled(true);
-            e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
-            return;
-        }
         dev.backrooms.item.ObjectItem.onRightClickBlock(e);
     }
 
@@ -64,7 +58,7 @@ public final class CommonEvents {
         }
         float drain = here.sanityDrain();
         BlockPos eye = BlockPos.containing(player.getEyePosition());
-        if (player.level().getBrightness(LightLayer.BLOCK, eye) < 4 && !dev.backrooms.item.ObjectItem.holdsLight(player)) drain += 0.12f; // 待在黑暗裡掉更快
+        if (!here.calm() && player.level().getBrightness(LightLayer.BLOCK, eye) < 4 && !dev.backrooms.item.ObjectItem.holdsLight(player)) drain += 0.12f; // 待在黑暗裡掉更快
         Sanity.add(player, -drain);
         sanity = Sanity.get(player);
 
@@ -121,6 +115,28 @@ public final class CommonEvents {
         float hardness = event.getState().getDestroySpeed(p.level(), event.getPosition().orElse(p.blockPosition()));
         int div = p.hasCorrectToolForDrops(event.getState()) ? 30 : 100;
         event.setNewSpeed(Math.min(event.getNewSpeed(), Math.max(0.0001f, hardness * div / 1650f)));
+    }
+
+    /** 金屬零件用任何鎬子都拆得下來（後室裡沒有石頭可以先做石鎬）。 */
+    @SubscribeEvent
+    public static void onHarvest(PlayerEvent.HarvestCheck event) {
+        if (event.getEntity().getMainHandItem().is(net.minecraft.tags.ItemTags.PICKAXES) && event.getTargetBlock().is(SALVAGE)
+                && Levels.isBackrooms(event.getEntity().level().dimension())) event.setCanHarvest(true);
+    }
+
+    /** 機器、管件、欄杆：可以拆來做裝備。 */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> SALVAGE =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, BackroomsMod.id("salvage"));
+
+    /** 拆原本就在那裡的金屬塊：拿到的是還能用的錠，不是整塊。 */
+    @SubscribeEvent
+    public static void onSalvage(net.neoforged.neoforge.event.level.BlockDropsEvent event) {
+        var s = event.getState();
+        boolean iron = s.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK), gold = s.is(net.minecraft.world.level.block.Blocks.GOLD_BLOCK);
+        if (!iron && !gold || !Levels.isBackrooms(event.getLevel().dimension()) || event.getDrops().isEmpty()
+                || !Bounds.isOriginal(event.getLevel(), event.getPos(), s)) return;
+        var item = iron ? net.minecraft.world.item.Items.IRON_INGOT : net.minecraft.world.item.Items.GOLD_INGOT;
+        for (var d : event.getDrops()) d.setItem(new net.minecraft.world.item.ItemStack(item, 1 + event.getLevel().random.nextInt(3)));
     }
 
     /** 原本就在那裡的結構方塊挖掉不會掉東西；自己帶進來放的會。 */

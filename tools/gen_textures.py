@@ -208,21 +208,6 @@ def pool_tile():
     save(a, os.path.join(BLOCK, "pool_tile.png"))
 
 
-def exit_door():
-    a = base((66, 84, 88), 3, 8)
-    a[:, 0] *= 0.6
-    a[:, 15] *= 0.6
-    a[0, :] *= 0.6
-    a[2:6, 5:11] = (26, 34, 40)          # 小窗
-    a[2, 5:11] = (90, 110, 118)
-    a[8, 2:14] = (180, 180, 170)         # 推桿
-    a[9, 2:14] = (110, 110, 104)
-    for y in range(11, 15):
-        a[y, 3] *= 0.85
-        a[y, 12] *= 0.85
-    save(a, os.path.join(BLOCK, "exit_door.png"))
-
-
 FONT = {
     "E": ["###", "#..", "##.", "#..", "###"],
     "X": ["#.#", "#.#", ".#.", "#.#", "#.#"],
@@ -305,74 +290,6 @@ def almond_water():
     save(a, os.path.join(ITEM, "almond_water.png"))
 
 
-def wooden_door():
-    a = base((112, 78, 46), 4, 12)
-    for x in range(16):
-        a[:, x] *= 1 + 0.04 * np.sin(x * 1.7)        # 木紋
-    for (y0, y1) in ((2, 7), (9, 14)):                # 兩片門板
-        a[y0, 3:13] *= 0.75
-        a[y0:y1, 3] *= 0.75
-        a[y1 - 1, 3:13] *= 1.1
-        a[y0:y1, 12] *= 1.1
-    a[8, 11:13] = (200, 170, 80)                      # 門把
-    a[:, 0] *= 0.6; a[:, 15] *= 0.6; a[0, :] *= 0.6
-    save(a, os.path.join(BLOCK, "wooden_door.png"))
-
-
-def white_door():
-    a = base((232, 230, 224), 2, 13)
-    for (y0, y1) in ((2, 7), (9, 14)):
-        a[y0, 3:13] *= 0.86
-        a[y0:y1, 3] *= 0.86
-    a[8, 11:13] = (150, 150, 150)
-    a[:, 0] *= 0.8; a[:, 15] *= 0.8; a[0, :] *= 0.8
-    save(a, os.path.join(BLOCK, "white_door.png"))
-
-
-def glass_door():
-    a = base((150, 205, 215), 3, 14)
-    for i in range(16):
-        if 0 <= 12 - i < 16:
-            a[i, 12 - i] = (220, 245, 250)            # 反光斜線
-    a[:, 0:2] = (90, 96, 100); a[:, 14:16] = (90, 96, 100); a[0:2, :] = (90, 96, 100); a[14:16, :] = (90, 96, 100)
-    a[8, 3:6] = (200, 200, 200)
-    save(a, os.path.join(BLOCK, "glass_door.png"))
-
-
-def elevator_door():
-    a = base((150, 152, 156), 3, 15)
-    for x in range(16):
-        a[:, x] *= 0.95 + 0.05 * ((x % 3) == 0)       # 拉絲金屬
-    a[:, 7:9] = (60, 62, 66)                          # 中間的縫
-    a[0, :] = (90, 92, 96)
-    save(a, os.path.join(BLOCK, "elevator_door.png"))
-
-
-def stairwell_door():
-    a = base((150, 60, 48), 3, 16)                    # 紅色防火門
-    a[:, 0] *= 0.6; a[:, 15] *= 0.6; a[0, :] *= 0.6
-    a[2:6, 6:10] = (40, 44, 48); a[2, 6:10] = (120, 130, 136)   # 小窗
-    a[8, 3:13] = (190, 190, 180)                      # 推桿
-    for i in range(4):                                # 樓梯圖示
-        a[13 - i, 4 + i * 2:6 + i * 2] = (235, 235, 225)
-        a[13 - i:14, 4 + i * 2] = (235, 235, 225)
-    save(a, os.path.join(BLOCK, "stairwell_door.png"))
-
-
-def dark_wood_door():
-    a = base((58, 38, 24), 3, 17)
-    for x in range(16):
-        a[:, x] *= 1 + 0.05 * np.sin(x * 2.3)
-    for (y0, y1) in ((2, 7), (9, 14)):
-        a[y0, 3:13] *= 0.7
-        a[y0:y1, 3] *= 0.7
-        a[y1 - 1, 3:13] *= 1.15
-        a[y0:y1, 12] *= 1.15
-    a[8, 11:13] = (176, 140, 60)
-    a[:, 0] *= 0.55; a[:, 15] *= 0.55; a[0, :] *= 0.55
-    save(a, os.path.join(BLOCK, "dark_wood_door.png"))
-
-
 def vent_grate():
     a = base((92, 88, 82), 4, 18)
     a[:, :] *= 0.9
@@ -414,18 +331,6 @@ def office_carpet():
     a[dots] *= 0.8
     save(a, os.path.join(BLOCK, "office_carpet.png"))
 
-
-
-def blue_door():
-    a = base((52, 92, 170), 3, 24)
-    for (y0, y1) in ((2, 7), (9, 14)):
-        a[y0, 3:13] *= 0.78
-        a[y0:y1, 3] *= 0.78
-        a[y1 - 1, 3:13] *= 1.12
-        a[y0:y1, 12] *= 1.12
-    a[8, 11:13] = (210, 210, 210)
-    a[:, 0] *= 0.6; a[:, 15] *= 0.6; a[0, :] *= 0.6
-    save(a, os.path.join(BLOCK, "blue_door.png"))
 
 
 # ================= 第二批：各層級的牆／地／天花板 =================
@@ -749,14 +654,69 @@ SECOND = [drywall, stained_drywall, warehouse_concrete, concrete_floor, hazard_s
           waiting_tile, waiting_carpet]
 
 
+def tall_door(name, col, seed, draw, frame):
+    """16x32 的一整扇門，切成上下兩張；另外一張門框、一張物品圖示。"""
+    r = rng(seed)
+    a = np.ones((32, 16, 3)) * np.array(col, dtype=float) + r.normal(0, 3, (32, 16, 1))
+    draw(a)
+    a = np.clip(a, 0, 255)
+    save(a[:16], os.path.join(BLOCK, f"{name}_top.png"))
+    save(a[16:], os.path.join(BLOCK, f"{name}_bottom.png"))
+    save(np.clip(base(frame, 3, seed + 1), 0, 255), os.path.join(BLOCK, f"{name}_frame.png"))
+    icon = np.zeros((16, 16, 4))
+    icon[:, 4:12, :3] = a[::2, ::2]
+    icon[:, 4:12, 3] = 255
+    save(icon, os.path.join(BLOCK, f"{name}_item.png"))
+
+
+def panels(a):
+    for x in range(16):
+        a[:, x] *= 1 + 0.04 * np.sin(x * 1.7)
+    for y0, y1 in ((3, 14), (18, 29)):                 # 上下兩塊門板，各一圈刻線
+        for x0, x1 in ((2, 7), (9, 14)):
+            a[y0, x0:x1] *= 0.66; a[y0:y1, x0] *= 0.72
+            a[y1 - 1, x0:x1] *= 1.18; a[y0:y1, x1 - 1] *= 1.12
+
+
+def window_door(a):
+    a[4:12, 5:11] = (26, 34, 40); a[4, 5:11] = (90, 110, 118); a[4:12, 5] = (60, 74, 80)
+    a[18, 1:15] = (184, 184, 174); a[19, 1:15] = (112, 112, 106)
+    a[28:31, 1:15] *= 0.8                              # 踢腳板
+
+
+def stairs_door(a):
+    window_door(a)
+    for i in range(4):
+        a[26 - i, 4 + i * 2:6 + i * 2] = (235, 235, 225); a[26 - i:27, 4 + i * 2] = (235, 235, 225)
+
+
+def glass_panel(a):
+    for i in range(32):
+        for o in (6, 9, 24):
+            if 0 <= o + 12 - i < 16:
+                a[i, o + 12 - i] = (220, 245, 250)
+    m = (90, 96, 100)
+    a[:, :1] = m; a[:, 15:] = m; a[:1] = m; a[30:] = m; a[13:20, 12:13] = (210, 210, 210)
+
+
+def lift(a):
+    for x in range(16):
+        a[:, x] *= 0.95 + 0.05 * ((x % 3) == 0)
+    a[:, 7:9] = (52, 54, 58)
+
+
+def tall_doors():
+    tall_door("wooden_door", (112, 78, 46), 12, panels, (84, 58, 34))
+    tall_door("dark_wood_door", (58, 38, 24), 17, panels, (40, 26, 16))
+    tall_door("white_door", (232, 230, 224), 13, panels, (206, 204, 198))
+    tall_door("blue_door", (52, 92, 170), 24, panels, (36, 64, 120))
+    tall_door("exit_door", (74, 92, 96), 8, window_door, (48, 58, 62))
+    tall_door("stairwell_door", (150, 60, 48), 16, stairs_door, (92, 40, 34))
+    tall_door("glass_door", (150, 205, 215), 14, glass_panel, (90, 96, 100))
+    tall_door("elevator_door", (150, 152, 156), 15, lift, (96, 98, 102))
+
+
 if __name__ == "__main__":
-    wooden_door()
-    white_door()
-    glass_door()
-    elevator_door()
-    stairwell_door()
-    blue_door()
-    dark_wood_door()
     vent_grate()
     hotel_wallpaper()
     hotel_carpet()
@@ -772,7 +732,6 @@ if __name__ == "__main__":
     rusty_pipes()
     dim_bulb()
     pool_tile()
-    exit_door()
     exit_sign()
     noclip_block()
     almond_water()
@@ -780,4 +739,5 @@ if __name__ == "__main__":
         fn()
     neon("neon_pink", (255, 70, 190)); neon("neon_cyan", (60, 230, 255))
     neon("neon_green", (90, 255, 110)); neon("neon_orange", (255, 150, 40))
+    tall_doors()
     print("textures ok")

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms:block/elevator_door"
+    "upper=false": {
+      "model": "backrooms:block/elevator_door_bottom"
+    },
+    "upper=true": {
+      "model": "backrooms:block/elevator_door_top"
     }
   }
 }

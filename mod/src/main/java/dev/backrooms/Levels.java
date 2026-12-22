@@ -17,30 +17,33 @@ import net.minecraft.world.level.Level;
  * indoor = 有天花板（傳送時要找天花板下的位置）；室外層一律落在地面。
  */
 public final class Levels {
-    public record Info(ResourceKey<Level> key, String id, float sanityDrain, int fogFar, int fogColor, boolean indoor) {}
+    public record Info(ResourceKey<Level> key, String id, float sanityDrain, int fogFar, int fogColor, boolean indoor) {
+        /** Wiki 上安全、穩定的層：待著不會掉理智，暗處也不會。 */
+        public boolean calm() { return sanityDrain <= 0; }
+    }
 
     public static final Info LEVEL_0 = make("level_0", 0.08f, 80, 0x9c9152, true);
-    public static final Info LEVEL_1 = make("level_1", 0.04f, 120, 0x2a2c2e, true);
+    public static final Info LEVEL_1 = make("level_1", 0.0f, 120, 0x2a2c2e, true);
     public static final Info LEVEL_2 = make("level_2", 0.15f, 110, 0x160d07, true);
     public static final Info LEVEL_3 = make("level_3", 0.12f, 110, 0x0e0b08, true);
-    public static final Info LEVEL_4 = make("level_4", 0.03f, 170, 0x7e8388, true);
+    public static final Info LEVEL_4 = make("level_4", 0.0f, 170, 0x7e8388, true);
     public static final Info LEVEL_5 = make("level_5", 0.10f, 130, 0x150706, true);
     public static final Info LEVEL_6 = make("level_6", 0.25f, 10, 0x000000, true);
     public static final Info LEVEL_7 = make("level_7", 0.10f, 110, 0x061420, true);
     public static final Info LEVEL_8 = make("level_8", 0.15f, 120, 0x040404, true);
     public static final Info LEVEL_9 = make("level_9", 0.08f, 72, 0x0a0c10, false);
-    public static final Info LEVEL_10 = make("level_10", 0.01f, 190, 0x9a9fa0, false);
-    public static final Info LEVEL_11 = make("level_11", 0.005f, 230, 0xc3cace, false);
+    public static final Info LEVEL_10 = make("level_10", 0.0f, 190, 0x9a9fa0, false);
+    public static final Info LEVEL_11 = make("level_11", 0.0f, 230, 0xc3cace, false);
     public static final Info LEVEL_12 = make("level_12", 0.10f, 140, 0xededed, true);
     public static final Info LEVEL_13 = make("level_13", 0.0f, 190, 0x0c0a08, true);
     public static final Info LEVEL_14 = make("level_14", 0.0f, 130, 0x120a18, false);
-    public static final Info LEVEL_15 = make("level_15", 0.06f, 180, 0x747a80, true);
+    public static final Info LEVEL_15 = make("level_15", 0.0f, 180, 0x747a80, true);
     public static final Info LEVEL_16 = make("level_16", 0.05f, 72, 0xb4b8b4, false);
     public static final Info LEVEL_17 = make("level_17", 0.12f, 130, 0x0c0d0e, true);
     public static final Info LEVEL_18 = make("level_18", 0.03f, 110, 0x6a5a48, true);
     public static final Info LEVEL_19 = make("level_19", 0.14f, 90, 0x120a04, true);
     public static final Info LEVEL_20 = make("level_20", 0.08f, 140, 0x0c0514, true);
-    public static final Info LEVEL_37 = make("level_37", 0.02f, 180, 0xa9d3da, true);
+    public static final Info LEVEL_37 = make("level_37", 0.0f, 180, 0xa9d3da, true);
 
     /** 佔位層級（Level 21–999）：名稱、出口、地形種類由 tools/gen_data.py 從 Wiki 產生。 */
     public record Placeholder(String id, dev.backrooms.gen.PlaceholderLayout.Kind kind, int variant) {}

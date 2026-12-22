@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """產生 FTB Quests 任務書（SNBT）。輸出到 pack/config/ftbquests/quests/。
 
-設計：這不是「通關清單」。沒有前置條件、沒有獎勵（物資只能照原版方式取得）。
+設計：這不是「通關清單」。沒有獎勵；手冊讀完一條才出現下一條（物資只能照原版方式取得）。
 - 第一章「M.E.G. 流浪者手冊」：講解機制。每一條讀完勾選即可。
 - 第二章「層級檔案」：每個層級一條。抵達過才會出現，像一本自己慢慢填滿的圖鑑。
-- 第三章「物品檔案」：每件 Object 一條，寫明功能、副作用與獲取方式（objects_def.py）。
+- 第三章「物品檔案」：每件 Object 一條，拿到（設施是看到）之後才出現，寫明功能、副作用與獲取方式（objects_def.py）。
 - 第四章「材料與其他」：做東西會用到的材料。
 """
 import hashlib
@@ -59,12 +59,12 @@ HANDBOOK = [
             "", "Most people wake up in &6Level 0&r. A few fall somewhere deeper."])),
     ("sanity", 3, 0, "minecraft:clock", text(
         "理智", "你確定你剛剛有聽到什麼嗎？", [
-            "在後室裡，&e理智值&r（飢餓條上方）會慢慢下降。每一層下降的速度都不一樣。",
+            "在後室裡，&e理智值&r（飢餓條上方）會慢慢下降。每一層下降的速度都不一樣，&eWiki 上安全穩定的層（如 Level 1、4、10、11）不會掉&r。",
             "待在&e黑暗&r中掉得更快。",
             "", "理智太低時，你會聽見不存在的聲音、眼前發黑；歸零時開始受傷。",
             "回到現實會慢慢恢復。"],
         "Sanity", "Are you sure you heard something?", [
-            "In the Backrooms your &esanity&r (above the hunger bar) slowly drains. Every level drains at a different rate.",
+            "In the Backrooms your &esanity&r (above the hunger bar) slowly drains. Every level drains at a different rate, and &elevels the wiki calls safe and stable (such as 1, 4, 10 and 11) do not drain it&r.",
             "It drains faster in the &edark&r.",
             "", "When it is low you hear things that are not there and your vision darkens; at zero you start taking damage.",
             "It slowly recovers in reality."])),
@@ -88,13 +88,13 @@ HANDBOOK = [
             "", "Type &e/backrooms info&r to see it again.", "Every level you reach is added to the &6Level Archive&r."])),
     ("exits", 1.5, 1.5, "backrooms:exit_door", text(
         "三種出口", "門、閾界、切出。", [
-            "&e門&r：面對著門&e走過去&r就會進去（按右鍵也可以）。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
+            "&e門&r：&e碰到&r就會進去，不用按任何鍵。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
             "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。",
-            "&e切出&r：貼著薄弱的牆一直走、掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
+            "&e切出&r：薄弱的牆會&e掉碎屑、發出低沉的嗡鳴&r，循著聲音找到它，貼著一直走約五秒就會穿過去。也可以掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
         "Three Kinds of Exits", "Doors, thresholds, noclips.", [
-            "&eDoors&r: face a door and &ewalk into it&r (right-click works too). Its &elooks&r decide where it leads. Doors this level has no record of are locked.",
+            "&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.",
             "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
-            "&eNoclips&r: keep walking into a thin spot in a wall, fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
+            "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then keep walking into that wall for about five seconds. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
     ("clipp", 3, 1.5, "minecraft:compass", text(
         "C.L.I.P.P. 協議", "進入陌生層級時。", [
             "Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：",
@@ -113,11 +113,13 @@ HANDBOOK = [
     ("supplies", 4.5, 1.5, "minecraft:chest", text(
         "補給", "前人留下的東西。", [
             "後室幾乎沒有礦、大多數實體不會掉東西，也沒有太陽。",
+            "&e裝備可以就地取材&r：把箱子或木桶拆成木板，做出鎬子，再去拆機器和柱子上的&e鐵塊、金塊、銅、鐵欄杆&r。",
             "能用的只有你帶進來的東西，和散落在各層的&e補給箱&r（原版物資：食物、火把、工具……）。",
             "&eObject（後室物品）不在一般的箱子裡&r：Wiki 說它在哪裡，它就在哪裡——地上、牆角、攤位、某個人手上，或是得自己做。看「物品檔案」。",
             "", "有些層比較富饒（Level 3），有些幾乎什麼都沒有。"],
         "Supplies", "Left behind by those before you.", [
             "The Backrooms have almost no ores, few drops and no sun.",
+            "&eYou can scavenge for gear&r: break a chest or barrel into planks, make a pickaxe, then strip &eiron, gold, copper and iron bars&r from machines and pillars.",
             "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools...).",
             "&eObjects are not in ordinary crates&r: they are where the wiki says they are. On the floor, in a corner, at a stall, in someone's hands, or yours to make. See the Object Archive.",
             "", "Some levels are rich (Level 3); some have almost nothing."])),
@@ -331,7 +333,9 @@ def object_quests():
         if d.get("vanilla"):
             icon = "backrooms:" + d["vanilla"]
         tid = qid(f"task:ob:{n}")
-        task = f'{{ id: "{tid}", type: "checkmark" }}' if d["block"] else f'{{ id: "{tid}", type: "item", item: {{ count: 1, id: "{icon}" }} }}'
+        # 帶不走的設施：看到它就算解鎖
+        seen = {21: ("block", "backrooms:wifi_sign"), 90: ("block_tag", "backrooms:object_90")}.get(n, ("block", f"backrooms:object_{n}"))
+        task = f'{{ id: "{tid}", type: "observation", timer: 5L, observe_type: "{seen[0]}", to_observe: "{seen[1]}" }}' if d["block"] and n != 83 else f'{{ id: "{tid}", type: "item", item: {{ count: 1, id: "{icon}" }} }}'
         zh = ["&6&l功能&r", *["・" + x for x in d["fn"]]]
         if d["side"]:
             zh += ["", "&c&l副作用與限制&r", *["・" + x for x in d["side"]]]
@@ -372,8 +376,9 @@ def main():
         f.write("{\n\tchapter_groups: [ ]\n}\n")
 
     hb_id, ar_id = qid("chapter:handbook"), qid("chapter:archive")
-    hb = [quest_snbt("hb:" + k, x, y, icon, f'{{ id: "{qid("task:hb:" + k)}", type: "checkmark" }}', "square")
-          for k, x, y, icon, _ in HANDBOOK]
+    hb = [quest_snbt("hb:" + k, x, y, icon, f'{{ id: "{qid("task:hb:" + k)}", type: "checkmark" }}', "square",
+                     [] if i == 0 else [f'\t\t\tdependencies: ["{qid("quest:hb:" + HANDBOOK[i - 1][0])}"]', "\t\t\thide_until_deps_complete: true"])
+          for i, (k, x, y, icon, _) in enumerate(HANDBOOK)]
     chapter_file("handbook", hb_id, "minecraft:writable_book", 0, hb)
 
     ar = []
@@ -387,7 +392,7 @@ def main():
     objs, mats = object_quests()
     ob_id, mt_id = qid("chapter:objects"), qid("chapter:materials")
     for fname, cid, icon, order, qs, cols in (("objects", ob_id, "backrooms:object_99", 2, objs, 12), ("materials", mt_id, "backrooms:object_82", 3, mats, 7)):
-        chapter_file(fname, cid, icon, order, [quest_snbt(k, (i % cols) * 1.5, (i // cols) * 1.5, ic, task, "square" if blk else "circle") for i, (k, ic, task, blk, _) in enumerate(qs)])
+        chapter_file(fname, cid, icon, order, [quest_snbt(k, (i % cols) * 1.5, (i // cols) * 1.5, ic, task, "square" if blk else "circle", ["\t\t\tinvisible: true"]) for i, (k, ic, task, blk, _) in enumerate(qs)])
 
     for lang in ("zh_tw", "zh_cn", "en_us"):
         out = [f"\tchapter.{ob_id}.title: {snbt_str({'zh_tw': '物品檔案（Object）', 'zh_cn': '物品档案（Object）', 'en_us': 'Object Archive'}[lang])}",

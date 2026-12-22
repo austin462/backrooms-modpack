@@ -5,7 +5,9 @@
 - resources/backrooms_entities.json       每個實體的設定（entities_def.py）＋出沒層級
 - textures/entity/e_N.png（＋ e_N_glow.png：黑暗中發光的部分）
 - 生怪蛋的物品模型
-出沒層級：Wiki 層級頁裡提到它的層（wiki_entity_levels.json）＋ 實體頁裡提到的層；Level 0 依 Wiki 沒有實體。
+出沒層級：以 Wiki 的「層級頁」為準（Level 0–20、37 見 BY_PAGE，其他見 wiki_entity_levels.json）。
+沒有任何層級頁提到的實體，才用牠自己頁面寫的層，而且只給最低的出現權重。寫明沒有實體的層就是沒有。
+- resources/backrooms_spawn.json         每一層的出現機率（照生存難度）
 """
 import json
 import os
@@ -211,11 +213,35 @@ def texture(e):
 EXTRA_LEVELS = {201: [33]}   # Wiki 沒寫層級的：藍環鹿放在 Level 33（光暈抗病毒血清的材料）
 
 
+# 層級頁自己寫的實體。空的 = 頁面寫明沒有，或沒有提到任何一種
+BY_PAGE = {0: [], 1: [3, 5, 6, 8, 10, 15, 16, 17, 25], 2: [3, 4, 5, 8, 9, 10, 15, 16, 24, 36, 75], 3: [3, 4, 5, 6, 8, 9, 10, 11, 15],
+           4: [6, 8],                      # 「接近實體絕跡。獵犬和鈍人是唯二可以觀測到的實體」
+           5: [4, 8, 10, 16, 24, 75], 6: [], 7: [283, 299], 8: [3, 4, 12, 15, 16, 20, 24, 31, 35, 37],
+           9: [3, 4, 7, 8, 10, 13, 15, 22, 24, 63, 96], 10: [], 11: [8, 9], 12: [], 13: [], 14: [], 15: [], 16: [35],
+           17: [4, 51, 70, 88, 116], 18: [198], 19: [], 20: [4, 5, 8, 9, 10, 16, 75], 37: []}
+# 每 10 秒出現一次的機率
+RATE = {1: .02, 2: .06, 3: .12, 4: .008, 5: .05, 7: .06, 8: .06, 9: .12, 11: .06, 16: .01, 17: .05, 18: .02, 20: .04}
+CLASS_RATE = {-1: .04, 0: 0, 1: .015, 2: .035, 3: .07, 4: .11, 5: .16, 9: .05}
+CLASSES = {int(v["n"]): v["class"] for v in json.load(open(os.path.join(HERE, "wiki_levels.json"), encoding="utf-8")).values()}
+FALLBACK = set()
+HOSTILE = {"hunter", "stare", "smiler", "angel", "ambush", "burst", "swarm", "trap"}
+
+
+def closed(x):
+    """這一層不接受層級頁以外的實體。"""
+    return x == 4 or CLASSES.get(x) == 0 or (x in BY_PAGE and len(BY_PAGE[x]) < 2)
+
+
 def levels_for(e, wiki, page_levels, existing):
     if e.get("lv"):
         lv = e["lv"]
     else:
-        lv = set(page_levels.get(str(e["n"]), [])) | {int(x) for x in wiki.get(str(e["n"]), {}).get("levels", [])} | set(EXTRA_LEVELS.get(e["n"], []))
+        lv = {int(x) for x in page_levels.get(str(e["n"]), []) if int(x) not in BY_PAGE and CLASSES.get(int(x)) != 0}
+        lv |= {x for x, es in BY_PAGE.items() if e["n"] in es} | set(EXTRA_LEVELS.get(e["n"], []))
+        if not lv:
+            FALLBACK.add(e["n"])
+            lv = {int(x) for x in wiki.get(str(e["n"]), {}).get("levels", []) if not closed(int(x))
+                  and not (CLASSES.get(int(x), {1: 1, 11: 1, 18: 1}.get(int(x), 9)) == 1 and e["ai"] in HOSTILE)}
     return sorted(f"level_{x}" for x in lv if int(x) != 0 and f"level_{x}" in existing)
 
 
@@ -247,6 +273,8 @@ def write(w, existing_levels):
                  grp=list(e.get("grp", (1, 1))), weight=e.get("w", 2), dark=e.get("dark", False), aura=e.get("aura", 0.0),
                  talk=e.get("talk", False), uniq=e.get("uniq", False), c1=e["c1"], c2=e["c2"],
                  levels=levels_for(e, wiki, page_levels, existing_levels))
+        if n in FALLBACK:
+            d["weight"] = 1
         out.append(d)
         en, tw = NAMES.get(n) or (wiki[str(n)]["en"], wiki[str(n)]["tw"].strip("“”\"' "))
         for i, nm in enumerate((en, tw, T2S(tw))):
@@ -255,6 +283,10 @@ def write(w, existing_levels):
         w(f"assets/backrooms/models/item/e_{n}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
     with open(os.path.join(RES, "backrooms_entities.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+
+    rate = {f"level_{x}": r for x, r in RATE.items()} | {f"level_{x}": CLASS_RATE[c] for x, c in CLASSES.items() if x not in BY_PAGE}
+    with open(os.path.join(RES, "backrooms_spawn.json"), "w", encoding="utf-8") as f:
+        json.dump(rate, f, separators=(",", ":"))
 
     for i, t in enumerate(TALK):
         for k, line in enumerate(t):

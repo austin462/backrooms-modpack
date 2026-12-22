@@ -92,7 +92,7 @@ public final class ModBlocks {
 
     private static DeferredBlock<ExitDoorBlock> door(String name, String style, MapColor color, SoundType sound) {
         return BLOCKS.registerBlock(name, p -> new ExitDoorBlock(style, p),
-                BlockBehaviour.Properties.of().mapColor(color).strength(-1f, 3600000f).sound(sound));
+                BlockBehaviour.Properties.of().mapColor(color).strength(-1f, 3600000f).noOcclusion().isViewBlocking((s, l, b) -> true).sound(sound));
     }
     public static final DeferredBlock<Block> EXIT_SIGN = BLOCKS.registerSimpleBlock("exit_sign",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(-1f, 3600000f).sound(SoundType.GLASS).lightLevel(s -> 10));
