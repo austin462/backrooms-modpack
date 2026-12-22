@@ -45,6 +45,10 @@ LEVELS = {
     "level_19": ("liminal", 0x3A2410),
     "level_20": ("liminal", 0x1A0A28),
     "level_37": ("poolrooms", 0xBFE3EA),
+    # 物品帶你去的小空間（VisitLayout.java）
+    "meadow": ("outdoor_day", 0xBFDCF0),
+    "book_loop": ("liminal", 0x2A1E14),
+    "sack": ("liminal", 0x3A2A1A),
 }
 # 環境音：沒有自己的就借用相近的，None = 只有洞穴氛圍音
 AMBIENT = {"level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
@@ -89,7 +93,7 @@ for lid, (dtype, fog) in LEVELS.items():
         },
     })
     effects = {
-        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8}.get(lid, fog),
+        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "meadow": 0x78B0E8}.get(lid, fog),
         "water_color": WATER.get(lid, (0x3F5A4A, 0))[0],
         "water_fog_color": WATER.get(lid, (0, 0x1A2A22))[1],
         "grass_color": 0x4A5A3A if lid == "level_9" else 0x8AA860,
@@ -189,14 +193,14 @@ for b in LAMPS:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-w("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{NS}:{b}" for b in LAMPS]})
+w("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{NS}:{b}" for b in LAMPS + ["jade_ore", "sage_ore"]]})
 w("data/minecraft/tags/block/mineable/axe.json", {"values": []})
 w("data/minecraft/tags/block/stairs.json", {"values": [f"{NS}:damp_carpet_stairs"]})
 # 生成器拿來當牆／地板／屋頂的原版方塊：在後室裡一樣難挖（家具、作物、箱子不在這裡）
 COLORS = ["white", "red", "gray", "light_gray", "black", "yellow", "purple", "orange", "lime", "light_blue", "blue"]
 NOT_STRUCTURE = set(LAMPS) | {"noclip_block", "exit_sign", "exit_door", "wooden_door", "white_door", "glass_door", "elevator_door",
                               "stairwell_door", "dark_wood_door", "vent_grate", "blue_door"}
-w(f"data/{NS}/tags/block/structure.json", {"values": [f"{NS}:{b}" for b in SIMPLE + ["damp_carpet_stairs"] if b not in NOT_STRUCTURE] + [f"minecraft:{c}_concrete" for c in COLORS] + [
+w(f"data/{NS}/tags/block/structure.json", {"values": [f"{NS}:object_50"] + [f"{NS}:{b}" for b in SIMPLE + ["damp_carpet_stairs"] if b not in NOT_STRUCTURE] + [f"minecraft:{c}_concrete" for c in COLORS] + [
     "#minecraft:terracotta", "#minecraft:planks", "#minecraft:logs", "#c:glass_blocks"] + [f"minecraft:{b}" for b in (
     "iron_block", "smooth_quartz", "quartz_block", "quartz_pillar", "stone", "deepslate", "tuff", "smooth_stone", "smooth_sandstone",
     "sandstone", "polished_deepslate", "polished_andesite", "polished_blackstone", "polished_basalt", "blackstone", "stone_bricks",

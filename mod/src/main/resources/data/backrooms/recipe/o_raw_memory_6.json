@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:memory_worm"
+    },
+    {
+      "item": "backrooms:memory_worm"
+    },
+    {
+      "item": "backrooms:memory_worm"
+    },
+    {
+      "item": "backrooms:memory_worm"
+    },
+    {
+      "item": "backrooms:almond_water"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "result": {
+    "id": "backrooms:raw_memory",
+    "count": 1
+  }
+}

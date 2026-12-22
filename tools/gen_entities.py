@@ -208,11 +208,14 @@ def texture(e):
 
 # ---------------- 資料 ----------------
 
+EXTRA_LEVELS = {201: [33]}   # Wiki 沒寫層級的：藍環鹿放在 Level 33（光暈抗病毒血清的材料）
+
+
 def levels_for(e, wiki, page_levels, existing):
     if e.get("lv"):
         lv = e["lv"]
     else:
-        lv = set(page_levels.get(str(e["n"]), [])) | {int(x) for x in wiki.get(str(e["n"]), {}).get("levels", [])}
+        lv = set(page_levels.get(str(e["n"]), [])) | {int(x) for x in wiki.get(str(e["n"]), {}).get("levels", [])} | set(EXTRA_LEVELS.get(e["n"], []))
     return sorted(f"level_{x}" for x in lv if int(x) != 0 and f"level_{x}" in existing)
 
 

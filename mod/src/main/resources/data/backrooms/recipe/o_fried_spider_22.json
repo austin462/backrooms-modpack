@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "backrooms:fire_oil"
+    }
+  ],
+  "result": {
+    "id": "backrooms:fried_spider",
+    "count": 4
+  }
+}

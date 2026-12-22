@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "item": "backrooms:object_17"
+    },
+    {
+      "item": "backrooms:object_17"
+    }
+  ],
+  "result": {
+    "id": "backrooms:silent_boots",
+    "count": 1
+  }
+}

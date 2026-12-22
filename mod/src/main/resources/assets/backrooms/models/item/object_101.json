@@ -2,5 +2,37 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "backrooms:item/object_101"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "backrooms:v": 0
+      },
+      "model": "backrooms:item/object_101_0"
+    },
+    {
+      "predicate": {
+        "backrooms:v": 1
+      },
+      "model": "backrooms:item/object_101_1"
+    },
+    {
+      "predicate": {
+        "backrooms:v": 2
+      },
+      "model": "backrooms:item/object_101_2"
+    },
+    {
+      "predicate": {
+        "backrooms:v": 3
+      },
+      "model": "backrooms:item/object_101_3"
+    },
+    {
+      "predicate": {
+        "backrooms:v": 4
+      },
+      "model": "backrooms:item/object_101_4"
+    }
+  ]
 }

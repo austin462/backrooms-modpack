@@ -2,5 +2,25 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "backrooms:item/object_42"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "backrooms:v": 0
+      },
+      "model": "backrooms:item/object_42_0"
+    },
+    {
+      "predicate": {
+        "backrooms:v": 1
+      },
+      "model": "backrooms:item/object_42_1"
+    },
+    {
+      "predicate": {
+        "backrooms:v": 2
+      },
+      "model": "backrooms:item/object_42_2"
+    }
+  ]
 }

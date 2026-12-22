@@ -4,6 +4,7 @@
 字元：1 主色  2 副色  h/s 主色亮/暗  H/S 副色亮/暗  w 白  k 黑  g 玻璃  . 透明
 執行：python3 tools/gen_object_textures.py
 """
+import glob
 import os
 import sys
 
@@ -11,7 +12,8 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from objects_def import O  # noqa: E402
+from gen_objects import ITEMS, extra_textures  # noqa: E402
+from objects_def import P  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "mod", "src", "main", "resources", "assets", "backrooms", "textures", "item")
 
@@ -1247,22 +1249,269 @@ def make(sprite, c1, c2):
     return out
 
 
+# 款式的顏色（主色, 副色）；順序和 objects_def 的 variants 一致
+VAR = {
+    "object_5": [(0xD0D8E0, 0x8090A0), (0x808890, 0xD0A040), (0x6A3A1A, 0xF0D0A0), (0xF4E8D0, 0x4080D0), (0x9AD030, 0x304010), (0x4060E0, 0xF0F040), (0xF0F8F0, 0x60C8A0)],
+    "object_7": [(0xF8D0E0, 0xFF70B0), (0xC0D8F8, 0x4080F0), (0xF0C0C0, 0xE03030), (0xD0F0D0, 0x40C060), (0xE0D0F0, 0x9040D0), (0xF8F0C0, 0xF0D030), (0x404048, 0x08080C)],
+    "object_24": [(0xF0E8D8, 0xD0A040), (0xF4F4F0, 0x303030), (0xC89060, 0x402010), (0xF8F8F8, 0xB02030), (0xF8F0E8, 0xD04030), (0xE04040, 0x3050C0), (0xD8C8A8, 0x604030), (0xB02020, 0xF0D040), (0x303038, 0xA08040)],
+    "object_28": [(0xF8F4E8, 0xC8C0B0), (0xF8C8D0, 0xE05070), (0xB898C0, 0x704890), (0xC8E0B0, 0x60A040), (0xF8EC98, 0xE0B820), (0xF8EC98, 0xE0B820)],
+    "object_33": [(0xA0B0C8, 0xF0C040), (0xB8B0A8, 0x60E0A0), (0xB89878, 0xFF6040), (0x80B888, 0xF0F060), (0xE0C8A0, 0x4080F0), (0xE8E8F0, 0xF080B0)],
+    "object_35": [(0x101418, 0x30D0C0), (0x100818, 0x9030D0), (0x180810, 0xE02040), (0x0C0C0E, 0x404048), (0x080C18, 0x2040A0), (0x141418, 0xF4F4F4)],
+    "object_42": [(0xC0D8FF, 0x3060FF), (0xF0F4FF, 0xA0B8D8), (0x505060, 0x101014)],
+    "object_67": [(0x6A3A1A, 0xE8C040), (0x8A5A3A, 0xE0B890), (0xF4E8D0, 0xD0A060)],
+    "object_73": [(0x60D040, 0x2A7A20), (0x30E050, 0x107030), (0x90FF60, 0xE0FFC0)],
+    "object_101": [(0x305040, 0x486858), (0x308050, 0x60A080), (0x40C070, 0xA0F0C0), (0x70F0A0, 0xE0FFE8), (0xD0FFE0, 0xFFFFFF)],
+    "cartridge": [(0x707880, 0xE0E0E0), (0x403038, 0xD02020), (0x5060A0, 0xF0C020), (0x608060, 0xF040C0)],
+}
+PETS = [  # 鳥 貓 狗 壁虎 倉鼠 兔子（側面，朝左）
+"""
+................
+................
+................
+....1111........
+...1k1111.......
+.2211111111.....
+..2h111111111...
+....11ss111111..
+....1ssss11111ss
+.....sssss111s..
+......11111s....
+.......2.2......
+.......2.2......
+......22.22.....
+................
+................""", """
+................
+..1...1.........
+..11.11......11.
+..h11111......1.
+..1w11w1......1.
+..111211......1.
+..h111111111111.
+...s11111111111.
+...111h11111111.
+...11111111111s.
+...1s1.....1s1..
+...1.1.....1.1..
+...2.2.....2.2..
+................
+................
+................""", """
+................
+................
+..ss11.......1..
+..s1111......1..
+.111w111....11..
+2k11111111111...
+.111111h11111...
+...s1111111111..
+...11111111111..
+...111sssss111..
+...11......11...
+...1s......1s...
+...22......22...
+................
+................
+................""", """
+................
+................
+................
+................
+................
+...111..........
+..1w111.........
+.11111111111....
+..ss1h1h1h1111..
+....11111111.11.
+...2.1....1.2.1.
+..22.2....2.22.1
+............ss1.
+............11..
+................
+................""", """
+................
+................
+................
+................
+.....1..1.......
+....11111111....
+...1w1111h111...
+..2k1111111111..
+...ww11111111s..
+...www1111111s..
+...1www11111s...
+....2.sss.22....
+................
+................
+................
+................""", """
+...1.1..........
+...121..........
+...121..........
+...121..........
+...1111.........
+..1w1111........
+..k1111111111...
+...h1111h11111..
+....11111111111.
+....1111111111ww
+....s11111111sw.
+....11ssss111...
+....22...2222...
+................
+................
+................"""]
+
+# 道具方塊的材質：(顏色, 樣式)
+MATERIAL = {
+    "wood": (0x8A6438, "grain"), "wood_dark": (0x4A3220, "grain"), "brass": (0xC09840, "metal"), "iron": (0xA8ACB0, "metal"), "iron_dark": (0x3E4248, "metal"),
+    "iron_green": (0x244034, "metal"), "silver": (0xD0D4DC, "metal"), "cloth_brown": (0x7A5C3C, "cloth"), "cloth_dark": (0x34343E, "cloth"), "cloth_blue": (0x34507A, "cloth"),
+    "cloth_red": (0x9A2E2E, "cloth"), "cloth_green": (0x35634A, "cloth"), "cloth_purple": (0x5E3E7E, "cloth"), "cloth_white": (0xE4E0D4, "cloth"), "straw": (0xD8B858, "grain"),
+    "bone": (0xE4DECE, "noise"), "black": (0x16161A, "noise"), "red": (0xB83028, "noise"), "orange": (0xE08A30, "noise"), "skin": (0xD4A684, "noise"), "hair": (0x4E3624, "grain"),
+    "leather": (0x6E4826, "noise"), "paper": (0xEAE4D0, "noise"), "plastic_beige": (0xCFC8AC, "noise"), "plastic_dark": (0x33343A, "noise"), "plastic_grey": (0x909498, "noise"),
+    "plastic_white": (0xE2E6EA, "noise"), "stone": (0x84847E, "noise"), "stone_moss": (0x6E7862, "moss"), "dirt": (0x5E4630, "noise"), "clay": (0xB06A48, "noise"), "clay_dark": (0x7E4830, "noise"),
+    "relic": (0x4E6E78, "relic"), "mannequin": (0xC8A27C, "noise"), "bulb": (0xFFF2C0, "glow"), "crystal": (0xD8E4F8, "glow"), "candy": (0xF0B040, "dots"), "duck": (0xF2D030, "noise"),
+    "fruit": (0xA85CC8, "dots"), "spray": (0x70D0C0, "noise"), "hardhat": (0xF0C020, "noise"), "fiber_clear": (0xE0F0F4, "glow"), "fiber_blue": (0x3088FF, "glow"), "fiber_purple": (0x9048E0, "glow"),
+    "glass": (0xC8DCE8, "glass"), "glass_pink": (0xF0A8D0, "glass"),
+}
+
+
+def material(name, color, style):
+    r = np.random.default_rng(sum(ord(c) * 31 ** (i % 5) for i, c in enumerate(name)) % 2 ** 31)
+    a = np.zeros((16, 16, 4))
+    k = np.ones((16, 16)) + r.normal(0, 0.035, (16, 16))
+    if style == "grain":
+        k += r.normal(0, 0.07, (16, 1)) + (r.random((16, 16)) < 0.05) * -0.15
+    elif style == "metal":
+        k += np.linspace(0.12, -0.10, 16)[:, None] + (r.random((16, 16)) < 0.04) * -0.12
+        k[0] += 0.15
+    elif style == "cloth":
+        k += ((np.indices((16, 16)).sum(0) % 2) * 0.05) - 0.025 + np.sin(np.arange(16) * 0.9)[None, :] * 0.05
+    elif style == "glow":
+        k += 0.06
+    a[:, :, :3] = np.clip(rgb(color)[None, None] * k[:, :, None], 0, 255)
+    a[:, :, 3] = 255
+    if style == "dots":
+        for _ in range(16):
+            y, x = r.integers(0, 15, 2)
+            a[y:y + 2, x:x + 2, :3] = rgb([0xE04050, 0x50A0E0, 0x60C060, 0xF0E050, 0xF080C0][r.integers(5)])
+    if style == "moss":
+        m = r.random((16, 16)) < 0.35
+        a[m, :3] = rgb(0x4E6E34) * (0.85 + 0.3 * r.random((m.sum(), 1)))
+    if style == "relic":
+        for i in range(0, 16, 5):
+            a[i, :, :3] = rgb(0x2E444C)
+            a[:, i, :3] = rgb(0x2E444C)
+        a[7:9, 7:9, :3] = rgb(0x40F0C0)
+    if style == "glass":
+        a[:, :, 3] = 90
+        a[0], a[:, 0], a[15], a[:, 15] = (np.append(rgb(color) * 0.8, 190),) * 4
+        for i in range(3, 7):
+            a[i, 9 - i] = [255, 255, 255, 200]
+    return a
+
+
+def screens():
+    r = np.random.default_rng(84)
+    out = {}
+    g = np.zeros((16, 16, 4)); g[..., :3] = rgb(0x0C2414); g[..., 3] = 255
+    for y in range(2, 14, 2):
+        g[y, 2:2 + int(r.integers(4, 12)), :3] = rgb(0x50E070)
+    out["screen_green"] = g
+    b = np.zeros((16, 16, 4)); b[..., :3] = rgb(0x143058); b[..., 3] = 255
+    b[2:5, 2:14, :3] = rgb(0x60C0FF); b[7:9, 2:10, :3] = rgb(0xA0E0FF); b[10:12, 2:12, :3] = rgb(0x4080C0)
+    out["screen_blue"] = b
+    v = r.integers(40, 235, (16, 16)); st = np.dstack([v, v, v, np.full((16, 16), 255)]).astype(float); st[7:9, :, :3] *= 0.5
+    out["screen_static"] = st
+    m = np.zeros((32, 32, 4)); yy, xx = np.indices((32, 32)); k = 0.75 + 0.25 * np.sin((xx + yy) / 7.0)
+    m[..., :3] = rgb(0xB8C8D0)[None, None] * k[..., None]; m[..., 3] = 255
+    out["mirror"] = m
+    n = np.zeros((16, 16, 4)); n[..., :3] = rgb(0x301040); n[..., 3] = 255
+    for x in range(1, 15, 3):
+        n[3:13, x:x + 2, :3] = rgb([0xFF50B0, 0x50E0FF, 0xFFE050][x // 3 % 3])
+    out["neon"] = n
+    # 看板與逃生標識
+    font = {"M": ["1...1", "11.11", "1.1.1", "1...1", "1...1"], "E": ["111", "1..", "11.", "1..", "111"], "G": [".11", "1..", "1.1", "1.1", ".11"], ".": [".", ".", ".", ".", "1"],
+            "X": ["1.1", "1.1", ".1.", "1.1", "1.1"], "I": ["1", "1", "1", "1", "1"], "T": ["111", ".1.", ".1.", ".1.", ".1."]}
+
+    def sign(word, w, h, bg, fg, scale):
+        a = np.zeros((h, w, 4)); a[..., :3] = rgb(bg); a[..., 3] = 255
+        cells = [font[c] for c in word]
+        width = sum(len(c[0]) + 1 for c in cells) * scale - scale
+        x, y = (w - width) // 2, (h - 5 * scale) // 2
+        for c in cells:
+            for i, row in enumerate(c):
+                for j, ch in enumerate(row):
+                    if ch == "1":
+                        a[y + i * scale:y + (i + 1) * scale, x + j * scale:x + (j + 1) * scale, :3] = rgb(fg)
+            x += (len(c[0]) + 1) * scale
+        return a
+    out["sign_meg"] = sign("M.E.G.", 64, 16, 0x24406A, 0xF0F0F0, 2)
+    out["exit_green"] = sign("EXIT", 32, 16, 0x108040, 0xF0FFF0, 1)
+    return out
+
+
+def save(a, *path):
+    f = os.path.join(OUT, *path)
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA").save(f)
+
+
 def main():
-    os.makedirs(OUT, exist_ok=True)
-    for n, d in O.items():
-        img = make(d["sprite"], d["c1"], d["c2"])
-        Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, f"object_{n}.png"))
+    for f in glob.glob(os.path.join(OUT, "object_*.png")):
+        os.remove(f)
+    n = 0
+    for i, d in ITEMS.items():
+        cols = VAR.get(i, [])
+        assert len(cols) == extra_textures(d), i
+        if i == "object_33":
+            T["pet"] = PETS[1]
+            save(make("pet", *cols[1]), f"{i}.png")
+            for k, c in enumerate(cols):
+                T["pet"] = PETS[k]
+                save(make("pet", *c), f"{i}_{k}.png")
+        else:
+            save(make(d["sprite"], d["c1"], d["c2"]), f"{i}.png")
+            for k, c in enumerate(cols):
+                save(make(d["sprite"], *c), f"{i}_{k}.png")
+        n += 1 + len(cols)
     for name, sprite, c1, c2 in EXTRA:
-        Image.fromarray(np.clip(make(sprite, c1, c2), 0, 255).astype(np.uint8), "RGBA").save(os.path.join(OUT, name + ".png"))
+        save(make(sprite, c1, c2), name + ".png")
     # 狀態效果圖示（18x18）
-    eff = os.path.join(OUT, "..", "mob_effect")
-    os.makedirs(eff, exist_ok=True)
-    for name, sprite, c1, c2 in (("repellent", "flask", 0xE8F4FF, 0x5A8FD8), ("babel", "balm", 0xD04040, 0xE8E0D0),
-                                 ("sight", "cup", 0x9A6A3A, 0xE8E0D0)):
+    for name, sprite, c1, c2 in (("repellent", "flask", 0xE8F4FF, 0x5A8FD8), ("babel", "balm", 0xD04040, 0xE8E0D0), ("sight", "cup", 0x9A6A3A, 0xE8E0D0),
+                                 ("persuasion", "tongue", 0xD8D8E0, 0x8A8A98), ("numb", "shell", 0x808890, 0xD0A040), ("acid", "flask", 0x9AD030, 0x506010),
+                                 ("clarity", "crystal", 0xBFE8FF, 0xF0F8FF), ("hush", "lantern", 0xFFC870, 0x5A3A2A)):
         img = np.zeros((18, 18, 4))
         img[1:17, 1:17] = make(sprite, c1, c2)
-        Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(eff, name + ".png"))
-    print(len(O), "object textures")
+        save(img, "..", "mob_effect", name + ".png")
+    # 道具方塊的材質
+    need = {b[6] for d in P.values() for b in d["boxes"]} | {m for d in P.values() for m in (d["used"] or {}).values()} | {"paper"}
+    sc = screens()
+    for m in sorted(need):
+        save(sc[m] if m in sc else material(m, *MATERIAL[m]), "..", "block", "prop", m + ".png")
+    # 虛空石、兩種礦石、漿果叢
+    r = np.random.default_rng(50)
+    save(np.dstack([np.full((16, 16), 4)] * 3 + [np.full((16, 16), 255)]).astype(float), "..", "block", "object_50.png")
+    for name, base, gem, hi in (("jade_ore", 0x6E6E6A, 0x38A868, 0xA0F0C0), ("sage_ore", 0x74746E, 0xD8D8F0, 0xFFFFFF)):
+        a = material("stone" + name, base, "noise")
+        for cy, cx in ((3, 4), (5, 11), (10, 3), (12, 9), (8, 7)):
+            for dy, dx, c in ((0, 0, hi), (0, 1, gem), (1, 0, gem), (1, 1, gem), (-1, 0, gem), (0, -1, gem), (2, 1, 0x4A4A48)):
+                if 0 <= cy + dy < 16 and 0 <= cx + dx < 16:
+                    a[cy + dy, cx + dx, :3] = rgb(c)
+        save(a, "..", "block", name + ".png")
+    for age in range(4):
+        a = np.zeros((16, 16, 4))
+        h = 4 + age * 3
+        for _ in range(26 + age * 34):
+            x = int(np.clip(r.normal(8, 1.6 + age * 0.9), 1, 14)); y = int(15 - r.integers(0, h))
+            a[y, x, :3] = rgb([0x3E7A2E, 0x4E9038, 0x2E6224][r.integers(3)]); a[y, x, 3] = 255
+        a[16 - h // 2:, 7:9, :3] = rgb(0x4A3A22); a[16 - h // 2:, 7:9, 3] = 255
+        if age >= 2:
+            for _ in range(4 if age == 2 else 8):
+                x, y = int(r.integers(3, 13)), int(15 - r.integers(2, h))
+                a[y, x, :3] = rgb(0xE8D8C0 if age == 2 else 0xD02040); a[y, x, 3] = 255
+        save(a, "..", "block", f"warpberry_bush_{age}.png")
+    print(n, "object textures,", len(need), "prop materials")
 
 
 if __name__ == "__main__":

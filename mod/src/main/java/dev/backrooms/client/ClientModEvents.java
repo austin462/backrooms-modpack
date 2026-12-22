@@ -13,6 +13,8 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.OBJECT_PROJECTILE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.COMPANION.get(), CompanionRenderer::new);
+        event.registerBlockEntityRenderer(dev.backrooms.ModBlocks.LOOSE_ITEM_ENTITY.get(), LooseItemRenderer::new);
         for (dev.backrooms.entity.EntityDef d : dev.backrooms.entity.EntityDef.ALL)
             event.registerEntityRenderer(ModEntities.MOBS.get(d.n()).get(), ctx -> new BackroomsEntityRenderer(ctx, d));
     }
@@ -28,6 +30,7 @@ public final class ClientModEvents {
         event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(dev.backrooms.ModItems.FLASHLIGHT.get(),
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(BackroomsMod.MODID, "on"),
                 (stack, level, entity, seed) -> dev.backrooms.item.FlashlightItem.isOn(stack) ? 1f : 0f));
+        event.enqueueWork(ObjectClient::models);
     }
 
     private ClientModEvents() {}

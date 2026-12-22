@@ -1,0 +1,278 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "backrooms:block/prop/stone_moss",
+    "stone_moss": "backrooms:block/prop/stone_moss",
+    "dirt": "backrooms:block/prop/dirt"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        9,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            5.5,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            5.5,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            12,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            12,
+            5.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        9,
+        5.5
+      ],
+      "to": [
+        12.5,
+        11,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            9.0,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            9.0,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            4.5,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            4.5,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            9.0,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#stone_moss",
+          "uv": [
+            0,
+            0,
+            9.0,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        -8
+      ],
+      "to": [
+        16,
+        1,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dirt",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dirt",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dirt",
+          "uv": [
+            0,
+            0,
+            13,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dirt",
+          "uv": [
+            0,
+            0,
+            13,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dirt",
+          "uv": [
+            0,
+            0,
+            16,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#dirt",
+          "uv": [
+            0,
+            0,
+            16,
+            13
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

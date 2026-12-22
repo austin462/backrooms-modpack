@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:object_78"
+    },
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:object_48"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "result": {
+    "id": "backrooms:battery",
+    "count": 8
+  }
+}

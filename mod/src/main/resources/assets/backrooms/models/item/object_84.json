@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "backrooms:item/object_84"
-  }
+  "parent": "backrooms:block/object_84"
 }

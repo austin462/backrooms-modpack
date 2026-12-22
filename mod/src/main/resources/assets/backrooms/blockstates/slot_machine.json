@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,used=false": {
+      "model": "backrooms:block/slot_machine"
+    },
+    "facing=north,used=true": {
+      "model": "backrooms:block/slot_machine"
+    },
+    "facing=east,used=false": {
+      "model": "backrooms:block/slot_machine",
+      "y": 90
+    },
+    "facing=east,used=true": {
+      "model": "backrooms:block/slot_machine",
+      "y": 90
+    },
+    "facing=south,used=false": {
+      "model": "backrooms:block/slot_machine",
+      "y": 180
+    },
+    "facing=south,used=true": {
+      "model": "backrooms:block/slot_machine",
+      "y": 180
+    },
+    "facing=west,used=false": {
+      "model": "backrooms:block/slot_machine",
+      "y": 270
+    },
+    "facing=west,used=true": {
+      "model": "backrooms:block/slot_machine",
+      "y": 270
+    }
+  }
+}

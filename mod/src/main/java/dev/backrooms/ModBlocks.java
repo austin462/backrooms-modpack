@@ -133,6 +133,40 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> NEON_GREEN = BLOCKS.registerSimpleBlock("neon_green", fixture(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).lightLevel(s -> 15));
     public static final DeferredBlock<Block> NEON_ORANGE = BLOCKS.registerSimpleBlock("neon_orange", fixture(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 15));
 
+    // 物品（Object）相關的方塊
+    /** 躺在地上／掛在牆上的一件物品 */
+    public static final DeferredBlock<dev.backrooms.block.LooseItemBlock> LOOSE_ITEM = BLOCKS.registerBlock("loose_item", dev.backrooms.block.LooseItemBlock::new,
+            BlockBehaviour.Properties.of().noCollission().noOcclusion().noLootTable().instabreak().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE, BackroomsMod.MODID);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,
+            net.minecraft.world.level.block.entity.BlockEntityType<dev.backrooms.block.LooseItemBlock.Entity>> LOOSE_ITEM_ENTITY = BLOCK_ENTITIES.register("loose_item",
+            () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(dev.backrooms.block.LooseItemBlock.Entity::new, LOOSE_ITEM.get()).build(null));
+    public static final DeferredBlock<dev.backrooms.block.WarpberryBushBlock> WARPBERRY_BUSH = BLOCKS.registerBlock("warpberry_bush", dev.backrooms.block.WarpberryBushBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().noOcclusion().randomTicks().strength(0.3f).sound(SoundType.SWEET_BERRY_BUSH));
+    /** Object 50 虛空石：純黑、打不破、站不住 */
+    public static final DeferredBlock<Block> VOID_STONE = BLOCKS.registerSimpleBlock("object_50",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1f, 3600000f).noLootTable().friction(1.02f).sound(SoundType.GLASS));
+    public static final DeferredBlock<Block> SAGE_ORE = BLOCKS.registerSimpleBlock("sage_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(s -> 1));
+    public static final DeferredBlock<Block> JADE_ORE = BLOCKS.registerSimpleBlock("jade_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(s -> 2));
+
+    /** 不能帶走的物品與設施（設定與模型：tools/props_def.py → backrooms_props.json） */
+    public static final java.util.Map<String, DeferredBlock<dev.backrooms.block.PropBlock>> PROPS = new java.util.LinkedHashMap<>();
+
+    private record PropSpec(dev.backrooms.block.PropBlock.Kind kind, float hard) {}
+
+    static {
+        var in = ModBlocks.class.getResourceAsStream("/backrooms_props.json");
+        java.util.List<PropSpec> specs = in == null ? java.util.List.of() : new com.google.gson.Gson().fromJson(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8),
+                new com.google.gson.reflect.TypeToken<java.util.List<PropSpec>>() {}.getType());
+        for (PropSpec s : specs)
+            PROPS.put(s.kind().id(), BLOCKS.registerBlock(s.kind().id(), p -> new dev.backrooms.block.PropBlock(s.kind(), p),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(s.hard(), s.hard() < 0 ? 3600000f : 3f).noOcclusion()
+                            .lightLevel(st -> st.getValue(dev.backrooms.block.PropBlock.USED) ? 0 : s.kind().light()).sound(SoundType.METAL)));
+    }
+
     /** 方塊的預設狀態，給生成器用。 */
     public static net.minecraft.world.level.block.state.BlockState st(DeferredBlock<? extends Block> b) {
         return b.get().defaultBlockState();

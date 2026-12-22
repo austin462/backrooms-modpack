@@ -14,6 +14,10 @@ public final class ModEntities {
             () -> EntityType.Builder.<ObjectProjectile>of(ObjectProjectile::new, MobCategory.MISC).sized(0.25f, 0.25f)
                     .clientTrackingRange(4).updateInterval(10).build("object_projectile"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.backrooms.entity.CompanionEntity>> COMPANION = ENTITIES.register("companion",
+            () -> EntityType.Builder.<dev.backrooms.entity.CompanionEntity>of(dev.backrooms.entity.CompanionEntity::new, MobCategory.MISC).sized(0.5f, 0.6f)
+                    .clientTrackingRange(10).build("companion"));
+
     /** 後室 Wiki 的實體：Entity N → backrooms:e_N（設定見 EntityDef） */
     public static final java.util.Map<Integer, DeferredHolder<EntityType<?>, EntityType<dev.backrooms.entity.BackroomsEntity>>> MOBS =
             new java.util.LinkedHashMap<>();
@@ -28,6 +32,7 @@ public final class ModEntities {
     }
 
     public static void attributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) {
+        event.put(COMPANION.get(), dev.backrooms.entity.CompanionEntity.attributes().build());
         for (dev.backrooms.entity.EntityDef d : dev.backrooms.entity.EntityDef.ALL) {
             event.put(MOBS.get(d.n()).get(), net.minecraft.world.entity.monster.Monster.createMonsterAttributes()
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, d.hp())

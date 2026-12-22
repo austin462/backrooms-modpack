@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:wretch_sludge"
+    },
+    {
+      "item": "backrooms:wretch_sludge"
+    },
+    {
+      "item": "backrooms:object_48"
+    }
+  ],
+  "result": {
+    "id": "backrooms:object_20",
+    "count": 1
+  }
+}

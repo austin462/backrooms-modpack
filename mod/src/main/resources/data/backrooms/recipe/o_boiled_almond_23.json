@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:almond_water"
+    },
+    {
+      "item": "backrooms:almond_water"
+    },
+    {
+      "item": "backrooms:almond_water"
+    },
+    {
+      "item": "backrooms:almond_water"
+    },
+    {
+      "item": "backrooms:object_15"
+    }
+  ],
+  "result": {
+    "id": "backrooms:boiled_almond",
+    "count": 4
+  }
+}

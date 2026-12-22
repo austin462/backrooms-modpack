@@ -12,6 +12,7 @@ public class BackroomsMod {
 
     public BackroomsMod(IEventBus modBus) {
         ModBlocks.BLOCKS.register(modBus);
+        ModBlocks.BLOCK_ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModItems.TABS.register(modBus);
         ModSounds.SOUNDS.register(modBus);

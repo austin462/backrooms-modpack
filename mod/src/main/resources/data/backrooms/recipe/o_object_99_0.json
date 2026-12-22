@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GKG",
+    "MBM",
+    "IEI"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "K": {
+      "item": "backrooms:object_2"
+    },
+    "M": {
+      "item": "backrooms:memory_juice"
+    },
+    "B": {
+      "item": "backrooms:brain"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "backrooms:battery"
+    }
+  },
+  "result": {
+    "id": "backrooms:object_99",
+    "count": 1
+  }
+}

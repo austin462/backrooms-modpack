@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:object_15"
+    }
+  ],
+  "result": {
+    "id": "backrooms:great_salt",
+    "count": 1
+  }
+}

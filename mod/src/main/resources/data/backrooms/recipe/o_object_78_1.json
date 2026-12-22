@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:blue_slurry"
+    },
+    {
+      "item": "backrooms:almond_water"
+    }
+  ],
+  "result": {
+    "id": "backrooms:object_78",
+    "count": 2
+  }
+}

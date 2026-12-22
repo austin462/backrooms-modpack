@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:object_37"
+    },
+    {
+      "item": "backrooms:object_37"
+    },
+    {
+      "item": "backrooms:object_37"
+    },
+    {
+      "item": "backrooms:object_37"
+    },
+    {
+      "item": "backrooms:object_37"
+    },
+    {
+      "item": "backrooms:almond_water"
+    }
+  ],
+  "result": {
+    "id": "backrooms:star_syrup",
+    "count": 1
+  }
+}

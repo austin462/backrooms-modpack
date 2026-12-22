@@ -52,6 +52,48 @@ import java.util.EnumSet;
 public class BackroomsEntity extends Monster {
     private int fuse;
     private int talkCooldown;
+    // 被物品影響：害怕（遠離某一點）、溫順（不攻擊）、時停時續
+    private Vec3 fear;
+    private int fearTicks, calmTicks, lagTicks;
+    private boolean frozenFully;
+    private ServerPlayer guided;
+
+    /** 遠離 from 一段時間，期間不攻擊。 */
+    public void scare(Vec3 from, int ticks) { fear = from; fearTicks = Math.max(fearTicks, ticks); setTarget(null); }
+
+    /** 變得溫順。 */
+    public void calm(int ticks) { calmTicks = Math.max(calmTicks, ticks); setTarget(null); getNavigation().stop(); }
+
+    /** 時停時續（負數：完全停住）。 */
+    public void stutter(int ticks) { frozenFully = ticks < 0; lagTicks = Math.max(lagTicks, Math.abs(ticks)); }
+
+    /** 微光嚮導：帶這個人去找補給。 */
+    public void guideFor(ServerPlayer p) { guided = p; setPersistenceRequired(); setGlowingTag(true); }
+
+    @Override
+    public void setTarget(LivingEntity t) { if (t == null || (fearTicks <= 0 && calmTicks <= 0)) super.setTarget(t); }
+
+    @Override
+    protected boolean isImmobile() { return super.isImmobile() || (lagTicks > 0 && (frozenFully || lagTicks / 8 % 2 == 0)); }
+
+    private void influences() {
+        if (lagTicks > 0) { lagTicks--; if (isImmobile()) { getNavigation().stop(); setDeltaMovement(0, Math.min(0, getDeltaMovement().y), 0); } }
+        if (calmTicks > 0) calmTicks--;
+        if (fearTicks > 0) {
+            fearTicks--;
+            if (fear != null && tickCount % 10 == 0 && !def().still() && position().distanceTo(fear) < 12) {
+                Vec3 away = DefaultRandomPos.getPosAway(this, 12, 5, fear);
+                if (away != null) getNavigation().moveTo(away.x, away.y, away.z, 1.4);
+            }
+        }
+        if (guided != null && tickCount % 40 == 0) {
+            if (guided.isRemoved() || guided.level() != level() || tickCount > 20 * 60 * 5) { guided = null; setGlowingTag(false); return; }
+            BlockPos chest = dev.backrooms.obj.Obj.nearestBlock((ServerLevel) level(), guided.blockPosition(), 6, s -> s.is(net.minecraft.world.level.block.Blocks.CHEST) || s.is(dev.backrooms.ModBlocks.LOOSE_ITEM.get()));
+            if (chest == null) { getNavigation().moveTo(guided, 1); return; }
+            dev.backrooms.obj.Obj.bar(guided, "guide.follow", dev.backrooms.obj.Obj.arrow(guided, chest));
+            if (distanceTo(guided) > 12) getNavigation().moveTo(guided, 1.2); else getNavigation().moveTo(chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5, 1);
+        }
+    }
 
     public BackroomsEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -82,7 +124,7 @@ public class BackroomsEntity extends Monster {
     protected void registerGoals() {
         EntityDef d = EntityDef.of(getType());
         goalSelector.addGoal(0, new FloatGoal(this));
-        if (d.hostile() && !d.still())
+        if (d.n() == 3)
             goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 12, 1.0, 1.4, p -> ((Player) p).hasEffect(ModEffects.REPELLENT)));
         switch (d.ai()) {
             case "hunter", "swarm", "burst" -> attack(d, 2);
@@ -119,7 +161,8 @@ public class BackroomsEntity extends Monster {
     }
 
     private boolean canHunt(Player p, double range) {
-        if (p.hasEffect(ModEffects.REPELLENT) || distanceTo(p) > range) return false;
+        if ((p.hasEffect(ModEffects.REPELLENT) && def().n() == 3) || distanceTo(p) > range) return false;
+        if (ObjectItem.wears(p, net.minecraft.world.entity.EquipmentSlot.FEET, "silent_boots") && !p.isSprinting() && distanceTo(p) > range * 0.3) return false; // 無聲鞋：聽不到腳步
         if ("smiler".equals(def().ai())) // 笑魘：被光和奔跑吸引；靠太近也會出手
             return p.isSprinting() || ObjectItem.holdsLight(p) || distanceTo(p) < 3.5;
         return true;
@@ -140,6 +183,7 @@ public class BackroomsEntity extends Monster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
+        if (calmTicks > 0 || fearTicks > 0 || isImmobile()) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity le) applyFx(le);
         return hit;
@@ -178,6 +222,7 @@ public class BackroomsEntity extends Monster {
         if (level().isClientSide) return;
         EntityDef d = def();
         if (d.still()) setDeltaMovement(0, Math.min(getDeltaMovement().y, 0), 0);
+        influences();
         if (talkCooldown > 0) talkCooldown--;
         if (tickCount % 20 == 0) {
             if (d.aura() > 0) for (Player p : level().players())
@@ -190,7 +235,7 @@ public class BackroomsEntity extends Monster {
     /** 陷阱型：不會動，靠太近會被攻擊（八卦標燈這種沒傷害的只會掉理智）。 */
     private void trapTick(EntityDef d) {
         Player p = level().getNearestPlayer(this, getBbWidth() / 2 + 1.6);
-        if (p == null || p.isCreative() || p.isSpectator() || p.hasEffect(ModEffects.REPELLENT)) return;
+        if (p == null || p.isCreative() || p.isSpectator() || (p.hasEffect(ModEffects.REPELLENT) && d.n() == 3)) return;
         lookAt(p, 90, 90);
         swing(InteractionHand.MAIN_HAND);
         if ("spores".equals(d.fx())) {
@@ -229,6 +274,7 @@ public class BackroomsEntity extends Monster {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         EntityDef d = def();
+        if (player instanceof ServerPlayer sp0 && hand == InteractionHand.MAIN_HAND && dev.backrooms.obj.ObjectLife.talk(sp0, this)) return InteractionResult.CONSUME;
         if ("elevator".equals(d.ai())) {
             if (player instanceof ServerPlayer sp && !d.levels().isEmpty()) {
                 String to = d.levels().get(random.nextInt(d.levels().size()));
@@ -241,9 +287,7 @@ public class BackroomsEntity extends Monster {
         if (d.talk() && getTarget() == null) {
             if (!level().isClientSide && talkCooldown == 0) {
                 talkCooldown = 40;
-                Component line = player.hasEffect(ModEffects.BABEL)
-                        ? Component.translatable("backrooms.talk." + random.nextInt(10))
-                        : Component.translatable("backrooms.talk.garbled").withStyle(net.minecraft.ChatFormatting.ITALIC);
+                Component line = Component.translatable("backrooms.talk." + random.nextInt(10));
                 player.sendSystemMessage(Component.literal("<").append(getDisplayName()).append("> ").append(line));
                 lookAt(player, 180, 180);
             }

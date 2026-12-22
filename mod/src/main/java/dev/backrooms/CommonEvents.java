@@ -23,6 +23,12 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getLevel().getBlockState(e.getPos()).getBlock() instanceof dev.backrooms.block.ExitDoorBlock && dev.backrooms.obj.Props.doorsLocked(p)) {
+            dev.backrooms.obj.Obj.say(p, "phonograph.door");   // 留聲機還在響的時候，門打不開
+            e.setCanceled(true);
+            e.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+            return;
+        }
         dev.backrooms.item.ObjectItem.onRightClickBlock(e);
     }
 
@@ -47,12 +53,6 @@ public final class CommonEvents {
         }
         if (here != null && player.tickCount % 20 == 0) ThinWalls.second(player);
         if (here == Levels.LEVEL_0) Lobby.tick(player);
-
-        if (player.tickCount % 100 == 0) dev.backrooms.item.ObjectItem.record(player);
-        if (player.tickCount % 20 == 0)
-            for (var slot : new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD,
-                    net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.FEET})
-                if (player.getItemBySlot(slot).getItem() instanceof dev.backrooms.item.ObjectItem o && o.wearable()) o.wornTick(player);
 
         if (player.tickCount % 20 != 0 || player.isCreative() || player.isSpectator()) return;
 
@@ -86,7 +86,7 @@ public final class CommonEvents {
     /** 後室沒有出口，死亡也不是：在後室死去的人會在 Level 0 的某處醒來。 */
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
-        if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer old && Levels.isBackrooms(old.level().dimension())) {
+        if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer old && (Levels.isBackrooms(old.level().dimension()) || dev.backrooms.obj.Visits.isVisit(old))) {
             DIED_INSIDE.add(old.getUUID());
         }
     }

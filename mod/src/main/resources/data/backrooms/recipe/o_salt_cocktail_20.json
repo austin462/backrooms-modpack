@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:object_15"
+    },
+    {
+      "item": "backrooms:almond_water"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "result": {
+    "id": "backrooms:salt_cocktail",
+    "count": 1
+  }
+}

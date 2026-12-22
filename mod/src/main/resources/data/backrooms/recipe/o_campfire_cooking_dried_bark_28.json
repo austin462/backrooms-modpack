@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "ingredient": {
+    "item": "backrooms:boiled_bark"
+  },
+  "result": {
+    "id": "backrooms:dried_bark"
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

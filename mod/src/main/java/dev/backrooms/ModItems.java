@@ -26,22 +26,22 @@ public final class ModItems {
     public static final DeferredItem<Item> BATTERY = ITEMS.registerSimpleItem("battery", new Item.Properties().stacksTo(16));
 
     static {
-        ModBlocks.BLOCKS.getEntries().forEach(b -> { if (b != ModBlocks.FLASHLIGHT_BEAM) ITEMS.registerSimpleBlockItem(b); });
+        ModBlocks.BLOCKS.getEntries().forEach(b -> { if (b != ModBlocks.FLASHLIGHT_BEAM && b != ModBlocks.LOOSE_ITEM && b != ModBlocks.WARPBERRY_BUSH) ITEMS.registerSimpleBlockItem(b); });
     }
 
-    /** 後室 Wiki 的物品：Object N → backrooms:object_N */
-    public static final java.util.Map<Integer, DeferredItem<dev.backrooms.item.ObjectItem>> OBJECTS = new java.util.LinkedHashMap<>();
+    /** 後室 Wiki 的物品（object_N）與相關材料；設定見 backrooms_objects.json */
+    public static final java.util.Map<String, DeferredItem<Item>> OBJECTS = new java.util.LinkedHashMap<>();
 
     static {
-        dev.backrooms.item.ObjectDef.ALL.values().forEach(d -> OBJECTS.put(d.n(), ITEMS.registerItem("object_" + d.n(), props -> {
+        dev.backrooms.item.ObjectDef.ALL.values().forEach(d -> OBJECTS.put(d.id(), ITEMS.registerItem(d.id(), props -> {
             props.stacksTo(d.stack()).rarity(switch (d.rarity()) {
                 case "u" -> net.minecraft.world.item.Rarity.UNCOMMON;
                 case "r" -> net.minecraft.world.item.Rarity.RARE;
                 case "e" -> net.minecraft.world.item.Rarity.EPIC;
                 default -> net.minecraft.world.item.Rarity.COMMON;
             });
-            if (d.weapon() > 0) props.attributes(net.minecraft.world.item.SwordItem.createAttributes(
-                    net.minecraft.world.item.Tiers.IRON, Math.round(d.weapon()) - 3, -2.4f));
+            if (d.dur() > 0) props.durability(d.dur());
+            if (d.id().equals("object_57")) return new dev.backrooms.item.CrimsonMapItem(props);
             return new dev.backrooms.item.ObjectItem(d, props);
         })));
     }

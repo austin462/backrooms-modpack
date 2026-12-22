@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:dried_bark"
+    },
+    {
+      "item": "minecraft:brush"
+    }
+  ],
+  "result": {
+    "id": "backrooms:object_57",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "backrooms:block/warpberry_bush_0"
+    },
+    "age=1": {
+      "model": "backrooms:block/warpberry_bush_1"
+    },
+    "age=2": {
+      "model": "backrooms:block/warpberry_bush_2"
+    },
+    "age=3": {
+      "model": "backrooms:block/warpberry_bush_3"
+    }
+  }
+}

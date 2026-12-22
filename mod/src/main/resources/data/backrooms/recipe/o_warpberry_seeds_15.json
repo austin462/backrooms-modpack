@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:object_74"
+    }
+  ],
+  "result": {
+    "id": "backrooms:warpberry_seeds",
+    "count": 2
+  }
+}

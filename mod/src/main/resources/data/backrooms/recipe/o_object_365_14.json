@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:seer_husk"
+    },
+    {
+      "item": "backrooms:boiled_almond"
+    }
+  ],
+  "result": {
+    "id": "backrooms:object_365",
+    "count": 2
+  }
+}

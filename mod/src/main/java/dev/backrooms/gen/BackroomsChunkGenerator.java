@@ -62,6 +62,9 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
             Map.entry("level_18", Level18Layout::new),
             Map.entry("level_19", Level19Layout::new),
             Map.entry("level_20", Level20Layout::new),
+            Map.entry("meadow", () -> new VisitLayout("meadow")),
+            Map.entry("book_loop", () -> new VisitLayout("book_loop")),
+            Map.entry("sack", () -> new VisitLayout("sack")),
             Map.entry("level_37", Level37Layout::new));
 
     private final String layoutName;
@@ -108,6 +111,7 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
         long seed = seed(randomState);
         layout().generate(w, chunk.getPos().x, chunk.getPos().z, seed);
         ThresholdOverlay.apply(w, layoutName, chunk.getPos().x, chunk.getPos().z, seed);
+        ObjectOverlay.apply(chunk, layoutName, seed);
         return CompletableFuture.completedFuture(chunk);
     }
 

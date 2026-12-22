@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "backrooms:deer_blood"
+    },
+    {
+      "item": "backrooms:deer_blood"
+    },
+    {
+      "item": "backrooms:almond_water"
+    }
+  ],
+  "result": {
+    "id": "backrooms:object_201",
+    "count": 1
+  }
+}
