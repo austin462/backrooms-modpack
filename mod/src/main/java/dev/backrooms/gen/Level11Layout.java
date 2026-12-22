@@ -76,9 +76,7 @@ public class Level11Layout implements Layout {
             if (corner || fm(y - F, 4) == 0) s = wall;
             else if (y <= F + 3) {                                         // 一樓玻璃店面
                 s = frontZ && !edgeX ? lobby : wall;
-                // Wiki：Level 11 的窗戶可以當作導向標，安全地切入 Level 12
-                if (s == lobby && y <= F + 2 && Exits.noclip("level_11") && u(seed, x, z, 8) < 0.02)
-                    s = dev.backrooms.ModBlocks.NOCLIP_BLOCK.get().defaultBlockState();
+                // Wiki：Level 11 的窗戶可以當作導向標，安全地切入 Level 12（見 ThinWalls：玻璃特別容易穿過去）
             }
             else s = fm(along, 3) == 0 ? wall : glass;
             w.set(x, y, z, s);

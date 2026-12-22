@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 public final class Levels {
     public record Info(ResourceKey<Level> key, String id, float sanityDrain, int fogFar, int fogColor, boolean indoor) {}
 
-    public static final Info LEVEL_0 = make("level_0", 0.08f, 56, 0x6b6237, true);
+    public static final Info LEVEL_0 = make("level_0", 0.08f, 80, 0x9c9152, true);
     public static final Info LEVEL_1 = make("level_1", 0.04f, 120, 0x2a2c2e, true);
     public static final Info LEVEL_2 = make("level_2", 0.15f, 48, 0x24170f, true);
     public static final Info LEVEL_3 = make("level_3", 0.12f, 48, 0x2b2620, true);

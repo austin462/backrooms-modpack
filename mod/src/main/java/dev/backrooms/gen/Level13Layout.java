@@ -82,9 +82,9 @@ public class Level13Layout implements Layout {
                 w.set(x, b + 2, z, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
                 return;
             }
-            // 壁紙顏色比較深黃的牆：切出（Level 289）
-            if (outer && c == 0 && a == 9 && Exits.noclip(ID) && u(seed, unit, 0, 5) < 0.02) {
-                w.fill(x, b + 1, b + 2, z, ModBlocks.NOCLIP_BLOCK.get().defaultBlockState());
+            // 壁紙顏色比較深黃的牆：貼著走就會切出到 Level 289（見 ThinWalls）
+            if (outer && c == 0 && a == 9 && u(seed, unit, 0, 5) < 0.02) {
+                w.fill(x, b + 1, b + 2, z, ModBlocks.YELLOW_WALLPAPER.get().defaultBlockState());
                 return;
             }
             if (c == 6 && (a == 3 || a == 9)) w.fill(x, b + 1, b + 2, z, air);   // 臥室、浴室的門口

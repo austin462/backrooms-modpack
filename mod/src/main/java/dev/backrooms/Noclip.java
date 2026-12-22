@@ -85,12 +85,20 @@ public final class Noclip {
         for (int attempt = 0; attempt < 64; attempt++) {
             int px = x + (attempt == 0 ? 0 : r.nextInt(33) - 16);
             int pz = z + (attempt == 0 ? 0 : r.nextInt(33) - 16);
+            // 不會一醒來就在紅房間裡
+            if (info == Levels.LEVEL_0 && level.getChunkSource().getGenerator() instanceof dev.backrooms.gen.BackroomsChunkGenerator gen
+                    && dev.backrooms.gen.Level0Layout.redCenter(gen.seed(level.getChunkSource().randomState()), px, pz) != null) {
+                x += 256;
+                continue;
+            }
             level.getChunk(px >> 4, pz >> 4);
             List<Integer> candidates = new ArrayList<>();
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
             for (int y = level.getMinBuildHeight() + 1; y < level.getMaxBuildHeight() - 2; y++) {
                 BlockState below = level.getBlockState(p.set(px, y - 1, pz));
                 if (!below.isSolid() || below.is(ModBlocks.NOCLIP_BLOCK.get())) continue;
+                // Level 0 的洞底不能落腳
+                if (info == Levels.LEVEL_0 && y < dev.backrooms.gen.Layout.FLOOR) continue;
                 // 室外層：只落在地面（不上屋頂）
                 if (!indoor && y != dev.backrooms.gen.Layout.FLOOR + 1) continue;
                 if (level.getBlockState(p.set(px, y, pz)).isAir() && level.getBlockState(p.set(px, y + 1, pz)).isAir()

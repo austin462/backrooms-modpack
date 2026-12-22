@@ -87,6 +87,18 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
         return rs.getOrCreateRandomFactory(BackroomsMod.id("layout/" + layoutName)).at(0, 0, 0).nextLong();
     }
 
+    public Layout layoutFor() { return layout(); }
+
+    /** 這一柱（x,z）原本生成出來是什麼樣子，不管後來被挖成怎樣。沒寫到的地方是 null（空氣）。 */
+    public BlockState[] probe(RandomState rs, int x, int z) {
+        BlockState[] col = new BlockState[256];
+        Writer w = new Writer((bx, y, bz, st) -> { if (bx == x && bz == z) col[y] = st.isAir() ? null : st; }, 0, 256);
+        long seed = seed(rs);
+        layout().column(w, x, z, seed);
+        ThresholdOverlay.apply(w, layoutName, x >> 4, z >> 4, seed);
+        return col;
+    }
+
     @Override
     protected MapCodec<? extends ChunkGenerator> codec() { return CODEC; }
 

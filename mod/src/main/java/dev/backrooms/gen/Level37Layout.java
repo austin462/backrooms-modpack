@@ -8,17 +8,16 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Level 37「泳池房」：明亮、安靜、潮濕的白色磁磚空間。
- * - 16 格一間房，天花板高度不一（6 / 10），房間之間有門楣
+ * - 16 格一間房，天花板高度不一（11 / 18），房間之間有門楣
  * - 房間可能是：乾的、淺水泳池、深水池、整間淹水
  * - 約 18% 的 64x64 區域是「大泳池廳」：28 格高、巨大泳池、柱林 ← 巨構
  */
 public class Level37Layout implements Layout {
-    static final int F = FLOOR, R = 16;
+    static final int F = FLOOR, R = 16, BASE = 8;
 
     final BlockState tile = ModBlocks.POOL_TILE.get().defaultBlockState();
     final BlockState light = ModBlocks.POOL_LIGHT.get().defaultBlockState();
     final BlockState water = Blocks.WATER.defaultBlockState();
-    final BlockState noclip = ModBlocks.NOCLIP_BLOCK.get().defaultBlockState();
     static final String ID = "level_37";
     final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
 
@@ -30,7 +29,7 @@ public class Level37Layout implements Layout {
     /** 房間的天花板高度（地板到天花板的空氣格數） */
     int height(long seed, int rx, int rz) {
         if (grand(seed, rx, rz)) return 28;
-        return u(seed, rx, rz, 101) < 0.35 ? 10 : 6;
+        return u(seed, rx, rz, 101) < 0.35 ? 18 : 11;
     }
 
     /** 0 乾 1 淺池 2 深池 3 淹水 */
@@ -54,6 +53,9 @@ public class Level37Layout implements Layout {
         int rx = fd(x, R), rz = fd(z, R), ox = fm(x, R), oz = fm(z, R);
         int H = height(seed, rx, rz);
         boolean isGrand = H == 28;
+
+        // 整層底下是一塊實心的基座，池子是從裡面挖出來的：側面、底部一定有磁磚，水跑不掉
+        w.fill(x, F - BASE, F, z, tile);
 
         boolean lineX = ox == 0 && !(isGrand && grand(seed, rx - 1, rz));
         boolean lineZ = oz == 0 && !(isGrand && grand(seed, rx, rz - 1));
@@ -95,12 +97,9 @@ public class Level37Layout implements Layout {
         int depth = 0;
         if (k == 1 && poolArea) depth = 2;
         if (k == 2 && poolArea) depth = isGrand ? 5 : 4;
+        if (k == 3) depth = 1;          // 整間淹水：地板降一格，水面和門檻齊平，不會流到隔壁
         int floorY = F - depth;
-        w.set(x, floorY - 1, z, tile);
-        boolean nc = depth >= 4 && Exits.noclip(ID) && u(seed, x, z, 109) < 0.003;
-        w.set(x, floorY, z, nc ? noclip : tile);
         if (depth > 0) w.fill(x, floorY + 1, F, z, water);
-        if (k == 3) w.set(x, F + 1, z, water);
 
         // 大泳池廳的柱林
         if (isGrand && fm(x, 8) < 2 && fm(z, 8) < 2) {
@@ -111,7 +110,7 @@ public class Level37Layout implements Layout {
         boolean lamp = fm(x, 4) == 2 && fm(z, 4) == 2;
         w.set(x, F + H + 1, z, lamp ? light : tile);
         // 高天花板的房間，牆面中段多一排燈
-        if (H >= 10 && (ox == 1 || ox == 15 || oz == 1 || oz == 15) && fm(x + z, 4) == 0 && !isGrand) {
+        if (H >= 11 && (ox == 1 || ox == 15 || oz == 1 || oz == 15) && fm(x + z, 4) == 0 && !isGrand) {
             w.set(x, F + 6, z, light);
         }
     }

@@ -29,45 +29,113 @@ def base(color, noise, seed, size=16):
     return a
 
 
-def yellow_wallpaper():
-    a = base((196, 180, 98), 3.5, 1)
-    # 細直條紋
+def _speckle(a, seed, n, f):
+    r = rng(seed)
+    for _ in range(n):
+        y, x = r.integers(0, 16, 2)
+        a[y, x] *= f
+
+
+def chevron(color, seed, dark=0.84):
+    """照片裡的人字紋壁紙：直條之間疊著往上指的箭頭。"""
+    a = base(color, 2.2, seed)
     for x in range(16):
-        if x % 4 == 0:
+        c = x % 8
+        if c == 0:
             a[:, x] *= 0.93
-        elif x % 4 == 2:
-            a[:, x] *= 1.03
-    # 很淡的菱形花紋
+        for y in range(16):
+            d = abs(c - 4)
+            if 1 <= c <= 7 and (y - d) % 8 in (0, 1) and d <= 3:
+                a[y, x] *= dark if (y - d) % 8 == 0 else dark + 0.08
+    return a
+
+
+def dotted(color, seed):
+    a = base(color, 2.2, seed)
     for y in range(16):
         for x in range(16):
-            if (x + y) % 8 == 0 and x % 4 == 2 or (x - y) % 8 == 0 and x % 4 == 2:
-                a[y, x] *= 0.95
-    # 潮濕水漬
-    r = rng(11)
-    for _ in range(3):
-        cx, cy = r.integers(0, 16, 2)
-        for y in range(16):
-            for x in range(16):
-                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-                if d < 2.2:
-                    a[y, x] *= 0.94
-    save(a, os.path.join(BLOCK, "yellow_wallpaper.png"))
+            if y % 4 == 1 and x % 4 == (1 if y % 8 == 1 else 3):
+                a[y, x] *= 0.8
+    return a
+
+
+def rail(a):
+    """牆腳：踢腳板＋木色腰線。"""
+    a = a.copy()
+    a[4:6, :] = (150, 118, 62)
+    a[4, :] *= 1.12
+    a[6, :] *= 0.86
+    a[13:16, :] = (196, 182, 132)
+    a[13, :] *= 0.86
+    return a
+
+
+YELLOW, DOT = (222, 212, 146), (224, 214, 146)
+
+
+def bsave(a, name):
+    save(a, os.path.join(BLOCK, name + ".png"))
+
+
+def yellow_wallpaper():
+    a = chevron(YELLOW, 1)
+    bsave(a, "yellow_wallpaper")
+    bsave(rail(a), "yellow_wallpaper_rail")
+    o = rail(a)
+    o[7:12, 6:10] = (214, 204, 164)
+    o[7, 6:10] *= 0.85
+    for y in (8, 10):
+        o[y, 7] = o[y, 8] = (70, 62, 44)
+    bsave(o, "wallpaper_outlet")
+    d = dotted(DOT, 5)
+    bsave(d, "dotted_wallpaper")
+    bsave(rail(d), "dotted_wallpaper_rail")
+    bsave(base((216, 204, 172), 2.5, 6), "pale_wallpaper")
+    g = chevron((150, 142, 104), 7, 0.9) + rng(8).normal(0, 13, (16, 16, 1))
+    bsave(g, "rough_wallpaper")
+    red = chevron((206, 34, 24), 9, 0.84)
+    bsave(red, "red_wallpaper")
+    # 剝落：黃壁紙破開，底下是紅的
+    pe = a.copy()
+    r = rng(12)
+    for x in range(16):
+        top = 3 + int(3 * np.sin(x * 0.9)) + int(r.integers(0, 3))
+        if 3 <= x <= 12:
+            pe[top:top + 7, x] = red[top:top + 7, x]
+            pe[min(15, top + 7), x] = np.array(YELLOW) * 1.12
+    bsave(pe, "peeling_wallpaper")
+    bsave(base((222, 200, 140), 2.5, 13), "manila_wallpaper")
+
+
+def _carpet(color, seed, noise=6):
+    """柏柏爾地毯：一圈一圈的短毛。"""
+    a = base(color, noise, seed)
+    for y in range(16):
+        for x in range(16):
+            if (x + (y % 2) * 2) % 4 == 0:
+                a[y, x] *= 0.94
+            elif (x + (y % 2) * 2) % 4 == 1:
+                a[y, x] *= 1.03
+    return a
 
 
 def damp_carpet():
-    a = base((158, 136, 74), 9, 2)
-    r = rng(21)
-    # 地毯纖維：交錯的亮暗點
-    for y in range(16):
-        for x in range(16):
-            if (x * 3 + y * 5) % 7 == 0:
-                a[y, x] *= 0.9
-    # 濕掉的深色斑塊
-    for _ in range(5):
-        cx, cy = r.integers(0, 16, 2)
-        a[cy, cx] *= 0.78
-        a[(cy + 1) % 16, cx] *= 0.85
-    save(a, os.path.join(BLOCK, "damp_carpet.png"))
+    bsave(_carpet((176, 154, 108), 2, 4), "damp_carpet")
+    d = _carpet((156, 133, 90), 22, 7)
+    _speckle(d, 23, 26, 0.78)
+    bsave(d, "deep_carpet")
+    k = _carpet((160, 30, 22), 24, 8)
+    _speckle(k, 25, 30, 0.7)
+    bsave(k, "sticky_carpet")
+    w = np.zeros((16, 16, 4))
+    w[:, :, :3] = base((74, 66, 38), 5, 26)
+    w[:, :, 3] = 165
+    bsave(w, "stagnant_fluid")
+    v = base((196, 190, 164), 2, 27)
+    v[2:14, 2:14] = (60, 56, 46)
+    for y in range(3, 14, 3):
+        v[y, 2:14] = (128, 122, 104)
+    bsave(v, "ceiling_vent")
 
 
 def ceiling_tile():

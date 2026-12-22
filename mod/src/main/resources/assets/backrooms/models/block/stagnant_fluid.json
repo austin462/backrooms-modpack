@@ -1,0 +1,26 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "backrooms:block/stagnant_fluid",
+    "particle": "backrooms:block/stagnant_fluid"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

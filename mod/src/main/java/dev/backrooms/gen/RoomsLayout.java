@@ -65,8 +65,6 @@ public abstract class RoomsLayout implements Layout {
                     w.fill(x, F + 1, F + 2, z, door);
                     if (height > 3) w.set(x, F + 3, z, sign);
                 }
-            } else if (!open && Exits.noclip(id) && u(seed, x, z, 15) < 0.003) {
-                w.fill(x, F + 1, F + 2, z, ModBlocks.NOCLIP_BLOCK.get().defaultBlockState());
             }
             return;
         }

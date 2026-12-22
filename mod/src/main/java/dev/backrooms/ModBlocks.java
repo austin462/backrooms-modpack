@@ -13,7 +13,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(BackroomsMod.MODID);
 
+    /** 組成層級的牆、地板、天花板：比照強化深板岩——打得壞，但要非常久，而且不掉東西。 */
     private static BlockBehaviour.Properties solid(MapColor color, SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(55f, 1200f).noLootTable().sound(sound);
+    }
+
+    /** 燈具這類可以拆下來的東西。 */
+    private static BlockBehaviour.Properties fixture(MapColor color, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(1.5f, 6f).sound(sound);
     }
 
@@ -22,17 +28,36 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> DAMP_CARPET = BLOCKS.registerSimpleBlock("damp_carpet", solid(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
     public static final DeferredBlock<Block> CEILING_TILE = BLOCKS.registerSimpleBlock("ceiling_tile", solid(MapColor.SAND, SoundType.STONE));
     public static final DeferredBlock<Block> FLUORESCENT_LIGHT = BLOCKS.registerSimpleBlock("fluorescent_light",
-            solid(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
+            fixture(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
     public static final DeferredBlock<FlickerLightBlock> FLICKERING_LIGHT = BLOCKS.registerBlock("flickering_light", FlickerLightBlock::new,
-            solid(MapColor.SNOW, SoundType.GLASS).randomTicks().lightLevel(s -> s.getValue(FlickerLightBlock.LIT) ? 13 : 0));
+            fixture(MapColor.SNOW, SoundType.GLASS).randomTicks().lightLevel(s -> s.getValue(FlickerLightBlock.LIT) ? 13 : 0));
+    public static final DeferredBlock<Block> DEAD_LIGHT = BLOCKS.registerSimpleBlock("dead_light", fixture(MapColor.STONE, SoundType.GLASS));
+    public static final DeferredBlock<Block> YELLOW_WALLPAPER_RAIL = BLOCKS.registerSimpleBlock("yellow_wallpaper_rail", solid(MapColor.COLOR_YELLOW, SoundType.WOOL));
+    public static final DeferredBlock<Block> DOTTED_WALLPAPER = BLOCKS.registerSimpleBlock("dotted_wallpaper", solid(MapColor.COLOR_YELLOW, SoundType.WOOL));
+    public static final DeferredBlock<Block> DOTTED_WALLPAPER_RAIL = BLOCKS.registerSimpleBlock("dotted_wallpaper_rail", solid(MapColor.COLOR_YELLOW, SoundType.WOOL));
+    public static final DeferredBlock<Block> WALLPAPER_OUTLET = BLOCKS.registerSimpleBlock("wallpaper_outlet", solid(MapColor.COLOR_YELLOW, SoundType.WOOL));
+    public static final DeferredBlock<Block> PALE_WALLPAPER = BLOCKS.registerSimpleBlock("pale_wallpaper", solid(MapColor.QUARTZ, SoundType.STONE));
+    public static final DeferredBlock<Block> ROUGH_WALLPAPER = BLOCKS.registerSimpleBlock("rough_wallpaper", solid(MapColor.TERRACOTTA_YELLOW, SoundType.STONE));
+    public static final DeferredBlock<Block> PEELING_WALLPAPER = BLOCKS.registerSimpleBlock("peeling_wallpaper", solid(MapColor.COLOR_ORANGE, SoundType.WOOL));
+    public static final DeferredBlock<Block> RED_WALLPAPER = BLOCKS.registerSimpleBlock("red_wallpaper", solid(MapColor.COLOR_RED, SoundType.WOOL));
+    public static final DeferredBlock<Block> MANILA_WALLPAPER = BLOCKS.registerSimpleBlock("manila_wallpaper", solid(MapColor.SAND, SoundType.STONE));
+    public static final DeferredBlock<Block> CEILING_VENT = BLOCKS.registerSimpleBlock("ceiling_vent", solid(MapColor.SAND, SoundType.METAL));
+    public static final DeferredBlock<Block> DEEP_CARPET = BLOCKS.registerSimpleBlock("deep_carpet", solid(MapColor.TERRACOTTA_BROWN, SoundType.WOOL).speedFactor(0.7f));
+    public static final DeferredBlock<Block> STICKY_CARPET = BLOCKS.registerSimpleBlock("sticky_carpet", solid(MapColor.CRIMSON_HYPHAE, SoundType.HONEY_BLOCK).speedFactor(0.55f).jumpFactor(0.8f));
+    public static final DeferredBlock<net.minecraft.world.level.block.StairBlock> DAMP_CARPET_STAIRS = BLOCKS.registerBlock("damp_carpet_stairs",
+            p -> new net.minecraft.world.level.block.StairBlock(DAMP_CARPET.get().defaultBlockState(), p), solid(MapColor.TERRACOTTA_YELLOW, SoundType.WOOL));
+    /** 停電區的積水：到腳踝，走起來會慢，不會流動。 */
+    public static final DeferredBlock<dev.backrooms.block.StagnantFluidBlock> STAGNANT_FLUID = BLOCKS.registerBlock("stagnant_fluid",
+            dev.backrooms.block.StagnantFluidBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollission().noOcclusion().noLootTable().strength(0.2f).sound(SoundType.SLIME_BLOCK));
     // Level 2
     public static final DeferredBlock<Block> RUSTY_PIPES = BLOCKS.registerSimpleBlock("rusty_pipes", solid(MapColor.TERRACOTTA_BROWN, SoundType.COPPER));
     public static final DeferredBlock<Block> DIM_BULB = BLOCKS.registerSimpleBlock("dim_bulb",
-            solid(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 11));
+            fixture(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 11));
     // Level 37
     public static final DeferredBlock<Block> POOL_TILE = BLOCKS.registerSimpleBlock("pool_tile", solid(MapColor.SNOW, SoundType.STONE));
     public static final DeferredBlock<Block> POOL_LIGHT = BLOCKS.registerSimpleBlock("pool_light",
-            solid(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
+            fixture(MapColor.SNOW, SoundType.GLASS).lightLevel(s -> 15));
     // Level 4 / 5
     public static final DeferredBlock<Block> OFFICE_CARPET = BLOCKS.registerSimpleBlock("office_carpet", solid(MapColor.COLOR_GRAY, SoundType.WOOL));
     public static final DeferredBlock<Block> HOTEL_WALLPAPER = BLOCKS.registerSimpleBlock("hotel_wallpaper", solid(MapColor.COLOR_RED, SoundType.WOOL));
@@ -103,10 +128,10 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> INSULATION = BLOCKS.registerSimpleBlock("insulation", solid(MapColor.COLOR_PINK, SoundType.WOOL));
     public static final DeferredBlock<Block> WAITING_TILE = BLOCKS.registerSimpleBlock("waiting_tile", solid(MapColor.QUARTZ, SoundType.STONE));
     public static final DeferredBlock<Block> WAITING_CARPET = BLOCKS.registerSimpleBlock("waiting_carpet", solid(MapColor.COLOR_BROWN, SoundType.WOOL));
-    public static final DeferredBlock<Block> NEON_PINK = BLOCKS.registerSimpleBlock("neon_pink", solid(MapColor.COLOR_PINK, SoundType.GLASS).lightLevel(s -> 15));
-    public static final DeferredBlock<Block> NEON_CYAN = BLOCKS.registerSimpleBlock("neon_cyan", solid(MapColor.COLOR_CYAN, SoundType.GLASS).lightLevel(s -> 15));
-    public static final DeferredBlock<Block> NEON_GREEN = BLOCKS.registerSimpleBlock("neon_green", solid(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).lightLevel(s -> 15));
-    public static final DeferredBlock<Block> NEON_ORANGE = BLOCKS.registerSimpleBlock("neon_orange", solid(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 15));
+    public static final DeferredBlock<Block> NEON_PINK = BLOCKS.registerSimpleBlock("neon_pink", fixture(MapColor.COLOR_PINK, SoundType.GLASS).lightLevel(s -> 15));
+    public static final DeferredBlock<Block> NEON_CYAN = BLOCKS.registerSimpleBlock("neon_cyan", fixture(MapColor.COLOR_CYAN, SoundType.GLASS).lightLevel(s -> 15));
+    public static final DeferredBlock<Block> NEON_GREEN = BLOCKS.registerSimpleBlock("neon_green", fixture(MapColor.COLOR_LIGHT_GREEN, SoundType.GLASS).lightLevel(s -> 15));
+    public static final DeferredBlock<Block> NEON_ORANGE = BLOCKS.registerSimpleBlock("neon_orange", fixture(MapColor.COLOR_ORANGE, SoundType.GLASS).lightLevel(s -> 15));
 
     /** 方塊的預設狀態，給生成器用。 */
     public static net.minecraft.world.level.block.state.BlockState st(DeferredBlock<? extends Block> b) {

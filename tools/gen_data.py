@@ -47,7 +47,7 @@ LEVELS = {
     "level_37": ("poolrooms", 0xBFE3EA),
 }
 # 環境音：沒有自己的就借用相近的，None = 只有洞穴氛圍音
-AMBIENT = {"level_0": "level_0", "level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
+AMBIENT = {"level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
            "level_3": "level_2", "level_4": "level_1", "level_5": "level_0", "level_7": "level_37",
            "level_12": "level_2", "level_13": "level_1", "level_15": "level_1", "level_17": "level_2", "level_20": "level_0"}
 WATER = {"level_37": (0x7FD8E8, 0x9FE8F0), "level_7": (0x1E4A6A, 0x0A1E2E), "level_10": (0x4A7AA8, 0x30506A)}
@@ -106,17 +106,33 @@ for lid, (dtype, fog) in LEVELS.items():
 
 # ---------- 方塊 ----------
 BLOCKS2 = json.load(open(os.path.join(os.path.dirname(__file__), "blocks2.json"), encoding="utf-8"))
+# Level 0（照 Wiki 照片）的方塊：id -> (英, 繁, 簡)
+LV0 = {
+    "yellow_wallpaper_rail": ("Yellow Wallpaper Baseboard", "黃色壁紙牆腳", "黄色壁纸墙脚"),
+    "dotted_wallpaper": ("Dotted Wallpaper", "點點壁紙", "圆点壁纸"),
+    "dotted_wallpaper_rail": ("Dotted Wallpaper Baseboard", "點點壁紙牆腳", "圆点壁纸墙脚"),
+    "wallpaper_outlet": ("Wallpaper with Outlet", "有插座的牆", "有插座的墙"),
+    "pale_wallpaper": ("Pale Wall", "淺色牆", "浅色墙"),
+    "rough_wallpaper": ("Rough Wallpaper", "粗糙的壁紙", "粗糙的壁纸"),
+    "peeling_wallpaper": ("Peeling Wallpaper", "剝落的壁紙", "剥落的壁纸"),
+    "red_wallpaper": ("Red Wallpaper", "紅色壁紙", "红色壁纸"),
+    "manila_wallpaper": ("Manila Wall", "馬尼拉色牆", "马尼拉色墙"),
+    "deep_carpet": ("Deep Damp Carpet", "厚重的潮濕地毯", "厚重的潮湿地毯"),
+    "sticky_carpet": ("Sticky Carpet", "黏膩的地毯", "黏腻的地毯"),
+    "ceiling_vent": ("Ceiling Vent", "天花板通風口", "天花板通风口"),
+    "dead_light": ("Dead Fluorescent Light", "壞掉的日光燈", "坏掉的日光灯"),
+}
 SIMPLE = ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "rusty_pipes",
           "dim_bulb", "pool_tile", "pool_light", "noclip_block", "exit_door", "exit_sign",
           "wooden_door", "white_door", "glass_door", "elevator_door", "stairwell_door", "dark_wood_door",
-          "vent_grate", "blue_door", "office_carpet", "hotel_wallpaper", "hotel_carpet"] + [b[0] for b in BLOCKS2]
+          "vent_grate", "blue_door", "office_carpet", "hotel_wallpaper", "hotel_carpet"] + [b[0] for b in BLOCKS2] + list(LV0)
 w(f"assets/{NS}/blockstates/threshold.json", {"variants": {"": {"model": f"{NS}:block/threshold"}}})
 w(f"assets/{NS}/models/block/threshold.json", {"textures": {"particle": f"{NS}:block/noclip_block"}})
 w(f"assets/{NS}/models/item/threshold.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/exit_sign"}})
 for b in SIMPLE:
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all",
-                                             "textures": {"all": f"{NS}:block/{b}"}})
+                                             "textures": {"all": f"{NS}:block/" + ("flickering_light_off" if b == "dead_light" else b)}})
     w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
 
 w(f"assets/{NS}/blockstates/flickering_light.json", {"variants": {
@@ -135,17 +151,56 @@ w(f"assets/{NS}/models/item/battery.json", {"parent": "minecraft:item/generated"
 w(f"assets/{NS}/models/block/flashlight_beam.json", {"textures": {"particle": f"{NS}:item/flashlight_on"}})
 w(f"assets/{NS}/blockstates/flashlight_beam.json", {"variants": {"": {"model": f"{NS}:block/flashlight_beam"}}})
 
-# 可以撿起來的方塊掉落自己（切出方塊、出口門、出口標誌無法破壞）
-for b in ["yellow_wallpaper", "damp_carpet", "ceiling_tile", "fluorescent_light", "flickering_light",
-          "rusty_pipes", "dim_bulb", "pool_tile", "pool_light", "office_carpet", "hotel_wallpaper", "hotel_carpet"] + [b[0] for b in BLOCKS2]:
+# 地毯樓梯
+for suffix, parent in (("", "stairs"), ("_inner", "inner_stairs"), ("_outer", "outer_stairs")):
+    w(f"assets/{NS}/models/block/damp_carpet_stairs{suffix}.json", {"parent": f"minecraft:block/{parent}",
+      "textures": {k: f"{NS}:block/damp_carpet" for k in ("bottom", "top", "side")}})
+w(f"assets/{NS}/models/item/damp_carpet_stairs.json", {"parent": f"{NS}:block/damp_carpet_stairs"})
+STAIR = {}
+for facing, y0 in (("east", 0), ("south", 90), ("west", 180), ("north", 270)):
+    for half in ("bottom", "top"):
+        for shape in ("straight", "inner_left", "inner_right", "outer_left", "outer_right"):
+            y = y0
+            if half == "bottom" and shape.endswith("left"):
+                y -= 90
+            if half == "top" and shape.endswith("right"):
+                y += 90
+            v = {"model": f"{NS}:block/damp_carpet_stairs" + ("" if shape == "straight" else "_" + shape.split("_")[0])}
+            if half == "top":
+                v["x"] = 180
+            if y % 360:
+                v["y"] = y % 360
+            if len(v) > 1:
+                v["uvlock"] = True
+            STAIR[f"facing={facing},half={half},shape={shape}"] = v
+w(f"assets/{NS}/blockstates/damp_carpet_stairs.json", {"variants": STAIR})
+# 停電區地上的積水：薄薄一層
+w(f"assets/{NS}/models/block/stagnant_fluid.json", {"render_type": "minecraft:translucent",
+  "textures": {"all": f"{NS}:block/stagnant_fluid", "particle": f"{NS}:block/stagnant_fluid"},
+  "elements": [{"from": [0, 0, 0], "to": [16, 5, 16], "faces": {"up": {"texture": "#all"}}}]})
+w(f"assets/{NS}/models/item/stagnant_fluid.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/stagnant_fluid"}})
+w(f"assets/{NS}/blockstates/stagnant_fluid.json", {"variants": {"": {"model": f"{NS}:block/stagnant_fluid"}}})
+
+# 只有燈具挖得下來；牆、地板、天花板比照強化深板岩，不掉東西（ModBlocks.solid）
+import shutil  # noqa: E402
+shutil.rmtree(os.path.join(RES, "data", NS, "loot_table", "blocks"), ignore_errors=True)
+LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]]
+for b in LAMPS:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-
-w(f"data/minecraft/tags/block/mineable/pickaxe.json", {"values": [
-    f"{NS}:ceiling_tile", f"{NS}:rusty_pipes", f"{NS}:pool_tile", f"{NS}:fluorescent_light",
-    f"{NS}:flickering_light", f"{NS}:dim_bulb", f"{NS}:pool_light"] + [f"{NS}:{b[0]}" for b in BLOCKS2 if b[7]]})
-w(f"data/minecraft/tags/block/mineable/axe.json", {"values": [f"{NS}:{b[0]}" for b in BLOCKS2 if not b[7] and b[5] == "WOOD"]})
+w("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{NS}:{b}" for b in LAMPS]})
+w("data/minecraft/tags/block/mineable/axe.json", {"values": []})
+w("data/minecraft/tags/block/stairs.json", {"values": [f"{NS}:damp_carpet_stairs"]})
+# 生成器拿來當牆／地板／屋頂的原版方塊：在後室裡一樣難挖（家具、作物、箱子不在這裡）
+COLORS = ["white", "red", "gray", "light_gray", "black", "yellow", "purple", "orange", "lime", "light_blue", "blue"]
+NOT_STRUCTURE = set(LAMPS) | {"noclip_block", "exit_sign", "exit_door", "wooden_door", "white_door", "glass_door", "elevator_door",
+                              "stairwell_door", "dark_wood_door", "vent_grate", "blue_door"}
+w(f"data/{NS}/tags/block/structure.json", {"values": [f"{NS}:{b}" for b in SIMPLE + ["damp_carpet_stairs"] if b not in NOT_STRUCTURE] + [f"minecraft:{c}_concrete" for c in COLORS] + [
+    "#minecraft:terracotta", "#minecraft:planks", "#minecraft:logs", "#c:glass_blocks"] + [f"minecraft:{b}" for b in (
+    "iron_block", "smooth_quartz", "quartz_block", "quartz_pillar", "stone", "deepslate", "tuff", "smooth_stone", "smooth_sandstone",
+    "sandstone", "polished_deepslate", "polished_andesite", "polished_blackstone", "polished_basalt", "blackstone", "stone_bricks",
+    "chiseled_stone_bricks", "bricks", "packed_mud", "packed_ice", "prismarine_bricks", "waxed_cut_copper", "gold_block", "iron_bars")]})
 
 
 # ---------- 補給箱 ----------
@@ -169,7 +224,6 @@ SUPPLY_POOL = {
         item("minecraft:flint_and_steel", 2),
         item("minecraft:compass", 1),
         item("minecraft:golden_apple", 1),
-        item(f"{NS}:noclip_block", 1),
         item(f"{NS}:battery", 6, 1, 2),
         item(f"{NS}:flashlight", 2),
     ]}
@@ -188,7 +242,7 @@ w(f"data/{NS}/recipe/battery.json", {
     "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
     "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
     "result": {"id": f"{NS}:battery", "count": 2}})
-# 切出方塊不能合成：進入後室只能是意外（見 Entry.java）。後室裡的補給箱偶爾找得到。
+# 切出方塊不能合成，也不再生成（切出見 ThinWalls.java、Bounds.java）。
 w(f"data/{NS}/recipe/almond_water.json", {
     "type": "minecraft:crafting_shapeless", "category": "misc",
     "ingredients": [{"item": "minecraft:glass_bottle"}, {"item": "minecraft:cocoa_beans"}, {"item": "minecraft:sugar"}],
@@ -237,10 +291,13 @@ for lvl, parent, icon in [("level_12", "level_11", "minecraft:verdant_froglight"
     adv(lvl, parent, icon, to(f"{NS}:{lvl}"))
 
 # ---------- 音效 ----------
-sounds = {f"ambient.{l}": {"sounds": [{"name": f"{NS}:ambient/{l}", "stream": True}]}
+sounds = {f"ambient.{l}": {"sounds": [{"name": f"{NS}:ambient/{l}", "stream": True, "volume": 0.3}]}
           for l in ("level_0", "level_1", "level_2", "level_37")}
 sounds["noclip"] = {"sounds": [f"{NS}:noclip"], "subtitle": f"subtitles.{NS}.noclip"}
 sounds["light_buzz"] = {"sounds": [f"{NS}:light_buzz"], "subtitle": f"subtitles.{NS}.light_buzz"}
+# Level 0 的異響（Wiki：耳語、像在叫你的人聲、牆後的抓刮、蟲鳴）
+for n in ("voices", "scratching", "insects"):
+    sounds[f"level0.{n}"] = {"sounds": [f"{NS}:level0/{n}"], "subtitle": f"subtitles.{NS}.level0.{n}"}
 w(f"assets/{NS}/sounds.json", sounds)
 
 # ---------- 層級連結圖（依後室 Wiki 中文分部，2026-12 查閱） ----------
@@ -272,7 +329,7 @@ GRAPH = {
         E("noclip", "level_2", "不少流浪者直接切入更深的地方", "Many wanderers noclip straight into somewhere deeper")),
     "level_0": node("level_0", "backrooms:level_0",
         "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。",
-        E("noclip", "level_1", "切出 Level 0（切出裂縫、掉出地板）", "Noclip out of Level 0 (noclip rifts, falling through the floor)"),
+        E("noclip", "level_1", "切出 Level 0（牆壁薄弱處、掉出地板、離開結構）", "Noclip out of Level 0 (thin spots in the walls, falling through the floor, leaving the structure)"),
         E("other", "level_0", "朝任一方向走極長的距離，找到馬尼拉房間（死路）", "Walk extremely far in any direction to find the Manila Room (a dead end)")),
     "level_1": node("level_1", "backrooms:level_1",
         "Wiki：Level 1 到 Level 2 的閾界非常穩定，沿著管道與儀表盤逐漸顯現的方向走即可。",
@@ -553,6 +610,9 @@ BLOCK_NAMES = {
     "threshold": ("Threshold", "閾界", "阈界"),
     "exit_sign": ("Exit Sign", "出口標誌", "出口标志"),
 }
+BLOCK_NAMES.update(LV0)
+BLOCK_NAMES["damp_carpet_stairs"] = ("Damp Carpet Stairs", "潮濕地毯樓梯", "潮湿地毯楼梯")
+BLOCK_NAMES["stagnant_fluid"] = ("Stagnant Fluid", "不明積水", "不明积水")
 for b in BLOCKS2:
     BLOCK_NAMES[b[0]] = (b[1], b[2], b[3])
 LEVEL_NAMES = {
@@ -619,6 +679,18 @@ import gen_entities  # noqa: E402
 ENT_LANG = gen_entities.write(w, {f[:-5] for f in os.listdir(os.path.join(os.path.dirname(__file__), "..", "mod", "src", "main",
                                                                           "resources", "data", NS, "dimension"))})
 
+# 馬尼拉房間裡的 M.E.G. 文件（內容依 Level 0 頁面整理）
+MANILA = [
+    ("If you are reading this, you walked very far.\n\nThis is the Manila Room. Other wanderers can be met here. It is a dead end: there is no exit from Level 0 in this room.",
+     "能讀到這張紙，代表你走了很遠。\n\n這裡是馬尼拉房間，在這裡可以遇到其他流浪者。但這是一條死路，這裡沒有離開 Level 0 的出口。",
+     "能读到这张纸，代表你走了很远。\n\n这里是马尼拉房间，在这里可以遇到其他流浪者。但这是一条死路，这里没有离开 Level 0 的出口。"),
+    ("The only way out is to noclip. Find a stretch of wall that feels wrong: the buzzing skips, the seam does not line up. Lean into it and keep walking.",
+     "離開的唯一方法是「切出」。找一面不太對勁的牆：靠近時嗡鳴會斷一下，接縫對不齊。貼著它，一直往前走。",
+     "离开的唯一方法是“切出”。找一面不太对劲的墙：靠近时嗡鸣会断一下，接缝对不齐。贴着它，一直往前走。"),
+    ("The halls change when you are not looking. Do not trust your own tracks.\n\nIf the wallpaper peels red and the carpet turns sticky, turn around at once.\n\nDo not drink from the carpet.",
+     "你沒在看的時候，走廊會改變。別相信自己的足跡。\n\n如果壁紙剝落露出紅色、地毯變黏，馬上回頭。\n\n不要喝地毯裡的液體。",
+     "你没在看的时候，走廊会改变。别相信自己的足迹。\n\n如果壁纸剥落露出红色、地毯变黏，马上回头。\n\n不要喝地毯里的液体。"),
+]
 for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L = {}
     for b, names in BLOCK_NAMES.items():
@@ -660,6 +732,12 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
             L[f"{NS}.exit.{lvl}.{i}"] = e["desc"] if idx == 1 else (EN_DESC[lvl][i] if idx == 0 else T2S(e["desc"]))
     L[f"{NS}.hud.sanity"] = ("Sanity %s", "理智 %s", "理智 %s")[idx]
     L[f"subtitles.{NS}.noclip"] = ("Reality tears", "現實撕裂", "现实撕裂")[idx]
+    L[f"subtitles.{NS}.level0.voices"] = ("Someone speaks", "有人在說話？", "有人在说话？")[idx]
+    L[f"subtitles.{NS}.level0.scratching"] = ("Scratching behind the wall", "牆後的抓刮聲", "墙后的抓刮声")[idx]
+    L[f"subtitles.{NS}.level0.insects"] = ("Insects chirp", "蟲鳴", "虫鸣")[idx]
+    L[f"{NS}.manila.title"] = ("M.E.G. Notice", "M.E.G. 告示", "M.E.G. 告示")[idx]
+    for i, pg in enumerate(MANILA):
+        L[f"{NS}.manila.{i}"] = pg[idx]
     L[f"subtitles.{NS}.light_buzz"] = ("Light buzzes", "燈管嗡嗡作響", "灯管嗡嗡作响")[idx]
     for a, names in ADV.items():
         L[f"advancements.{NS}.{a}.title"] = names[idx][0]

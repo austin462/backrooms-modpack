@@ -33,10 +33,20 @@ public final class CommonEvents {
         dev.backrooms.entity.EntitySpawner.tick(player);
 
         // 掉出地板 → 不會死，而是切出到別的層
-        if (here != null && player.getY() < player.level().getMinBuildHeight() + 2) {
+        // Level 0 的洞底下就是虛空，掉得快，早一點接住（不然會先摔死）
+        int bottom = player.level().getMinBuildHeight() + (here == Levels.LEVEL_0 ? 7 : 2);
+        if (here != null && player.getY() < bottom) {
             Noclip.randomJump(player);
             return;
         }
+        // 跑到結構外面（屋頂上、厚牆裡面）→ 一樣是切出
+        if (here != null && player.tickCount % 5 == 0 && !player.isCreative() && !player.isSpectator() && !player.isOnPortalCooldown()
+                && Bounds.outside(player, here)) {
+            Noclip.randomJump(player);
+            return;
+        }
+        if (here != null && player.tickCount % 20 == 0) ThinWalls.second(player);
+        if (here == Levels.LEVEL_0) Lobby.tick(player);
 
         if (player.tickCount % 100 == 0) dev.backrooms.item.ObjectItem.record(player);
         if (player.tickCount % 20 == 0)
@@ -102,6 +112,33 @@ public final class CommonEvents {
         }
     }
 
+    /** 後室的牆、地板、天花板（包括拿原版方塊蓋的）：不管用什麼工具都要挖 80 幾秒。 */
+    @SubscribeEvent
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        var p = event.getEntity();
+        if (!Levels.isBackrooms(p.level().dimension()) || !event.getState().is(Bounds.STRUCTURE)) return;
+        float hardness = event.getState().getDestroySpeed(p.level(), event.getPosition().orElse(p.blockPosition()));
+        int div = p.hasCorrectToolForDrops(event.getState()) ? 30 : 100;
+        event.setNewSpeed(Math.min(event.getNewSpeed(), Math.max(0.0001f, hardness * div / 1650f)));
+    }
+
+    /** 原本就在那裡的結構方塊挖掉不會掉東西；自己帶進來放的會。 */
+    @SubscribeEvent
+    public static void onDrops(net.neoforged.neoforge.event.level.BlockDropsEvent event) {
+        if (Levels.isBackrooms(event.getLevel().dimension()) && event.getState().is(Bounds.STRUCTURE)
+                && Bounds.isOriginal(event.getLevel(), event.getPos(), event.getState())) event.setCanceled(true);
+    }
+
+    /** 爆炸炸不開後室的結構。 */
+    @SubscribeEvent
+    public static void onExplode(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate event) {
+        if (Levels.isBackrooms(event.getLevel().dimension()))
+            event.getAffectedBlocks().removeIf(b -> event.getLevel().getBlockState(b).is(Bounds.STRUCTURE));
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) { Bounds.clear(); }
+
     /** Level 6「熄燈之時」：帶進來的光源會失去作用——放不下任何會發光的方塊。 */
     @SubscribeEvent
     public static void onPlace(net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent event) {
@@ -123,6 +160,11 @@ public final class CommonEvents {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) Sanity.set(p, Sanity.get(p));
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) Lobby.forget(p);
     }
 
     @SubscribeEvent

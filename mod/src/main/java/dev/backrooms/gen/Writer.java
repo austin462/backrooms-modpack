@@ -16,7 +16,11 @@ import dev.backrooms.BackroomsMod;
 public final class Writer {
     public static final ResourceKey<LootTable> SUPPLY = ResourceKey.create(Registries.LOOT_TABLE, BackroomsMod.id("chests/supply"));
 
+    /** 不寫進區塊，而是交給別人（量某一柱原本長怎樣、或重排已經存在的區塊）。 */
+    public interface Sink { void set(int x, int y, int z, BlockState s); }
+
     private final ChunkAccess chunk;
+    private final Sink sink;
     private final BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
     private final int minY, maxY;
 
@@ -27,9 +31,18 @@ public final class Writer {
     /** loot：這一層補給箱的戰利品表（有專屬物品的層用 chests/levels/<層>）。 */
     public Writer(ChunkAccess chunk, ResourceKey<LootTable> loot) {
         this.chunk = chunk;
+        this.sink = null;
         this.loot = loot;
         this.minY = chunk.getMinBuildHeight();
         this.maxY = chunk.getMaxBuildHeight();
+    }
+
+    public Writer(Sink sink, int minY, int maxY) {
+        this.chunk = null;
+        this.sink = sink;
+        this.loot = SUPPLY;
+        this.minY = minY;
+        this.maxY = maxY;
     }
 
     private static final java.util.Set<String> LEVEL_LOOT = loadLevelLoot();
@@ -50,6 +63,7 @@ public final class Writer {
 
     public void set(int x, int y, int z, BlockState s) {
         if (y < minY || y >= maxY) return;
+        if (sink != null) { sink.set(x, y, z, s); return; }
         chunk.setBlockState(m.set(x, y, z), s, false);
     }
 
@@ -61,8 +75,26 @@ public final class Writer {
     public void chest(int x, int y, int z, Direction facing, long lootSeed) {
         BlockState st = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing);
         set(x, y, z, st);
+        if (sink != null) return;
         ChestBlockEntity be = new ChestBlockEntity(new BlockPos(x, y, z), st);
         be.setLootTable(loot, lootSeed);
+        chunk.setBlockEntity(be);
+    }
+
+    /** 講台上放一本已經寫好的書；pages 是語言鍵。 */
+    public void lectern(int x, int y, int z, Direction facing, String titleKey, java.util.List<String> pages) {
+        BlockState st = Blocks.LECTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LecternBlock.FACING, facing)
+                .setValue(net.minecraft.world.level.block.LecternBlock.HAS_BOOK, true);
+        set(x, y, z, st);
+        if (sink != null) return;
+        var book = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);
+        var list = pages.stream().map(k -> net.minecraft.server.network.Filterable.passThrough(
+                (net.minecraft.network.chat.Component) net.minecraft.network.chat.Component.translatable(k))).toList();
+        book.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
+                net.minecraft.server.network.Filterable.passThrough("M.E.G."), "M.E.G.", 0, list, true));
+        book.set(net.minecraft.core.component.DataComponents.ITEM_NAME, net.minecraft.network.chat.Component.translatable(titleKey));
+        var be = new net.minecraft.world.level.block.entity.LecternBlockEntity(new BlockPos(x, y, z), st);
+        be.setBook(book);
         chunk.setBlockEntity(be);
     }
 }

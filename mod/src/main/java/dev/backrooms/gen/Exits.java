@@ -21,11 +21,5 @@ public final class Exits {
         return block == null ? null : block.get().defaultBlockState();
     }
 
-    /** 這一層可以切出嗎？不行的話就不生成切出裂縫。還沒整理出口的層級也給裂縫，切出會回到前面的層。 */
-    public static boolean noclip(String levelId) {
-        LevelGraph.Node node = LevelGraph.get(levelId);
-        return !node.noclip().isEmpty() || node.all().isEmpty();
-    }
-
     private Exits() {}
 }

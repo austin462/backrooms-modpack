@@ -74,8 +74,7 @@ public class Level20Layout implements Layout {
             }
             // 窗戶：外面是群星點綴的虛空。偶爾有一扇可以切入（Level 24／78）
             if ((a == n - 1 || c == n - 1) && fm(along, 4) != 0 && along > 1 && along < n - 2) {
-                boolean clip = Exits.noclip(ID) && u(seed, x, z, 4) < 0.02;
-                w.fill(x, F + 2, F + 3, z, clip ? ModBlocks.NOCLIP_BLOCK.get().defaultBlockState() : Blocks.BLACK_STAINED_GLASS.defaultBlockState());
+                w.fill(x, F + 2, F + 3, z, Blocks.BLACK_STAINED_GLASS.defaultBlockState());
             }
             return;
         }

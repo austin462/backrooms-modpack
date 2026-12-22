@@ -5,7 +5,7 @@
     {
       "how": "noclip",
       "to": "backrooms:level_1",
-      "desc": "切出 Level 0（切出裂縫、掉出地板）"
+      "desc": "切出 Level 0（牆壁薄弱處、掉出地板、離開結構）"
     },
     {
       "how": "other",

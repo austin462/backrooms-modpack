@@ -91,7 +91,7 @@ public final class PlaceholderLayout {
         return new Outside(p.id(), k);
     }
 
-    /** 室外佔位地形：地面 + 稀疏的特徵；出口門是立在空地上的門框，偶爾有切出方塊。 */
+    /** 室外佔位地形：地面 + 稀疏的特徵；出口門是立在空地上的門框。 */
     static final class Outside implements Layout {
         final String id;
         final Kind kind;
@@ -143,14 +143,12 @@ public final class PlaceholderLayout {
             features(w, x, z, seed);
         }
 
-        /** 出口：空地上孤零零的門框，以及切出方塊。 */
+        /** 出口：空地上孤零零的門框，（切出見 ThinWalls）。 */
         void features(Writer w, int x, int z, long seed) {
             double r = u(seed, x, z, 11);
             if (r < 0.0004) {
                 BlockState door = Exits.door(id, h(seed, x, z, 12));
                 if (door != null) { w.fill(x, F + 1, F + 2, z, door); w.set(x, F + 3, z, ModBlocks.EXIT_SIGN.get().defaultBlockState()); }
-            } else if (r < 0.0007 && Exits.noclip(id)) {
-                w.fill(x, F + 1, F + 2, z, ModBlocks.NOCLIP_BLOCK.get().defaultBlockState());
             } else if (r < 0.0009) {
                 w.chest(x, F + 1, z, net.minecraft.core.Direction.SOUTH, h(seed, x, z, 13));
             }

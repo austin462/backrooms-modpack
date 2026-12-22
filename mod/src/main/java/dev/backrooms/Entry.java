@@ -17,6 +17,7 @@ public final class Entry {
     static final String KEY = "backrooms_wall_push";
 
     public static void onWallPush(ServerPlayer player) {
+        if (Levels.isBackrooms(player.level().dimension())) { ThinWalls.onPush(player); return; }
         if (player.level().dimension() != Level.OVERWORLD || player.isSpectator() || player.isOnPortalCooldown()) return;
         CompoundTag tag = player.getPersistentData();
         long now = player.level().getGameTime();

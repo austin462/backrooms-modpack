@@ -23,7 +23,7 @@
 	task.09DEC92E409D12BF.title: "Read it"
 	quest.77D3C2A9B04B925C.title: "Three Kinds of Exits"
 	quest.77D3C2A9B04B925C.quest_subtitle: "Doors, thresholds, noclips."
-	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: a door's &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: noclip rifts, falling through the floor (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
+	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: a door's &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: keep walking into a thin spot in a wall, fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
 	task.5DEF1776941FAF0C.title: "Read it"
 	quest.6CE95DC64AB280E3.title: "The C.L.I.P.P. Protocol"
 	quest.6CE95DC64AB280E3.quest_subtitle: "When you arrive somewhere unfamiliar."
@@ -31,7 +31,7 @@
 	task.6567D0C5A0EB7289.title: "Read it"
 	quest.190366C2A544734E.title: "Supplies"
 	quest.190366C2A544734E.quest_subtitle: "Left behind by those before you."
-	quest.190366C2A544734E.quest_desc: ["The Backrooms have no ores, no mob drops and no sun.", "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools... and now and then a noclip block).", "", "Some levels are rich (Level 3); some have almost nothing."]
+	quest.190366C2A544734E.quest_desc: ["The Backrooms have no ores, no mob drops and no sun.", "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools...).", "", "Some levels are rich (Level 3); some have almost nothing."]
 	task.485DFC569B858088.title: "Read it"
 	quest.699D422498ED3C8A.title: "Every Level Is Different"
 	quest.699D422498ED3C8A.quest_subtitle: "Physics, light, sound."

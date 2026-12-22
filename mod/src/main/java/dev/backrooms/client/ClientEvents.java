@@ -19,12 +19,14 @@ public final class ClientEvents {
 
     private static int pushTicks;
 
-    /** 在現實中持續推著牆走：每推滿一秒告訴伺服器一次（切出的機率由伺服器決定）。 */
+    /** 持續推著牆走：每推滿一秒告訴伺服器一次（切出的機率由伺服器決定）。 */
     @SubscribeEvent
     public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
+        LobbyHum.clientTick(mc);
+        lobbyMood(mc);
         var p = mc.player;
-        if (p == null || mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD || p.isSpectator()) { pushTicks = 0; return; }
+        if (p == null || mc.level == null || (mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD && current() == null) || p.isSpectator()) { pushTicks = 0; return; }
         boolean pushing = p.horizontalCollision && (p.input.forwardImpulse != 0 || p.input.leftImpulse != 0);
         if (!pushing) { pushTicks = 0; return; }
         if (++pushTicks % 20 == 0)
@@ -55,9 +57,28 @@ public final class ClientEvents {
         Levels.Info info = current();
         if (info == null) return;
         int c = info.fogColor();
-        event.setRed(((c >> 16) & 0xFF) / 255f);
-        event.setGreen(((c >> 8) & 0xFF) / 255f);
-        event.setBlue((c & 0xFF) / 255f);
+        float r = ((c >> 16) & 0xFF) / 255f, g = ((c >> 8) & 0xFF) / 255f, b = (c & 0xFF) / 255f;
+        if (info == Levels.LEVEL_0) {
+            // 霧跟著身邊的環境走：停電區是黑的，紅房間是紅的
+            r += (0.42f - r) * lobbyRed; g += (0.02f - g) * lobbyRed; b += (0.02f - b) * lobbyRed;
+            r *= lobbyLit; g *= lobbyLit; b *= lobbyLit;
+        }
+        event.setRed(r);
+        event.setGreen(g);
+        event.setBlue(b);
+    }
+
+    private static float lobbyLit = 1f, lobbyRed = 0f;
+
+    private static void lobbyMood(Minecraft mc) {
+        if (mc.level == null || mc.player == null || current() != Levels.LEVEL_0) { lobbyLit = 1f; lobbyRed = 0f; return; }
+        var at = net.minecraft.core.BlockPos.containing(mc.player.getEyePosition());
+        int light = 0;
+        for (int dx = -6; dx <= 6; dx += 6) for (int dz = -6; dz <= 6; dz += 6)
+            light = Math.max(light, mc.level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at.offset(dx, 1, dz)));
+        boolean red = mc.level.getBlockState(at.atY(dev.backrooms.gen.Layout.FLOOR + 11)).is(dev.backrooms.ModBlocks.RED_WALLPAPER.get());
+        lobbyLit += (Mth.clamp(light / 9f, 0.02f, 1f) - lobbyLit) * 0.06f;
+        lobbyRed += ((red ? 1f : 0f) - lobbyRed) * 0.06f;
     }
 
     @EventBusSubscriber(modid = BackroomsMod.MODID, value = Dist.CLIENT)

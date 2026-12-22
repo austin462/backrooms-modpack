@@ -15,6 +15,10 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> NOCLIP = reg("noclip");
     public static final DeferredHolder<SoundEvent, SoundEvent> LIGHT_BUZZ = reg("light_buzz");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> VOICES = reg("level0.voices");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRATCHING = reg("level0.scratching");
+    public static final DeferredHolder<SoundEvent, SoundEvent> INSECTS = reg("level0.insects");
+
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(BackroomsMod.id(name)));
     }

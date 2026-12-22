@@ -120,7 +120,50 @@ def buzz():
     write_ogg(x, "light_buzz", 0.7)
 
 
+def level0_voices():
+    """聽起來像人聲，但不是任何語言：聲帶脈衝＋幾個隨機共振峰。"""
+    tt = t(4.0)
+    x = np.zeros_like(tt)
+    pos = 0.2
+    while pos < 3.4:
+        d = rng.uniform(0.12, 0.3)
+        n = int(SR * d)
+        s = int(SR * pos)
+        nn = np.arange(n) / SR
+        f0 = rng.uniform(95, 135)
+        src = sum(np.sin(2 * np.pi * f0 * k * nn) * sum(np.exp(-((f0 * k - f) / 110) ** 2) for f in rng.uniform((300, 900, 2200), (800, 1900, 2900)))
+                  for k in range(1, 26))
+        x[s:s + n] += src * np.sin(np.pi * nn / d) ** 0.6
+        pos += d + rng.choice([0.02, 0.05, 0.25])
+    y = lowpass(x, 0.18)  # 隔著牆
+    e = int(SR * 0.11)
+    y[e:] += 0.4 * y[:-e]
+    write_ogg(y, "level0/voices", 0.5)
+
+
+def level0_scratching():
+    tt = t(2.6)
+    x = np.zeros_like(tt)
+    for s0 in (0.1, 0.55, 0.95, 1.6, 1.95):
+        n = int(SR * rng.uniform(0.2, 0.34))
+        s = int(SR * s0)
+        nn = np.arange(n) / SR
+        grain = rng.normal(0, 1, n) * (np.sin(2 * np.pi * rng.uniform(38, 60) * nn) > 0.2)
+        x[s:s + n] += grain * np.sin(np.pi * nn * SR / n)
+    write_ogg(lowpass(x, 0.3), "level0/scratching", 0.6)
+
+
+def level0_insects():
+    tt = t(2.2)
+    x = np.sin(2 * np.pi * 4300 * tt) * (np.sin(2 * np.pi * 31 * tt) > 0.3) * (np.sin(2 * np.pi * 1.7 * tt) > 0)
+    write_ogg(x * np.sin(np.pi * tt / 2.2), "level0/insects", 0.35)
+
+
 if __name__ == "__main__":
+    os.makedirs(os.path.join(OUT, "level0"), exist_ok=True)
+    level0_voices()
+    level0_scratching()
+    level0_insects()
     level0_hum()
     level1_rumble()
     level2_pipes()

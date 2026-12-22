@@ -3,176 +3,299 @@ package dev.backrooms.gen;
 import static dev.backrooms.gen.G.*;
 
 import dev.backrooms.ModBlocks;
+import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * Level 0「大廳」：無限延伸的黃色房間。
- * 世界被切成 64x64 的「區域」，每個區域是一種風格：
- *   ROOMS  一般房間（8 格一間，牆隨機、門口隨機）
- *   DENSE  密集迷宮（4 格一間，很容易迷路）
- *   PILLARS 柱廳（沒有牆，只有一望無際的柱子）
- *   GRAND  巨廳（挑高 24 格、巨柱、環形夾層、吊燈）← 巨構
- * 約 22% 的區域中央有一根「出口柱」，四面都有出口門。
+ * Level 0「大廳」，照 Wiki 的文字與照片（見 docs/reference/level_0）。
+ * 比例照照片，整個放大：天花板 10 格高，牆是散在巨大空間裡的一片片隔板，不是格子迷宮。
+ * 256 格一個大區，大區的邊界是扭曲的，走著走著就換了樣子：
+ *   HALLS    隔板、短走廊；裡面零星有拱廊（Arches）和樓梯
+ *   PILLARS  格狀的柱廳。另外有些 1024 格的超大區域整片都是柱子
+ *   HOLES    地上格狀排列的黑洞
+ *   BLACKOUT 停電區：沒有燈、牆面粗糙、地板下陷積水
+ *   RED      紅房間：極少見。花紋每 32 格重複一次，所以 Lobby 可以把人無縫地繞回去（走不出去）
+ * 每 2048 格有一間馬尼拉房間。
+ * variant：「周邊位移」用。0 是原本的樣子；其他值會換一套隔板與燈，區域種類不變。
  */
 public class Level0Layout implements Layout {
-    enum Region { ROOMS, DENSE, PILLARS, GRAND }
+    public enum Zone { HALLS, ARCHES, PILLARS, HOLES, BLACKOUT, RED, MANILA }
 
-    static final int F = FLOOR;
-    static final int CEIL = F + 5;      // 一般天花板（空間高 4 格）
-    static final int GRAND_CEIL = F + 24;
+    static final int F = FLOOR, H = 10, CEIL = F + H + 1, MACRO = 256;
+    /** 紅房間：中心往外 RED_R 格是紅的，再往外到大區邊界是壁紙剝落的警告帶；走進中心 RED_CORE 格就被困住。 */
+    public static final int RED_R = 104, RED_CORE = 16;
 
-    final BlockState wall = ModBlocks.YELLOW_WALLPAPER.get().defaultBlockState();
-    final BlockState carpet = ModBlocks.DAMP_CARPET.get().defaultBlockState();
-    final BlockState tile = ModBlocks.CEILING_TILE.get().defaultBlockState();
-    final BlockState light = ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState();
-    final BlockState flicker = ModBlocks.FLICKERING_LIGHT.get().defaultBlockState();
-    final BlockState noclip = ModBlocks.NOCLIP_BLOCK.get().defaultBlockState();
-    final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
-    final BlockState sub = Blocks.SMOOTH_SANDSTONE.defaultBlockState();
-    final BlockState chain = Blocks.CHAIN.defaultBlockState();
-    final BlockState air = Blocks.AIR.defaultBlockState();
+    private static BlockState b(DeferredBlock<? extends Block> d) { return d.get().defaultBlockState(); }
 
-    Region region(long seed, int rx, int rz) {
-        if (rx == 0 && rz == 0) return Region.ROOMS;
-        double r = u(seed, rx, rz, 1);
-        if (r < 0.52) return Region.ROOMS;
-        if (r < 0.72) return Region.PILLARS;
-        if (r < 0.86) return Region.DENSE;
-        return Region.GRAND;
+    final BlockState wall = b(ModBlocks.YELLOW_WALLPAPER), wallRail = b(ModBlocks.YELLOW_WALLPAPER_RAIL), outlet = b(ModBlocks.WALLPAPER_OUTLET),
+            dots = b(ModBlocks.DOTTED_WALLPAPER), dotsRail = b(ModBlocks.DOTTED_WALLPAPER_RAIL), pale = b(ModBlocks.PALE_WALLPAPER),
+            rough = b(ModBlocks.ROUGH_WALLPAPER), peel = b(ModBlocks.PEELING_WALLPAPER), red = b(ModBlocks.RED_WALLPAPER), manila = b(ModBlocks.MANILA_WALLPAPER),
+            carpet = b(ModBlocks.DAMP_CARPET), deep = b(ModBlocks.DEEP_CARPET), sticky = b(ModBlocks.STICKY_CARPET), fluid = b(ModBlocks.STAGNANT_FLUID),
+            tile = b(ModBlocks.CEILING_TILE), vent = b(ModBlocks.CEILING_VENT), lamp = b(ModBlocks.FLUORESCENT_LIGHT),
+            flicker = b(ModBlocks.FLICKERING_LIGHT), dead = b(ModBlocks.DEAD_LIGHT), black = b(ModBlocks.BLACK_PLASTER),
+            sub = Blocks.SMOOTH_SANDSTONE.defaultBlockState(), glow = Blocks.LIGHT.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+
+    // ---------- 區域 ----------
+
+    /** 平滑的雜訊，-1..1 */
+    private static double noise(long seed, double x, double z, long salt) {
+        int ix = (int) Math.floor(x), iz = (int) Math.floor(z);
+        double fx = x - ix, fz = z - iz;
+        fx = fx * fx * (3 - 2 * fx); fz = fz * fz * (3 - 2 * fz);
+        double a = u(seed, ix, iz, salt), c = u(seed, ix + 1, iz, salt), d = u(seed, ix, iz + 1, salt), e = u(seed, ix + 1, iz + 1, salt);
+        return ((a + (c - a) * fx) * (1 - fz) + (d + (e - d) * fx) * fz) * 2 - 1;
     }
 
-    static final String ID = "level_0";
-
-    /** 這個區域中央的出口柱用哪種門；沒有出口柱 → null */
-    BlockState exitDoor(long seed, int rx, int rz) {
-        return u(seed, rx, rz, 5) < 0.22 ? Exits.door(ID, h(seed, rx, rz, 6)) : null;
+    private static Zone macro(long seed, int mx, int mz) {
+        if (mx == 0 && mz == 0) return Zone.HALLS;
+        double r = u(seed, mx, mz, 1);
+        if (r < 0.02) return Zone.RED;
+        if (u(seed, fd(mx, 4), fd(mz, 4), 2) < 0.06) return Zone.PILLARS;
+        return r < 0.64 ? Zone.HALLS : r < 0.76 ? Zone.PILLARS : r < 0.86 ? Zone.HOLES : r < 0.98 ? Zone.BLACKOUT : Zone.HALLS;
     }
+
+    /** 這個位置所在的紅房間中心 {x, z}；不是紅房間的大區 → null */
+    public static int[] redCenter(long seed, int x, int z) {
+        int mx = fd(x, MACRO), mz = fd(z, MACRO);
+        return macro(seed, mx, mz) == Zone.RED ? new int[] {mx * MACRO + MACRO / 2, mz * MACRO + MACRO / 2} : null;
+    }
+
+    /** 這個 2048 大格裡馬尼拉房間的西北角 */
+    static int[] manilaAt(long seed, int x, int z) {
+        int gx = fd(x, 2048), gz = fd(z, 2048);
+        return new int[] {gx * 2048 + 200 + ri(seed, gx, gz, 3, 1600), gz * 2048 + 200 + ri(seed, gx, gz, 4, 1600)};
+    }
+
+    public static Zone zone(long seed, int x, int z) {
+        int[] m = manilaAt(seed, x, z);
+        if (x >= m[0] && x <= m[0] + 14 && z >= m[1] && z <= m[1] + 11) return Zone.MANILA;
+        if (redCenter(seed, x, z) != null) return Zone.RED;
+        double wx = x + 30 * noise(seed, x / 44.0, z / 44.0, 5), wz = z + 30 * noise(seed, x / 44.0, z / 44.0, 6);
+        Zone t = macro(seed, fd((int) Math.floor(wx), MACRO), fd((int) Math.floor(wz), MACRO));
+        if (t == Zone.RED) t = Zone.HALLS;
+        if (t == Zone.HALLS && u(seed, fd(x, 96), fd(z, 96), 7) < 0.09) return Zone.ARCHES;
+        return t;
+    }
+
+    // ---------- 生成 ----------
 
     @Override
-    public void column(Writer w, int x, int z, long seed) {
-        int rx = fd(x, 64), rz = fd(z, 64), lx = fm(x, 64), lz = fm(z, 64);
-        Region type = region(seed, rx, rz);
+    public void column(Writer w, int x, int z, long seed) { column(w, x, z, seed, 0); }
 
-        // 地板
+    public void column(Writer w, int x, int z, long seed, long variant) {
+        long v = variant == 0 ? seed : mix(seed ^ variant);
         w.set(x, F - 1, z, sub);
-        boolean nc = Exits.noclip(ID);
-        w.set(x, F, z, nc && u(seed, x, z, 78) < 0.0004 ? noclip : carpet);
-
-        if (type == Region.GRAND) { grand(w, x, z, lx, lz, rx, rz, seed); return; }
-
-        // 出口柱附近清空
-        BlockState exitDoor = exitDoor(seed, rx, rz);
-        if (exitDoor != null && lx >= 28 && lx <= 36 && lz >= 28 && lz <= 36) {
-            exitPillar(w, x, z, lx, lz, CEIL, exitDoor);
-            ceiling(w, x, z, CEIL, seed);
-            return;
+        w.set(x, F, z, carpet);
+        w.set(x, CEIL, z, tile);
+        w.set(x, CEIL + 1, z, sub);
+        switch (zone(seed, x, z)) {
+            case HALLS -> halls(w, x, z, seed, v);
+            case ARCHES -> arches(w, x, z, v);
+            case PILLARS -> pillars(w, x, z, v, variant != 0);
+            case HOLES -> holes(w, x, z, seed, v);
+            case BLACKOUT -> blackout(w, x, z, seed, v);
+            case RED -> red(w, x, z, seed);
+            case MANILA -> manila(w, x, z, seed);
         }
-
-        int wallBottom = wallBottom(type, x, z, lx, lz, rx, rz, seed);
-        if (wallBottom > 0) {
-            w.fill(x, wallBottom, CEIL - 1, z, wall);
-            if (nc && wallBottom == F + 1 && u(seed, x, z, 77) < 0.002) w.fill(x, F + 1, F + 2, z, noclip);
-        }
-        ceiling(w, x, z, CEIL, seed);
     }
 
-    /** 回傳牆從哪一格開始往上蓋；0 表示這柱沒有牆。門口上方有門楣。 */
-    int wallBottom(Region type, int x, int z, int lx, int lz, int rx, int rz, long seed) {
-        if (type == Region.PILLARS) {
-            return (fm(x, 10) < 2 && fm(z, 10) < 2) ? F + 1 : 0;
+    /** 隔板：每 32 格一組，每組 1–5 片。回傳這一柱是哪片隔板（雜湊），0 = 空地。 */
+    private static long partition(long v, int x, int z) {
+        int cx = fd(x, 32), cz = fd(z, 32);
+        for (int ax = cx - 1; ax <= cx + 1; ax++) for (int az = cz - 1; az <= cz + 1; az++) {
+            int n = 1 + (int) (4.99 * u(v, fd(ax, 3), fd(az, 3), 20) * (0.5 + 0.5 * u(v, ax, az, 21)));
+            for (int i = 0; i < n; i++) {
+                long id = h(v, ax, az, 22 + i);
+                int px = ax * 32 + ri(id, 0, 0, 1, 32), pz = az * 32 + ri(id, 0, 0, 2, 32);
+                int len = 8 + ri(id, 0, 0, 3, 22);
+                boolean alongX = ri(id, 0, 0, 4, 2) == 0;
+                double kind = u(id, 0, 0, 5);
+                int a = alongX ? x - px : z - pz, c = alongX ? z - pz : x - px;
+                if (kind < 0.12) {                       // 一整塊方方的牆體
+                    int s = 4 + ri(id, 0, 0, 6, 5);
+                    if (a >= 0 && a < s && c >= 0 && c < s) return id | 1;
+                } else if (kind < 0.27) {                // 走廊：兩片平行的牆
+                    if (a >= 0 && a < len && (c == 0 || c == 5)) return id | 1;
+                } else if (kind < 0.5) {                 // L 形
+                    int l2 = 5 + ri(id, 0, 0, 7, 10);
+                    if (a >= 0 && a < len && c == 0 || a == 0 && c >= 0 && c < l2) return id | 1;
+                } else if (a >= 0 && a < len && c == 0) return id | 1;
+            }
         }
-        int c = type == Region.DENSE ? 4 : 8;
-        double p = type == Region.DENSE ? 0.55 : 0.5;
-        int cx = fd(x, c), cz = fd(z, c), ox = fm(x, c), oz = fm(z, c);
-
-        // 隔壁是巨廳時，邊界的門口要打開
-        if (lx == 0 && lz >= 30 && lz <= 33 && region(seed, rx - 1, rz) == Region.GRAND) return F + 4;
-        if (lz == 0 && lx >= 30 && lx <= 33 && region(seed, rx, rz - 1) == Region.GRAND) return F + 4;
-
-        if (ox == 0 && oz == 0) {
-            boolean any = wallX(seed, c, cx, cz, p) || wallX(seed, c, cx, cz - 1, p)
-                    || wallZ(seed, c, cx, cz, p) || wallZ(seed, c, cx - 1, cz, p) || u(seed, cx, cz, 12) < 0.25;
-            return any ? F + 1 : 0;
-        }
-        if (ox == 0 && wallX(seed, c, cx, cz, p)) return inDoor(seed, c, cx, cz, 13, oz) ? F + 4 : F + 1;
-        if (oz == 0 && wallZ(seed, c, cx, cz, p)) return inDoor(seed, c, cx, cz, 14, ox) ? F + 4 : F + 1;
         return 0;
     }
 
-    boolean wallX(long seed, int c, int cx, int cz, double p) { return u(seed, cx, cz, c * 100 + 10) < p; }
-    boolean wallZ(long seed, int c, int cx, int cz, double p) { return u(seed, cx, cz, c * 100 + 11) < p; }
-
-    boolean inDoor(long seed, int c, int cx, int cz, int salt, int o) {
-        if (c == 4) return o == 1 + ri(seed, cx, cz, salt, 3);
-        if (u(seed, cx, cz, salt + 50) < 0.15) return false; // 有些牆完全沒有門
-        int d = 1 + ri(seed, cx, cz, salt, 5);
-        return o == d || o == d + 1;
+    private void wallpaper(Writer w, int x, int z, long id) {
+        boolean dotted = u(id, 0, 0, 8) < 0.4, rail = u(id, 0, 0, 9) < 0.75;
+        w.fill(x, F + 1, CEIL - 1, z, dotted ? dots : wall);
+        if (rail) w.set(x, F + 1, z, dotted ? dotsRail : u(id, x, z, 10) < 0.05 ? outlet : wallRail);
     }
 
-    void ceiling(Writer w, int x, int z, int ceil, long seed) {
-        int cx = fd(x, 8), cz = fd(z, 8);
-        boolean slot = (fm(x, 8) == 3 || fm(x, 8) == 4) && fm(z, 8) == 4;
-        BlockState s = tile;
-        if (slot) {
-            double r = u(seed, cx, cz, 20);
-            if (r >= 0.15) s = r < 0.27 ? flicker : light;   // 15% 壞掉 → 黑暗房間
-        }
-        w.set(x, ceil, z, s);
-        w.set(x, ceil + 1, z, sub);
-    }
-
-    void exitPillar(Writer w, int x, int z, int lx, int lz, int ceil, BlockState door) {
-        if (lx < 31 || lx > 33 || lz < 31 || lz > 33) return;
-        boolean face = (lx == 32) != (lz == 32);
-        if (face) {
-            w.fill(x, F + 1, F + 2, z, door);
-            w.set(x, F + 3, z, sign);
-            w.fill(x, F + 4, ceil - 1, z, wall);
-        } else {
-            w.fill(x, F + 1, ceil - 1, z, wall);
-        }
-    }
-
-    /** 巨廳：挑高、巨柱、環形夾層、吊燈。 */
-    void grand(Writer w, int x, int z, int lx, int lz, int rx, int rz, long seed) {
-        boolean border = lx == 0 || lx == 63 || lz == 0 || lz == 63;
-        if (border) {
-            boolean doorway = ((lx == 0 || lx == 63) && lz >= 30 && lz <= 33) || ((lz == 0 || lz == 63) && lx >= 30 && lx <= 33);
-            w.fill(x, doorway ? F + 4 : F + 1, GRAND_CEIL - 1, z, wall);
-            w.set(x, GRAND_CEIL, z, tile);
-            w.set(x, GRAND_CEIL + 1, z, sub);
+    /** 天花板的燈：長條、成列，但安裝得很隨便——有的壞、有的閃、有的方向不對。 */
+    private void lights(Writer w, int x, int z, long v, boolean open) {
+        int cx = fd(x, 9), cz = fd(z, 7), ox = fm(x, 9), oz = fm(z, 7);
+        double r = u(v, cx, cz, 30);
+        // 天花板很高，燈下面補看不見的光，地板才不會太暗；壞掉的燈下面就是暗的
+        if (r >= 0.24 && open && (ox == 2 || ox == 6) && (oz == 1 || oz == 5)) w.set(x, F + 3, z, glow);
+        boolean turned = u(v, fd(cx, 5), fd(cz, 5), 31) < 0.2;
+        boolean slot = turned ? ox == 4 && oz >= 2 && oz <= 4 : oz == 3 && ox >= 3 && ox <= 5;
+        if (!slot) {
+            if (ox == 0 && oz == 0 && u(v, cx, cz, 32) < 0.07) w.set(x, CEIL, z, vent);
             return;
         }
-        // 巨柱 4x4，每 16 格一根
-        int px = fm(lx, 16), pz = fm(lz, 16);
-        boolean pillar = px >= 6 && px <= 9 && pz >= 6 && pz <= 9;
-        if (pillar) {
-            w.fill(x, F + 1, GRAND_CEIL - 1, z, wall);
-            // 柱子中段的燈帶
-            if ((px == 6 || px == 9 || pz == 6 || pz == 9) && fm(lx + lz, 2) == 0) w.set(x, F + 8, z, light);
+        if (r < 0.10) return;
+        w.set(x, CEIL, z, r < 0.17 ? dead : r < 0.24 ? flicker : lamp);
+        if (r >= 0.24 && open && ox == 4 && oz == 3) w.set(x, F + 8, z, glow);
+    }
+
+    private void halls(Writer w, int x, int z, long seed, long v) {
+        if (stairs(w, x, z, seed)) { lights(w, x, z, v, false); return; }
+        long id = partition(v, x, z);
+        if (id != 0) { wallpaper(w, x, z, id); return; }
+        lights(w, x, z, v, true);
+    }
+
+    /** 樓梯：通往一塊什麼都沒有的平台，或直接撞上天花板。 */
+    private boolean stairs(Writer w, int x, int z, long seed) {
+        int cx = fd(x, 96), cz = fd(z, 96);
+        if (u(seed, cx, cz, 40) > 0.3) return false;
+        int dx = x - (cx * 96 + 20 + ri(seed, cx, cz, 41, 50)), dz = z - (cz * 96 + 20 + ri(seed, cx, cz, 42, 50));
+        boolean dead = u(seed, cx, cz, 43) < 0.4;
+        int top = dead ? H : 5;
+        if (dx < -3 || dx > top + (dead ? 1 : 12) || dz < -1 || dz > 5) return dx >= -6 && dx <= top + 14 && dz >= -3 && dz <= 7;
+        if (dx < 0) return true;
+        boolean side = dz == -1 || dz == 5;
+        if (dx < top) {
+            if (side) { w.fill(x, F + 1, CEIL - 1, z, dots); w.set(x, F + 1, z, dotsRail); return true; }
+            w.fill(x, F + 1, F + dx, z, carpet);
+            w.set(x, F + 1 + dx, z, ModBlocks.DAMP_CARPET_STAIRS.get().defaultBlockState()
+                    .setValue(StairBlock.FACING, Direction.EAST).setValue(StairBlock.HALF, Half.BOTTOM));
+            return true;
         }
-        // 環形夾層（離牆 1~5 格，高 F+12）
-        int edge = Math.min(Math.min(lx, 63 - lx), Math.min(lz, 63 - lz));
-        if (!pillar && edge >= 1 && edge <= 5) {
-            w.set(x, F + 12, z, carpet);
-            w.set(x, F + 11, z, tile);
-            if (edge == 5) w.set(x, F + 13, z, wall); // 欄杆
-            if (fm(lx + lz, 6) == 0 && edge == 3) w.set(x, F + 11, z, light);
+        if (dead) { w.fill(x, F + 1, CEIL - 1, z, wall); return true; }
+        w.fill(x, F + 1, F + top - 1, z, wall);
+        w.set(x, F + top, z, carpet);
+        if (dx == top + 12) w.fill(x, F + top + 1, CEIL - 1, z, wall);
+        return true;
+    }
+
+    /** 拱廊：淺色的矮牆上一排拱形的洞，地毯很深。這裡最穩定，不參與周邊位移。 */
+    private void arches(Writer w, int x, int z, long v) {
+        w.set(x, F, z, deep);
+        int oz = fm(z, 18), row = fd(z, 18), bay = fd(x, 7), ox = fm(x, 7);
+        if (oz == 0) {
+            boolean gate = fm(bay + ri(v, row, 0, 50, 6), 6) == 0;       // 每六格拱有一個可以走過去
+            boolean low = fm(bay + ri(v, row, 0, 51, 4), 4) == 1;        // 有些窗台夠低，坐得上去
+            if (ox == 0) { w.fill(x, F + 1, CEIL - 1, z, pale); return; }
+            int sill = gate ? 0 : low ? 1 : 3;
+            int arch = F + 6 + (ox == 1 || ox == 6 ? 0 : ox == 2 || ox == 5 ? 1 : 2);
+            w.fill(x, F + 1, F + sill, z, pale);
+            w.fill(x, arch + 1, CEIL - 1, z, pale);
+            return;
         }
-        // 出口柱
-        BlockState exitDoor = exitDoor(seed, rx, rz);
-        if (exitDoor != null && lx >= 31 && lx <= 33 && lz >= 31 && lz <= 33) {
-            exitPillar(w, x, z, lx, lz, GRAND_CEIL, exitDoor);
+        // 偶爾一面橫牆，讓拱廊變成一間一間的死路
+        if (fm(x, 56) == 28 && u(v, fd(x, 56), row, 52) < 0.45 && (oz < 7 || oz > 10)) { w.fill(x, F + 1, CEIL - 1, z, pale); return; }
+        if (oz == 2 && ox == 3 && u(v, bay, row, 53) < 0.06) w.set(x, F + 1, z, Blocks.CAULDRON.defaultBlockState());
+        lights(w, x, z, v, true);
+    }
+
+    /** 柱廳：整齊的格狀柱子，一望無際。位移過的地方會少幾根。 */
+    private void pillars(Writer w, int x, int z, long v, boolean shifted) {
+        int cx = fd(x, 14), cz = fd(z, 14), ox = fm(x, 14), oz = fm(z, 14);
+        int sx = shifted ? ri(v, cx, cz, 60, 5) : 5, sz = shifted ? ri(v, cx, cz, 61, 5) : 5;
+        if (ox >= sx && ox < sx + 4 && oz >= sz && oz < sz + 4 && !(shifted && u(v, cx, cz, 62) < 0.15)) {
+            wallpaper(w, x, z, h(v, fd(cx, 8), fd(cz, 8), 63));
+            return;
         }
-        // 天花板 + 吊燈
-        boolean lamp = px == 0 && pz == 0 && edge > 6;
-        w.set(x, GRAND_CEIL, z, (fm(lx, 8) == 4 && fm(lz, 8) == 4) ? light : tile);
-        w.set(x, GRAND_CEIL + 1, z, sub);
-        if (lamp) {
-            int bottom = F + 7 + ri(seed, x, z, 21, 6);
-            w.fill(x, bottom + 1, GRAND_CEIL - 1, z, chain);
-            w.set(x, bottom, z, u(seed, x, z, 22) < 0.2 ? flicker : light);
+        // 柱子之間的走道補光（少數幾格是暗的）
+        if (u(v, cx, cz, 65) > 0.12 && (ox == 2 && (oz == 2 || oz == 7 || oz == 12) || oz == 2 && (ox == 7 || ox == 12))) w.set(x, F + 3, z, glow);
+        if (oz == 0 && (ox <= 1 || ox == 13)) {
+            boolean off = u(v, cx, cz, 64) < 0.12;
+            w.set(x, CEIL, z, off ? dead : lamp);
+            if (ox == 0 && !off) { w.set(x, F + 4, z, glow); w.set(x, F + 8, z, glow); }
         }
+    }
+
+    /** 洞區：一格一格的黑洞，底下是虛空。 */
+    private void holes(Writer w, int x, int z, long seed, long v) {
+        w.fill(x, 0, F - 5, z, black);
+        w.fill(x, F - 4, F - 1, z, sub);
+        int cx = fd(x, 9), cz = fd(z, 8), ox = fm(x, 9), oz = fm(z, 8);
+        boolean cluster = noise(seed, cx / 6.0, cz / 6.0, 70) > -0.25;
+        // 洞的四邊都要還在洞區裡，不然洞壁會破
+        boolean whole = zone(seed, cx * 9 + 1, cz * 8 + 1) == Zone.HOLES && zone(seed, cx * 9 + 7, cz * 8 + 1) == Zone.HOLES
+                && zone(seed, cx * 9 + 1, cz * 8 + 6) == Zone.HOLES && zone(seed, cx * 9 + 7, cz * 8 + 6) == Zone.HOLES;
+        if (cluster && whole) {
+            if (ox >= 2 && ox <= 6 && oz >= 2 && oz <= 5) w.fill(x, 1, F, z, air);
+        } else if (!cluster) {
+            long id = partition(v, x, z);
+            if (id != 0) { wallpaper(w, x, z, id); return; }
+        }
+        lights(w, x, z, v, true);
+    }
+
+    /** 停電區：沒有燈也沒有嗡鳴，牆很粗糙，低窪的地方積水到腳踝。 */
+    private void blackout(Writer w, int x, int z, long seed, long v) {
+        long id = partition(v, x, z);
+        if (id != 0) { w.fill(x, F + 1, CEIL - 1, z, rough); return; }
+        int cx = fd(x, 9), cz = fd(z, 7), ox = fm(x, 9), oz = fm(z, 7);
+        if (oz == 3 && ox >= 3 && ox <= 5 && u(v, cx, cz, 30) > 0.3) w.set(x, CEIL, z, dead);
+        if (noise(seed, x / 13.0, z / 13.0, 71) > 0.1) {
+            w.set(x, F - 2, z, sub);
+            w.set(x, F - 1, z, carpet);
+            w.set(x, F, z, fluid);
+        }
+    }
+
+    private void red(Writer w, int x, int z, long seed) {
+        int[] c = redCenter(seed, x, z);
+        int d = Math.max(Math.abs(x - c[0]), Math.abs(z - c[1]));
+        if (d > RED_R) {
+            // 警告帶：越靠近，剝落的壁紙越多、地毯越厚
+            double near = 1 - (d - RED_R) / (double) (MACRO / 2 - RED_R);
+            long id = partition(seed, x, z);
+            if (u(seed, x, z, 80) < near * 0.8) w.set(x, F, z, near > 0.6 ? sticky : deep);
+            if (id == 0) { lights(w, x, z, seed, true); return; }
+            wallpaper(w, x, z, id);
+            for (int y = F + 1; y < CEIL; y++) if (u(seed, x * 31L + y, z, 81) < near * 0.7) w.set(x, y, z, peel);
+            return;
+        }
+        // 花紋以 32 為週期（從中心算），這樣把人挪 32 格也看不出來
+        int ox = fm(x - c[0], 32), oz = fm(z - c[1], 32);
+        w.set(x, F, z, sticky);
+        w.set(x, CEIL, z, red);
+        boolean solid = ox >= 4 && ox <= 9 && oz >= 5 && oz <= 10            // 粗柱
+                || ox >= 20 && ox <= 24 && oz >= 20 && oz <= 24
+                || oz == 16 && ox >= 6 && ox <= 17 || ox == 28 && oz >= 1 && oz <= 13;
+        if (solid) { w.fill(x, F + 1, CEIL - 1, z, red); return; }
+        if (fm(oz, 16) == 2 && ox >= 13 && ox <= 15) w.set(x, CEIL, z, lamp);
+        if (fm(oz, 16) == 2 && (ox == 1 || ox == 14 || ox == 18 || ox == 26)) w.set(x, F + 4, z, glow.setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 14));
+    }
+
+    /** 馬尼拉房間：在無盡的走廊裡難得的一間「正常」的房間。是死路。 */
+    private void manila(Writer w, int x, int z, long seed) {
+        int[] m = manilaAt(seed, x, z);
+        int ox = x - m[0], oz = z - m[1], ceil = F + 5;
+        boolean edge = ox == 0 || ox == 14 || oz == 0 || oz == 11;
+        w.fill(x, ceil, CEIL - 1, z, wall);
+        if (edge) {
+            boolean door = oz == 11 && (ox == 7 || ox == 8);
+            w.fill(x, door ? F + 4 : F + 1, CEIL - 1, z, wall);
+            return;
+        }
+        if (ox == 1 || ox == 13 || oz == 1 || (oz == 10 && ox != 7 && ox != 8)) { w.fill(x, F + 1, ceil, z, manila); return; }
+        w.set(x, ceil, z, (ox == 4 || ox == 10) && oz >= 5 && oz <= 6 ? lamp : tile);
+        if (ox == 7 && oz == 2) w.lectern(x, F + 1, z, Direction.SOUTH, "backrooms.manila.title",
+                List.of("backrooms.manila.0", "backrooms.manila.1", "backrooms.manila.2"));
+        boolean table = (ox == 4 || ox == 5 || ox == 9 || ox == 10) && oz == 6;
+        if (table) { w.set(x, F + 1, z, Blocks.OAK_FENCE.defaultBlockState()); w.set(x, F + 2, z, Blocks.OAK_PRESSURE_PLATE.defaultBlockState()); }
+        if ((ox == 4 || ox == 5 || ox == 9 || ox == 10) && (oz == 5 || oz == 7))
+            w.set(x, F + 1, z, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, oz == 5 ? Direction.NORTH : Direction.SOUTH));
     }
 }

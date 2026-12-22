@@ -3,7 +3,8 @@
     "sounds": [
       {
         "name": "backrooms:ambient/level_0",
-        "stream": true
+        "stream": true,
+        "volume": 0.3
       }
     ]
   },
@@ -11,7 +12,8 @@
     "sounds": [
       {
         "name": "backrooms:ambient/level_1",
-        "stream": true
+        "stream": true,
+        "volume": 0.3
       }
     ]
   },
@@ -19,7 +21,8 @@
     "sounds": [
       {
         "name": "backrooms:ambient/level_2",
-        "stream": true
+        "stream": true,
+        "volume": 0.3
       }
     ]
   },
@@ -27,7 +30,8 @@
     "sounds": [
       {
         "name": "backrooms:ambient/level_37",
-        "stream": true
+        "stream": true,
+        "volume": 0.3
       }
     ]
   },
@@ -42,5 +46,23 @@
       "backrooms:light_buzz"
     ],
     "subtitle": "subtitles.backrooms.light_buzz"
+  },
+  "level0.voices": {
+    "sounds": [
+      "backrooms:level0/voices"
+    ],
+    "subtitle": "subtitles.backrooms.level0.voices"
+  },
+  "level0.scratching": {
+    "sounds": [
+      "backrooms:level0/scratching"
+    ],
+    "subtitle": "subtitles.backrooms.level0.scratching"
+  },
+  "level0.insects": {
+    "sounds": [
+      "backrooms:level0/insects"
+    ],
+    "subtitle": "subtitles.backrooms.level0.insects"
   }
 }

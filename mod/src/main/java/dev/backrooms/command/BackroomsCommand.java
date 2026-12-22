@@ -31,6 +31,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /backrooms sanity <0-100>      設定理智值
  * /backrooms map <層> <半徑區塊> <y>   把真正生成的地形畫成俯視圖 PNG
  * /backrooms slice <層> <長度> <z>     側面剖面圖 PNG
+ * /backrooms zone <區域>        Level 0：找最近的拱廊／柱廳／洞區／停電區／紅房間／馬尼拉房間
+ * /backrooms thin               最近的薄牆在哪（測試用）
+ * /backrooms check <層> <半徑>    檢查生成結果：頭上沒有屋頂的位置、會漏的水
  */
 @EventBusSubscriber(modid = BackroomsMod.MODID)
 public final class BackroomsCommand {
@@ -77,6 +80,32 @@ public final class BackroomsCommand {
                         .then(Commands.argument("radius", IntegerArgumentType.integer(1, 64))
                                 .then(Commands.argument("y", IntegerArgumentType.integer(0, 255))
                                         .executes(BackroomsCommand::map)))))
+                // Level 0：找最近的某種區域（halls/arches/pillars/holes/blackout/red/manila/stairs）
+                .then(Commands.literal("zone").requires(s -> s.hasPermission(2)).then(Commands.argument("zone", StringArgumentType.word()).executes(c -> {
+                    var want = dev.backrooms.gen.Level0Layout.Zone.valueOf(StringArgumentType.getString(c, "zone").toUpperCase(java.util.Locale.ROOT));
+                    ServerLevel lvl = c.getSource().getServer().getLevel(Levels.LEVEL_0.key());
+                    var gen = (dev.backrooms.gen.BackroomsChunkGenerator) lvl.getChunkSource().getGenerator();
+                    long seed = gen.seed(lvl.getChunkSource().randomState());
+                    for (int r = 0; r < 4096; r += 8) for (int a = -r; a <= r; a += 8) for (int k = 0; k < 4; k++) {
+                        int x = k == 0 ? a : k == 1 ? a : k == 2 ? r : -r, z = k == 0 ? r : k == 1 ? -r : a;
+                        int m = want.name().equals("MANILA") ? 0 : 24; // 要深入區域裡面，不要剛好在邊界
+                        if (dev.backrooms.gen.Level0Layout.zone(seed, x, z) == want && dev.backrooms.gen.Level0Layout.zone(seed, x + m, z + m) == want
+                                && dev.backrooms.gen.Level0Layout.zone(seed, x - m, z - m) == want) {
+                            c.getSource().sendSuccess(() -> Component.literal(want + " " + x + " " + z), false);
+                            return 1;
+                        }
+                    }
+                    return 0;
+                })))
+                // 測試用：告訴你最近的薄牆在哪
+                .then(Commands.literal("thin").requires(s -> s.hasPermission(2)).executes(c -> {
+                    BlockPos b = dev.backrooms.ThinWalls.nearest(c.getSource().getPlayerOrException());
+                    c.getSource().sendSuccess(() -> Component.literal(b == null ? "none" : "thin " + b.toShortString()), false);
+                    return b == null ? 0 : 1;
+                }))
+                .then(Commands.literal("check").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(8, 512)).executes(BackroomsCommand::check))))
                 .then(Commands.literal("slice").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
                         .then(Commands.argument("length", IntegerArgumentType.integer(16, 1024))
@@ -136,6 +165,62 @@ public final class BackroomsCommand {
             }
         }
         return write(c, img, info.id() + "_map_y" + y0);
+    }
+
+    /** 不產生區塊，直接問生成器：每一柱能站人的地方頭上有沒有屋頂；每一格水的旁邊和底下有沒有漏洞。 */
+    private static int check(CommandContext<CommandSourceStack> c) {
+        Levels.Info info = find(StringArgumentType.getString(c, "level"));
+        if (info == null) return 0;
+        ServerLevel level = c.getSource().getServer().getLevel(info.key());
+        var gen = (dev.backrooms.gen.BackroomsChunkGenerator) level.getChunkSource().getGenerator();
+        var rs = level.getChunkSource().randomState();
+        int r = IntegerArgumentType.getInteger(c, "radius"), n = r * 2;
+        BlockState[][][] g = new BlockState[n][n][];
+        for (int x = 0; x < n; x++) for (int z = 0; z < n; z++) g[x][z] = gen.probe(rs, x - r, z - r);
+        int open = 0, leak = 0, void_ = 0, inside = 0, wet = 0;
+        String openAt = "", leakAt = "", voidAt = "";
+        for (int x = 1; x < n - 1; x++) for (int z = 1; z < n - 1; z++) {
+            BlockState[] col = g[x][z];
+            int top = 255;
+            while (top >= 0 && col[top] == null) top--;
+            if (top < 0) { void_++; voidAt = (x - r) + "," + (z - r); continue; }
+            for (int y = 1; y < 256; y++) {
+                if (col[y] == null || !col[y].is(net.minecraft.world.level.block.Blocks.WATER)) continue;
+                wet++;
+                if (col[y - 1] == null || g[x + 1][z][y] == null || g[x - 1][z][y] == null || g[x][z + 1][y] == null || g[x][z - 1][y] == null) {
+                    leak++; leakAt = (x - r) + "," + y + "," + (z - r);
+                }
+            }
+        }
+        if (info.indoor()) {
+            // 從房間裡沿著空氣一路擴散：如果走得到「結構外面」，就是屋頂有洞，或是裡面被誤判成外面
+            int[] q = new int[n * n * 256];
+            boolean[] seen = new boolean[q.length];
+            int head = 0, tail = 0, F = dev.backrooms.gen.Layout.FLOOR;
+            for (int x = 1; x < n - 1 && tail == 0; x++) for (int z = 1; z < n - 1 && tail == 0; z++)
+                if (g[x][z][F] != null && g[x][z][F + 1] == null && g[x][z][F + 2] == null
+                        && dev.backrooms.Bounds.top(level, x - r, z - r) > F + 2) { q[tail++] = (x * n + z) * 256 + F + 1; seen[q[0]] = true; }
+            while (head < tail) {
+                inside++;
+                int i = q[head++], y = i & 255, xz = i >> 8, x = xz / n, z = xz % n;
+                if (x < 1 || z < 1 || x >= n - 1 || z >= n - 1 || y < 1 || y > 250) continue;
+                int near = 0;
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+                    for (int k = 255; k > near; k--) if (g[x + dx][z + dz][k] != null) { near = k; break; }
+                if (y > near) { open++; openAt = (x - r) + "," + y + "," + (z - r); continue; }
+                int[] nb = {i + 1, i - 1, i + 256, i - 256, i + n * 256, i - n * 256};
+                for (int j : nb) {
+                    if (seen[j]) continue;
+                    BlockState b = g[(j >> 8) / n][(j >> 8) % n][j & 255];
+                    if (b != null && b.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) continue;
+                    seen[j] = true;
+                    q[tail++] = j;
+                }
+            }
+        }
+        String msg = info.id() + ": open-top " + open + " [" + openAt + "], leaking water " + leak + " [" + leakAt + "], empty columns " + void_ + " [" + voidAt + "] (scanned " + inside + " interior, " + wet + " water)";
+        c.getSource().sendSuccess(() -> Component.literal(msg), false);
+        return 1;
     }
 
     private static int slice(CommandContext<CommandSourceStack> c) {

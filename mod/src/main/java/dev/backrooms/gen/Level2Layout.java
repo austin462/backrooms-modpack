@@ -24,7 +24,6 @@ public class Level2Layout implements Layout {
     final BlockState pipes = ModBlocks.RUSTY_PIPES.get().defaultBlockState();
     final BlockState bulb = ModBlocks.DIM_BULB.get().defaultBlockState();
     final BlockState grate = Blocks.IRON_BARS.defaultBlockState();
-    final BlockState noclip = ModBlocks.NOCLIP_BLOCK.get().defaultBlockState();
     static final String ID = "level_2";
     final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
 
@@ -61,14 +60,12 @@ public class Level2Layout implements Layout {
         w.set(x, CEIL, z, ceiling);
         if (!open) {
             w.fill(x, F + 1, F + 4, z, wall);
-            // 走廊旁的牆：偶爾有出口門或切出裂縫
+            // 走廊旁的牆：偶爾有出口門
             BlockState door = oz == 3 && ox == 7 && xSeg(seed, cx, cz) && u(seed, cx, cz, 90) < 0.03
                     ? Exits.door(ID, h(seed, cx, cz, 92)) : null;
             if (door != null) {
                 w.fill(x, F + 1, F + 2, z, door);
                 w.set(x, F + 3, z, sign);
-            } else if ((oz == 3 || ox == 3) && Exits.noclip(ID) && u(seed, x, z, 91) < 0.004) {
-                w.fill(x, F + 1, F + 2, z, noclip);
             }
             return;
         }

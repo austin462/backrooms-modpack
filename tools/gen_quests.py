@@ -86,11 +86,11 @@ HANDBOOK = [
         "三種出口", "門、閾界、切出。", [
             "&e門&r：門的&e外觀&r決定它通往哪裡。這一層沒有記錄的門是鎖著的。",
             "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。",
-            "&e切出&r：切出裂縫、掉出地板（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
+            "&e切出&r：貼著薄弱的牆一直走、掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
         "Three Kinds of Exits", "Doors, thresholds, noclips.", [
             "&eDoors&r: a door's &elooks&r decide where it leads. Doors this level has no record of are locked.",
             "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
-            "&eNoclips&r: noclip rifts, falling through the floor (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
+            "&eNoclips&r: keep walking into a thin spot in a wall, fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
     ("clipp", 3, 1.5, "minecraft:compass", text(
         "C.L.I.P.P. 協議", "進入陌生層級時。", [
             "Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：",
@@ -109,11 +109,11 @@ HANDBOOK = [
     ("supplies", 4.5, 1.5, "minecraft:chest", text(
         "補給", "前人留下的東西。", [
             "後室沒有礦、沒有怪物掉落，也沒有太陽。",
-            "能用的只有你帶進來的東西，和散落在各層的&e補給箱&r（原版物資：食物、火把、工具……偶爾有切出方塊）。",
+            "能用的只有你帶進來的東西，和散落在各層的&e補給箱&r（原版物資：食物、火把、工具……）。",
             "", "有些層比較富饒（Level 3），有些幾乎什麼都沒有。"],
         "Supplies", "Left behind by those before you.", [
             "The Backrooms have no ores, no mob drops and no sun.",
-            "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools... and now and then a noclip block).",
+            "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools...).",
             "", "Some levels are rich (Level 3); some have almost nothing."])),
     ("rules", 0, 3, "minecraft:spyglass", text(
         "每一層都不一樣", "物理、光線、聲音。", [

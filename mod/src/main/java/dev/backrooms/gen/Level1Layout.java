@@ -30,7 +30,6 @@ public class Level1Layout implements Layout {
     final BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST);
     final BlockState light = ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState();
     final BlockState flicker = ModBlocks.FLICKERING_LIGHT.get().defaultBlockState();
-    final BlockState noclip = ModBlocks.NOCLIP_BLOCK.get().defaultBlockState();
     static final String ID = "level_1";
     final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
 
@@ -122,10 +121,6 @@ public class Level1Layout implements Layout {
         if (door != null) {
             w.fill(x, base + 1, base + 2, z, door);
             w.set(x, base + 3, z, sign);
-        }
-        // 柱子北面角落：切出裂縫
-        if (ox == 2 && oz == 0 && Exits.noclip(ID) && u(seed, cx, cz, 70 + k) < 0.01) {
-            w.fill(x, base + 1, base + 2, z, noclip);
         }
     }
 }
