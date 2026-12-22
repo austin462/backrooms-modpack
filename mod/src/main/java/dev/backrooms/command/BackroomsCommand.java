@@ -271,7 +271,7 @@ public final class BackroomsCommand {
                 for (int j : nb) {
                     if (seen[j]) continue;
                     BlockState b = g[(j >> 8) / n][(j >> 8) % n][j & 255];
-                    if (b != null && b.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) continue;
+                    if (b != null && (b.getBlock() instanceof dev.backrooms.block.ExitDoorBlock || b.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO))) continue;
                     seen[j] = true;
                     q[tail++] = j;
                 }

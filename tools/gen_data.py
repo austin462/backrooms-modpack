@@ -52,8 +52,8 @@ LEVELS = {
 }
 # 環境音：沒有自己的就借用相近的，None = 只有洞穴氛圍音
 AMBIENT = {"level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
-           "level_3": "level_2", "level_4": "level_1", "level_5": "level_0", "level_7": "level_37",
-           "level_12": "level_2", "level_13": "level_1", "level_15": "level_1", "level_17": "level_2", "level_20": "level_0"}
+           "level_3": "level_2", "level_4": "level_1", "level_5": "level_5", "level_7": "level_37",
+           "level_12": "level_2", "level_13": "level_1", "level_15": "level_1", "level_17": "level_2", "level_20": "level_20"}
 WATER = {"level_37": (0x7FD8E8, 0x9FE8F0), "level_7": (0x1E4A6A, 0x0A1E2E), "level_10": (0x4A7AA8, 0x30506A)}
 
 
@@ -295,8 +295,11 @@ for lvl, parent, icon in [("level_12", "level_11", "minecraft:verdant_froglight"
     adv(lvl, parent, icon, to(f"{NS}:{lvl}"))
 
 # ---------- 音效 ----------
-sounds = {f"ambient.{l}": {"sounds": [{"name": f"{NS}:ambient/{l}", "stream": True, "volume": 0.3}]}
-          for l in ("level_0", "level_1", "level_2", "level_37")}
+# 環境音一律當背景，不能蓋過腳步聲。Level 0 的實際音量由 LobbyHum.java 控制。
+VOL = {"level_0": 0.3, "level_1": 0.08, "level_2": 0.1, "level_5": 0.1, "level_20": 0.12, "level_37": 0.2}
+sounds = {f"ambient.{l}": {"sounds": [{"name": f"{NS}:ambient/{l}", "stream": True, "volume": VOL.get(l, 0.14)}]}
+          for l in ("level_0", "level_1", "level_2", "level_5", "level_20", "level_37")}
+sounds["entity.breath"] = {"sounds": [{"name": f"{NS}:entity/breath", "volume": 0.4}], "subtitle": f"subtitles.{NS}.entity.breath"}
 sounds["noclip"] = {"sounds": [f"{NS}:noclip"], "subtitle": f"subtitles.{NS}.noclip"}
 sounds["light_buzz"] = {"sounds": [f"{NS}:light_buzz"], "subtitle": f"subtitles.{NS}.light_buzz"}
 # Level 0 的異響（Wiki：耳語、像在叫你的人聲、牆後的抓刮、蟲鳴）
@@ -716,6 +719,9 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"{NS}.escaped"] = ("You woke up. Was it all a dream?", "你醒了過來。那一切都是夢嗎？", "你醒了过来。那一切都是梦吗？")[idx]
     L[f"{NS}.no_light"] = ("The light dies the moment you set it down.", "光源一放下就失去了作用。", "光源一放下就失去了作用。")[idx]
     L[f"{NS}.woke_up"] = ("You wake up on damp carpet. You are still in the Backrooms.", "你在潮濕的地毯上醒來。你還在後室裡。", "你在潮湿的地毯上醒来。你还在后室里。")[idx]
+    L[f"subtitles.{NS}.entity.breath"] = ("Something breathes", "有東西在呼吸", "有东西在呼吸")[idx]
+    L[f"key.{NS}.zoom"] = ("Zoom (hold; scroll to adjust)", "放大鏡（按住，滾輪調整倍率）", "放大镜（按住，滚轮调整倍率）")[idx]
+    L[f"key.categories.{NS}"] = ("Backrooms", "後室", "后室")[idx]
     L[f"{NS}.door.locked"] = ("It's locked.", "門鎖住了。", "门锁住了。")[idx]
     L[f"{NS}.exits.header"] = ("Known exits (M.E.G. records):", "已知出口（M.E.G. 紀錄）：", "已知出口（M.E.G. 记录）：")[idx]
     L[f"{NS}.exits.none"] = ("No known exits. Noclipping here wakes you in Level 0, 1 or 2.", "沒有已知的出口。在這裡切出會回到 Level 0、1 或 2。", "没有已知的出口。在这里切出会回到 Level 0、1 或 2。")[idx]

@@ -51,7 +51,7 @@ public final class Bounds {
     private static boolean solid(ServerLevel level, int x, int y, int z) {
         BlockState[] c = original(level, x, z);
         return c != null && y >= 0 && y < c.length && c[y] != null
-                && c[y].isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+                && (c[y].getBlock() instanceof dev.backrooms.block.ExitDoorBlock || c[y].isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
     }
 
     /** 整個人都在原本實心的地方，而且四周至少三面也是實心：是厚牆裡面，不是薄薄的隔間牆。 */

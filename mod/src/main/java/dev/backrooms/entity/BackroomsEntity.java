@@ -318,6 +318,10 @@ public class BackroomsEntity extends Monster {
     @Override
     protected SoundEvent getAmbientSound() { return Sounds.of(def().snd())[0]; }
 
+    /** 實體不該一直叫：平均二十秒以上才出一次聲。 */
+    @Override
+    public int getAmbientSoundInterval() { return 400; }
+
     @Override
     protected SoundEvent getHurtSound(DamageSource src) { return Sounds.of(def().snd())[1]; }
 
@@ -418,9 +422,8 @@ public class BackroomsEntity extends Monster {
 
         static SoundEvent[] of(String k) {
             return MAP.computeIfAbsent(k, key -> switch (key) {
-                case "zombie" -> new SoundEvent[]{SoundEvents.ZOMBIE_AMBIENT, SoundEvents.ZOMBIE_HURT, SoundEvents.ZOMBIE_DEATH};
-                case "husk" -> new SoundEvent[]{SoundEvents.HUSK_AMBIENT, SoundEvents.HUSK_HURT, SoundEvents.HUSK_DEATH};
-                case "drowned" -> new SoundEvent[]{SoundEvents.DROWNED_AMBIENT, SoundEvents.DROWNED_HURT, SoundEvents.DROWNED_DEATH};
+                // 後室的人形實體不是殭屍：只有很輕的呼吸聲
+                case "zombie", "husk", "drowned" -> new SoundEvent[]{dev.backrooms.ModSounds.BREATH.get(), SoundEvents.GENERIC_HURT, SoundEvents.GENERIC_DEATH};
                 case "wolf" -> new SoundEvent[]{SoundEvents.WOLF_GROWL, SoundEvents.WOLF_HURT, SoundEvents.WOLF_DEATH};
                 case "spider" -> new SoundEvent[]{SoundEvents.SPIDER_AMBIENT, SoundEvents.SPIDER_HURT, SoundEvents.SPIDER_DEATH};
                 case "silverfish" -> new SoundEvent[]{SoundEvents.SILVERFISH_AMBIENT, SoundEvents.SILVERFISH_HURT, SoundEvents.SILVERFISH_DEATH};

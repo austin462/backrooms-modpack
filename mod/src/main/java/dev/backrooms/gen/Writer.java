@@ -65,6 +65,9 @@ public final class Writer {
         if (y < minY || y >= maxY) return;
         if (sink != null) { sink.set(x, y, z, s); return; }
         chunk.setBlockState(m.set(x, y, z), s, false);
+        // 欄杆、玻璃片、柵欄：區塊完成時依鄰居連起來（跨區塊也會），和原版結構的做法一樣
+        if (s.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock || s.getBlock() instanceof net.minecraft.world.level.block.WallBlock)
+            chunk.markPosForPostprocessing(m);
     }
 
     /** 填滿 y0..y1（含兩端） */

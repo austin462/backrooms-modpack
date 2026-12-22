@@ -10,7 +10,7 @@ hash = "8a8da648a2719f8c37319d89b3a0b3d595d17ec3619ac0a7b6d6bb84e9b93caa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/handbook.snbt"
-hash = "f3eff982820df4cd719661af35943af7afd00f88fddfb465e1378e970626ea45"
+hash = "f10427626bc6640263a67bee25438fea0581387c6d08378e40a8b14ecbaec0a5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/materials.snbt"
@@ -26,19 +26,27 @@ hash = "3dd7e7595a7e75428b8465f0118765f776f3d53557d61e06e8638902327336d7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "2d916920a85f2fea6428ea52c1ec65d038eb0e064b32c556f87194355fc696c8"
+hash = "2116a7898777774dbaeb76cd438ec424c77584966547226eb98d786c9a45b557"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "229cd7befbba6403671ca836ad41ccf3141657b3b8a8a4dc799694050d5b1364"
+hash = "7f5858e435ec5d9d4bfaecb2ca3caf1df1a33594411ffd7dda68b8bc1033ff26"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "c3981905b1c12cd0aed3f61c34169d89f266c3275685746924bfb1a77e9c0d68"
+hash = "7cedfa23c213fa2a101553baeb5a0dc797b7a12e0f31bdee47f57faac24c0c2f"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
 hash = "252864ff8ca82b794bebdf31c95b1dd05afb4a09dc70a77026d0c562e96a4c21"
+
+[[files]]
+file = "config/jade/jade.json"
+hash = "b574d94d3212fec369e12ec2658d28138b0c28095751fddf7888be8c44fc6008"
+
+[[files]]
+file = "config/the_sound_of_walking/userconfig.json"
+hash = "f38627d39544d9a87edc0465cc3d63f20f8334c3a1214b50eba505bde62f6ebf"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
@@ -47,7 +55,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "80fd1f22ef9796b63010bbcee7611dd905aeaf8652b4fecae27328673fa0cb2a"
+hash = "54f96a88f9004863eca4d3f30ad82ab1d290e382eccda1b9bf5a467946e1e604"
 
 [[files]]
 file = "mods/entityculling.pw.toml"

@@ -13,7 +13,7 @@
       {
         "name": "backrooms:ambient/level_1",
         "stream": true,
-        "volume": 0.3
+        "volume": 0.08
       }
     ]
   },
@@ -22,7 +22,25 @@
       {
         "name": "backrooms:ambient/level_2",
         "stream": true,
-        "volume": 0.3
+        "volume": 0.1
+      }
+    ]
+  },
+  "ambient.level_5": {
+    "sounds": [
+      {
+        "name": "backrooms:ambient/level_5",
+        "stream": true,
+        "volume": 0.1
+      }
+    ]
+  },
+  "ambient.level_20": {
+    "sounds": [
+      {
+        "name": "backrooms:ambient/level_20",
+        "stream": true,
+        "volume": 0.12
       }
     ]
   },
@@ -31,9 +49,18 @@
       {
         "name": "backrooms:ambient/level_37",
         "stream": true,
-        "volume": 0.3
+        "volume": 0.2
       }
     ]
+  },
+  "entity.breath": {
+    "sounds": [
+      {
+        "name": "backrooms:entity/breath",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.backrooms.entity.breath"
   },
   "noclip": {
     "sounds": [

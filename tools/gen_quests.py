@@ -88,11 +88,11 @@ HANDBOOK = [
             "", "Type &e/backrooms info&r to see it again.", "Every level you reach is added to the &6Level Archive&r."])),
     ("exits", 1.5, 1.5, "backrooms:exit_door", text(
         "三種出口", "門、閾界、切出。", [
-            "&e門&r：門的&e外觀&r決定它通往哪裡。這一層沒有記錄的門是鎖著的。",
+            "&e門&r：面對著門&e走過去&r就會進去（按右鍵也可以）。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
             "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。",
             "&e切出&r：貼著薄弱的牆一直走、掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
         "Three Kinds of Exits", "Doors, thresholds, noclips.", [
-            "&eDoors&r: a door's &elooks&r decide where it leads. Doors this level has no record of are locked.",
+            "&eDoors&r: face a door and &ewalk into it&r (right-click works too). Its &elooks&r decide where it leads. Doors this level has no record of are locked.",
             "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
             "&eNoclips&r: keep walking into a thin spot in a wall, fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
     ("clipp", 3, 1.5, "minecraft:compass", text(
@@ -121,6 +121,15 @@ HANDBOOK = [
             "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools...).",
             "&eObjects are not in ordinary crates&r: they are where the wiki says they are. On the floor, in a corner, at a stall, in someone's hands, or yours to make. See the Object Archive.",
             "", "Some levels are rich (Level 3); some have almost nothing."])),
+    ("controls", 6, 0, "minecraft:spyglass", text(
+        "看清楚一點", "放大鏡與身體。", [
+            "按住 &eC&r：放大鏡，把遠處拉近。按著時用滾輪調整倍率（最多 20 倍）。",
+            "你看得到自己的身體和手，這是「第一人稱模型」模組。想改回原版的手，到「控制」裡替它設一個開關鍵。",
+            "後室裡沒有背景音樂。聽到的都是這一層本來就有的聲音。"],
+        "A Closer Look", "Zoom and your body.", [
+            "Hold &eC&r to zoom in on the distance; scroll while holding to adjust it (up to 20x).",
+            "You can see your own body and hands (First-person Model). To switch back to vanilla hands, bind its toggle key in Controls.",
+            "There is no background music in the Backrooms. Whatever you hear belongs to the level."])),
     ("bags", 6, 1.5, "backrooms:object_51", text(
         "東西太多怎麼辦", "一些口袋，與磨損的布袋。", [
             "&eObject 51「一些口袋」&r：可以翻頁的隨身儲物空間。",

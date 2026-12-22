@@ -159,7 +159,80 @@ def level0_insects():
     write_ogg(x * np.sin(np.pi * tt / 2.2), "level0/insects", 0.35)
 
 
+def level5_jazz():
+    """Level 5（Wiki）：老式唱片機放著優雅的爵士樂，和微弱的燈泡嗡鳴。很遠、很悶、有唱片雜訊。"""
+    beat = 60 / 84
+    bars = 16
+    tt = t(bars * 4 * beat + 0.5)
+    x = np.zeros_like(tt)
+
+    def note(at, midi, dur, amp, soft=1.0):
+        s = int(SR * at)
+        n = min(int(SR * dur), x.size - s)
+        if n <= 0:
+            return
+        nn = np.arange(n) / SR
+        f = 440 * 2 ** ((midi - 69) / 12) * (1 + 0.0025 * np.sin(2 * np.pi * 0.55 * (at + nn)) / 4)
+        env = np.minimum(nn / 0.012, 1) * np.exp(-nn * 2.2 / dur * soft) * np.minimum((n - np.arange(n)) / (SR * 0.03), 1)
+        x[s:s + n] += amp * env * (np.sin(2 * np.pi * f * nn) + 0.35 * np.sin(4 * np.pi * f * nn) + 0.12 * np.sin(6 * np.pi * f * nn))
+
+    # Dm7 G7 Cmaj7 Am7 循環；左手走路低音、右手和弦切分、稀疏的旋律
+    chords = [(38, [53, 57, 60, 64]), (43, [53, 57, 59, 64]), (36, [52, 55, 59, 62]), (45, [52, 55, 60, 64])]
+    scale = [62, 64, 65, 67, 69, 71, 72, 74, 76]
+    walk = [0, 4, 7, 9]
+    prev = 4
+    for b in range(bars):
+        root, notes = chords[b % 4]
+        t0 = b * 4 * beat
+        for q in range(4):
+            note(t0 + q * beat, root + (walk[q] if root not in (38, 45) else [0, 3, 7, 10][q]), beat * 0.95, 0.5)
+        for q in (1, 2.66):
+            for m in notes:
+                note(t0 + q * beat, m, beat * 0.7, 0.13)
+        if b % 8 < 6:
+            for q in (0, 0.66, 1.66, 2, 3, 3.66):
+                if rng.random() < 0.55:
+                    prev = int(np.clip(prev + rng.integers(-2, 3), 0, len(scale) - 1))
+                    note(t0 + q * beat, scale[prev], beat * rng.choice([0.6, 1.2]), 0.42)
+    x = lowpass(lowpass(x, 0.22), 0.22)            # 隔著房間
+    e = int(SR * 0.09)
+    x[e:] += 0.3 * x[:-e]
+    crackle = (rng.random(tt.size) > 0.99985) * rng.normal(0, 1, tt.size)
+    x += 0.35 * lowpass(crackle, 0.5) + 0.02 * lowpass(rng.normal(0, 1, tt.size), 0.2)
+    x += 0.02 * np.sin(2 * np.pi * 120 * tt)
+    write_ogg(loopable(x), "ambient/level_5", 0.6)
+
+
+def level20_wind():
+    """Level 20（Wiki）：風聲和粗重的呼吸聲。"""
+    tt = t(24.5)
+    n1 = lowpass(rng.normal(0, 1, tt.size), 0.03)
+    n2 = lowpass(rng.normal(0, 1, tt.size), 0.09)
+    gust = 0.45 + 0.35 * np.sin(2 * np.pi * tt / 12) + 0.2 * np.sin(2 * np.pi * tt / 4.8 + 1)
+    x = n1 * 1.2 + n2 * 0.5 * np.clip(gust, 0, 1)
+    phase = (tt % 4.0) / 4.0
+    inhale = np.where(phase < 0.35, np.sin(np.pi * phase / 0.35), 0)
+    exhale = np.where((phase > 0.45) & (phase < 0.95), np.sin(np.pi * (phase - 0.45) / 0.5), 0)
+    here = (tt > 8) & (tt < 20)                    # 只有中間一段聽得到呼吸
+    x += here * (0.35 * inhale * n2 + 0.6 * exhale * n1)
+    write_ogg(loopable(x), "ambient/level_20", 0.6)
+
+
+def entity_breath():
+    tt = t(1.9)
+    n = lowpass(rng.normal(0, 1, tt.size), 0.12)
+    env = np.where(tt < 0.7, np.sin(np.pi * tt / 0.7) * 0.6, np.where(tt > 0.85, np.sin(np.pi * np.clip((tt - 0.85) / 1.0, 0, 1)), 0))
+    write_ogg(n * env, "entity/breath", 0.5)
+
+
 if __name__ == "__main__":
+    import sys
+    os.makedirs(os.path.join(OUT, "entity"), exist_ok=True)
+    level5_jazz()
+    level20_wind()
+    entity_breath()
+    if "new" in sys.argv:
+        sys.exit()
     os.makedirs(os.path.join(OUT, "level0"), exist_ok=True)
     level0_voices()
     level0_scratching()

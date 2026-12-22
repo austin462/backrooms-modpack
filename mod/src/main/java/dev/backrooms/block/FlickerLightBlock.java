@@ -35,7 +35,7 @@ public class FlickerLightBlock extends Block {
         if (state.getValue(LIT)) {
             level.setBlock(pos, state.setValue(LIT, false), Block.UPDATE_CLIENTS);
             level.scheduleTick(pos, this, 2 + random.nextInt(random.nextInt(8) == 0 ? 200 : 12));
-            level.playSound(null, pos, ModSounds.LIGHT_BUZZ.get(), SoundSource.BLOCKS, 0.6f, 0.9f + random.nextFloat() * 0.2f);
+            level.playSound(null, pos, ModSounds.LIGHT_BUZZ.get(), SoundSource.BLOCKS, 0.12f, 0.9f + random.nextFloat() * 0.2f);
         }
     }
 

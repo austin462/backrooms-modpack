@@ -46,11 +46,11 @@ public class LobbyHum extends AbstractTickableSoundInstance {
         if (mc.level == null || mc.player == null || Levels.of(mc.level.dimension()) != Levels.LEVEL_0) { stop(); return; }
         if (t % 10 == 1) {
             int light = mc.level.getBrightness(LightLayer.BLOCK, BlockPos.containing(mc.player.getEyePosition()).above(3));
-            target = light < 3 ? 0 : 0.28f + 0.1f * Mth.sin(t * 0.004f);
+            target = light < 3 ? 0 : 0.13f + 0.05f * Mth.sin(t * 0.004f);
         }
         float goal = target;
         int s = t - spikeAt;
-        if (s >= 0 && s < 160) goal = target * (1 + s / 160f * 2.4f);       // 八秒內越來越大聲
+        if (s >= 0 && s < 160) goal = target * (1 + s / 160f * 1.8f);       // 八秒內越來越大聲
         else if (s >= 160 && s < 360) { volume = 0; return; }               // 然後突然什麼都沒有
         else if (s >= 360) spikeAt = t + 20 * (180 + random.nextInt(300));
         volume += (goal - volume) * 0.05f;

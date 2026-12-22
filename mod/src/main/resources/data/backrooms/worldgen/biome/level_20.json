@@ -14,7 +14,7 @@
       "block_search_extent": 8,
       "offset": 2.0
     },
-    "ambient_sound": "backrooms:ambient.level_0"
+    "ambient_sound": "backrooms:ambient.level_20"
   },
   "spawners": {},
   "spawn_costs": {},

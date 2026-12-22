@@ -111,7 +111,9 @@ Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**�
 - 真實黑暗：More Darkness*（沒光的地方是全黑，Level 2 這種層要帶光源）
 - 動態光源：Sodium Dynamic Lights*（拿著火把、燈籠會照亮周圍）
 - 腳步聲：The Sound of Walking*（依地面材質發出不同腳步聲）
-- 第一人稱：First-person Model*＋Not Enough Animations*（低頭看得到自己的身體）
+- 第一人稱：First-person Model*＋Not Enough Animations*（低頭看得到自己的身體）。它的開關鍵預設不綁定（原本的 F6 太容易誤按，按到手就變回原版）
+- 放大鏡：按住 C，滾輪調整倍率（Backrooms Core 內建）
+- 預設設定：第一次啟動時套用一次（音樂關閉、介面 3x、走路晃動關閉、亮度最高、視距 12……），之後不會蓋掉你自己改的設定
 
 Sodium 固定在 0.8.13，因為 Iris 只支援這版；Sodium Extra 與 Reese's 也配合選了對應版本，升級前要先確認 Iris 有跟上。
 
