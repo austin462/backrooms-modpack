@@ -91,5 +91,50 @@
       "backrooms:level0/insects"
     ],
     "subtitle": "subtitles.backrooms.level0.insects"
+  },
+  "dread.clang": {
+    "sounds": [
+      {
+        "name": "backrooms:dread/clang",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.backrooms.dread"
+  },
+  "dread.door": {
+    "sounds": [
+      {
+        "name": "backrooms:dread/door",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.backrooms.dread"
+  },
+  "dread.drag": {
+    "sounds": [
+      {
+        "name": "backrooms:dread/drag",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.backrooms.dread"
+  },
+  "dread.drip": {
+    "sounds": [
+      {
+        "name": "backrooms:dread/drip",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.backrooms.dread"
+  },
+  "dread.switch": {
+    "sounds": [
+      {
+        "name": "backrooms:dread/switch",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.backrooms.dread"
   }
 }

@@ -24,5 +24,10 @@ public final class G {
     public static int fd(int a, int b) { return Math.floorDiv(a, b); }
     public static int fm(int a, int b) { return Math.floorMod(a, b); }
 
+    /** 看不見的補光：天花板很高的地方，燈照不到地板，在燈的正下方半空中補一點。 */
+    public static net.minecraft.world.level.block.state.BlockState glow(int level) {
+        return net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, level);
+    }
+
     private G() {}
 }

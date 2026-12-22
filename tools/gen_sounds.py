@@ -225,9 +225,50 @@ def entity_breath():
     write_ogg(n * env, "entity/breath", 0.5)
 
 
+def hall(x, sec=3.5, damp=0.18, dry=0.35):
+    """很大、很空的房間裡的回音：聲音很悶，拖得很長。"""
+    tt = t(sec)
+    ir = lowpass(rng.normal(0, 1, tt.size), damp) * np.exp(-tt * 2.2) * np.minimum(tt / 0.06, 1)
+    n = x.size + ir.size
+    wet = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)
+    wet /= np.max(np.abs(wet)) + 1e-9
+    out = wet
+    out[:x.size] += dry * lowpass(x / (np.max(np.abs(x)) + 1e-9), 0.2)
+    return out * np.minimum(1, (n - np.arange(n)) / (SR * 0.5))
+
+
+def dread():
+    os.makedirs(os.path.join(OUT, "dread"), exist_ok=True)
+    tt = t(1.2)
+    # 遠處一根鋼樑被敲了一下
+    x = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, a, d in ((174, 1, 3), (391, .7, 4), (713, .5, 6), (1130, .25, 9)))
+    write_ogg(hall(x + rng.normal(0, 1, tt.size) * np.exp(-tt * 60) * 0.8), "dread/clang", 0.6)
+    # 遠處一扇很重的門關上，過一下，鎖舌
+    x = np.sin(2 * np.pi * 62 * tt) * np.exp(-tt * 9) + lowpass(rng.normal(0, 1, tt.size), 0.1) * np.exp(-tt * 25) * 3
+    k = np.where(tt > 0.62, np.exp(-(tt - 0.62) * 90), 0) * rng.normal(0, 1, tt.size) * 0.25
+    write_ogg(hall(x + k, damp=0.09), "dread/door", 0.65)
+    # 有東西被拖過地板，拖幾下就停
+    tt = t(4.2)
+    env = sum(np.where((tt > s) & (tt < s + 0.75), np.sin(np.pi * np.clip((tt - s) / 0.75, 0, 1)) ** 0.7, 0) for s in (0.0, 1.25, 2.6))
+    g = lowpass(rng.normal(0, 1, tt.size), 0.07) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * (31 + 4 * np.sin(tt * 5)) * tt)))
+    write_ogg(hall(g * env, 2.5, 0.12), "dread/drag", 0.45)
+    # 水裡有東西動了一下
+    tt = t(1.6)
+    x = np.sin(2 * np.pi * (420 + 500 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 16)
+    x2 = np.where(tt > 0.5, np.sin(np.pi * np.clip((tt - 0.5) / 0.8, 0, 1)), 0) * lowpass(rng.normal(0, 1, tt.size), 0.06) * 2.5
+    write_ogg(hall(x * 0.6 + x2, 4, 0.12), "dread/drip", 0.5)
+    # 一整段電燈跳掉
+    tt = t(0.5)
+    x = np.sin(2 * np.pi * 95 * tt) * np.exp(-tt * 22) + rng.normal(0, 1, tt.size) * np.exp(-tt * 120) * 0.6
+    write_ogg(hall(x, 2, 0.12, 0.8), "dread/switch", 0.6)
+
+
 if __name__ == "__main__":
     import sys
     os.makedirs(os.path.join(OUT, "entity"), exist_ok=True)
+    dread()
+    if "dread" in sys.argv:
+        sys.exit()
     level5_jazz()
     level20_wind()
     entity_breath()

@@ -19,9 +19,9 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class PlaceholderLayout {
     /** 室內種類：用房間網格，換材質與尺寸。 */
     public enum Kind {
-        LIMINAL(true, 8, 4), OFFICE(true, 12, 4), HOTEL(true, 9, 4), MALL(true, 16, 7), SCHOOL(true, 10, 4),
-        HOSPITAL(true, 9, 4), WAREHOUSE(true, 20, 10), INDUSTRIAL(true, 8, 4), POOL(true, 10, 5), HOUSE(true, 7, 3),
-        LIBRARY(true, 9, 5), DARK(true, 6, 3), CAVE(true, 7, 5), CONCRETE(true, 10, 5),
+        LIMINAL(true, 26, 12), OFFICE(true, 44, 12), HOTEL(true, 24, 12), MALL(true, 60, 24), SCHOOL(true, 30, 12),
+        HOSPITAL(true, 28, 12), WAREHOUSE(true, 72, 44), INDUSTRIAL(true, 30, 22), POOL(true, 36, 20), HOUSE(true, 20, 11),
+        LIBRARY(true, 28, 24), DARK(true, 20, 16), CAVE(true, 24, 22), CONCRETE(true, 44, 20),
         FIELD(false, 0, 0), FOREST(false, 0, 0), DESERT(false, 0, 0), SNOW(false, 0, 0), OCEAN(false, 0, 0), CITY(false, 0, 0);
 
         public final boolean indoor;
@@ -76,15 +76,18 @@ public final class PlaceholderLayout {
             Palette pal = palette(k, p.variant());
             return new RoomsLayout(p.id(), k.cell, k.height, pal.floor(), pal.wall(), pal.ceiling(), pal.light()) {
                 {
+                    // 全部照巨構的尺度：燈很疏、門跟著房間變少，所以每段牆的機率要高一點
+                    lightStep = 8; lightChance = 0.6; atriumChance = 0.4; chestChance = 0.1;
+                    storeys = k.height >= 40 ? 2 : k.height >= 20 ? 3 : 6;
                     switch (k) {
                         case DARK -> { lightChance = 0; openChance = 0.7; missingChance = 0.1; }
                         case CAVE -> { lightChance = 0.12; openChance = 0.5; missingChance = 0.45; }
-                        case WAREHOUSE -> { lightStep = 6; missingChance = 0.4; }
+                        case WAREHOUSE -> { lightStep = 18; missingChance = 0.6; }
                         case MALL -> { openChance = 0.5; missingChance = 0.45; }
-                        case HOUSE -> { lightStep = 3; lightChance = 0.5; }
+                        case HOUSE -> { lightStep = 10; lightChance = 0.5; }
                         default -> { }
                     }
-                    doorChance = 0.06;
+                    doorChance = 0.3;
                 }
             };
         }
@@ -128,9 +131,9 @@ public final class PlaceholderLayout {
                 case FOREST -> {
                     ground(w, x, z, GRASS);
                     for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
-                        int cx = fd(x, 6) + dx, cz = fd(z, 6) + dz;
+                        int cx = fd(x, 8) + dx, cz = fd(z, 8) + dz;
                         if (u(seed, cx, cz, 5) > 0.7) continue;
-                        if (tree(w, x, z, cx * 6 + 1 + ri(seed, cx, cz, 6, 4), cz * 6 + 1 + ri(seed, cx, cz, 7, 4), 5 + ri(seed, cx, cz, 8, 3))) return;
+                        if (tree(w, x, z, cx * 8 + 2 + ri(seed, cx, cz, 6, 4), cz * 8 + 2 + ri(seed, cx, cz, 7, 4), 13 + ri(seed, cx, cz, 8, 10))) return;
                     }
                 }
                 case CITY -> { city(w, x, z, seed); return; }
@@ -160,7 +163,7 @@ public final class PlaceholderLayout {
             ground(w, x, z, ox < 6 || oz < 6 ? ASPHALT : SIDEWALK);
             if (ox < 6 || oz < 6) { if ((ox == 3 && fm(z, 8) < 4) || (oz == 3 && fm(x, 8) < 4)) w.set(x, F, z, LINE); return; }
             if (ox < 8 || oz < 8 || ox > 29 || oz > 29) { if ((ox == 7 || oz == 7) && fm(x + z, 12) == 0) lamp(w, x, z); return; }
-            int height = 12 + ri(seed, bx, bz, 14, 40);
+            int height = 40 + ri(seed, bx, bz, 14, 120);
             boolean edge = ox == 8 || oz == 8 || ox == 29 || oz == 29;
             BlockState wall = ri(seed, bx, bz, 15, 3) == 0 ? s(Blocks.STONE_BRICKS) : m(ri(seed, bx, bz, 16, 2) == 0 ? ModBlocks.CURTAIN_WALL : ModBlocks.WAREHOUSE_CONCRETE);
             if (!edge) { w.set(x, F + height, z, wall); return; }

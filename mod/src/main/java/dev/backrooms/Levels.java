@@ -21,26 +21,26 @@ public final class Levels {
 
     public static final Info LEVEL_0 = make("level_0", 0.08f, 80, 0x9c9152, true);
     public static final Info LEVEL_1 = make("level_1", 0.04f, 120, 0x2a2c2e, true);
-    public static final Info LEVEL_2 = make("level_2", 0.15f, 48, 0x24170f, true);
-    public static final Info LEVEL_3 = make("level_3", 0.12f, 48, 0x2b2620, true);
-    public static final Info LEVEL_4 = make("level_4", 0.03f, 96, 0x8a8f94, true);
-    public static final Info LEVEL_5 = make("level_5", 0.10f, 56, 0x3a1a14, true);
+    public static final Info LEVEL_2 = make("level_2", 0.15f, 110, 0x160d07, true);
+    public static final Info LEVEL_3 = make("level_3", 0.12f, 110, 0x0e0b08, true);
+    public static final Info LEVEL_4 = make("level_4", 0.03f, 170, 0x7e8388, true);
+    public static final Info LEVEL_5 = make("level_5", 0.10f, 130, 0x150706, true);
     public static final Info LEVEL_6 = make("level_6", 0.25f, 10, 0x000000, true);
-    public static final Info LEVEL_7 = make("level_7", 0.10f, 72, 0x0e2a3a, true);
-    public static final Info LEVEL_8 = make("level_8", 0.15f, 28, 0x070707, true);
-    public static final Info LEVEL_9 = make("level_9", 0.08f, 64, 0x0b0d18, false);
-    public static final Info LEVEL_10 = make("level_10", 0.01f, 160, 0xd8c890, false);
-    public static final Info LEVEL_11 = make("level_11", 0.005f, 192, 0xb8c4d0, false);
-    public static final Info LEVEL_12 = make("level_12", 0.10f, 72, 0xededed, true);
-    public static final Info LEVEL_13 = make("level_13", 0.0f, 80, 0x6e6250, true);
-    public static final Info LEVEL_14 = make("level_14", 0.0f, 48, 0x5a6058, false);
-    public static final Info LEVEL_15 = make("level_15", 0.06f, 96, 0xd8dde2, true);
-    public static final Info LEVEL_16 = make("level_16", 0.05f, 72, 0xc8d4e0, false);
-    public static final Info LEVEL_17 = make("level_17", 0.12f, 40, 0x2c3034, true);
-    public static final Info LEVEL_18 = make("level_18", 0.03f, 64, 0x8a7458, true);
-    public static final Info LEVEL_19 = make("level_19", 0.14f, 32, 0x3a2410, true);
-    public static final Info LEVEL_20 = make("level_20", 0.08f, 72, 0x1a0a28, true);
-    public static final Info LEVEL_37 = make("level_37", 0.02f, 96, 0xbfe3ea, true);
+    public static final Info LEVEL_7 = make("level_7", 0.10f, 110, 0x061420, true);
+    public static final Info LEVEL_8 = make("level_8", 0.15f, 120, 0x040404, true);
+    public static final Info LEVEL_9 = make("level_9", 0.08f, 72, 0x0a0c10, false);
+    public static final Info LEVEL_10 = make("level_10", 0.01f, 190, 0x9a9fa0, false);
+    public static final Info LEVEL_11 = make("level_11", 0.005f, 230, 0xc3cace, false);
+    public static final Info LEVEL_12 = make("level_12", 0.10f, 140, 0xededed, true);
+    public static final Info LEVEL_13 = make("level_13", 0.0f, 190, 0x0c0a08, true);
+    public static final Info LEVEL_14 = make("level_14", 0.0f, 130, 0x120a18, false);
+    public static final Info LEVEL_15 = make("level_15", 0.06f, 180, 0x747a80, true);
+    public static final Info LEVEL_16 = make("level_16", 0.05f, 72, 0xb4b8b4, false);
+    public static final Info LEVEL_17 = make("level_17", 0.12f, 130, 0x0c0d0e, true);
+    public static final Info LEVEL_18 = make("level_18", 0.03f, 110, 0x6a5a48, true);
+    public static final Info LEVEL_19 = make("level_19", 0.14f, 90, 0x120a04, true);
+    public static final Info LEVEL_20 = make("level_20", 0.08f, 140, 0x0c0514, true);
+    public static final Info LEVEL_37 = make("level_37", 0.02f, 180, 0xa9d3da, true);
 
     /** 佔位層級（Level 21–999）：名稱、出口、地形種類由 tools/gen_data.py 從 Wiki 產生。 */
     public record Placeholder(String id, dev.backrooms.gen.PlaceholderLayout.Kind kind, int variant) {}

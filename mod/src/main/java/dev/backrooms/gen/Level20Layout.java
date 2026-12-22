@@ -4,27 +4,24 @@ import static dev.backrooms.gen.G.*;
 
 import dev.backrooms.ModBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LayeredCauldronBlock;
-import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.*;
 
 /**
- * Level 20「玻瑞阿斯的建築／娛樂區」（依 Wiki 描述）：延伸至未知距離、用來舉辦活動的大型建築，分兩區。
- * 等候廳：白色混凝土走廊、棕色地毯、灰色瓷磚天花板；散落著儲物櫃、垃圾桶、沙發、桌椅、空的接待台、
- *        杏仁水噴泉、販賣機；窗戶隨處可見，窗外是群星點綴的黑色虛空（切入窗戶 → Level 24／78）；
- *        員工專用門通往 Level 2（最推薦的出口）
- * 霓虹區：黑色瓷磚天花板、灰色地毯、霓虹燈的大廳；有通往各種「遊戲」的門（極小機率通往 Level 4／21／36，附近總有出口標誌）
- * 天花板偶爾會掉下來源不明的橙色果凍狀物質。
+ * Level 20「倉庫…等候廳與霓虹區」（依 Wiki 文字與照片）：
+ * - 等候廳：白牆上一道藍線、棕灰條紋地毯、灰色天花板；走廊 9 格寬 12 格高；大廳裡一排排朝同一個方向的空椅子
+ * - 窗外是群星點綴的黑色虛空，窗邊比冰庫還冷
+ * - 霓虹區：黑色天花板、灰色地毯、牆上的紅藍折線與紫外線燈管；地板緩緩往下沉，坡度小到幾乎感覺不出來，
+ *   走到中央時你已經比入口低了 14 格，而天花板還在原來的高度
  */
 public class Level20Layout implements Layout {
-    static final int F = FLOOR, REGION = 96, GRID = 20, HALLW = 5, CEIL = F + 5, NEON_CEIL = F + 9;
+    static final int F = FLOOR, REGION = 240, GRID = 60, HALLW = 9, CEIL = F + 12, HALL_CEIL = F + 24, NEON_CEIL = F + 30, DROP = 14;
     static final String ID = "level_20";
-    static final Block[] NEON = { ModBlocks.NEON_PINK.get(), ModBlocks.NEON_GREEN.get(), ModBlocks.NEON_ORANGE.get(), ModBlocks.NEON_CYAN.get() };
-    static final Block[] NEON_GLASS = { Blocks.MAGENTA_STAINED_GLASS, Blocks.LIME_STAINED_GLASS, Blocks.ORANGE_STAINED_GLASS, Blocks.CYAN_STAINED_GLASS };
+    static final Block[] NEON = { ModBlocks.NEON_PINK.get(), ModBlocks.NEON_CYAN.get(), ModBlocks.NEON_ORANGE.get(), ModBlocks.NEON_GREEN.get() };
 
     final BlockState concrete = ModBlocks.st(ModBlocks.DRYWALL);
+    final BlockState blue = Blocks.BLUE_CONCRETE.defaultBlockState();
     final BlockState carpet = ModBlocks.st(ModBlocks.WAITING_CARPET);
     final BlockState tiles = ModBlocks.st(ModBlocks.CEILING_TILE);
     final BlockState lamp = ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState();
@@ -33,14 +30,11 @@ public class Level20Layout implements Layout {
     final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
     final BlockState air = Blocks.AIR.defaultBlockState();
 
-    boolean neon(long seed, int x, int z) {
-        return u(seed, fd(x, REGION), fd(z, REGION), 1) < 0.35;
-    }
+    boolean neon(long seed, int x, int z) { return u(seed, fd(x, REGION), fd(z, REGION), 1) < 0.38; }
 
     @Override
     public void column(Writer w, int x, int z, long seed) {
-        if (neon(seed, x, z)) neonZone(w, x, z, seed);
-        else waitingHall(w, x, z, seed);
+        if (neon(seed, x, z)) neonZone(w, x, z, seed); else waitingHall(w, x, z, seed);
     }
 
     // ---------- 等候廳 ----------
@@ -48,104 +42,106 @@ public class Level20Layout implements Layout {
         int ox = fm(x, GRID), oz = fm(z, GRID);
         w.set(x, F - 1, z, concrete);
         w.set(x, F, z, carpet);
-        w.set(x, CEIL, z, tiles);
-        w.fill(x, CEIL + 1, NEON_CEIL + 1, z, concrete);
-        boolean hall = ox < HALLW || oz < HALLW;
-        if (hall) {
-            int across = ox < HALLW && oz < HALLW ? 2 : ox < HALLW ? ox : oz;
-            int along = ox < HALLW ? z : x;
-            if (across == 2 && fm(along, 5) == 0) w.set(x, CEIL, z, lamp);
-            if (u(seed, x, z, 2) < 0.0006) w.set(x, F + 1, z, Blocks.HONEY_BLOCK.defaultBlockState());   // 從天花板掉下來的橙色果凍
+        if (ox < HALLW || oz < HALLW) {
+            int across = ox < HALLW && oz < HALLW ? 4 : ox < HALLW ? ox : oz, along = ox < HALLW ? z : x;
+            boolean dead = u(seed, fd(x, 120), fd(z, 120), 11) < 0.25;
+            w.set(x, CEIL, z, across == 4 && fm(along, 10) < 3 && !dead ? lamp : tiles);
+            if (across == 4 && fm(along, 10) == 1 && !dead) w.set(x, F + 6, z, glow(11));
+            w.fill(x, CEIL + 1, HALL_CEIL + 1, z, concrete);
+            if (u(seed, x, z, 2) < 0.0004) w.set(x, F + 1, z, Blocks.HONEY_BLOCK.defaultBlockState());   // 從天花板掉下來的橙色果凍
             return;
         }
-        // 房間（休息室）：外牆上有窗戶，窗外是黑色虛空
-        int a = ox - HALLW, c = oz - HALLW, n = GRID - HALLW;   // 0..14
+        int a = ox - HALLW, c = oz - HALLW, n = GRID - HALLW;   // 0..50
         long room = h(seed, fd(x, GRID), fd(z, GRID), 3);
-        boolean wall = a == 0 || c == 0 || a == n - 1 || c == n - 1;
-        if (wall) {
-            w.fill(x, F + 1, CEIL - 1, z, concrete);
+        w.set(x, HALL_CEIL, z, tiles);
+        w.set(x, HALL_CEIL + 1, z, concrete);
+        if (a == 0 || c == 0 || a == n - 1 || c == n - 1) {
             int along = (a == 0 || a == n - 1) ? c : a;
-            if (along == n / 2 || along == n / 2 + 1) { w.fill(x, F + 1, F + 2, z, air); return; }   // 門口
-            // 員工專用門
-            if (a == 0 && along == 3 && (room & 0x7) == 0) {
+            w.fill(x, F + 1, HALL_CEIL - 1, z, concrete);
+            w.fill(x, F + 4, F + 5, z, blue);                    // 照片裡牆上的藍線
+            if (Math.abs(along - n / 2) <= 2) { w.fill(x, F + 1, F + 7, z, air); return; }
+            if (a == 0 && along == 8 && (room & 0x3) == 0) {   // 員工專用門
                 BlockState staff = Exits.styled(ID, "metal");
                 if (staff != null) { w.fill(x, F + 1, F + 2, z, staff); w.set(x, F + 3, z, sign); }
                 return;
             }
-            // 窗戶：外面是群星點綴的虛空。偶爾有一扇可以切入（Level 24／78）
-            if ((a == n - 1 || c == n - 1) && fm(along, 4) != 0 && along > 1 && along < n - 2) {
-                w.fill(x, F + 2, F + 3, z, Blocks.BLACK_STAINED_GLASS.defaultBlockState());
-            }
+            // 落地窗：外面是星空一樣的虛空
+            if ((a == n - 1 || c == n - 1) && fm(along, 6) != 0 && Math.abs(along - n / 2) > 4 && along > 3 && along < n - 4)
+                w.fill(x, F + 2, F + 19, z, u(seed, x * 7L, z * 3L, 12) < 0.02 ? Blocks.WHITE_STAINED_GLASS.defaultBlockState() : Blocks.BLACK_STAINED_GLASS.defaultBlockState());
             return;
         }
-        if (fm(a, 5) == 2 && fm(c, 5) == 2) w.set(x, CEIL, z, lamp);
-        switch ((int) Math.floorMod(room >>> 8, 4L)) {
-            case 0 -> {   // 一排排等候用的椅子
-                if (c % 3 == 0 && a > 1 && a < n - 2) w.set(x, F + 1, z, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
+        boolean dark = (room >>> 20 & 7) < 2;
+        if (!dark && fm(a, 16) >= 8 && fm(a, 16) <= 9 && fm(c, 12) == 6) { w.set(x, HALL_CEIL, z, lamp); if (fm(a, 16) == 8) w.set(x, F + 8, z, glow(12)); }
+        boolean aisle = Math.abs(a - n / 2) <= 2 || Math.abs(c - n / 2) <= 2;
+        if (aisle) return;
+        switch ((int) Math.floorMod(room >>> 8, 5L)) {
+            case 0, 1 -> {   // 幾百張朝同一個方向的空椅子
+                if (fm(c, 4) == 2 && a > 3 && a < n - 4) w.set(x, F + 1, z, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
             }
-            case 1 -> {   // 空的接待台
-                if (c == 4 && a >= 4 && a <= 10) w.set(x, F + 1, z, Blocks.SMOOTH_QUARTZ.defaultBlockState());
-                if (c == 3 && (a == 4 || a == 10)) w.set(x, F + 1, z, Blocks.SMOOTH_QUARTZ.defaultBlockState());
+            case 2 -> {      // 空的接待台，孤零零在盡頭
+                if (c == 8 && a >= 10 && a <= 40) w.set(x, F + 1, z, Blocks.SMOOTH_QUARTZ.defaultBlockState());
+                if ((a == 10 || a == 40) && c >= 5 && c <= 8) w.set(x, F + 1, z, Blocks.SMOOTH_QUARTZ.defaultBlockState());
             }
-            case 2 -> {   // 儲物櫃（巧克力棒、汽水）、垃圾桶
-                if (c == 1 && a > 1 && a < n - 2) {
-                    if (fm(a, 4) == 2 && u(seed, room, a, 5) < 0.4) w.chest(x, F + 1, z, Direction.SOUTH, h(seed, x, z, 6));
-                    else w.fill(x, F + 1, F + 2, z, Blocks.IRON_BLOCK.defaultBlockState());
-                } else if (a == 1 && c == n - 2) w.set(x, F + 1, z, Blocks.CAULDRON.defaultBlockState());
+            case 3 -> {      // 一排排編號儲物櫃
+                if (fm(c, 10) == 5 && a > 5 && a < n - 6) {
+                    if (fm(a, 12) == 2 && u(seed, room, a * 60L + c, 5) < 0.12) w.chest(x, F + 1, z, Direction.SOUTH, h(seed, x, z, 6));
+                    else w.fill(x, F + 1, F + 3, z, fm(a, 6) == 0 ? blue : Blocks.IRON_BLOCK.defaultBlockState());
+                } else if (a == 1 && c == n - 6) w.set(x, F + 1, z, Blocks.CAULDRON.defaultBlockState());
             }
-            default -> {  // 沙發、桌子、販賣機、杏仁水噴泉
-                if (c == 3 && a >= 3 && a <= 6) w.set(x, F + 1, z, Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
-                else if (c == 5 && a == 4) { w.set(x, F + 1, z, Blocks.DARK_OAK_FENCE.defaultBlockState()); w.set(x, F + 2, z, Blocks.DARK_OAK_PRESSURE_PLATE.defaultBlockState()); }
-                else if (a == n - 2 && c == 2) { w.set(x, F + 1, z, Blocks.RED_CONCRETE.defaultBlockState()); w.set(x, F + 2, z, Blocks.GLASS.defaultBlockState()); w.set(x, F + 3, z, Blocks.RED_CONCRETE.defaultBlockState()); }
-                else if (a == n - 2 && c == 4) w.set(x, F + 1, z, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
+            default -> {     // 幾乎什麼都沒有：一台販賣機、一座杏仁水噴泉
+                if (a == n - 3 && c == 6) { w.set(x, F + 1, z, Blocks.RED_CONCRETE.defaultBlockState()); w.set(x, F + 2, z, Blocks.GLASS.defaultBlockState()); w.set(x, F + 3, z, Blocks.RED_CONCRETE.defaultBlockState()); }
+                else if (a == n - 3 && c == 9) w.set(x, F + 1, z, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
             }
         }
     }
 
     // ---------- 霓虹區 ----------
     void neonZone(Writer w, int x, int z, long seed) {
-        int ox = fm(x, 24), oz = fm(z, 24);
-        w.set(x, F - 1, z, black);
-        w.set(x, F, z, gray);
-        w.set(x, NEON_CEIL, z, black);
-        w.set(x, NEON_CEIL + 1, z, black);
-        // 區域邊緣：跟等候廳之間的牆，只留走廊的開口
-        boolean border = !neon(seed, x + 1, z) || !neon(seed, x - 1, z) || !neon(seed, x, z + 1) || !neon(seed, x, z - 1);
-        if (border) {
-            // 等候廳走廊正中間 3 格穿過邊界牆，其他地方是實牆
+        int lx = fm(x, REGION), lz = fm(z, REGION), d = Math.min(Math.min(lx, REGION - 1 - lx), Math.min(lz, REGION - 1 - lz));
+        // 每 4 格降半格：走起來感覺不出來
+        int half = Math.min(DROP * 2, Math.max(0, (d - 4) / 4));
+        int y0 = F - (half + 1) / 2;
+        boolean slab = (half & 1) == 1;
+        w.fill(x, F - DROP - 1, y0 - 1, z, black);
+        w.set(x, y0, z, gray);
+        if (slab) w.set(x, y0 + 1, z, Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState());
+        w.fill(x, NEON_CEIL, NEON_CEIL + 1, z, black);
+        int ground = slab ? y0 + 1 : y0;
+        if (d == 0) {      // 跟外面之間的牆：只留走廊的開口，看出去是黑的
             int gx = fm(x, GRID), gz = fm(z, GRID);
-            boolean passage = (gx >= 1 && gx <= 3) || (gz >= 1 && gz <= 3);
+            boolean passage = (lx == 0 || lx == REGION - 1) ? gz < HALLW : gx < HALLW;
             w.fill(x, passage ? CEIL : F + 1, NEON_CEIL - 1, z, black);
             return;
         }
-        int color = (int) Math.floorMod(h(seed, fd(x, 24), fd(z, 24), 7), (long) NEON.length);
-        // 霓虹燈條：沿著每個大廳的邊
-        if ((ox == 0 || oz == 0)) {
-            w.set(x, NEON_CEIL - 1, z, NEON[color].defaultBlockState());
-            w.set(x, NEON_CEIL - 2, z, NEON_GLASS[color].defaultBlockState());
-        }
-        // 遊戲房：每個大廳中間一個小房間，門上方有霓虹招牌
-        int a = ox - 8, c = oz - 8;
-        if (a >= 0 && a <= 7 && c >= 0 && c <= 7) {
-            boolean wall = a == 0 || c == 0 || a == 7 || c == 7;
-            if (wall) {
-                w.fill(x, F + 1, F + 4, z, black);
-                w.set(x, F + 5, z, NEON_GLASS[color].defaultBlockState());
-                if (c == 0 && a == 3) {
-                    long game = h(seed, fd(x, 24), fd(z, 24), 8);
-                    BlockState door = u(seed, game, 0, 9) < 0.08 ? Exits.styled(ID, "wooden") : null;
-                    if (door != null) { w.fill(x, F + 1, F + 2, z, door); w.set(x, F + 3, z, sign); }
-                    else w.fill(x, F + 1, F + 2, z, air);
-                }
-                if (c == 0 && a == 4) w.fill(x, F + 1, F + 2, z, air);
-            } else {
-                w.set(x, F + 5, z, black);
-                // 遊戲：綠與紅（六邊形螢幕）、攀岩（發綠光的落腳點）
-                if (a == 6 && c >= 1 && c <= 6) w.fill(x, F + 1, F + 4, z, ((c + a) & 1) == 0 ? Blocks.LIME_STAINED_GLASS.defaultBlockState() : Blocks.RED_STAINED_GLASS.defaultBlockState());
-                if (a == 3 && c == 3) w.set(x, F + 4, z, ModBlocks.st(ModBlocks.NEON_GREEN));
+        // 大柱牆：60 格一塊的黑盒子，外面爬著折線霓虹；裡面是遊戲房
+        int ox = fm(x, GRID), oz = fm(z, GRID), a = ox - 21, c = oz - 21, n = 27;
+        int color = (int) Math.floorMod(h(seed, fd(x, GRID), fd(z, GRID), 7), (long) NEON.length);
+        boolean on = u(seed, fd(x, GRID), fd(z, GRID), 13) < 0.7;
+        if (a >= 0 && a < n && c >= 0 && c < n) {
+            boolean wall = a == 0 || c == 0 || a == n - 1 || c == n - 1;
+            if (!wall) { w.set(x, F + 13, z, black); game(w, x, z, a, c, n, ground, seed); return; }
+            w.fill(x, y0 + 1, NEON_CEIL - 1, z, black);
+            int along = a == 0 || a == n - 1 ? c : a, zig = Math.abs(fm(along, 8) - 4);
+            if (on) for (int j = 0; j < 2; j++) w.set(x, F + 4 + zig + j * 3, z, j == 0 ? NEON[0].defaultBlockState() : NEON[1].defaultBlockState());
+            if (c == 0 && Math.abs(a - n / 2) <= 1) {
+                long game = h(seed, fd(x, GRID), fd(z, GRID), 8);
+                BlockState door = u(seed, game, 0, 9) < 0.25 ? Exits.styled(ID, "wooden") : null;
+                if (door != null) { if (a == n / 2) { w.fill(x, ground + 1, ground + 2, z, door); w.set(x, ground + 3, z, sign); } }
+                else w.fill(x, ground + 1, ground + 4, z, air);
+                if (on) w.set(x, F + 13, z, NEON[color].defaultBlockState());
             }
             return;
         }
-        if (u(seed, x, z, 10) < 0.0006) w.set(x, F + 1, z, Blocks.HONEY_BLOCK.defaultBlockState());
+        // 天花板上的紫外線燈管：很遠才一條
+        if (oz == 4 && fm(x, 20) < 6 && u(seed, fd(x, 20), fd(z, GRID), 14) < 0.5) w.set(x, NEON_CEIL - 1, z, ModBlocks.st(ModBlocks.NEON_PINK));
+        if (ox == 4 && fm(z, 20) < 6 && u(seed, fd(x, GRID), fd(z, 20), 15) < 0.4) w.set(x, NEON_CEIL - 1, z, ModBlocks.st(ModBlocks.NEON_CYAN));
+        if (u(seed, x, z, 10) < 0.0004) w.set(x, ground + 1, z, Blocks.HONEY_BLOCK.defaultBlockState());
+    }
+
+    /** 遊戲房：六邊形螢幕牆、發綠光的攀岩落腳點。 */
+    void game(Writer w, int x, int z, int a, int c, int n, int ground, long seed) {
+        if (a == n - 2 && c > 2 && c < n - 3) w.fill(x, ground + 1, F + 12, z, ((c / 3 + a) & 1) == 0 ? Blocks.LIME_STAINED_GLASS.defaultBlockState() : Blocks.RED_STAINED_GLASS.defaultBlockState());
+        else if (c == n - 2 && u(seed, x, z, 16) < 0.25) w.set(x, F + 1 + ri(seed, x, z, 17, 10), z, ModBlocks.st(ModBlocks.NEON_GREEN));
+        else if (a == n / 2 && c == n / 2) w.set(x, F + 12, z, ModBlocks.st(ModBlocks.NEON_GREEN));
     }
 }

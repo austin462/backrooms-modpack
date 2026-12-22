@@ -99,10 +99,11 @@ public final class Noclip {
                 if (!below.isSolid() || below.is(ModBlocks.NOCLIP_BLOCK.get())) continue;
                 // Level 0 的洞底不能落腳
                 if (info == Levels.LEVEL_0 && y < dev.backrooms.gen.Layout.FLOOR) continue;
-                // 室外層：只落在地面（不上屋頂）
-                if (!indoor && y != dev.backrooms.gen.Layout.FLOOR + 1) continue;
+                // 室外層與只有一層樓的巨構：只落在地面（不上屋頂、管架、機器頂）
+                if ((!indoor || info != null && SINGLE_STOREY.contains(info.id())) && y != dev.backrooms.gen.Layout.FLOOR + 1) continue;
                 if (level.getBlockState(p.set(px, y, pz)).isAir() && level.getBlockState(p.set(px, y + 1, pz)).isAir()
-                        && (!indoor || hasCeiling(level, p, px, y + 2, pz))) {
+                        && (!indoor || hasCeiling(level, p, px, y + 2, pz))
+                        && (attempt >= 48 || info == Levels.LEVEL_0 || openFloor(level, p, px, y, pz))) {
                     candidates.add(y);
                 }
             }
@@ -111,9 +112,21 @@ public final class Noclip {
         return new BlockPos(x, 40, z);
     }
 
-    /** 頭上 40 格內要有天花板，避免被丟到屋頂上面。 */
+    private static final java.util.Set<String> SINGLE_STOREY = java.util.Set.of("level_2", "level_3", "level_6", "level_8", "level_12", "level_15", "level_19", "level_20", "level_37");
+
+    /** 四周兩格外至少三面也站得住，避免落在窄架子或密封的夾縫裡。 */
+    private static boolean openFloor(ServerLevel level, BlockPos.MutableBlockPos p, int x, int y, int z) {
+        int n = 0;
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            int ax = x + d.getStepX() * 2, az = z + d.getStepZ() * 2;
+            if (level.getBlockState(p.set(ax, y - 1, az)).isSolid() && level.getBlockState(p.set(ax, y, az)).isAir() && level.getBlockState(p.set(ax, y + 1, az)).isAir()) n++;
+        }
+        return n >= 3;
+    }
+
+    /** 頭上要有天花板（巨構可以很高），避免被丟到屋頂上面。 */
     private static boolean hasCeiling(ServerLevel level, BlockPos.MutableBlockPos p, int x, int from, int z) {
-        for (int y = from; y < Math.min(from + 40, level.getMaxBuildHeight()); y++) {
+        for (int y = from; y < level.getMaxBuildHeight(); y++) {
             if (!level.getBlockState(p.set(x, y, z)).isAir()) return true;
         }
         return false;

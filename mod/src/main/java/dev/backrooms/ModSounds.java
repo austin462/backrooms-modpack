@@ -20,6 +20,11 @@ public final class ModSounds {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> VOICES = reg("level0.voices");
     public static final DeferredHolder<SoundEvent, SoundEvent> SCRATCHING = reg("level0.scratching");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_CLANG = reg("dread.clang");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_DOOR = reg("dread.door");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_DRAG = reg("dread.drag");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_DRIP = reg("dread.drip");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DREAD_SWITCH = reg("dread.switch");
     public static final DeferredHolder<SoundEvent, SoundEvent> INSECTS = reg("level0.insects");
 
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {

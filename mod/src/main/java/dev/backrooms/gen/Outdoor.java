@@ -48,5 +48,26 @@ final class Outdoor {
         return true;
     }
 
+    /** 參天大樹：3 格粗的樹幹、半徑 r 的扁平樹冠；下緣有垂下來的枝葉。回傳：0 沒碰到、1 樹冠（地面還是空的）、2 樹幹。 */
+    static int giant(Writer w, int x, int z, int tx, int tz, int height, int r, BlockState log, BlockState leaves, long seed) {
+        int dx = x - tx, dz = z - tz, d2 = dx * dx + dz * dz;
+        if (d2 > r * r) return 0;
+        int top = F + height;
+        boolean trunk = Math.abs(dx) <= 1 && Math.abs(dz) <= 1;
+        if (leaves != null) {
+            double k = 1 - d2 / (double) (r * r);
+            int up = (int) (k * r * 0.5), down = (int) (k * 3);
+            w.fill(x, top - down, top + up, z, leaves);
+            // 垂下來的枝葉，有些低到快碰到你
+            if (!trunk && G.u(seed, x, z, 77) < 0.03) w.fill(x, top - down - 1 - (int) (G.u(seed, x, z, 78) * (height - 8)), top - down - 1, z, leaves);
+        } else if (dx == 0 || dz == 0 || Math.abs(dx) == Math.abs(dz)) {      // 枯枝
+            int m = Math.max(Math.abs(dx), Math.abs(dz)), arm = (dx > 0 ? 1 : 0) + (dz > 0 ? 2 : 0) + (dx == 0 ? 4 : 0) + (dz == 0 ? 8 : 0);
+            int y = top - 1 - (arm * 5) % Math.max(4, height / 2) + m / 2;
+            if (!trunk) w.set(x, y, z, log);
+        }
+        if (trunk) w.fill(x, F + 1, top, z, log);
+        return trunk ? 2 : 1;
+    }
+
     private Outdoor() {}
 }

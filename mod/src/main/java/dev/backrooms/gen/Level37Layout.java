@@ -7,111 +7,133 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Level 37「泳池房」：明亮、安靜、潮濕的白色磁磚空間。
- * - 16 格一間房，天花板高度不一（11 / 18），房間之間有門楣
- * - 房間可能是：乾的、淺水泳池、深水池、整間淹水
- * - 約 18% 的 64x64 區域是「大泳池廳」：28 格高、巨大泳池、柱林 ← 巨構
+ * Level 37「泳池房」，照 Wiki 的四張照片：弧形的磁磚牆、墨綠色的水、一圈套一圈的圓形隧道、圓頂水池，光從高處的縫斜斜照進來。
+ * 每 96 格一個大廳，大廳之間是直徑 22 格的圓拱：
+ * - 柱廳：34 格高，粗細不一的圓柱，有些柱子上是直條的光
+ * - 圓頂：半徑 42、頂高 52，中間是十幾格深的圓池，頂上只有一個天窗
+ * - 隧道：直徑 32，每 16 格一道內縮的圓環，往前看不到底
+ * - 深池：56 格高，池子深 24 格，中間只有一條三格寬的路
+ * 整層的水面都在同一個高度，底下是實心磁磚，水不會流掉。
  */
 public class Level37Layout implements Layout {
-    static final int F = FLOOR, R = 16, BASE = 8;
-
+    static final int F = FLOOR, R = 96, MID = R / 2, TOP = F + 60, BASE = 28;
+    static final String ID = "level_37";
+    enum Kind { PILLARS, ROTUNDA, TUNNEL, DEEP }
     final BlockState tile = ModBlocks.POOL_TILE.get().defaultBlockState();
     final BlockState light = ModBlocks.POOL_LIGHT.get().defaultBlockState();
     final BlockState water = Blocks.WATER.defaultBlockState();
-    static final String ID = "level_37";
     final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
 
-    boolean grand(long seed, int rx, int rz) {
-        int gx = fd(rx, 4), gz = fd(rz, 4);
-        return !(gx == 0 && gz == 0) && u(seed, gx, gz, 100) < 0.18;
+    Kind kind(long seed, int cx, int cz) {
+        double r = u(seed, cx, cz, 102);
+        return r < 0.32 ? Kind.PILLARS : r < 0.57 ? Kind.ROTUNDA : r < 0.8 ? Kind.TUNNEL : Kind.DEEP;
     }
 
-    /** 房間的天花板高度（地板到天花板的空氣格數） */
-    int height(long seed, int rx, int rz) {
-        if (grand(seed, rx, rz)) return 28;
-        return u(seed, rx, rz, 101) < 0.35 ? 18 : 11;
-    }
-
-    /** 0 乾 1 淺池 2 深池 3 淹水 */
-    int kind(long seed, int rx, int rz) {
-        double r = u(seed, rx, rz, 102);
-        return r < 0.35 ? 0 : r < 0.65 ? 1 : r < 0.8 ? 2 : 3;
-    }
-
-    boolean wallX(long seed, int rx, int rz) {
-        if (grand(seed, rx, rz) && grand(seed, rx - 1, rz)) return false;
-        return u(seed, rx, rz, 103) < 0.7;
-    }
-
-    boolean wallZ(long seed, int rx, int rz) {
-        if (grand(seed, rx, rz) && grand(seed, rx, rz - 1)) return false;
-        return u(seed, rx, rz, 104) < 0.7;
+    /** 圓拱：這個高度是不是在洞裡（across＝離拱心的水平距離）。 */
+    static boolean arch(int across, int y, int radius) {
+        int dy = y - (F + 5);
+        return across * across + dy * dy <= radius * radius + radius;
     }
 
     @Override
     public void column(Writer w, int x, int z, long seed) {
-        int rx = fd(x, R), rz = fd(z, R), ox = fm(x, R), oz = fm(z, R);
-        int H = height(seed, rx, rz);
-        boolean isGrand = H == 28;
+        int cx = fd(x, R), cz = fd(z, R), ox = fm(x, R), oz = fm(z, R);
+        int ax = ox - MID, az = oz - MID;
+        w.fill(x, F - BASE, F - 1, z, tile);
+        boolean wx = ox < 2 || ox >= R - 2, wz = oz < 2 || oz >= R - 2;
+        if (wx || wz) { border(w, x, z, ox, oz, wx, wz, seed); return; }
+        switch (kind(seed, cx, cz)) {
+            case PILLARS -> pillars(w, x, z, ax, az, seed);
+            case ROTUNDA -> rotunda(w, x, z, ax, az, seed);
+            case TUNNEL -> tunnel(w, x, z, ax, az, u(seed, cx, cz, 103) < 0.5, seed);
+            case DEEP -> deep(w, x, z, ax, az, seed);
+        }
+    }
 
-        // 整層底下是一塊實心的基座，池子是從裡面挖出來的：側面、底部一定有磁磚，水跑不掉
-        w.fill(x, F - BASE, F, z, tile);
+    void wet(Writer w, int x, int z, int depth) {
+        if (depth <= 0) w.set(x, F, z, tile);
+        else w.fill(x, F - depth + 1, F, z, water);
+    }
 
-        boolean lineX = ox == 0 && !(isGrand && grand(seed, rx - 1, rz));
-        boolean lineZ = oz == 0 && !(isGrand && grand(seed, rx, rz - 1));
+    void border(Writer w, int x, int z, int ox, int oz, boolean wx, boolean wz, long seed) {
+        int across = wx ? oz - MID : ox - MID;
+        boolean corner = wx && wz;
+        boolean open = !corner && arch(across, F + 1, 11);
+        wet(w, x, z, open ? (Math.abs(across) <= 2 ? 0 : 1) : 0);
+        for (int y = F + 1; y <= TOP + 1; y++) if (corner || !arch(across, y, 11)) w.set(x, y, z, tile);
+        // 牆腳偶爾有一扇門
+        boolean face = wx ? (ox == 1 || ox == R - 2) : (oz == 1 || oz == R - 2);
+        if (!corner && face && Math.abs(across) == 24 && u(seed, x, z, 107) < 0.12) {
+            BlockState door = Exits.door(ID, h(seed, x, z, 110));
+            if (door != null) { w.fill(x, F + 1, F + 2, z, door); w.set(x, F + 3, z, sign); }
+        }
+    }
 
-        if (lineX && lineZ) {
-            int hmax = Math.max(Math.max(H, height(seed, rx - 1, rz)), Math.max(height(seed, rx, rz - 1), height(seed, rx - 1, rz - 1)));
-            boolean anyWall = wallX(seed, rx, rz) || wallZ(seed, rx, rz) || wallX(seed, rx, rz - 1) || wallZ(seed, rx - 1, rz);
-            w.set(x, F, z, tile);
-            w.fill(x, anyWall || hmax != H ? F + 1 : F + H + 1, F + hmax + 1, z, tile);
+    void pillars(Writer w, int x, int z, int ax, int az, long seed) {
+        int ceil = F + 34, gx = fd(x, 24), gz = fd(z, 24), px = fm(x, 24) - 12, pz = fm(z, 24) - 12;
+        int rad = 3 + ri(seed, gx, gz, 111, 7);
+        double d = Math.sqrt(px * px + pz * pz);
+        boolean path = Math.abs(ax) <= 1 || Math.abs(az) <= 1;
+        wet(w, x, z, path ? 0 : 1);
+        w.fill(x, ceil, ceil + 1, z, tile);
+        if (d <= rad + 0.3) {
+            boolean slot = rad >= 7 && d > rad - 0.8 && fm((int) Math.floor((Math.atan2(pz, px) + Math.PI) * rad / 2.2), 3) == 0;
+            for (int y = F; y < ceil; y++) w.set(x, y, z, slot && y > F + 5 && y < F + 17 ? light : tile);
             return;
         }
-        if (lineX || lineZ) {
-            boolean onX = lineX;
-            int other = onX ? height(seed, rx - 1, rz) : height(seed, rx, rz - 1);
-            boolean wallHere = onX ? wallX(seed, rx, rz) : wallZ(seed, rx, rz);
-            int hi = Math.max(H, other), lo = Math.min(H, other);
-            int o = onX ? oz : ox;
-            int doorAt = 4 + ri(seed, rx, rz, onX ? 105 : 106, 7);
-            boolean doorway = o >= doorAt && o <= doorAt + 2;
-            w.set(x, F, z, tile);
-            int from;
-            if (wallHere) from = doorway ? F + 5 : F + 1;
-            else from = F + lo + 1;
-            w.fill(x, from, F + hi + 1, z, tile);
-            BlockState door = wallHere && !doorway && o == 12 && u(seed, rx, rz, onX ? 107 : 108) < 0.04
-                    ? Exits.door(ID, h(seed, rx, rz, onX ? 110 : 111)) : null;
-            if (door != null) {
-                w.fill(x, F + 1, F + 2, z, door);
-                w.set(x, F + 3, z, sign);
-            }
+        if (fm(x, 24) == 0 && fm(z, 24) == 0 && u(seed, x, z, 112) < 0.55) w.set(x, ceil, z, light);
+    }
+
+    void rotunda(Writer w, int x, int z, int ax, int az, long seed) {
+        double d = Math.sqrt(ax * ax + az * az);
+        int across = Math.min(Math.abs(ax), Math.abs(az));
+        if (d > 42) {                                        // 圓頂外面的實心磁磚，只有四條圓形通道
+            boolean open = arch(across, F + 1, 11);
+            wet(w, x, z, open ? (across <= 2 ? 0 : 1) : 0);
+            for (int y = F + 1; y <= TOP + 1; y++) if (!arch(across, y, 11)) w.set(x, y, z, tile);
             return;
         }
-
-        // 房間內部
-        int k = isGrand ? 2 : kind(seed, rx, rz);
-        int lx = fm(x, 64), lz = fm(z, 64);
-        boolean poolArea = isGrand ? (lx >= 8 && lx <= 55 && lz >= 8 && lz <= 55)
-                : (ox >= 4 && ox <= 12 && oz >= 4 && oz <= 12);
-        int depth = 0;
-        if (k == 1 && poolArea) depth = 2;
-        if (k == 2 && poolArea) depth = isGrand ? 5 : 4;
-        if (k == 3) depth = 1;          // 整間淹水：地板降一格，水面和門檻齊平，不會流到隔壁
-        int floorY = F - depth;
-        if (depth > 0) w.fill(x, floorY + 1, F, z, water);
-
-        // 大泳池廳的柱林
-        if (isGrand && fm(x, 8) < 2 && fm(z, 8) < 2) {
-            w.fill(x, floorY + 1, F + H, z, tile);
+        int depth = d < 22 ? Math.min(16, 1 + (int) (22 - d)) : d < 30 ? 0 : across <= 2 ? 0 : 1;
+        wet(w, x, z, depth);
+        int dome = F + 10 + (int) Math.sqrt(42.5 * 42.5 - d * d);
+        for (int y = dome; y <= Math.max(dome + 2, d > 39 ? TOP : 0); y++) w.set(x, y, z, d < 5 && y == dome ? light : tile);
+        // 一圈拱形的亮窗
+        if (d > 40.6 && across > 14) {
+            int s = fm((int) Math.floor((Math.atan2(az, ax) + Math.PI) * 42), 12);
+            if (s < 7) for (int y = F + 1; y < dome; y++) {
+                int dy = y - (F + 8), da = s - 3;
+                boolean win = da * da + Math.max(0, dy) * Math.max(0, dy) <= 12 && y >= F + 4;
+                w.set(x, y, z, win ? light : tile);
+            } else w.fill(x, F + 1, dome - 1, z, tile);
         }
+    }
 
-        // 天花板
-        boolean lamp = fm(x, 4) == 2 && fm(z, 4) == 2;
-        w.set(x, F + H + 1, z, lamp ? light : tile);
-        // 高天花板的房間，牆面中段多一排燈
-        if (H >= 11 && (ox == 1 || ox == 15 || oz == 1 || oz == 15) && fm(x + z, 4) == 0 && !isGrand) {
-            w.set(x, F + 6, z, light);
+    void tunnel(Writer w, int x, int z, int ax, int az, boolean alongX, long seed) {
+        int along = alongX ? ax : az, across = Math.abs(alongX ? az : ax);
+        int rad = fm(along, 16) < 3 ? 11 : 16;
+        boolean side = Math.abs(along) <= 11 && across > 10;    // 通往兩側大廳的橫向圓洞
+        boolean open = arch(across, F + 1, rad) || (side && arch(along, F + 1, 11));
+        boolean path = side ? Math.abs(along) <= 2 : false;
+        wet(w, x, z, !open || path ? 0 : fm(along, 16) < 3 ? 1 : 2);
+        for (int y = F + 1; y <= F + 24; y++) {
+            boolean hole = arch(across, y, rad) || (side && arch(along, y, 11));
+            if (!hole) w.set(x, y, z, tile);
         }
+        if (across == 0 && fm(along, 32) == 9 && u(seed, x, z, 113) < 0.6) w.set(x, F + 21, z, light);
+    }
+
+    void deep(Writer w, int x, int z, int ax, int az, long seed) {
+        int ceil = F + 56, d = Math.max(Math.abs(ax), Math.abs(az));
+        boolean bridge = Math.abs(ax) <= 1 || Math.abs(az) <= 1;
+        w.fill(x, ceil, ceil + 1, z, tile);
+        if (d <= 32) {
+            int depth = d == 32 ? 1 : d == 31 ? 2 : 24;
+            wet(w, x, z, depth);
+            if (bridge) w.set(x, F, z, tile);
+            // 池底深處有幾盞燈
+            if (depth == 24 && fm(ax, 16) == 8 && fm(az, 16) == 8 && u(seed, x, z, 114) < 0.4) w.set(x, F - 24, z, light);
+        } else wet(w, x, z, 0);
+        // 光從很高的地方照進來
+        if (d == MID - 3 && fm(ax + az, 9) < 3) w.fill(x, F + 34, F + 46, z, light);
     }
 }

@@ -9,14 +9,14 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Level 1「適居地帶」：六層樓高的無限混凝土倉庫。
+ * Level 1「適居地帶」：七層、每層 14 格高的無限混凝土停車場。
  * - 每 16 格一根 3x3 柱子貫穿所有樓層
- * - 約 22% 的 48x48 區塊是「中庭」：中間樓板全部挖空，形成 60 格高的垂直大空間（有欄杆、吊燈）
+ * - 約 30% 的 80x80 區塊是「中庭」：中間樓板全部挖空，形成 97 格高的垂直大空間（有欄杆、吊燈）
  * - 部分柱子旁有梯子通往上層
  * - 有補給箱、木桶堆、隔間牆、出口門
  */
 public class Level1Layout implements Layout {
-    static final int F = FLOOR, STORY = 10, STORIES = 6;
+    static final int F = FLOOR, STORY = 14, STORIES = 7;
     static final int TOP = F + STORIES * STORY; // 屋頂樓板頂面
 
     final BlockState floorTop = ModBlocks.st(ModBlocks.CONCRETE_FLOOR);
@@ -34,9 +34,9 @@ public class Level1Layout implements Layout {
     final BlockState sign = ModBlocks.EXIT_SIGN.get().defaultBlockState();
 
     boolean atrium(long seed, int x, int z) {
-        int ax = fd(x, 48), az = fd(z, 48);
+        int ax = fd(x, 80), az = fd(z, 80);
         if (ax == 0 && az == 0) return false;
-        return u(seed, ax, az, 30) < 0.22;
+        return u(seed, ax, az, 30) < 0.3;
     }
 
     @Override
@@ -76,15 +76,15 @@ public class Level1Layout implements Layout {
                 boolean slot = ox == 8 && fm(z, 4) != 0;
                 if (slot && !ladderCol) {
                     boolean dark = u(seed, fd(x, 32), fd(z, 32), 31 + k) < 0.3;
-                    if (!dark) w.set(x, top + 1, z, u(seed, x, z, 32 + k) < 0.1 ? flicker : light);
+                    if (!dark) { w.set(x, top + 1, z, u(seed, x, z, 32 + k) < 0.1 ? flicker : light); if (fm(z, 4) == 2) w.set(x, base + 6, z, glow(11)); }
                 }
                 if (atrEdge && k > 0) w.set(x, base + 1, z, rail);
                 partitions(w, x, z, ox, oz, cx, cz, k, base, top, seed);
                 props(w, x, z, ox, oz, cx, cz, k, base, seed);
             } else {
                 // 中庭吊燈：從屋頂垂下，高度不一
-                if (k == 0 && fm(x, 8) == 6 && fm(z, 8) == 6) {
-                    int bottom = F + 6 + STORY * ri(seed, x, z, 33, 5);
+                if (k == 0 && fm(x, 16) == 10 && fm(z, 16) == 10) {
+                    int bottom = F + 6 + STORY * ri(seed, x, z, 33, STORIES - 1);
                     w.fill(x, bottom + 1, TOP - 2, z, chain);
                     w.set(x, bottom, z, light);
                 }

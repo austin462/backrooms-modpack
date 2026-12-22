@@ -20,7 +20,7 @@ public class Level10Layout implements Layout {
     final BlockState sand = Blocks.SAND.defaultBlockState();
     final BlockState flower = Blocks.DANDELION.defaultBlockState();
     final BlockState barnWall = Blocks.RED_TERRACOTTA.defaultBlockState();
-    final BlockState barnRoof = Blocks.DARK_OAK_PLANKS.defaultBlockState();
+    final BlockState barnRoof = Blocks.GRAY_CONCRETE.defaultBlockState();
 
     boolean onPath(int x, int z) {
         double cz = fd(z + 40, 80) * 80 + 6 * Math.sin(x / 23.0);
@@ -30,7 +30,6 @@ public class Level10Layout implements Layout {
 
     @Override
     public void column(Writer w, int x, int z, long seed) {
-        if (onPath(x, z)) { ground(w, x, z, path); return; }
 
         // 湖
         int lx = fd(x, 128), lz = fd(z, 128);
@@ -42,26 +41,41 @@ public class Level10Layout implements Layout {
             if (d < r + 2) { ground(w, x, z, sand); return; }
         }
         // 穀倉
-        int gx = fd(x, 96), gz = fd(z, 96);
-        if (u(seed, gx, gz, 5) < 0.12) {
-            int bx = gx * 96 + 30 + ri(seed, gx, gz, 6, 30), bz = gz * 96 + 30 + ri(seed, gx, gz, 7, 30);
+        int gx = fd(x, 224), gz = fd(z, 224);
+        if (u(seed, gx, gz, 5) < 0.4) {
+            int bx = gx * 224 + 60 + ri(seed, gx, gz, 6, 80), bz = gz * 224 + 60 + ri(seed, gx, gz, 7, 80);
             int dx = x - bx, dz = z - bz;
-            if (dx >= 0 && dx <= 9 && dz >= 0 && dz <= 13) {
+            if (dx >= 0 && dx <= 29 && dz >= 0 && dz <= 51) {
                 ground(w, x, z, Blocks.SPRUCE_PLANKS.defaultBlockState());
-                boolean edge = dx == 0 || dx == 9 || dz == 0 || dz == 13;
-                boolean doorway = dz == 0 && dx >= 3 && dx <= 6;
-                if (edge && !doorway) w.fill(x, F + 1, F + 6, z, barnWall);
-                else if (edge) w.fill(x, F + 5, F + 6, z, barnWall);
-                int k = Math.min(dx, 9 - dx);
-                w.set(x, F + 7 + k, z, barnRoof);
+                boolean edge = dx == 0 || dx == 29 || dz == 0 || dz == 51;
+                boolean doorway = dz == 0 && dx >= 11 && dx <= 18;
+                if (edge && !doorway) w.fill(x, F + 1, F + 14, z, barnWall);
+                else if (edge) w.fill(x, F + 11, F + 14, z, barnWall);
+                int k = Math.min(dx, 29 - dx);
+                w.set(x, F + 15 + k, z, barnRoof);
+                if (dz == 0 || dz == 51) w.fill(x, F + 14, F + 14 + k, z, barnWall);       // 山牆
+                // 裡面幾乎什麼都沒有（Wiki）：一排排樑柱，一架通往閣樓的梯子
+                if (!edge && fm(dz, 10) == 5) { w.set(x, F + 14, z, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()); if (dx == 8 || dx == 21) w.fill(x, F + 1, F + 13, z, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()); }
                 return;
             }
         }
+        if (onPath(x, z)) { ground(w, x, z, path); return; }
         // 黃色花田（Wiki：芥花籽田通往 Level 184，尚未開放）
         int fx = fd(x, 64), fz = fd(z, 64);
         if (u(seed, fx, fz, 8) < 0.08) {
             int cx = fx * 64 + 32, cz = fz * 64 + 32;
             if (Math.abs(x - cx) + Math.abs(z - cz) < 9) { ground(w, x, z, GRASS); w.set(x, F + 1, z, flower); return; }
+        }
+        // 一排排的樹與灌木叢，把麥田切成小塊（Wiki）
+        int hx = fm(x + (int) (5 * Math.sin(z / 31.0)), 150), hz = fm(z + (int) (5 * Math.sin(x / 37.0)), 118);
+        if (hx < 2 || hz < 2) {
+            ground(w, x, z, GRASS);
+            if (u(seed, fd(x, 3), fd(z, 3), 12) < 0.85) w.fill(x, F + 1, F + 3 + ri(seed, fd(x, 2), fd(z, 2), 13, 2), z, LEAVES);
+            return;
+        }
+        if (hx < 14 || hz < 14) {
+            int tx = fd(x, 17) * 17 + 8, tz = fd(z, 17) * 17 + 8;
+            if (u(seed, tx, tz, 14) < 0.5 && giant(w, x, z, tx, tz, 12 + ri(seed, tx, tz, 15, 8), 6, LOG, LEAVES, seed) == 2) { ground(w, x, z, GRASS); return; }
         }
         ground(w, x, z, farmland);
         w.set(x, F + 1, z, wheat);

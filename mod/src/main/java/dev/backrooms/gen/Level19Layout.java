@@ -1,83 +1,75 @@
 package dev.backrooms.gen;
 
-import dev.backrooms.ModBlocks;
-
 import static dev.backrooms.gen.G.*;
 
+import dev.backrooms.ModBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.Half;
-import net.minecraft.core.Direction.Axis;
+import net.minecraft.world.level.block.state.properties.*;
 
 /**
- * Level 19「閣樓」（依 Wiki 描述）：
- * - 一個骯髒的舊閣樓，地板嘎嘎作響；無窮無盡、狹小
- * - 蜘蛛網和箱子十分常見，箱子裡幾乎什麼都沒有
- * - 沒有任何「自然」的光源，只被極其微弱的光照亮：地板下面發出美麗、溫暖的橙色光芒
- * - 有一些家具：桌子、箱式凳、書架、沙發，都有種療養院的感覺，積了很多灰塵
- * 出口：「溫暖的光芒將會是你的出口」；破損或被毀壞的門有極小機率通往 Level 20
- *
- * 結構：一排排人字形屋頂的閣樓，沿 x 延伸；每 16 格有一個老虎窗開口，可以穿到隔壁的閣樓。
+ * Level 19「閣樓骨架」（依 Wiki 文字與照片）：
+ * - 斜屋頂的木椽、椽與椽之間塞著粉紅色隔熱棉；沒有任何光源，只有地板縫隙裡透出溫暖的橙光
+ * - 積滿灰塵的療養院家具
+ * - 巨構：一條閣樓 46 格寬，屋脊離地 34 格，沿 x 方向沒有盡頭；每 64 格有一道老虎窗的缺口，通到隔壁同樣的閣樓
+ * 出口：溫暖的光芒；破損的門有極小機率通往 Level 20
  */
 public class Level19Layout implements Layout {
-    static final int F = FLOOR, BAY = 9;
+    static final int F = FLOOR, BAY = 47, RIDGE = F + 34, TOP = RIDGE + 3;
     static final String ID = "level_19";
     final BlockState boards = ModBlocks.st(ModBlocks.ATTIC_PLANKS);
-    final BlockState roof = Blocks.DARK_OAK_PLANKS.defaultBlockState();
+    final BlockState pink = ModBlocks.st(ModBlocks.INSULATION);
+    final BlockState beam = Blocks.STRIPPED_SPRUCE_WOOD.defaultBlockState();
     final BlockState glow = Blocks.SHROOMLIGHT.defaultBlockState();
     final BlockState dust = Blocks.WHITE_CARPET.defaultBlockState();
-    final BlockState air = Blocks.AIR.defaultBlockState();
 
     @Override
     public void column(Writer w, int x, int z, long seed) {
-        int oz = fm(z, BAY), ox = fm(x, 16), bay = fd(z, BAY);
-        int slope = Math.min(oz, BAY - 1 - oz);                 // 0 在屋簷，4 在屋脊
-        boolean dormer = ox >= 6 && ox <= 8;                     // 老虎窗：屋頂抬高，穿到隔壁的閣樓
-        int top = F + 2 + slope;                                 // 屋頂下緣
-        if (dormer) top = Math.max(top, F + 4);
-        w.set(x, F - 2, z, roof);
-        // 地板：大部分是木板；有些縫隙下面透出溫暖的橙光
-        boolean gap = u(seed, x, z, 1) < 0.05 || (fm(x, 23) == 11 && oz == 4 && u(seed, fd(x, 23), bay, 2) < 0.6);
+        int oz = fm(z, BAY), mid = BAY / 2, slope = Math.min(oz, BAY - 1 - oz), bay = fd(z, BAY);   // 0 屋簷 .. 23 屋脊
+        int ox = fm(x, 64);
+        boolean dormer = Math.abs(ox - 32) <= 3;
+        int under = F + 5 + slope * 29 / mid;                       // 屋面下緣
+        if (dormer) under = Math.max(under, F + 13);
+        w.set(x, F - 2, z, boards);
+        // 地板縫：一條一條的橙光，走了很久才會遇到一片
+        boolean strip = slope >= 6 && u(seed, fd(x, 48), bay * 8 + fd(oz, 6), 2) < 0.22 && fm(oz, 6) == 3 && fm(x, 48) > 6 && fm(x, 48) < 30;
+        boolean gap = strip && u(seed, x, z, 1) < 0.7;
         w.set(x, F - 1, z, gap ? glow : boards);
         w.set(x, F, z, gap ? Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, Half.TOP) : boards);
-        // 屋頂：斜面用樓梯，屋脊用木板
-        if (slope == BAY / 2 && !dormer) w.set(x, top, z, roof);
-        else if (!dormer) w.set(x, top, z, Blocks.DARK_OAK_STAIRS.defaultBlockState()
-                .setValue(StairBlock.FACING, oz < BAY / 2 ? Direction.NORTH : Direction.SOUTH).setValue(StairBlock.HALF, Half.TOP));
-        else w.set(x, top, z, roof);
-        w.fill(x, top + 1, top + 2, z, roof);
-        for (int y = top + 3; y <= F + 9; y++) w.set(x, y, z, roof);
-        // 每 4 格一根屋椽
-        if (fm(x, 4) == 0 && !dormer && slope > 0) w.set(x, top - 1, z, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Axis.Z));
-        if (slope == 0 && !dormer) { w.set(x, F + 1, z, boards); return; }   // 屋簷下的矮牆
-
-        // 蜘蛛網：屋頂下、角落
-        if (top - 1 > F + 1 && u(seed, x, z, 3) < 0.06) w.set(x, top - 1, z, Blocks.COBWEB.defaultBlockState());
-        if (gap) return;
-        double r = u(seed, x, z, 4);
-        if (slope == 1 && r < 0.18) {          // 沿著屋簷堆著的箱子
-            w.set(x, F + 1, z, r < 0.06 ? Blocks.BARREL.defaultBlockState() : Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState());
-            if (r < 0.01) w.chest(x, F + 1, z, oz < BAY / 2 ? Direction.SOUTH : Direction.NORTH, h(seed, x, z, 5));
-        } else if (slope >= 2 && !dormer && fm(x, 16) == 12 && oz == 3) {
-            furniture(w, x, z, seed);
-        } else if (dormer && slope == 0 && ox == 7 && u(seed, x, bay, 6) < 0.01) {
-            BlockState door = Exits.styled(ID, "wooden");   // 破損或被毀壞的門（極小機率通往 Level 20）
-            if (door != null) w.fill(x, F + 1, F + 2, z, door);
+        w.fill(x, under, TOP, z, pink);
+        boolean rafter = fm(x, 6) == 0;
+        if (rafter && !dormer) w.fill(x, under - 1, under, z, beam);           // 屋椽
+        if (slope == mid) w.fill(x, under - 1, under, z, beam);                 // 屋脊
+        if (slope == 0 && !dormer) { w.fill(x, F + 1, under, z, boards); return; }
+        // 每 24 格一組大桁架：橫樑加兩根柱子
+        if (fm(x, 24) == 0 && !dormer) {
+            if (F + 20 < under) w.fill(x, F + 19, F + 20, z, beam);
+            if (slope == 12 || slope == mid && under > F + 20) w.fill(x, slope == mid ? F + 21 : F + 1, under - 1, z, beam);
         }
+        if (slope == 1 && !dormer) {
+            double r = u(seed, x, z, 4);
+            if (r < 0.10) w.set(x, F + 1, z, Blocks.BARREL.defaultBlockState());
+            else if (r < 0.16) w.fill(x, F + 1, F + 2, z, Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState());
+            else if (r < 0.165) w.chest(x, F + 1, z, oz < mid ? Direction.SOUTH : Direction.NORTH, h(seed, x, z, 5));
+            return;
+        }
+        if (dormer && slope == 0 && ox == 35 && u(seed, x, bay, 6) < 0.15) {
+            BlockState door = Exits.styled(ID, "wooden");
+            if (door != null) { w.fill(x, F + 1, F + 2, z, door); w.fill(x, F + 3, under, z, boards); }
+        }
+        if (!gap && under - F > 6 && u(seed, x, z, 3) < 0.004) w.set(x, under - 1, z, Blocks.COBWEB.defaultBlockState());
+        // 孤零零的家具
+        if (!gap && fm(x, 32) == 16 && slope == 16 && u(seed, x, z, 8) < 0.6) furniture(w, x, z, seed);
     }
 
-    /** 蓋著灰塵布的療養院家具。 */
     void furniture(Writer w, int x, int z, long seed) {
         switch (ri(seed, x, z, 7, 5)) {
-            case 0 -> { w.set(x, F + 1, z, Blocks.SPRUCE_FENCE.defaultBlockState()); w.set(x, F + 2, z, dust); }       // 桌子
-            case 1 -> { w.set(x, F + 1, z, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH)); } // 沙發
-            case 2 -> { w.set(x, F + 1, z, Blocks.BOOKSHELF.defaultBlockState()); w.set(x, F + 2, z, Blocks.BOOKSHELF.defaultBlockState()); }
-            case 3 -> { w.set(x, F + 1, z, Blocks.BARREL.defaultBlockState()); w.set(x, F + 2, z, dust); }              // 箱式凳
-            default -> { w.set(x, F + 1, z, Blocks.WHITE_WOOL.defaultBlockState()); w.set(x, F + 2, z, dust); }         // 蓋著白布的東西
+            case 0 -> { w.set(x, F + 1, z, Blocks.SPRUCE_FENCE.defaultBlockState()); w.set(x, F + 2, z, dust); }
+            case 1 -> w.set(x, F + 1, z, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH));
+            case 2 -> w.fill(x, F + 1, F + 2, z, Blocks.BOOKSHELF.defaultBlockState());
+            case 3 -> { w.set(x, F + 1, z, Blocks.BARREL.defaultBlockState()); w.set(x, F + 2, z, dust); }
+            default -> { w.fill(x, F + 1, F + 2, z, Blocks.WHITE_WOOL.defaultBlockState()); w.set(x, F + 3, z, dust); }   // 蓋著白布、跟人一樣高的東西
         }
     }
 }

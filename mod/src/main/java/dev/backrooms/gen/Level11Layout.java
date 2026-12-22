@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * 有些大樓的玻璃門通往 Level 0~4；城市裡也有通往 Level 10、Level 37 的平滑閾界。（暫時版本）
  */
 public class Level11Layout implements Layout {
-    static final int BLOCK = 64, ROAD = 10, WALK = 3, LOT = 26;
+    static final int BLOCK = 114, ROAD = 22, WALK = 6, LOT = 44;
     static final BlockState[] WALLS = {Blocks.WHITE_CONCRETE.defaultBlockState(), ModBlocks.st(ModBlocks.CURTAIN_WALL),
             Blocks.CYAN_TERRACOTTA.defaultBlockState(), Blocks.BRICKS.defaultBlockState(), Blocks.SMOOTH_SANDSTONE.defaultBlockState(),
             ModBlocks.st(ModBlocks.WAREHOUSE_CONCRETE)};
@@ -29,26 +29,26 @@ public class Level11Layout implements Layout {
         int ox = fm(x, BLOCK), oz = fm(z, BLOCK);
         if (ox < ROAD || oz < ROAD) {
             BlockState s = ASPHALT;
-            if ((ox == 4 || ox == 5) && oz >= ROAD && fm(z, 8) < 4) s = WHITE_LINE;
-            if ((oz == 4 || oz == 5) && ox >= ROAD && fm(x, 8) < 4) s = WHITE_LINE;
+            if ((ox == 10 || ox == 11 || (ox == 5 || ox == 16) && fm(z, 24) < 12) && oz >= ROAD && fm(z, 8) < 4) s = WHITE_LINE;
+            if ((oz == 10 || oz == 11 || (oz == 5 || oz == 16) && fm(x, 24) < 12) && ox >= ROAD && fm(x, 8) < 4) s = WHITE_LINE;
             ground(w, x, z, s);
             return;
         }
         if (ox < ROAD + WALK || oz < ROAD + WALK) {
             ground(w, x, z, SIDEWALK);
-            if ((ox == ROAD + 1 && fm(z, 16) == 8) || (oz == ROAD + 1 && fm(x, 16) == 8)) lamp(w, x, z);
+            if ((ox == ROAD + 1 && fm(z, 38) == 8) || (oz == ROAD + 1 && fm(x, 38) == 8)) lamp(w, x, z);
             return;
         }
         int bx = fd(x, BLOCK), bz = fd(z, BLOCK);
-        int ix = ox - (ROAD + WALK), iz = oz - (ROAD + WALK);   // 0..50
+        int ix = ox - (ROAD + WALK), iz = oz - (ROAD + WALK);   // 0..85
         int lotX = Math.min(ix / LOT, 1), lotZ = Math.min(iz / LOT, 1);
-        int lx = ix - lotX * LOT, lz = iz - lotZ * LOT;          // 0..25（第二排 0..24）
-        int size = lotX == 1 ? 24 : 25, sizeZ = lotZ == 1 ? 24 : 25;
+        int lx = ix - lotX * LOT, lz = iz - lotZ * LOT;          // 0..43（第二排 0..41）
+        int size = lotX == 1 ? 41 : 43, sizeZ = lotZ == 1 ? 41 : 43;
         long lot = h(seed, bx * 2L + lotX, bz * 2L + lotZ, 1);
 
         if (u(seed, lot, 0, 2) < 0.12) { // 公園
             ground(w, x, z, GRASS);
-            tree(w, x, z, x - fm(lx, 8) + 4, z - fm(lz, 8) + 4, 5);
+            tree(w, x, z, x - fm(lx, 14) + 7, z - fm(lz, 14) + 7, 9);
             return;
         }
         ground(w, x, z, SIDEWALK);
@@ -56,7 +56,7 @@ public class Level11Layout implements Layout {
         if (lx < x0 || lx > x1 || lz < z0 || lz > z1) return;
 
         double r = u(seed, lot, 0, 3);
-        int height = 12 + (int) (r * r * 90);                   // 多數矮、少數非常高
+        int height = 28 + (int) (r * r * 180);                   // 最矮也有 28 格，少數超過 200
         BlockState wall = WALLS[(int) Math.floorMod(lot >>> 3, (long) WALLS.length)];
         boolean edgeX = lx == x0 || lx == x1, edgeZ = lz == z0 || lz == z1;
         int top = F + height;

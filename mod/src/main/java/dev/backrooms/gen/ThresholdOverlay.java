@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * 每 256x256 的大區塊最多一條（約 55% 機率）。
  */
 public final class ThresholdOverlay {
-    static final int MACRO = 256, LEN = 44, F = Layout.FLOOR;
+    static final int MACRO = 256, LEN = 44, H = 11, F = Layout.FLOOR;
 
     /** 決定這個大區塊的閾界通往哪裡。不用世界種子 → 方塊被踩到時也能算出同樣的答案。 */
     public static LevelGraph.Exit targetAt(ResourceKey<Level> dim, int x, int z) {
@@ -44,24 +44,29 @@ public final class ThresholdOverlay {
         BlockState threshold = ModBlocks.THRESHOLD.get().defaultBlockState();
 
         for (int x = Math.max(bx, x0 - 14); x <= Math.min(bx + 15, x0 + LEN); x++) {
-            for (int z = Math.max(bz, z0 - 1); z <= Math.min(bz + 15, z0 + 3); z++) {
+            for (int z = Math.max(bz, z0 - 2); z <= Math.min(bz + 15, z0 + 4); z++) {
+                if (z == z0 - 2 || z == z0 + 4) {      // 外皮：從外面看，就是這一層自己的牆
+                    if (x >= x0) w.fill(x, F, F + H + 2, z, from.wall());
+                    continue;
+                }
                 boolean side = z == z0 - 1 || z == z0 + 3;
                 if (x < x0) {
                     // 入口前方挖一條短通道，保證走得到
                     if (!side) {
                         w.set(x, F, z, from.floor());
-                        w.fill(x, F + 1, F + 3, z, air);
+                        w.fill(x, F + 1, F + H - 2, z, air);
                     }
                     continue;
                 }
                 double t = Math.min(1.0, (x - x0) / (double) (LEN - 6));
                 boolean end = x == x0 + LEN;
-                for (int y = F - 1; y <= F + 6; y++) {
+                w.set(x, F + H + 2, z, from.wall());
+                for (int y = F - 1; y <= F + H + 1; y++) {
                     Palette p = u(seed, x, z, y * 31L + 504) < t * t ? to : from;
                     BlockState s;
-                    if (y == F - 1 || y == F + 6) s = p.wall();
+                    if (y == F - 1 || y == F + H + 1) s = p.wall();
                     else if (y == F) s = p.floor();
-                    else if (y == F + 5) s = (z == z0 + 1 && fm(x, 4) == 0) ? p.light() : p.ceiling();
+                    else if (y == F + H) s = (z == z0 + 1 && fm(x, 4) == 0) ? p.light() : p.ceiling();
                     else if (side || end) s = p.wall();
                     else if (x >= x0 + LEN - 2) s = threshold;
                     else s = air;

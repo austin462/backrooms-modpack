@@ -25,26 +25,26 @@ LEVELS = {
     # id: (dimension_type, fog_color)
     "level_0": ("liminal", 0x6B6237),
     "level_1": ("liminal", 0x2A2C2E),
-    "level_2": ("liminal", 0x1C120C),
-    "level_3": ("liminal", 0x2B2620),
-    "level_4": ("liminal", 0x8A8F94),
-    "level_5": ("liminal", 0x3A1A14),
+    "level_2": ("liminal", 0x160D07),
+    "level_3": ("liminal", 0x0E0B08),
+    "level_4": ("liminal", 0x7E8388),
+    "level_5": ("liminal", 0x150706),
     "level_6": ("liminal", 0x000000),
-    "level_7": ("liminal", 0x0E2A3A),
-    "level_8": ("liminal", 0x070707),
-    "level_9": ("outdoor_night", 0x0B0D18),
-    "level_10": ("outdoor_day", 0xD8C890),
-    "level_11": ("outdoor_day", 0xB8C4D0),
+    "level_7": ("liminal", 0x061420),
+    "level_8": ("liminal", 0x040404),
+    "level_9": ("outdoor_night", 0x0A0C10),
+    "level_10": ("outdoor_day", 0x9A9FA0),
+    "level_11": ("outdoor_day", 0xC3CACE),
     "level_12": ("bright", 0xEDEDED),
-    "level_13": ("liminal", 0x6E6250),
-    "level_14": ("outdoor_night", 0x5A6058),
-    "level_15": ("liminal", 0xD8DDE2),
-    "level_16": ("outdoor_day", 0xC8D4E0),
-    "level_17": ("liminal", 0x2C3034),
-    "level_18": ("liminal", 0x8A7458),
-    "level_19": ("liminal", 0x3A2410),
-    "level_20": ("liminal", 0x1A0A28),
-    "level_37": ("poolrooms", 0xBFE3EA),
+    "level_13": ("liminal", 0x0C0A08),
+    "level_14": ("outdoor_stars", 0x120A18),
+    "level_15": ("liminal", 0x747A80),
+    "level_16": ("outdoor_day", 0xB4B8B4),
+    "level_17": ("liminal", 0x0C0D0E),
+    "level_18": ("liminal", 0x6A5A48),
+    "level_19": ("liminal", 0x120A04),
+    "level_20": ("liminal", 0x0C0514),
+    "level_37": ("poolrooms", 0xA9D3DA),
     # 物品帶你去的小空間（VisitLayout.java）
     "meadow": ("outdoor_day", 0xBFDCF0),
     "book_loop": ("liminal", 0x2A1E14),
@@ -63,7 +63,7 @@ def dim_type(ambient):
         "respawn_anchor_works": False, "bed_works": False, "has_raids": False,
         "has_skylight": False, "has_ceiling": True, "coordinate_scale": 1.0,
         "ambient_light": ambient, "fixed_time": 6000, "logical_height": 256,
-        "effects": "minecraft:overworld", "infiniburn": "#minecraft:infiniburn_overworld",
+        "effects": f"{NS}:indoor", "infiniburn": "#minecraft:infiniburn_overworld",
         "min_y": 0, "height": 256,
         "monster_spawn_light_level": 0, "monster_spawn_block_light_limit": 0,
     }
@@ -82,6 +82,9 @@ def outdoor_type(time):
 
 w(f"data/{NS}/dimension_type/outdoor_night.json", outdoor_type(18000))
 w(f"data/{NS}/dimension_type/outdoor_day.json", outdoor_type(6000))
+stars = outdoor_type(18000)          # Level 14：無垠閃耀的星空
+stars["effects"] = "minecraft:overworld"
+w(f"data/{NS}/dimension_type/outdoor_stars.json", stars)
 
 for lid, (dtype, fog) in LEVELS.items():
     w(f"data/{NS}/dimension/{lid}.json", {
@@ -305,6 +308,8 @@ sounds["light_buzz"] = {"sounds": [f"{NS}:light_buzz"], "subtitle": f"subtitles.
 # Level 0 的異響（Wiki：耳語、像在叫你的人聲、牆後的抓刮、蟲鳴）
 for n in ("voices", "scratching", "insects"):
     sounds[f"level0.{n}"] = {"sounds": [f"{NS}:level0/{n}"], "subtitle": f"subtitles.{NS}.level0.{n}"}
+for n, v in (("clang", 0.8), ("door", 0.8), ("drag", 0.7), ("drip", 0.8), ("switch", 0.9)):
+    sounds[f"dread.{n}"] = {"sounds": [{"name": f"{NS}:dread/{n}", "volume": v}], "subtitle": f"subtitles.{NS}.dread"}
 w(f"assets/{NS}/sounds.json", sounds)
 
 # ---------- 層級連結圖（依後室 Wiki 中文分部，2026-12 查閱） ----------
@@ -526,8 +531,8 @@ FOG_BY_KIND = {"LIMINAL": 0x6B6237, "OFFICE": 0x8A8F94, "HOTEL": 0x3A1A14, "MALL
                "HOSPITAL": 0xC8D4D4, "WAREHOUSE": 0x2E2E2E, "INDUSTRIAL": 0x1C120C, "POOL": 0xBFE3EA, "HOUSE": 0x6E6250,
                "LIBRARY": 0x3A2410, "DARK": 0x000000, "CAVE": 0x070707, "CONCRETE": 0x4A4A4A, "FIELD": 0xB8C4D0,
                "FOREST": 0x5A6058, "DESERT": 0xD8C890, "SNOW": 0xE0E8F0, "OCEAN": 0x0E2A3A, "CITY": 0xB8C4D0}
-FAR_BY_KIND = {"DARK": 14, "CAVE": 28, "WAREHOUSE": 64, "MALL": 96, "FIELD": 160, "DESERT": 128, "OCEAN": 96,
-               "CITY": 160, "SNOW": 64, "FOREST": 48}
+FAR_BY_KIND = {"DARK": 24, "CAVE": 80, "WAREHOUSE": 150, "MALL": 150, "FIELD": 160, "DESERT": 128, "OCEAN": 96,
+               "CITY": 160, "SNOW": 96, "FOREST": 80}
 STYLE_EN = {"metal": "A metal door", "wooden": "A wooden door", "white": "A white door", "glass": "A glass door",
             "elevator": "An elevator", "stairwell": "A stairwell door", "dark_wood": "A dark wooden door",
             "vent": "A vent", "blue": "A blue door", "": "A door"}
@@ -551,7 +556,7 @@ for lid, r in WIKI.items():
     dtype = ("outdoor_night" if r["night"] else "outdoor_day") if outdoor else "liminal"
     fog = jitter(FOG_BY_KIND[kind], n)
     cls = r["class"]
-    PLACEHOLDERS[lid] = {"kind": kind, "variant": n, "fog": fog, "far": FAR_BY_KIND.get(kind, 64),
+    PLACEHOLDERS[lid] = {"kind": kind, "variant": n, "fog": fog, "far": FAR_BY_KIND.get(kind, 120),
                          "drain": round(0.08 if cls < 0 else 0.02 + 0.03 * cls, 3)}
     w(f"data/{NS}/dimension/{lid}.json", {
         "type": f"{NS}:{dtype}",
@@ -743,6 +748,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"{NS}.hud.sanity"] = ("Sanity %s", "理智 %s", "理智 %s")[idx]
     L[f"subtitles.{NS}.noclip"] = ("Reality tears", "現實撕裂", "现实撕裂")[idx]
     L[f"subtitles.{NS}.level0.voices"] = ("Someone speaks", "有人在說話？", "有人在说话？")[idx]
+    L[f"subtitles.{NS}.dread"] = ("Something, far away", "很遠的地方，有什麼", "很远的地方，有什么")[idx]
     L[f"subtitles.{NS}.level0.scratching"] = ("Scratching behind the wall", "牆後的抓刮聲", "墙后的抓刮声")[idx]
     L[f"subtitles.{NS}.level0.insects"] = ("Insects chirp", "蟲鳴", "虫鸣")[idx]
     L[f"{NS}.manila.title"] = ("M.E.G. Notice", "M.E.G. 告示", "M.E.G. 告示")[idx]

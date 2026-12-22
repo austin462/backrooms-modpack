@@ -71,6 +71,17 @@ public final class BackroomsCommand {
                     Noclip.randomJump(c.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("halls").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(16, 2000)).executes(c -> halls(c.getSource(),
+                                StringArgumentType.getString(c, "level"), IntegerArgumentType.getInteger(c, "radius"))))))
+                .then(Commands.literal("dread").requires(s -> s.hasPermission(2)).then(Commands.argument("event", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(dev.backrooms.Dread.Event.values()).map(e -> e.name().toLowerCase(java.util.Locale.ROOT)), b))
+                        .executes(c -> {
+                            boolean ok = dev.backrooms.Dread.fire(c.getSource().getPlayerOrException(),
+                                    dev.backrooms.Dread.Event.valueOf(StringArgumentType.getString(c, "event").toUpperCase(java.util.Locale.ROOT)));
+                            c.getSource().sendSuccess(() -> Component.literal("dread: " + ok), false);
+                            return ok ? 1 : 0;
+                        })))
                 .then(Commands.literal("sanity").requires(s -> s.hasPermission(2)).then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
                         .executes(c -> {
                             Sanity.set(c.getSource().getPlayerOrException(), FloatArgumentType.getFloat(c, "value"));
@@ -236,7 +247,7 @@ public final class BackroomsCommand {
         int r = IntegerArgumentType.getInteger(c, "radius"), n = r * 2;
         BlockState[][][] g = new BlockState[n][n][];
         for (int x = 0; x < n; x++) for (int z = 0; z < n; z++) g[x][z] = gen.probe(rs, x - r, z - r);
-        int open = 0, leak = 0, void_ = 0, inside = 0, wet = 0;
+        int doors = 0, open = 0, leak = 0, void_ = 0, inside = 0, wet = 0;
         String openAt = "", leakAt = "", voidAt = "";
         for (int x = 1; x < n - 1; x++) for (int z = 1; z < n - 1; z++) {
             BlockState[] col = g[x][z];
@@ -244,6 +255,7 @@ public final class BackroomsCommand {
             while (top >= 0 && col[top] == null) top--;
             if (top < 0) { void_++; voidAt = (x - r) + "," + (z - r); continue; }
             for (int y = 1; y < 256; y++) {
+                if (col[y] != null && col[y].getBlock() instanceof dev.backrooms.block.ExitDoorBlock && (col[y - 1] == null || !(col[y - 1].getBlock() instanceof dev.backrooms.block.ExitDoorBlock))) doors++;
                 if (col[y] == null || !col[y].is(net.minecraft.world.level.block.Blocks.WATER)) continue;
                 wet++;
                 if (col[y - 1] == null || g[x + 1][z][y] == null || g[x - 1][z][y] == null || g[x][z + 1][y] == null || g[x][z - 1][y] == null) {
@@ -256,9 +268,12 @@ public final class BackroomsCommand {
             int[] q = new int[n * n * 256];
             boolean[] seen = new boolean[q.length];
             int head = 0, tail = 0, F = dev.backrooms.gen.Layout.FLOOR;
-            for (int x = 1; x < n - 1 && tail == 0; x++) for (int z = 1; z < n - 1 && tail == 0; z++)
+            for (int x0 = 0; x0 < n && tail == 0; x0++) for (int z0 = 0; z0 < n && tail == 0; z0++) {
+                int x = (x0 + r) % n, z = (z0 + r) % n;      // 從正中間找起點，才不會卡在邊緣切一半的房間裡
+                if (x < 1 || z < 1 || x >= n - 1 || z >= n - 1) continue;
                 if (g[x][z][F] != null && g[x][z][F + 1] == null && g[x][z][F + 2] == null
                         && dev.backrooms.Bounds.top(level, x - r, z - r) > F + 2) { q[tail++] = (x * n + z) * 256 + F + 1; seen[q[0]] = true; }
+            }
             while (head < tail) {
                 inside++;
                 int i = q[head++], y = i & 255, xz = i >> 8, x = xz / n, z = xz % n;
@@ -277,7 +292,7 @@ public final class BackroomsCommand {
                 }
             }
         }
-        String msg = info.id() + ": open-top " + open + " [" + openAt + "], leaking water " + leak + " [" + leakAt + "], empty columns " + void_ + " [" + voidAt + "] (scanned " + inside + " interior, " + wet + " water)";
+        String msg = info.id() + ": open-top " + open + " [" + openAt + "], leaking water " + leak + " [" + leakAt + "], empty columns " + void_ + " [" + voidAt + "] (scanned " + inside + " interior, " + wet + " water), exits " + doors;
         c.getSource().sendSuccess(() -> Component.literal(msg), false);
         return 1;
     }
@@ -324,4 +339,39 @@ public final class BackroomsCommand {
     }
 
     private BackroomsCommand() {}
+
+    /** 量空間有多大：每隔幾格取一柱，看站得住的地板上方有幾格空氣；列出最高的三個地方。 */
+    private static int halls(net.minecraft.commands.CommandSourceStack src, String id, int radius) {
+        var lvl = src.getServer().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, BackroomsMod.id(id)));
+        if (lvl == null || !(lvl.getChunkSource().getGenerator() instanceof dev.backrooms.gen.BackroomsChunkGenerator gen)) return 0;
+        var rs = lvl.getChunkSource().randomState();
+        int step = Math.max(3, radius / 40) | 1, floors = 0, low = 0, tall = 0, huge = 0;
+        java.util.List<int[]> spots = new java.util.ArrayList<>();
+        for (int x = -radius; x <= radius; x += step) for (int z = -radius; z <= radius; z += step) {
+            var col = gen.probe(rs, x, z);
+            for (int y = 1; y < 250; y++) {
+                if (col[y - 1] == null || !col[y - 1].isSolid() || col[y] != null && col[y].blocksMotion()) continue;
+                int h = 0;
+                while (y + h < 256 && (col[y + h] == null || !col[y + h].blocksMotion())) h++;
+                if (y + h >= 256 || h < 2) { y += h; continue; }
+                floors++;
+                if (h < 6) low++;
+                if (h >= 10) tall++;
+                if (h >= 30) huge++;
+                spots.add(new int[] {h, x, y, z});
+                y += h;
+            }
+        }
+        spots.sort((a, b) -> b[0] - a[0]);
+        StringBuilder sb = new StringBuilder(id + ": <6 " + low * 100 / Math.max(1, floors) + "%  >=10 " + tall * 100 / Math.max(1, floors) + "%  >=30 " + huge * 100 / Math.max(1, floors) + "%  top");
+        java.util.List<int[]> top = new java.util.ArrayList<>();
+        for (int[] s : spots) {
+            if (top.stream().anyMatch(t -> Math.abs(t[1] - s[1]) + Math.abs(t[3] - s[3]) < 90)) continue;
+            top.add(s);
+            sb.append(" [").append(s[0]).append(" @ ").append(s[1]).append(' ').append(s[2]).append(' ').append(s[3]).append(']');
+            if (top.size() == 3) break;
+        }
+        src.sendSuccess(() -> Component.literal(sb.toString()), false);
+        return tall * 100 / Math.max(1, floors);
+    }
 }

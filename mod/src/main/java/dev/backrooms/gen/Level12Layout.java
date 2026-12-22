@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * - 外面也有跟主房間一樣的門
  */
 public class Level12Layout implements Layout {
-    static final int F = FLOOR, REGION = 72, ROOM = 9, CEIL = F + 36;
+    static final int F = FLOOR, REGION = 160, ROOM = 9, CEIL = F + 140;
     static final String ID = "level_12";
     final BlockState white = ModBlocks.st(ModBlocks.VOID_WHITE);
     final BlockState air = Blocks.AIR.defaultBlockState();
@@ -27,7 +27,7 @@ public class Level12Layout implements Layout {
     @Override
     public void column(Writer w, int x, int z, long seed) {
         int lx = fm(x, REGION), lz = fm(z, REGION);
-        int c0 = (REGION - ROOM) / 2, c1 = c0 + ROOM - 1;   // 主房間 31..39
+        int c0 = (REGION - ROOM) / 2, c1 = c0 + ROOM - 1;   // 主房間
         w.set(x, F - 1, z, white);
         w.set(x, F, z, white);
         w.set(x, CEIL, z, white);
@@ -38,7 +38,7 @@ public class Level12Layout implements Layout {
         // 白色深淵：離主房間越遠，家具越多、越亂
         int dx = Math.max(Math.abs(lx - (c0 + 4)) - 4, 0), dz = Math.max(Math.abs(lz - (c0 + 4)) - 4, 0);
         double dist = Math.sqrt(dx * dx + dz * dz);
-        double density = Math.min(0.035, 0.002 + dist * 0.0012);
+        double density = dist < 24 ? 0 : Math.min(0.03, (dist - 24) * 0.0005);
         double r = u(seed, x, z, 1);
         if (r >= density) return;
         boolean sunk = u(seed, x, z, 2) < 0.35;   // 陷進地板一半
