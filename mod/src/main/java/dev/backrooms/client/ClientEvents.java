@@ -111,7 +111,7 @@ public final class ClientEvents {
         int color = s > 60 ? 0xFFD9C86A : s > 30 ? 0xFFD98A3A : 0xFFB02828;
         g.fill(x - 1, y - 1, x + barW + 1, y + 4, 0xAA000000);
         g.fill(x, y, x + filled, y + 3, color);
-        g.drawString(mc.font, Component.translatable("backrooms.hud.sanity", Math.round(s)), x, y - 10, 0xE0E0E0, true);
+        g.drawString(mc.font, Component.translatable("backrooms.hud.sanity", Math.round(s)), x + barW + 5, y - 3, 0xE0E0E0, true);
     }
 
     private ClientEvents() {}

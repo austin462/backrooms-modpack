@@ -809,7 +809,7 @@ ob(84, "自由電視", "Free TV", ["靠近就會自動播放廣告。"], ["看�
 put("block:object_84", "corner", 0.02, [19])
 ob(89, "前任監督者 Kat", "Kat's Grave", ["M.E.G. 前任監督者 Kat 的墓：一塊長滿青苔、沒有標記的墓碑。看過它之後轉身離開，它就不在那裡了。"], [], ["Level 135。確切位置從未公布。"],
    "A mossy stone without a name. Walk away after visiting, and it is no longer there.", "Level 135.", "object_89")
-put("block:object_89", "floor", 0.004, [135])
+put("block:object_89", "floor", 0.02, [135])
 ob(90, "光纖", "Optical Fibres", ["&f半透明&r：聽得見別的層級傳來的訊息。", "&b藍色&r：切開會洩出致命的輻射，三米內勿近。", "&5曲空間&r：會把靠近的人吸進去，丟到未知的層級。"], ["別碰藍色的。"],
    ["附在牆上。主要在 Level 1。"], "Clear: carries messages from other levels. Blue: cutting it leaks deadly radiation. Curved-space: swallows you and drops you on an unknown level.", "On the walls of Level 1.", "object_90_blue")
 put("block:object_90_clear", "back", 0.02, [1])
@@ -843,7 +843,7 @@ m("raw_memory", "生的記憶汁", "Raw Memory Juice", "flask", 0xC890D8, 0x7A4A
 m("memory_juice", "記憶汁", "Memory Juice", "flask", 0xE8C0F0, 0xA070C0, "過濾、煮沸的高濃度記憶。適度飲用；赫爾墨斯裝置的缸裡也是它。", "Filtered, boiled memory. In moderation. It also fills the vat of a Hermes Device.", "r", stack=8, drink=True, bottle=True)
 m("star_syrup", "星形糖汁", "Star Syrup", "flask", 0xFFD860, 0xFF90C0, "五顆星形糖和杏仁水煮成。治傷、安定心神。", "Five star candies simmered in almond water. Heals and calms.", "u", stack=8, drink=True, bottle=True, nut=6, sat=0.8)
 m("pain_water", "摻了東西的杏仁水", "Laced Almond Water", "bottle", 0xF0D8C8, 0xB03038, "看起來是杏仁水。混了液態痛苦。", "Looks like almond water. Mixed with liquid pain.", "u", stack=16, drink=True, bottle=True)
-m("royal_shake", "皇家口糧奶昔", "Royal Shake", "milk", 0xE8C070, 0x7A2030, "《終極食譜》第一道。一杯飽一整天。", "First in the Ultimate Cookbook. One glass lasts all day.", "r", drink=True, bottle=True)
+m("royal_shake", "皇家口糧奶昔", "Royal Shake", "milk", 0xE8C070, 0x7A2030, "《終極食譜》第一道。一杯飽一整天。", "First in the Ultimate Cookbook. One glass lasts all day.", "r", stack=4, drink=True, bottle=True)
 m("salt_cocktail", "火鹽雞尾酒", "Fire Salt Cocktail", "cup", 0xFF7040, 0xFFD080, "暫時不怕火。有點醉。", "Fire will not bother you for a while. Slightly drunk.", "u", stack=4, drink=True, nut=2, sat=0.2)
 m("milk_icecream", "幸運豆奶冰淇淋", "Lucky Milk Ice Cream", "cup", 0xFFF4E0, 0xE8A0B8, "冰冰涼涼，讓人心情好。", "Cold and cheering.", stack=8, eat=True, nut=5, sat=0.6)
 m("fried_spider", "炸蜘蛛", "Fried Spider", "scarab", 0x8A5A2A, 0xC08040, "酥脆。像洋芋片。", "Crisp. Tastes like potato chips.", stack=32, eat=True, nut=5, sat=0.6)

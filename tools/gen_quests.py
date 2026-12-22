@@ -4,11 +4,15 @@
 設計：這不是「通關清單」。沒有前置條件、沒有獎勵（物資只能照原版方式取得）。
 - 第一章「M.E.G. 流浪者手冊」：講解機制。每一條讀完勾選即可。
 - 第二章「層級檔案」：每個層級一條。抵達過才會出現，像一本自己慢慢填滿的圖鑑。
+- 第三章「物品檔案」：每件 Object 一條，寫明功能、副作用與獲取方式（objects_def.py）。
+- 第四章「材料與其他」：做東西會用到的材料。
 """
 import hashlib
 import os
 
 from opencc import OpenCC
+
+from objects_def import M, O, PLACES, RECIPES, SHOPS
 
 T2S = OpenCC("t2s").convert
 OUT = os.path.join(os.path.dirname(__file__), "..", "pack", "config", "ftbquests", "quests")
@@ -108,13 +112,24 @@ HANDBOOK = [
             "&eP&rerimeter your environment: set up a temporary safe zone."])),
     ("supplies", 4.5, 1.5, "minecraft:chest", text(
         "補給", "前人留下的東西。", [
-            "後室沒有礦、沒有怪物掉落，也沒有太陽。",
+            "後室幾乎沒有礦、大多數實體不會掉東西，也沒有太陽。",
             "能用的只有你帶進來的東西，和散落在各層的&e補給箱&r（原版物資：食物、火把、工具……）。",
+            "&eObject（後室物品）不在一般的箱子裡&r：Wiki 說它在哪裡，它就在哪裡——地上、牆角、攤位、某個人手上，或是得自己做。看「物品檔案」。",
             "", "有些層比較富饒（Level 3），有些幾乎什麼都沒有。"],
         "Supplies", "Left behind by those before you.", [
-            "The Backrooms have no ores, no mob drops and no sun.",
+            "The Backrooms have almost no ores, few drops and no sun.",
             "All you have is what you brought and the &esupply crates&r scattered across the levels (vanilla supplies: food, torches, tools...).",
+            "&eObjects are not in ordinary crates&r: they are where the wiki says they are. On the floor, in a corner, at a stall, in someone's hands, or yours to make. See the Object Archive.",
             "", "Some levels are rich (Level 3); some have almost nothing."])),
+    ("bags", 6, 1.5, "backrooms:object_51", text(
+        "東西太多怎麼辦", "一些口袋，與磨損的布袋。", [
+            "&eObject 51「一些口袋」&r：可以翻頁的隨身儲物空間。",
+            "&e布包&r（三排）可以自己做，也能向 B.N.T.G. 買。打開 40 次後會磨損；副手拿移動式吸塵器的碎屑倉縫進去，就變成深得多的「磨損的布袋」。",
+            "&eObject 33「機械寵物」&r的肚子裡也有儲物格，而且會跟著你走。"],
+        "Too Much to Carry", "Some Pockets and the Worn Sack.", [
+            "&eObject 51: Some Pockets&r is a carried storage space with pages.",
+            "A &ecloth bag&r (three rows) can be crafted or bought from the B.N.T.G. It wears out after 40 openings; sew in the debris bin of a mobile vacuum from your off hand and it becomes the much deeper Worn Sack.",
+            "&eObject 33: Robotic Pets&r have storage in the belly too, and they follow you."])),
     ("rules", 0, 3, "minecraft:spyglass", text(
         "每一層都不一樣", "物理、光線、聲音。", [
             "每一個層級都是獨立的空間，有自己的光線、霧、天空、聲音，和理智消耗速度。",
@@ -259,6 +274,71 @@ def quest_snbt(key, x, y, icon, task, shape, extra=()):
     return "\t\t{\n" + "\n".join(lines) + "\n\t\t}"
 
 
+# 沒有配方、也不在地上或攤位的材料
+SOURCE = {
+    "candy_gun": ("吃下「槍糖」（Object 5）。", "Eat gun candy (Object 5)."),
+    "tarot_gun": ("塔羅牌（Object 43）的「皇帝」正位。", "The upright Emperor of the tarot deck (Object 43)."),
+    "dust_bin": ("打壞在走廊上亂跑的移動式吸塵器（Object 83）。", "Break a mobile vacuum cleaner (Object 83)."),
+    "worn_bag": ("布包打開 40 次。", "Open a cloth bag 40 times."),
+    "brain": ("動物、村民與部分有大腦的實體，被打倒時有機會留下。", "Sometimes left by animals, villagers and entities that have one."),
+    "memory_worm": ("Entity 42 身上。", "From Entity 42."),
+    "tcg_card": ("打開後室 TCG 卡包。", "Open a Backrooms TCG pack."),
+    "wretch_sludge": ("悲屍（Entity 15），不是每次都有。", "Wretches (Entity 15), not every time."),
+    "stealer_skin": ("竊皮者（Entity 10）。", "Skin-Stealers (Entity 10)."),
+    "deer_blood": ("藍環鹿（Entity 201），在 Level 33。", "The blue-ringed deer (Entity 201) on Level 33."),
+    "seer_husk": ("盲知（Entity 365）。", "The Blind Seer (Entity 365)."),
+    **{k: ("Blanche 每天送你一份禮物。", "One of Blanche's daily gifts.") for k in M if k.startswith("blanche_")},
+}
+
+
+def sources(i):
+    """材料從哪裡來：由配方、攤位、世界擺放自動整理。"""
+    zh, en = [], []
+    if i in SOURCE:
+        zh.append(SOURCE[i][0]); en.append(SOURCE[i][1])
+    kinds = {r[0] for r in RECIPES if r[2] == i}
+    if kinds & {"shaped", "shapeless"}:
+        zh.append("工作台合成（JEI 看配方）。"); en.append("Crafted; see JEI.")
+    if "heat" in kinds:
+        zh.append("用熔爐或營火加熱。"); en.append("Heated in a furnace or on a campfire.")
+    for tw, name, _, offers in SHOPS.values():
+        if any(o["out"] == i for o in offers):
+            zh.append(f"{tw}。"); en.append(f"Sold at: {name}.")
+    lv = [p for p in PLACES if p["what"] == "item:" + i]
+    names = sorted({x for p in lv for x in p["levels"] if x != "*"}, key=lambda x: int(x[6:]))
+    if any("*" in p["levels"] or (p["kinds"] and len(names) < 3) for p in lv):
+        zh.append("散落在許多層級的地上。"); en.append("Lying around on many levels.")
+    if names:
+        t = "、".join(x.replace("level_", "Level ") for x in names[:8])
+        zh.append(f"{t} 的地上找得到。"); en.append(f"Found on {t.replace('、', ', ')}.")
+    return zh, en
+
+
+def object_quests():
+    """(key, icon, task, text)"""
+    objs, mats = [], []
+    for n, d in sorted(O.items()):
+        icon = "backrooms:" + (d.get("icon") or d["id"])
+        if d.get("vanilla"):
+            icon = "backrooms:" + d["vanilla"]
+        tid = qid(f"task:ob:{n}")
+        task = f'{{ id: "{tid}", type: "checkmark" }}' if d["block"] else f'{{ id: "{tid}", type: "item", item: {{ count: 1, id: "{icon}" }} }}'
+        zh = ["&6&l功能&r", *["・" + x for x in d["fn"]]]
+        if d["side"]:
+            zh += ["", "&c&l副作用與限制&r", *["・" + x for x in d["side"]]]
+        zh += ["", "&a&l獲取方式&r", *["・" + x for x in d["get"]]]
+        en = ["&6&lWhat it does&r", d["fn_en"], "", "&a&lWhere it comes from&r", d["get_en"]]
+        objs.append((f"ob:{n}", icon, task, d["block"], text(
+            f"Object {n}「{d['tw']}」", d["short"] or "不能帶走的設施。", zh, f"Object {n}: {d['en']}", d["short_en"] or "A fixture; it cannot be taken.", en)))
+    for i, d in M.items():
+        zh, en = sources(i)
+        assert zh, i
+        tid = qid(f"task:mt:{i}")
+        mats.append((f"mt:{i}", "backrooms:" + i, f'{{ id: "{tid}", type: "item", item: {{ count: 1, id: "backrooms:{i}" }} }}', False, text(
+            d["tw"], "", [d["short"], "", "&a&l獲取方式&r", *["・" + x for x in zh]], d["en"], "", [d["short_en"], "", "&a&lWhere it comes from&r", *["- " + x for x in en]])))
+    return objs, mats
+
+
 def main():
     os.makedirs(os.path.join(OUT, "chapters"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "lang"), exist_ok=True)
@@ -295,8 +375,15 @@ def main():
                              "circle", ["\t\t\tinvisible: true"]))
     chapter_file("archive", ar_id, "backrooms:exit_sign", 1, ar)
 
+    objs, mats = object_quests()
+    ob_id, mt_id = qid("chapter:objects"), qid("chapter:materials")
+    for fname, cid, icon, order, qs, cols in (("objects", ob_id, "backrooms:object_99", 2, objs, 12), ("materials", mt_id, "backrooms:object_82", 3, mats, 7)):
+        chapter_file(fname, cid, icon, order, [quest_snbt(k, (i % cols) * 1.5, (i // cols) * 1.5, ic, task, "square" if blk else "circle") for i, (k, ic, task, blk, _) in enumerate(qs)])
+
     for lang in ("zh_tw", "zh_cn", "en_us"):
-        out = [f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
+        out = [f"\tchapter.{ob_id}.title: {snbt_str({'zh_tw': '物品檔案（Object）', 'zh_cn': '物品档案（Object）', 'en_us': 'Object Archive'}[lang])}",
+               f"\tchapter.{mt_id}.title: {snbt_str({'zh_tw': '材料與其他', 'zh_cn': '材料与其他', 'en_us': 'Materials'}[lang])}",
+               f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
                f"\tchapter.{ar_id}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
         for k, *_, t in HANDBOOK:
             title, sub, desc = t[lang]
@@ -312,9 +399,17 @@ def main():
                     f"\tquest.{q}.quest_subtitle: {snbt_str({'zh_tw': 'M.E.G. 層級紀錄', 'zh_cn': 'M.E.G. 层级记录', 'en_us': 'M.E.G. level record'}[lang])}",
                     f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]",
                     f"\ttask.{qid(f'task:ar:{lvl}')}.title: {snbt_str({'zh_tw': f'抵達 Level {lvl}', 'zh_cn': f'抵达 Level {lvl}', 'en_us': f'Reach Level {lvl}'}[lang])}"]
+        for k, _, _, blk, t in objs + mats:
+            title, sub, desc = t[lang]
+            q = qid("quest:" + k)
+            out += [f"\tquest.{q}.title: {snbt_str(title)}", f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]"]
+            if sub:
+                out.append(f"\tquest.{q}.quest_subtitle: {snbt_str(sub)}")
+            if blk:
+                out.append(f"\ttask.{qid('task:' + k)}.title: {snbt_str({'zh_tw': '見過了', 'zh_cn': '见过了', 'en_us': 'Seen it'}[lang])}")
         with open(os.path.join(OUT, "lang", f"{lang}.snbt"), "w", encoding="utf-8") as f:
             f.write("{\n" + "\n".join(out) + "\n}\n")
-    print("quests ok:", len(HANDBOOK), "handbook,", len(ARCHIVE), "archive")
+    print("quests ok:", len(HANDBOOK), "handbook,", len(ARCHIVE), "archive,", len(objs), "objects,", len(mats), "materials")
 
 
 if __name__ == "__main__":

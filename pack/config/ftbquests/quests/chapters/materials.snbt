@@ -1,0 +1,390 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "materials"
+	group: ""
+	icon: { id: "backrooms:object_82" }
+	id: "42B91E5BDCC4CC4C"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5C926475E53190D6"
+			icon: { id: "backrooms:almond_water_gray" }
+			shape: "circle"
+			x: 0.0d
+			y: 0.0d
+			tasks: [{ id: "2FE0D4DBF0E5F9B7", type: "item", item: { count: 1, id: "backrooms:almond_water_gray" } }]
+			rewards: [ ]
+		}
+		{
+			id: "17C6D5C70C6959BE"
+			icon: { id: "backrooms:almond_water_green" }
+			shape: "circle"
+			x: 1.5d
+			y: 0.0d
+			tasks: [{ id: "3E1B479FF5ECDA8F", type: "item", item: { count: 1, id: "backrooms:almond_water_green" } }]
+			rewards: [ ]
+		}
+		{
+			id: "49AA0EAD1F68D5AC"
+			icon: { id: "backrooms:almond_water_red" }
+			shape: "circle"
+			x: 3.0d
+			y: 0.0d
+			tasks: [{ id: "393B0B279600ED18", type: "item", item: { count: 1, id: "backrooms:almond_water_red" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2090AAB33770FE1C"
+			icon: { id: "backrooms:boiled_almond" }
+			shape: "circle"
+			x: 4.5d
+			y: 0.0d
+			tasks: [{ id: "6D0FDA573DD751EA", type: "item", item: { count: 1, id: "backrooms:boiled_almond" } }]
+			rewards: [ ]
+		}
+		{
+			id: "19DA9F483CE0329F"
+			icon: { id: "backrooms:great_salt" }
+			shape: "circle"
+			x: 6.0d
+			y: 0.0d
+			tasks: [{ id: "60167B03A0AEA783", type: "item", item: { count: 1, id: "backrooms:great_salt" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1F643FC2C0E14F54"
+			icon: { id: "backrooms:fire_oil" }
+			shape: "circle"
+			x: 7.5d
+			y: 0.0d
+			tasks: [{ id: "37032516B7DFAF60", type: "item", item: { count: 1, id: "backrooms:fire_oil" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4478F99B7AB4A930"
+			icon: { id: "backrooms:candy_gun" }
+			shape: "circle"
+			x: 9.0d
+			y: 0.0d
+			tasks: [{ id: "721D426F01DB7DEF", type: "item", item: { count: 1, id: "backrooms:candy_gun" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1DDDBD4C9265710F"
+			icon: { id: "backrooms:shotgun" }
+			shape: "circle"
+			x: 0.0d
+			y: 1.5d
+			tasks: [{ id: "181991DAC673A103", type: "item", item: { count: 1, id: "backrooms:shotgun" } }]
+			rewards: [ ]
+		}
+		{
+			id: "408FC697FF0B7D51"
+			icon: { id: "backrooms:tarot_gun" }
+			shape: "circle"
+			x: 1.5d
+			y: 1.5d
+			tasks: [{ id: "59495C2A29C02A5E", type: "item", item: { count: 1, id: "backrooms:tarot_gun" } }]
+			rewards: [ ]
+		}
+		{
+			id: "06F159C81D030F30"
+			icon: { id: "backrooms:scrap_steel" }
+			shape: "circle"
+			x: 3.0d
+			y: 1.5d
+			tasks: [{ id: "62C5710B58C5108A", type: "item", item: { count: 1, id: "backrooms:scrap_steel" } }]
+			rewards: [ ]
+		}
+		{
+			id: "62BC3833710C157E"
+			icon: { id: "backrooms:dust_bin" }
+			shape: "circle"
+			x: 4.5d
+			y: 1.5d
+			tasks: [{ id: "0246F4F9691F7F3A", type: "item", item: { count: 1, id: "backrooms:dust_bin" } }]
+			rewards: [ ]
+		}
+		{
+			id: "61B54B4707A88282"
+			icon: { id: "backrooms:cloth_bag" }
+			shape: "circle"
+			x: 6.0d
+			y: 1.5d
+			tasks: [{ id: "788E4C0E3507FC86", type: "item", item: { count: 1, id: "backrooms:cloth_bag" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7DC866D847606C83"
+			icon: { id: "backrooms:worn_bag" }
+			shape: "circle"
+			x: 7.5d
+			y: 1.5d
+			tasks: [{ id: "1C6BE936385EA0F8", type: "item", item: { count: 1, id: "backrooms:worn_bag" } }]
+			rewards: [ ]
+		}
+		{
+			id: "56B01953A3471CDC"
+			icon: { id: "backrooms:gloves" }
+			shape: "circle"
+			x: 9.0d
+			y: 1.5d
+			tasks: [{ id: "029FCAC222C8840B", type: "item", item: { count: 1, id: "backrooms:gloves" } }]
+			rewards: [ ]
+		}
+		{
+			id: "66A2E2E0532C5301"
+			icon: { id: "backrooms:brain" }
+			shape: "circle"
+			x: 0.0d
+			y: 3.0d
+			tasks: [{ id: "2C007048E7F72660", type: "item", item: { count: 1, id: "backrooms:brain" } }]
+			rewards: [ ]
+		}
+		{
+			id: "63263835A3D76ABE"
+			icon: { id: "backrooms:memory_worm" }
+			shape: "circle"
+			x: 1.5d
+			y: 3.0d
+			tasks: [{ id: "66EEDA437CABD547", type: "item", item: { count: 1, id: "backrooms:memory_worm" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3554D6C29E26E9C6"
+			icon: { id: "backrooms:raw_memory" }
+			shape: "circle"
+			x: 3.0d
+			y: 3.0d
+			tasks: [{ id: "2A24482167B198DB", type: "item", item: { count: 1, id: "backrooms:raw_memory" } }]
+			rewards: [ ]
+		}
+		{
+			id: "75F0E4E3EF712A3D"
+			icon: { id: "backrooms:memory_juice" }
+			shape: "circle"
+			x: 4.5d
+			y: 3.0d
+			tasks: [{ id: "2F376178CE0CDDE9", type: "item", item: { count: 1, id: "backrooms:memory_juice" } }]
+			rewards: [ ]
+		}
+		{
+			id: "765633ABD70C54E5"
+			icon: { id: "backrooms:star_syrup" }
+			shape: "circle"
+			x: 6.0d
+			y: 3.0d
+			tasks: [{ id: "615A1AC749B609E4", type: "item", item: { count: 1, id: "backrooms:star_syrup" } }]
+			rewards: [ ]
+		}
+		{
+			id: "48133B1ECCFE4537"
+			icon: { id: "backrooms:pain_water" }
+			shape: "circle"
+			x: 7.5d
+			y: 3.0d
+			tasks: [{ id: "3779343D69486A90", type: "item", item: { count: 1, id: "backrooms:pain_water" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2E3BE2DFE158C57D"
+			icon: { id: "backrooms:royal_shake" }
+			shape: "circle"
+			x: 9.0d
+			y: 3.0d
+			tasks: [{ id: "0506F5500406B710", type: "item", item: { count: 1, id: "backrooms:royal_shake" } }]
+			rewards: [ ]
+		}
+		{
+			id: "62CA8279B8DC1682"
+			icon: { id: "backrooms:salt_cocktail" }
+			shape: "circle"
+			x: 0.0d
+			y: 4.5d
+			tasks: [{ id: "2C8B48683FA8AC9F", type: "item", item: { count: 1, id: "backrooms:salt_cocktail" } }]
+			rewards: [ ]
+		}
+		{
+			id: "5CD01BBDAE980E79"
+			icon: { id: "backrooms:milk_icecream" }
+			shape: "circle"
+			x: 1.5d
+			y: 4.5d
+			tasks: [{ id: "75C6A63B53AA1B4B", type: "item", item: { count: 1, id: "backrooms:milk_icecream" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2FEC4318C224EE52"
+			icon: { id: "backrooms:fried_spider" }
+			shape: "circle"
+			x: 3.0d
+			y: 4.5d
+			tasks: [{ id: "472FF8F01B4FE78A", type: "item", item: { count: 1, id: "backrooms:fried_spider" } }]
+			rewards: [ ]
+		}
+		{
+			id: "58B9A2EB37984899"
+			icon: { id: "backrooms:blanche_perfume" }
+			shape: "circle"
+			x: 4.5d
+			y: 4.5d
+			tasks: [{ id: "3CF23D911B28AD1A", type: "item", item: { count: 1, id: "backrooms:blanche_perfume" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1DCC5F50D76F2DF0"
+			icon: { id: "backrooms:blanche_doll" }
+			shape: "circle"
+			x: 6.0d
+			y: 4.5d
+			tasks: [{ id: "0FA531E987B79497", type: "item", item: { count: 1, id: "backrooms:blanche_doll" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2DB095815DCE048C"
+			icon: { id: "backrooms:blanche_blanket" }
+			shape: "circle"
+			x: 7.5d
+			y: 4.5d
+			tasks: [{ id: "432BD9074870DC47", type: "item", item: { count: 1, id: "backrooms:blanche_blanket" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1BD3C36B5C5D3B78"
+			icon: { id: "backrooms:blanche_bento" }
+			shape: "circle"
+			x: 9.0d
+			y: 4.5d
+			tasks: [{ id: "2192D1BF56C58E9B", type: "item", item: { count: 1, id: "backrooms:blanche_bento" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1CBA14DA3F234127"
+			icon: { id: "backrooms:blanche_pendant" }
+			shape: "circle"
+			x: 0.0d
+			y: 6.0d
+			tasks: [{ id: "369236CE6EF802E2", type: "item", item: { count: 1, id: "backrooms:blanche_pendant" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7FA0FFB45CC84D4A"
+			icon: { id: "backrooms:tcg_card" }
+			shape: "circle"
+			x: 1.5d
+			y: 6.0d
+			tasks: [{ id: "1E0194699CFDAB37", type: "item", item: { count: 1, id: "backrooms:tcg_card" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0359B7633B5EAA0F"
+			icon: { id: "backrooms:warpberry_seeds" }
+			shape: "circle"
+			x: 3.0d
+			y: 6.0d
+			tasks: [{ id: "363BB5E7FD1FE773", type: "item", item: { count: 1, id: "backrooms:warpberry_seeds" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7A778CDEAFACDB37"
+			icon: { id: "backrooms:crimson_bark" }
+			shape: "circle"
+			x: 4.5d
+			y: 6.0d
+			tasks: [{ id: "26E86C1DEF744E38", type: "item", item: { count: 1, id: "backrooms:crimson_bark" } }]
+			rewards: [ ]
+		}
+		{
+			id: "6EFCCC6BBC59CAA6"
+			icon: { id: "backrooms:boiled_bark" }
+			shape: "circle"
+			x: 6.0d
+			y: 6.0d
+			tasks: [{ id: "568581B9D7D0540F", type: "item", item: { count: 1, id: "backrooms:boiled_bark" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2A8C0F9302E7593C"
+			icon: { id: "backrooms:dried_bark" }
+			shape: "circle"
+			x: 7.5d
+			y: 6.0d
+			tasks: [{ id: "16A9D40E28F2F419", type: "item", item: { count: 1, id: "backrooms:dried_bark" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4C8A3C8D222A72D7"
+			icon: { id: "backrooms:blue_slurry" }
+			shape: "circle"
+			x: 9.0d
+			y: 6.0d
+			tasks: [{ id: "4FD46FFE9A52153C", type: "item", item: { count: 1, id: "backrooms:blue_slurry" } }]
+			rewards: [ ]
+		}
+		{
+			id: "588A27A8BC2B7CE8"
+			icon: { id: "backrooms:wretch_sludge" }
+			shape: "circle"
+			x: 0.0d
+			y: 7.5d
+			tasks: [{ id: "4EB15099BDAC6BCA", type: "item", item: { count: 1, id: "backrooms:wretch_sludge" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2F9487CABFD4F7EC"
+			icon: { id: "backrooms:stealer_skin" }
+			shape: "circle"
+			x: 1.5d
+			y: 7.5d
+			tasks: [{ id: "23EFEA2AC2192FA8", type: "item", item: { count: 1, id: "backrooms:stealer_skin" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3917E4FD1A0F83C7"
+			icon: { id: "backrooms:deer_blood" }
+			shape: "circle"
+			x: 3.0d
+			y: 7.5d
+			tasks: [{ id: "756330CCA3E1273F", type: "item", item: { count: 1, id: "backrooms:deer_blood" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0703282E12BC737F"
+			icon: { id: "backrooms:seer_husk" }
+			shape: "circle"
+			x: 4.5d
+			y: 7.5d
+			tasks: [{ id: "4AC61A983D102ECF", type: "item", item: { count: 1, id: "backrooms:seer_husk" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7A8906FF100E27DB"
+			icon: { id: "backrooms:power_outlet" }
+			shape: "circle"
+			x: 6.0d
+			y: 7.5d
+			tasks: [{ id: "4D1F3BBECD2CD120", type: "item", item: { count: 1, id: "backrooms:power_outlet" } }]
+			rewards: [ ]
+		}
+		{
+			id: "398D7617A4F3136E"
+			icon: { id: "backrooms:cartridge" }
+			shape: "circle"
+			x: 7.5d
+			y: 7.5d
+			tasks: [{ id: "20F8033091C22373", type: "item", item: { count: 1, id: "backrooms:cartridge" } }]
+			rewards: [ ]
+		}
+		{
+			id: "58972EE824708784"
+			icon: { id: "backrooms:silent_boots" }
+			shape: "circle"
+			x: 9.0d
+			y: 7.5d
+			tasks: [{ id: "60EAAFBC17BE38C9", type: "item", item: { count: 1, id: "backrooms:silent_boots" } }]
+			rewards: [ ]
+		}
+	]
+}

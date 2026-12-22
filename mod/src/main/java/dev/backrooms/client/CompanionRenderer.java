@@ -26,7 +26,7 @@ public class CompanionRenderer extends EntityRenderer<CompanionEntity> {
         pose.translate(0, 0.36 + Math.abs(Mth.sin(at * 0.9f)) * walk * 0.12, 0);
         pose.mulPose(Axis.YP.rotationDegrees(90 - Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)));
         pose.mulPose(Axis.ZP.rotationDegrees(e.playingDead() ? 0 : Mth.sin(at * 0.9f) * walk * 14));
-        pose.scale(0.8f, 0.8f, 0.8f);
+        pose.scale(0.55f, 0.55f, 0.55f);
         items.renderStatic(e.shown(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buf, e.level(), e.getId());
         pose.popPose();
         super.render(e, yaw, partial, pose, buf, light);

@@ -1,0 +1,894 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "objects"
+	group: ""
+	icon: { id: "backrooms:object_99" }
+	id: "6AE053D1C17CDAE0"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "4C33C711558B5DF7"
+			icon: { id: "backrooms:almond_water" }
+			shape: "circle"
+			x: 0.0d
+			y: 0.0d
+			tasks: [{ id: "3CF3F9AC6BE04AAE", type: "item", item: { count: 1, id: "backrooms:almond_water" } }]
+			rewards: [ ]
+		}
+		{
+			id: "6AC5B2758E927E35"
+			icon: { id: "backrooms:object_2" }
+			shape: "circle"
+			x: 1.5d
+			y: 0.0d
+			tasks: [{ id: "618EE929B4968E83", type: "item", item: { count: 1, id: "backrooms:object_2" } }]
+			rewards: [ ]
+		}
+		{
+			id: "22466D17F89039A9"
+			icon: { id: "backrooms:object_3" }
+			shape: "circle"
+			x: 3.0d
+			y: 0.0d
+			tasks: [{ id: "0ABA031AE375BDEB", type: "item", item: { count: 1, id: "backrooms:object_3" } }]
+			rewards: [ ]
+		}
+		{
+			id: "780FFB1AFEDB4EC4"
+			icon: { id: "backrooms:object_4" }
+			shape: "circle"
+			x: 4.5d
+			y: 0.0d
+			tasks: [{ id: "32192BE0222CA826", type: "item", item: { count: 1, id: "backrooms:object_4" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0018386F3E4B3EC8"
+			icon: { id: "backrooms:object_5" }
+			shape: "circle"
+			x: 6.0d
+			y: 0.0d
+			tasks: [{ id: "468995758C4AFB3F", type: "item", item: { count: 1, id: "backrooms:object_5" } }]
+			rewards: [ ]
+		}
+		{
+			id: "387DA0699774BE6B"
+			icon: { id: "backrooms:object_6" }
+			shape: "square"
+			x: 7.5d
+			y: 0.0d
+			tasks: [{ id: "5CB3333C589F12B4", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "528C23CA87184CAD"
+			icon: { id: "backrooms:object_7" }
+			shape: "circle"
+			x: 9.0d
+			y: 0.0d
+			tasks: [{ id: "324C6520A7F37213", type: "item", item: { count: 1, id: "backrooms:object_7" } }]
+			rewards: [ ]
+		}
+		{
+			id: "62FFF412C7F2BDC8"
+			icon: { id: "backrooms:object_8" }
+			shape: "circle"
+			x: 10.5d
+			y: 0.0d
+			tasks: [{ id: "3AA1EF6E077D21C0", type: "item", item: { count: 1, id: "backrooms:object_8" } }]
+			rewards: [ ]
+		}
+		{
+			id: "28DF319885145097"
+			icon: { id: "backrooms:object_9" }
+			shape: "circle"
+			x: 12.0d
+			y: 0.0d
+			tasks: [{ id: "070E43C8D226C229", type: "item", item: { count: 1, id: "backrooms:object_9" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3D28068EB2F64CFE"
+			icon: { id: "backrooms:object_10" }
+			shape: "square"
+			x: 13.5d
+			y: 0.0d
+			tasks: [{ id: "2481025970D0C3FB", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "5F70FE23DB8587A9"
+			icon: { id: "backrooms:object_11" }
+			shape: "square"
+			x: 15.0d
+			y: 0.0d
+			tasks: [{ id: "01E9DD0722B5EF51", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "53A7F165E57B9221"
+			icon: { id: "backrooms:object_12" }
+			shape: "circle"
+			x: 16.5d
+			y: 0.0d
+			tasks: [{ id: "6DC253F49F386F52", type: "item", item: { count: 1, id: "backrooms:object_12" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2EFC3740BC2E4EC2"
+			icon: { id: "backrooms:object_14" }
+			shape: "circle"
+			x: 0.0d
+			y: 1.5d
+			tasks: [{ id: "1F5B45CA4F341356", type: "item", item: { count: 1, id: "backrooms:object_14" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7F04BBB6B998604C"
+			icon: { id: "backrooms:object_15" }
+			shape: "circle"
+			x: 1.5d
+			y: 1.5d
+			tasks: [{ id: "378D14D1FFA211A2", type: "item", item: { count: 1, id: "backrooms:object_15" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2ACE983A9771B5D6"
+			icon: { id: "backrooms:object_16" }
+			shape: "circle"
+			x: 3.0d
+			y: 1.5d
+			tasks: [{ id: "7B17BC02BBA4EB58", type: "item", item: { count: 1, id: "backrooms:object_16" } }]
+			rewards: [ ]
+		}
+		{
+			id: "52CA76CC8C3A3C7A"
+			icon: { id: "backrooms:object_17" }
+			shape: "circle"
+			x: 4.5d
+			y: 1.5d
+			tasks: [{ id: "3076449B9882F12A", type: "item", item: { count: 1, id: "backrooms:object_17" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1AB062472EFB1AF2"
+			icon: { id: "backrooms:object_18" }
+			shape: "square"
+			x: 6.0d
+			y: 1.5d
+			tasks: [{ id: "3CB5F6808E8318C2", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "28AF4E756895468C"
+			icon: { id: "backrooms:object_19" }
+			shape: "circle"
+			x: 7.5d
+			y: 1.5d
+			tasks: [{ id: "36BA0B081087CBF6", type: "item", item: { count: 1, id: "backrooms:object_19" } }]
+			rewards: [ ]
+		}
+		{
+			id: "11EC2F13609353DB"
+			icon: { id: "backrooms:object_20" }
+			shape: "circle"
+			x: 9.0d
+			y: 1.5d
+			tasks: [{ id: "0984BA41D8C7BF87", type: "item", item: { count: 1, id: "backrooms:object_20" } }]
+			rewards: [ ]
+		}
+		{
+			id: "046B6180C98640AE"
+			icon: { id: "backrooms:wifi_sign" }
+			shape: "square"
+			x: 10.5d
+			y: 1.5d
+			tasks: [{ id: "156313B68C03757E", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "6E246AC1721409A6"
+			icon: { id: "backrooms:object_22" }
+			shape: "square"
+			x: 12.0d
+			y: 1.5d
+			tasks: [{ id: "081520C2E9354AF3", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "7CF5AAFC62DAEA98"
+			icon: { id: "backrooms:object_23" }
+			shape: "circle"
+			x: 13.5d
+			y: 1.5d
+			tasks: [{ id: "52547417E14ED94D", type: "item", item: { count: 1, id: "backrooms:object_23" } }]
+			rewards: [ ]
+		}
+		{
+			id: "724A0C5703D73414"
+			icon: { id: "backrooms:object_24" }
+			shape: "circle"
+			x: 15.0d
+			y: 1.5d
+			tasks: [{ id: "15ACFA51EAA3E931", type: "item", item: { count: 1, id: "backrooms:object_24" } }]
+			rewards: [ ]
+		}
+		{
+			id: "37BA8274E7C0BCAC"
+			icon: { id: "backrooms:object_25" }
+			shape: "circle"
+			x: 16.5d
+			y: 1.5d
+			tasks: [{ id: "625A29EB50EB28D3", type: "item", item: { count: 1, id: "backrooms:object_25" } }]
+			rewards: [ ]
+		}
+		{
+			id: "29297583ACEF07F0"
+			icon: { id: "backrooms:object_26" }
+			shape: "circle"
+			x: 0.0d
+			y: 3.0d
+			tasks: [{ id: "433D6D57DABDF3B8", type: "item", item: { count: 1, id: "backrooms:object_26" } }]
+			rewards: [ ]
+		}
+		{
+			id: "6DA29A05781494D2"
+			icon: { id: "backrooms:object_27" }
+			shape: "circle"
+			x: 1.5d
+			y: 3.0d
+			tasks: [{ id: "2D92973B6E36BBC8", type: "item", item: { count: 1, id: "backrooms:object_27" } }]
+			rewards: [ ]
+		}
+		{
+			id: "20DB631A0F05F43F"
+			icon: { id: "backrooms:object_28" }
+			shape: "circle"
+			x: 3.0d
+			y: 3.0d
+			tasks: [{ id: "45C9C8A246A926F4", type: "item", item: { count: 1, id: "backrooms:object_28" } }]
+			rewards: [ ]
+		}
+		{
+			id: "23626A0D7B19BA8B"
+			icon: { id: "backrooms:object_29" }
+			shape: "circle"
+			x: 4.5d
+			y: 3.0d
+			tasks: [{ id: "06E55A3978711876", type: "item", item: { count: 1, id: "backrooms:object_29" } }]
+			rewards: [ ]
+		}
+		{
+			id: "6D151B04E86733CB"
+			icon: { id: "backrooms:object_30" }
+			shape: "circle"
+			x: 6.0d
+			y: 3.0d
+			tasks: [{ id: "74B5E62D14D8D660", type: "item", item: { count: 1, id: "backrooms:object_30" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0E966434B6F3266D"
+			icon: { id: "backrooms:object_31" }
+			shape: "circle"
+			x: 7.5d
+			y: 3.0d
+			tasks: [{ id: "6D87468CAD4B9C19", type: "item", item: { count: 1, id: "backrooms:object_31" } }]
+			rewards: [ ]
+		}
+		{
+			id: "055950E8E5A75E54"
+			icon: { id: "backrooms:object_32" }
+			shape: "circle"
+			x: 9.0d
+			y: 3.0d
+			tasks: [{ id: "012664DAE37B3C17", type: "item", item: { count: 1, id: "backrooms:object_32" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1E806B019B2FE963"
+			icon: { id: "backrooms:object_33" }
+			shape: "circle"
+			x: 10.5d
+			y: 3.0d
+			tasks: [{ id: "106BD30EDF6E8EF1", type: "item", item: { count: 1, id: "backrooms:object_33" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7B6988F9088438C8"
+			icon: { id: "backrooms:object_34" }
+			shape: "circle"
+			x: 12.0d
+			y: 3.0d
+			tasks: [{ id: "420ACA9FC7F1A125", type: "item", item: { count: 1, id: "backrooms:object_34" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3D6924C4656BECC5"
+			icon: { id: "backrooms:object_35" }
+			shape: "circle"
+			x: 13.5d
+			y: 3.0d
+			tasks: [{ id: "41EBDA172CBE23D6", type: "item", item: { count: 1, id: "backrooms:object_35" } }]
+			rewards: [ ]
+		}
+		{
+			id: "37EFC236C670F81A"
+			icon: { id: "backrooms:object_36" }
+			shape: "circle"
+			x: 15.0d
+			y: 3.0d
+			tasks: [{ id: "48BDEEC27217B101", type: "item", item: { count: 1, id: "backrooms:object_36" } }]
+			rewards: [ ]
+		}
+		{
+			id: "63383655DF31D31D"
+			icon: { id: "backrooms:object_37" }
+			shape: "circle"
+			x: 16.5d
+			y: 3.0d
+			tasks: [{ id: "3701741FC133601B", type: "item", item: { count: 1, id: "backrooms:object_37" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2BD6AC639D5C99AE"
+			icon: { id: "backrooms:object_38" }
+			shape: "circle"
+			x: 0.0d
+			y: 4.5d
+			tasks: [{ id: "544B0FBFC64564C6", type: "item", item: { count: 1, id: "backrooms:object_38" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7C5DCC392536451E"
+			icon: { id: "backrooms:object_39" }
+			shape: "circle"
+			x: 1.5d
+			y: 4.5d
+			tasks: [{ id: "3B1B829D106149CD", type: "item", item: { count: 1, id: "backrooms:object_39" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2341A130BCBB1F4B"
+			icon: { id: "backrooms:object_40" }
+			shape: "circle"
+			x: 3.0d
+			y: 4.5d
+			tasks: [{ id: "15EE5F9BF1EAD4F1", type: "item", item: { count: 1, id: "backrooms:object_40" } }]
+			rewards: [ ]
+		}
+		{
+			id: "527C06C67C626B03"
+			icon: { id: "backrooms:object_41" }
+			shape: "square"
+			x: 4.5d
+			y: 4.5d
+			tasks: [{ id: "31821E4ED7F389C5", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "5F19478C29AF5D18"
+			icon: { id: "backrooms:object_42" }
+			shape: "circle"
+			x: 6.0d
+			y: 4.5d
+			tasks: [{ id: "23A299A2423F52BB", type: "item", item: { count: 1, id: "backrooms:object_42" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0F23DF137D4D3E01"
+			icon: { id: "backrooms:object_43" }
+			shape: "circle"
+			x: 7.5d
+			y: 4.5d
+			tasks: [{ id: "147727F573624F4B", type: "item", item: { count: 1, id: "backrooms:object_43" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3492968C7BB96E99"
+			icon: { id: "backrooms:object_44" }
+			shape: "circle"
+			x: 9.0d
+			y: 4.5d
+			tasks: [{ id: "01E98CB29A1710D6", type: "item", item: { count: 1, id: "backrooms:object_44" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7FAE82BFB8E33AEA"
+			icon: { id: "backrooms:object_45" }
+			shape: "circle"
+			x: 10.5d
+			y: 4.5d
+			tasks: [{ id: "41452A1780FCE745", type: "item", item: { count: 1, id: "backrooms:object_45" } }]
+			rewards: [ ]
+		}
+		{
+			id: "68750DB31B7C281D"
+			icon: { id: "backrooms:object_46" }
+			shape: "circle"
+			x: 12.0d
+			y: 4.5d
+			tasks: [{ id: "28620BB6E2E79014", type: "item", item: { count: 1, id: "backrooms:object_46" } }]
+			rewards: [ ]
+		}
+		{
+			id: "70A2CDBCF117B712"
+			icon: { id: "backrooms:object_47" }
+			shape: "square"
+			x: 13.5d
+			y: 4.5d
+			tasks: [{ id: "62BF0E61229DEDAC", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "29F921042A3F9977"
+			icon: { id: "backrooms:object_48" }
+			shape: "circle"
+			x: 15.0d
+			y: 4.5d
+			tasks: [{ id: "38E7777CB778ED56", type: "item", item: { count: 1, id: "backrooms:object_48" } }]
+			rewards: [ ]
+		}
+		{
+			id: "765AE80F60F6D4FE"
+			icon: { id: "backrooms:object_49" }
+			shape: "circle"
+			x: 16.5d
+			y: 4.5d
+			tasks: [{ id: "222ACCB2EF0FB31F", type: "item", item: { count: 1, id: "backrooms:object_49" } }]
+			rewards: [ ]
+		}
+		{
+			id: "33FEB43AD627B301"
+			icon: { id: "backrooms:object_50" }
+			shape: "square"
+			x: 0.0d
+			y: 6.0d
+			tasks: [{ id: "73913F07DB493C5C", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "236814181E68C394"
+			icon: { id: "backrooms:object_51" }
+			shape: "circle"
+			x: 1.5d
+			y: 6.0d
+			tasks: [{ id: "36B4032EA140833D", type: "item", item: { count: 1, id: "backrooms:object_51" } }]
+			rewards: [ ]
+		}
+		{
+			id: "444245171A085ED3"
+			icon: { id: "backrooms:object_52" }
+			shape: "square"
+			x: 3.0d
+			y: 6.0d
+			tasks: [{ id: "346D8292EED8EC7C", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "371895E6758945E6"
+			icon: { id: "backrooms:object_55" }
+			shape: "circle"
+			x: 4.5d
+			y: 6.0d
+			tasks: [{ id: "61547534EE4C2A10", type: "item", item: { count: 1, id: "backrooms:object_55" } }]
+			rewards: [ ]
+		}
+		{
+			id: "07A120424F00FF89"
+			icon: { id: "backrooms:object_56" }
+			shape: "circle"
+			x: 6.0d
+			y: 6.0d
+			tasks: [{ id: "3FAADBAF82E01C55", type: "item", item: { count: 1, id: "backrooms:object_56" } }]
+			rewards: [ ]
+		}
+		{
+			id: "562D69D1FDC9676C"
+			icon: { id: "backrooms:object_57" }
+			shape: "circle"
+			x: 7.5d
+			y: 6.0d
+			tasks: [{ id: "2D5AA1B21C1DA12B", type: "item", item: { count: 1, id: "backrooms:object_57" } }]
+			rewards: [ ]
+		}
+		{
+			id: "27AB13F1FF5A09E6"
+			icon: { id: "backrooms:object_59" }
+			shape: "circle"
+			x: 9.0d
+			y: 6.0d
+			tasks: [{ id: "19FAAA95B045DC3C", type: "item", item: { count: 1, id: "backrooms:object_59" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0F93B5535EADE84C"
+			icon: { id: "backrooms:object_60" }
+			shape: "square"
+			x: 10.5d
+			y: 6.0d
+			tasks: [{ id: "3BF92A488059B11C", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "01FEC988E7956B6F"
+			icon: { id: "backrooms:object_61" }
+			shape: "square"
+			x: 12.0d
+			y: 6.0d
+			tasks: [{ id: "40D4C45A406AC690", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "70ECCF37B5153B4E"
+			icon: { id: "backrooms:object_63" }
+			shape: "circle"
+			x: 13.5d
+			y: 6.0d
+			tasks: [{ id: "1ABA291D18C4BBE6", type: "item", item: { count: 1, id: "backrooms:object_63" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0E22AA4445357C65"
+			icon: { id: "backrooms:object_64" }
+			shape: "circle"
+			x: 15.0d
+			y: 6.0d
+			tasks: [{ id: "075CCD8CE003D28B", type: "item", item: { count: 1, id: "backrooms:object_64" } }]
+			rewards: [ ]
+		}
+		{
+			id: "122E904441357E27"
+			icon: { id: "backrooms:object_65" }
+			shape: "square"
+			x: 16.5d
+			y: 6.0d
+			tasks: [{ id: "3688F28BCD79AADB", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "7C7A0092E17BBB45"
+			icon: { id: "backrooms:object_66" }
+			shape: "circle"
+			x: 0.0d
+			y: 7.5d
+			tasks: [{ id: "613E52792C1228A6", type: "item", item: { count: 1, id: "backrooms:object_66" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3737A4DE0530BAA3"
+			icon: { id: "backrooms:object_67" }
+			shape: "circle"
+			x: 1.5d
+			y: 7.5d
+			tasks: [{ id: "23D7FC7122391562", type: "item", item: { count: 1, id: "backrooms:object_67" } }]
+			rewards: [ ]
+		}
+		{
+			id: "758E32A8FEBFC0B6"
+			icon: { id: "backrooms:object_68" }
+			shape: "circle"
+			x: 3.0d
+			y: 7.5d
+			tasks: [{ id: "60C620334246A2FD", type: "item", item: { count: 1, id: "backrooms:object_68" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4BCF54D95EE83798"
+			icon: { id: "backrooms:object_69" }
+			shape: "circle"
+			x: 4.5d
+			y: 7.5d
+			tasks: [{ id: "6411DC4437D8C3E4", type: "item", item: { count: 1, id: "backrooms:object_69" } }]
+			rewards: [ ]
+		}
+		{
+			id: "2C4CBD64978CE019"
+			icon: { id: "backrooms:object_70" }
+			shape: "square"
+			x: 6.0d
+			y: 7.5d
+			tasks: [{ id: "18AAB0AC3F0E50DB", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "4BC3A1AC8F4B041D"
+			icon: { id: "backrooms:object_71" }
+			shape: "circle"
+			x: 7.5d
+			y: 7.5d
+			tasks: [{ id: "74A2D0EE9B9267B3", type: "item", item: { count: 1, id: "backrooms:object_71" } }]
+			rewards: [ ]
+		}
+		{
+			id: "635B216665BBFA10"
+			icon: { id: "backrooms:object_73" }
+			shape: "circle"
+			x: 9.0d
+			y: 7.5d
+			tasks: [{ id: "2F292714C4688ED0", type: "item", item: { count: 1, id: "backrooms:object_73" } }]
+			rewards: [ ]
+		}
+		{
+			id: "15D8713D382EB2E6"
+			icon: { id: "backrooms:object_74" }
+			shape: "circle"
+			x: 10.5d
+			y: 7.5d
+			tasks: [{ id: "6E6E238D02A3FFA6", type: "item", item: { count: 1, id: "backrooms:object_74" } }]
+			rewards: [ ]
+		}
+		{
+			id: "22DC45EE87F7E3BF"
+			icon: { id: "backrooms:object_75" }
+			shape: "circle"
+			x: 12.0d
+			y: 7.5d
+			tasks: [{ id: "3041657984C50BEB", type: "item", item: { count: 1, id: "backrooms:object_75" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4E4809AB9526F44E"
+			icon: { id: "backrooms:object_77" }
+			shape: "circle"
+			x: 13.5d
+			y: 7.5d
+			tasks: [{ id: "5DFF8A78449BF1CA", type: "item", item: { count: 1, id: "backrooms:object_77" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7CC618A40EBDC79A"
+			icon: { id: "backrooms:object_78" }
+			shape: "circle"
+			x: 15.0d
+			y: 7.5d
+			tasks: [{ id: "286C614A740CC5C6", type: "item", item: { count: 1, id: "backrooms:object_78" } }]
+			rewards: [ ]
+		}
+		{
+			id: "1C3C768293C794FD"
+			icon: { id: "backrooms:object_79" }
+			shape: "circle"
+			x: 16.5d
+			y: 7.5d
+			tasks: [{ id: "39BE4B55EBB76F03", type: "item", item: { count: 1, id: "backrooms:object_79" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7972AC8BCD5D8FA5"
+			icon: { id: "backrooms:object_80" }
+			shape: "circle"
+			x: 0.0d
+			y: 9.0d
+			tasks: [{ id: "0A1C48C86E5E5749", type: "item", item: { count: 1, id: "backrooms:object_80" } }]
+			rewards: [ ]
+		}
+		{
+			id: "225531EA58871476"
+			icon: { id: "backrooms:object_81" }
+			shape: "square"
+			x: 1.5d
+			y: 9.0d
+			tasks: [{ id: "206ECBCA7F43C618", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "7D1432D3C1595C01"
+			icon: { id: "backrooms:object_82" }
+			shape: "circle"
+			x: 3.0d
+			y: 9.0d
+			tasks: [{ id: "4BBB78814DDE42A1", type: "item", item: { count: 1, id: "backrooms:object_82" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4FEABCE714850D17"
+			icon: { id: "backrooms:dust_bin" }
+			shape: "square"
+			x: 4.5d
+			y: 9.0d
+			tasks: [{ id: "63E3A660F767B59A", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "6A979C0856E88887"
+			icon: { id: "backrooms:object_84" }
+			shape: "square"
+			x: 6.0d
+			y: 9.0d
+			tasks: [{ id: "458042AEFEFC9DD9", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "4A7BA4F89E02CF23"
+			icon: { id: "backrooms:object_85" }
+			shape: "circle"
+			x: 7.5d
+			y: 9.0d
+			tasks: [{ id: "46FCF04DBB7DC76C", type: "item", item: { count: 1, id: "backrooms:object_85" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7B5B35CCEC97017A"
+			icon: { id: "backrooms:object_86" }
+			shape: "circle"
+			x: 9.0d
+			y: 9.0d
+			tasks: [{ id: "2E328E86FA7C8DED", type: "item", item: { count: 1, id: "backrooms:object_86" } }]
+			rewards: [ ]
+		}
+		{
+			id: "58F19DBCEAA751C0"
+			icon: { id: "backrooms:object_87" }
+			shape: "circle"
+			x: 10.5d
+			y: 9.0d
+			tasks: [{ id: "48033A0AB3D4D379", type: "item", item: { count: 1, id: "backrooms:object_87" } }]
+			rewards: [ ]
+		}
+		{
+			id: "3857A8F111749B1E"
+			icon: { id: "backrooms:object_88" }
+			shape: "circle"
+			x: 12.0d
+			y: 9.0d
+			tasks: [{ id: "1B71B6555DEDEAC9", type: "item", item: { count: 1, id: "backrooms:object_88" } }]
+			rewards: [ ]
+		}
+		{
+			id: "17083B2765302286"
+			icon: { id: "backrooms:object_89" }
+			shape: "square"
+			x: 13.5d
+			y: 9.0d
+			tasks: [{ id: "05DD386FA855B544", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "2D0B83C174ADD444"
+			icon: { id: "backrooms:object_90_blue" }
+			shape: "square"
+			x: 15.0d
+			y: 9.0d
+			tasks: [{ id: "33B2306933FF22BA", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "51A82FB1BC6D50C0"
+			icon: { id: "backrooms:object_91" }
+			shape: "circle"
+			x: 16.5d
+			y: 9.0d
+			tasks: [{ id: "6F693B29F242B79B", type: "item", item: { count: 1, id: "backrooms:object_91" } }]
+			rewards: [ ]
+		}
+		{
+			id: "645ABBE963950665"
+			icon: { id: "backrooms:object_92" }
+			shape: "circle"
+			x: 0.0d
+			y: 10.5d
+			tasks: [{ id: "6AEC14095DDC90A6", type: "item", item: { count: 1, id: "backrooms:object_92" } }]
+			rewards: [ ]
+		}
+		{
+			id: "5F5407D9C1E8E733"
+			icon: { id: "backrooms:object_93" }
+			shape: "circle"
+			x: 1.5d
+			y: 10.5d
+			tasks: [{ id: "13D303411FB9B854", type: "item", item: { count: 1, id: "backrooms:object_93" } }]
+			rewards: [ ]
+		}
+		{
+			id: "102075FBFE7841EC"
+			icon: { id: "backrooms:object_94" }
+			shape: "circle"
+			x: 3.0d
+			y: 10.5d
+			tasks: [{ id: "0F3F8825C1B3FF12", type: "item", item: { count: 1, id: "backrooms:object_94" } }]
+			rewards: [ ]
+		}
+		{
+			id: "585B5B9A207493EF"
+			icon: { id: "backrooms:object_95" }
+			shape: "circle"
+			x: 4.5d
+			y: 10.5d
+			tasks: [{ id: "22E251FFDE571DFC", type: "item", item: { count: 1, id: "backrooms:object_95" } }]
+			rewards: [ ]
+		}
+		{
+			id: "0263B1CE4F5983CD"
+			icon: { id: "backrooms:object_96" }
+			shape: "circle"
+			x: 6.0d
+			y: 10.5d
+			tasks: [{ id: "69FE7BAC07E3372C", type: "item", item: { count: 1, id: "backrooms:object_96" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4BE82D9A87EC78C9"
+			icon: { id: "backrooms:object_97" }
+			shape: "square"
+			x: 7.5d
+			y: 10.5d
+			tasks: [{ id: "427864F7CB71A8BB", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "0DBC6E11DD0EC02F"
+			icon: { id: "backrooms:object_98" }
+			shape: "circle"
+			x: 9.0d
+			y: 10.5d
+			tasks: [{ id: "2EA273349FDBBAE9", type: "item", item: { count: 1, id: "backrooms:object_98" } }]
+			rewards: [ ]
+		}
+		{
+			id: "445BD67D58E1F56C"
+			icon: { id: "backrooms:object_99" }
+			shape: "circle"
+			x: 10.5d
+			y: 10.5d
+			tasks: [{ id: "28DA288C374C1D83", type: "item", item: { count: 1, id: "backrooms:object_99" } }]
+			rewards: [ ]
+		}
+		{
+			id: "7F19BC3CE782BFE8"
+			icon: { id: "backrooms:object_100" }
+			shape: "circle"
+			x: 12.0d
+			y: 10.5d
+			tasks: [{ id: "60901C9C72A08FD7", type: "item", item: { count: 1, id: "backrooms:object_100" } }]
+			rewards: [ ]
+		}
+		{
+			id: "466420B5F2595685"
+			icon: { id: "backrooms:object_101" }
+			shape: "circle"
+			x: 13.5d
+			y: 10.5d
+			tasks: [{ id: "7279252606A88B47", type: "item", item: { count: 1, id: "backrooms:object_101" } }]
+			rewards: [ ]
+		}
+		{
+			id: "21FB6F215810AA24"
+			icon: { id: "backrooms:object_201" }
+			shape: "circle"
+			x: 15.0d
+			y: 10.5d
+			tasks: [{ id: "4F503BB60804F30A", type: "item", item: { count: 1, id: "backrooms:object_201" } }]
+			rewards: [ ]
+		}
+		{
+			id: "029533ADBD25891E"
+			icon: { id: "backrooms:object_216" }
+			shape: "circle"
+			x: 16.5d
+			y: 10.5d
+			tasks: [{ id: "387092676EA57030", type: "item", item: { count: 1, id: "backrooms:object_216" } }]
+			rewards: [ ]
+		}
+		{
+			id: "5771199B7277840B"
+			icon: { id: "backrooms:object_365" }
+			shape: "circle"
+			x: 0.0d
+			y: 12.0d
+			tasks: [{ id: "59302CA5ADCE1132", type: "item", item: { count: 1, id: "backrooms:object_365" } }]
+			rewards: [ ]
+		}
+		{
+			id: "4437B348355C1EE8"
+			icon: { id: "backrooms:object_666" }
+			shape: "circle"
+			x: 1.5d
+			y: 12.0d
+			tasks: [{ id: "26E2070B6F0B2A7C", type: "item", item: { count: 1, id: "backrooms:object_666" } }]
+			rewards: [ ]
+		}
+	]
+}

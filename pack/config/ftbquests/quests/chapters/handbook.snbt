@@ -81,6 +81,15 @@
 			rewards: [ ]
 		}
 		{
+			id: "04295E4DB3E0EB68"
+			icon: { id: "backrooms:object_51" }
+			shape: "square"
+			x: 6d
+			y: 1.5d
+			tasks: [{ id: "596758D0953ABD9D", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
 			id: "699D422498ED3C8A"
 			icon: { id: "minecraft:spyglass" }
 			shape: "square"

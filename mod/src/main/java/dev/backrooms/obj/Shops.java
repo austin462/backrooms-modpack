@@ -59,6 +59,7 @@ public final class Shops {
         Stand(ServerPlayer p, String id, Shop shop) {
             this.p = p;
             this.id = id;
+            this.trading = p;   // 沒有登記的話，選單下一刻就會被關掉
             var persuasion = p.getEffect(ModEffects.PERSUASION);
             for (int i = 0; i < shop.offers.size(); i++) {
                 Offer o = shop.offers.get(i);

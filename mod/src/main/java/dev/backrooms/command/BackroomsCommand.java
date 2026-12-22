@@ -18,6 +18,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -103,6 +104,9 @@ public final class BackroomsCommand {
                     c.getSource().sendSuccess(() -> Component.literal(b == null ? "none" : "thin " + b.toShortString()), false);
                     return b == null ? 0 : 1;
                 }))
+                .then(Commands.literal("objects").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("use").then(Commands.argument("id", StringArgumentType.word()).executes(BackroomsCommand::useObject)))
+                        .then(Commands.argument("level", StringArgumentType.word()).then(Commands.argument("chunks", IntegerArgumentType.integer(1, 24)).executes(BackroomsCommand::objects))))
                 .then(Commands.literal("check").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(8, 512)).executes(BackroomsCommand::check))))
@@ -168,6 +172,61 @@ public final class BackroomsCommand {
     }
 
     /** 不產生區塊，直接問生成器：每一柱能站人的地方頭上有沒有屋頂；每一格水的旁邊和底下有沒有漏洞。 */
+    /** 測試用：這一層附近放了哪些物品與設施，各幾個、第一個在哪裡。 */
+    private static int objects(CommandContext<CommandSourceStack> c) {
+        Levels.Info info = find(StringArgumentType.getString(c, "level"));
+        if (info == null) return 0;
+        ServerLevel level = c.getSource().getServer().getLevel(info.key());
+        int n = IntegerArgumentType.getInteger(c, "chunks");
+        java.util.TreeMap<String, Integer> count = new java.util.TreeMap<>();
+        java.util.Map<String, String> where = new java.util.HashMap<>();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int cx = 0; cx < n; cx++) for (int cz = 0; cz < n; cz++) {
+            var ch = level.getChunk(cx, cz);
+            for (int i = 0; i < ch.getSectionsCount(); i++) {
+                var sec = ch.getSection(i);
+                if (sec.hasOnlyAir() || !sec.maybeHas(b -> named(b) != null)) continue;
+                for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
+                    String k = named(sec.getBlockState(x, y, z));
+                    if (k == null) continue;
+                    m.set(cx * 16 + x, ch.getSectionYFromSectionIndex(i) * 16 + y, cz * 16 + z);
+                    if (ch.getBlockEntity(m) instanceof dev.backrooms.block.LooseItemBlock.Entity e) k = "item:" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.item.getItem()).getPath();
+                    count.merge(k, 1, Integer::sum);
+                    where.putIfAbsent(k, m.getX() + " " + m.getY() + " " + m.getZ());
+                }
+            }
+        }
+        StringBuilder b = new StringBuilder(info.id()).append(" ").append(n * n).append(" chunks:");
+        count.forEach((k, v) -> b.append(" ").append(k).append("=").append(v).append("@").append(where.get(k)).append(";"));
+        c.getSource().sendSuccess(() -> Component.literal(b.toString()), false);
+        return 1;
+    }
+
+    private static String named(BlockState b) {
+        String k = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b.getBlock()).getPath();
+        return b.getBlock() instanceof dev.backrooms.block.PropBlock || b.getBlock() instanceof dev.backrooms.block.LooseItemBlock || k.equals("object_50") || k.equals("jade_ore") || k.equals("sage_ore") ? k : null;
+    }
+
+    /** 測試用：把這件物品的每一種用法都跑一遍（id = all 是全部）。 */
+    private static int useObject(CommandContext<CommandSourceStack> c) {
+        ServerPlayer p = c.getSource().getPlayer();
+        if (p == null) return 0;
+        String id = StringArgumentType.getString(c, "id");
+        StringBuilder b = new StringBuilder();
+        int n = 0;
+        for (var d : dev.backrooms.item.ObjectDef.ALL.values()) {
+            if (!id.equals("all") && !id.equals(d.id())) continue;
+            for (int v = 0; v < Math.max(1, d.vars()); v++) {
+                n++;
+                try { dev.backrooms.item.ObjectUse.test(p, d, v); }
+                catch (Throwable t) { b.append(" ").append(d.id()).append("/").append(v).append(": ").append(t).append(" at ").append(t.getStackTrace()[0]).append(";"); BackroomsMod.LOGGER.error("object test " + d.id(), t); }
+            }
+        }
+        int total = n;
+        c.getSource().sendSuccess(() -> Component.literal("tested " + total + (b.isEmpty() ? " ok" : " FAIL:" + b)), false);
+        return 1;
+    }
+
     private static int check(CommandContext<CommandSourceStack> c) {
         Levels.Info info = find(StringArgumentType.getString(c, "level"));
         if (info == null) return 0;

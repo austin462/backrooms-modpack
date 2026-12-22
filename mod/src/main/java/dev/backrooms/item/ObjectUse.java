@@ -1195,6 +1195,19 @@ public final class ObjectUse {
     }
 
     /** 隨機決定款式。暗黑修復瓶和鑰匙看層級。 */
+    /** 給 /backrooms objects use：右鍵、吃喝、帶在身上，全部跑一遍。 */
+    public static void test(ServerPlayer p, ObjectDef d, int v) {
+        ItemStack s = stack(d.id(), 1, d.vars() > 0 ? v : -1);
+        p.getInventory().setItem(p.getInventory().selected, s);
+        s.inventoryTick(p.level(), p, p.getInventory().selected, true);
+        if (!(s.getItem() instanceof ObjectItem)) return;
+        for (int i = 0; i < 3; i++) carried(p, s, d.id(), p.getInventory().selected, i % 2 == 0);
+        ItemStack two = p.getMainHandItem();
+        if (d.usesItem()) consume(p, s.copyWithCount(1), d.id());
+        if (!d.usesItem() || hasSneakUse(d.id())) use(p, two, InteractionHand.MAIN_HAND, d.id());
+        p.getInventory().setItem(p.getInventory().selected, ItemStack.EMPTY);
+    }
+
     static int rollVariant(ObjectDef d, ServerPlayer p) {
         int n = levelNumber(p.level().dimension());
         if (d.id().equals("object_35")) return switch (n) { case 143 -> 0; case 205, 260, 299 -> 1; case 158 -> 2; case 197 -> 4; default -> 3; };
