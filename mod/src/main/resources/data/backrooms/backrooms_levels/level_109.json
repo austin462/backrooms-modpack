@@ -1,13 +1,12 @@
 {
   "dimension": "backrooms:level_109",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_114",
-      "desc": "进入在Level 109的走廊中任意一间被标记有出口记号的门会来到Level …",
-      "style": "metal",
-      "weight": 3
+      "desc": "走廊裡標著出口記號的門",
+      "style": "metal"
     }
   ]
 }

@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_108",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "跟著紫色的踪跡一直走到底",
+      "trigger": "on:minecraft.purple_glazed_terracotta"
+    }
+  ]
 }

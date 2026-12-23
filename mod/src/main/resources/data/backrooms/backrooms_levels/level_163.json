@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_163",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）待在空調機組旁邊等。墜落的電梯偶爾會再上來一次",
+      "trigger": "late:minecraft.cut_copper:600"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "Wiki：墜入虛空者的結局無人知曉",
+      "trigger": "fall"
+    }
+  ]
 }

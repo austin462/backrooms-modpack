@@ -1,19 +1,18 @@
 {
   "dimension": "backrooms:level_127",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
-    {
-      "how": "noclip",
-      "to": "backrooms:level_11",
-      "desc": "从Level 127红色走廊楼层的吊顶天花板坠落，总会随机进入Level 11…",
-      "weight": 3
-    },
     {
       "how": "door",
       "to": "backrooms:level_4",
-      "desc": "Level 127内有少量房门可以通往Level 4的空置办公室",
-      "style": "metal",
-      "weight": 3
+      "desc": "少數幾扇門通往 Level 4 的空置辦公室",
+      "style": "metal"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "從紅色走廊那一層的吊頂掉下去：Level 11 的紅燈區",
+      "trigger": "touch:wall_hole"
     }
   ]
 }

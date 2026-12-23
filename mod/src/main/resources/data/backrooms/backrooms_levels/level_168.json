@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_168",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_227",
-      "desc": "徒步翻越环绕Level 168的群山，会到达Level 227",
-      "weight": 3
+      "desc": "徒步翻過環繞這裡的群山",
+      "trigger": "far:330"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_8",
-      "desc": "某些洞穴可能会将人送往Level 8",
-      "weight": 3
+      "desc": "山壁上的某些洞穴",
+      "trigger": "touch:cave_mouth"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_93",
-      "desc": "在雪崩中尝试切出可能会切入Level 93",
-      "weight": 3
+      "desc": "在雪崩中切出",
+      "trigger": "walk:minecraft.snow_block:1200"
     }
   ]
 }

@@ -1,72 +1,24 @@
 {
   "dimension": "backrooms:level_162",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_0",
-      "desc": "通过办公间平台上的一扇门离开，或停留于有外墙的平台上在后退时切出，会随机进入L…",
-      "style": "metal",
-      "weight": 3
+      "desc": "辦公間平台上的一扇門",
+      "style": "metal"
     },
     {
       "how": "door",
       "to": "backrooms:level_1",
-      "desc": "通过办公间平台上的一扇门离开，或停留于有外墙的平台上在后退时切出，会随机进入L…",
-      "style": "metal",
-      "weight": 3
+      "desc": "辦公間平台上的一扇門",
+      "style": "metal"
     },
     {
-      "how": "noclip",
-      "to": "backrooms:level_0",
-      "desc": "当平台后退时，于任何平台的次墙进行切入也将导致随机达到Level 0或Leve…",
-      "weight": 3
-    },
-    {
-      "how": "noclip",
-      "to": "backrooms:level_1",
-      "desc": "当平台后退时，于任何平台的次墙进行切入也将导致随机达到Level 0或Leve…",
-      "weight": 3
-    },
-    {
-      "how": "door",
-      "to": "backrooms:level_57",
-      "desc": "穿过卧室平台上的卧室门，门旁边有一幅画将通向Level 57",
-      "style": "metal",
-      "weight": 3
-    },
-    {
-      "how": "noclip",
-      "to": "backrooms:level_81",
-      "desc": "切入一个办公平台的次墙可以直达Level 81",
-      "weight": 3
-    },
-    {
-      "how": "noclip",
-      "to": "backrooms:level_170",
-      "desc": "切入混凝土墙就会来到Level 170的二型水泥箱",
-      "weight": 3
-    },
-    {
-      "how": "door",
-      "to": "backrooms:level_277",
-      "desc": "穿过混凝土墙和次墙上任何打开的门可能会进入Level 277",
-      "style": "metal",
-      "weight": 3
-    },
-    {
-      "how": "door",
-      "to": "backrooms:level_111",
-      "desc": "从郊外房间平台上的门出去可能会通向Level 111、level-409或Le…",
-      "style": "metal",
-      "weight": 3
-    },
-    {
-      "how": "door",
-      "to": "backrooms:level_566",
-      "desc": "从郊外房间平台上的门出去可能会通向Level 111、level-409或Le…",
-      "style": "metal",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_162",
+      "desc": "往下掉：灰色的空無裡沒有墜落傷害，會再落到另一座平台",
+      "trigger": "fall"
     }
   ]
 }

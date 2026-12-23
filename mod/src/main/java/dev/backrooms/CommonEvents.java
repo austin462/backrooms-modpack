@@ -22,6 +22,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class CommonEvents {
 
     @SubscribeEvent
+    public static void onChat(net.neoforged.neoforge.event.ServerChatEvent event) {
+        var p = event.getPlayer();
+        p.server.execute(() -> SpecialExits.said(p, event.getRawText()));     // 先讓話說出口，再離開
+    }
+
+    @SubscribeEvent
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         dev.backrooms.item.ObjectItem.onRightClickBlock(e);
         if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer b) barrel(b, e.getPos());

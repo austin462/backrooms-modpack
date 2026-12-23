@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_110",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_78",
+      "desc": "隔艙牆上的氣閘",
+      "style": "metal"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:back",
+      "desc": "你可以回到原來的層級；但是，得留下另一半"
+    }
+  ]
 }

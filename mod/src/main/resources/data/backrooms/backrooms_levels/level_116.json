@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_116",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_117",
+      "desc": "爬上聖山，走進山頂的洞",
+      "trigger": "touch:cave_painting"
+    }
+  ]
 }

@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_175",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
-      "to": "backrooms:level_11",
-      "desc": "在他的案例中，爬进一辆矿车并拉动其刹车杆触发了前往 Level 11 的切行",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "從好萊塢大道與藤街口的樓梯往下，穿過走廊、再穿過礦坑，走到最暗的地方",
+      "trigger": "touch:mine_dark"
     }
   ]
 }

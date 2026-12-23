@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_136",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_1",
-      "desc": "如果你对这里挺了解，请先把信息交给M.E.G.，如果没有办法交给M.E.G.的…",
-      "weight": 3
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "從那扇門出去：關上它，它就會移到別的地方",
+      "style": "dark_wood"
     }
   ]
 }

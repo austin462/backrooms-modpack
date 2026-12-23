@@ -1,30 +1,24 @@
 {
   "dimension": "backrooms:level_148",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_166",
-      "desc": "在落入虚空一段时间后可能会进入Level 166",
-      "weight": 3
+      "desc": "掉進虛空裡",
+      "trigger": "fall"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_365",
-      "desc": "切入一面高大的铜镜后会进入Level 365",
-      "weight": 3
+      "desc": "切入一面高大的銅鏡",
+      "trigger": "touch:copper_mirror"
     },
     {
-      "how": "threshold",
-      "to": "backrooms:level_68",
-      "desc": "抓住一包爆米花后可能会进入Level 68",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_66",
-      "desc": "某个房间中会渗出绿色的水和泥巴，进入其中后会来到Level 66",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "在這裡切不出去；只有「意外」才能讓你離開",
+      "trigger": "time:1800-900"
     }
   ]
 }

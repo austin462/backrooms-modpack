@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_172",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "從纜椅上跳下去（唯一的辦法，而且越快越好）",
+      "trigger": "fall"
+    }
+  ]
 }

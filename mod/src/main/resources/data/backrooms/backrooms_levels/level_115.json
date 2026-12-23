@@ -1,12 +1,47 @@
 {
   "dimension": "backrooms:level_115",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "消防通道",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "消防通道",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "消防通道",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_57",
+      "desc": "消防通道",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_80",
+      "desc": "消防通道",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_168",
+      "desc": "消防通道",
+      "style": "stairwell"
+    },
     {
       "how": "noclip",
       "to": "backrooms:level_162",
-      "desc": "在层级内大部分区域切出通常会抵达Level 162",
-      "weight": 6
+      "desc": "在大部分區域切出"
     }
   ]
 }

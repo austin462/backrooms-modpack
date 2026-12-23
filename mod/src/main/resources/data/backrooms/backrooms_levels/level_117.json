@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_117",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:level_116",
+      "desc": "切入刻滿故事的岩壁，回到小鎮"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "哭泣洞穴最深處：「峽谷都」（還沒做，先通往任意一層）",
+      "trigger": "touch:wall_hole"
+    }
+  ]
 }

@@ -1,30 +1,36 @@
 {
   "dimension": "backrooms:level_170",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_10",
-      "desc": "深入Level 170的森林可能使人员进入Level 10，这是由于前者渐变为…",
-      "weight": 3
+      "desc": "走進兩側森林的深處",
+      "trigger": "near:minecraft.oak_leaves:200"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_162",
-      "desc": "Level 170的某些二型水泥箱可通向Level 162",
-      "weight": 3
+      "desc": "某些水泥箱最裡面的潮濕牆面",
+      "trigger": "touch:damp_concrete"
     },
     {
-      "how": "other",
+      "how": "special",
+      "to": "backrooms:level_162",
+      "desc": "某些水泥箱最裡面的潮濕牆面",
+      "trigger": "touch:damp_concrete"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_181",
-      "desc": "Level 170的某个特定的一型水泥箱可通向Level 181的B类矿洞",
-      "weight": 3
+      "desc": "某些水泥箱最裡面的潮濕牆面",
+      "trigger": "touch:damp_concrete"
     },
     {
-      "how": "threshold",
-      "to": "backrooms:level_204",
-      "desc": "攀爬这种树会将人员带到Level 204中相同的树冠上",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_174",
+      "desc": "某些水泥箱最裡面的潮濕牆面",
+      "trigger": "touch:damp_concrete"
     }
   ]
 }

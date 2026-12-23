@@ -1,48 +1,54 @@
 {
   "dimension": "backrooms:level_135",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_221",
-      "desc": "Level 221",
-      "weight": 3
+      "desc": "夢屋裡的白門",
+      "style": "white"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_303",
-      "desc": "Level 303",
-      "weight": 3
+      "desc": "夢屋裡的白門",
+      "style": "white"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_37",
-      "desc": "Level 37",
-      "weight": 3
+      "desc": "夢屋裡的藍門",
+      "style": "blue"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_18",
-      "desc": "Level 18",
-      "weight": 3
+      "desc": "夢屋裡的藍門",
+      "style": "blue"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_63",
-      "desc": "Level 63",
-      "weight": 3
+      "desc": "夢屋裡的木門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_345",
-      "desc": "Level 345",
-      "weight": 3
+      "desc": "夢屋裡的木門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_365",
+      "desc": "夢屋裡映著你的玻璃門",
+      "style": "glass"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "First Level 11, and now here",
-      "weight": 3
+      "desc": "夢屋裡映著你的玻璃門",
+      "style": "glass"
     }
   ]
 }

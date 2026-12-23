@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_131",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "你轉過身，朝來時的路回去",
+      "style": "white"
+    }
+  ]
 }

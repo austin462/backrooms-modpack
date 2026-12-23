@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_113",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "區域 א 廠房裡的出口門",
+      "style": "metal"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_110",
+      "desc": "從區域 ב 的邊緣跳下去",
+      "trigger": "fall"
+    }
+  ]
 }

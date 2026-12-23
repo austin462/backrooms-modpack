@@ -46,11 +46,11 @@ public final class Noclip {
 
     private static final String BUILT = "backrooms_built";
 
-    /** 還沒做專屬地形的層（Level 101 以後）。 */
+    /** 還沒做專屬地形的層（Level 201 以後，以及 Wiki 上也沒有紀錄的 143、169）。 */
     public static boolean unrecorded(ResourceKey<Level> k) {
         String p = k.location().getPath();
         if (!k.location().getNamespace().equals(BackroomsMod.MODID) || !p.startsWith("level_")) return false;
-        try { return Integer.parseInt(p.substring(6)) > 100; } catch (NumberFormatException e) { return false; }
+        try { return dev.backrooms.gen.BackroomsChunkGenerator.unbuilt(Integer.parseInt(p.substring(6))); } catch (NumberFormatException e) { return false; }
     }
 
     /** 最近待過的、有專屬地形的層。 */

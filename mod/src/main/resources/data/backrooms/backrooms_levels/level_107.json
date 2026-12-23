@@ -1,18 +1,17 @@
 {
   "dimension": "backrooms:level_107",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_68",
-      "desc": "爬上天花板的这些洞将带你来到其他层级，通常会来到Level 68",
-      "weight": 6
+      "desc": "每三十五個房間左右，天花板上會有一個能爬上去的洞",
+      "trigger": "touch:wall_hole"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_108",
-      "desc": "从地板切出将带你来到Level 108",
-      "weight": 3
+      "desc": "從地板切出"
     }
   ]
 }

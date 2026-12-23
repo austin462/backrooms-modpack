@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_106",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_107",
+      "desc": "殘存的牆上一扇特定的門",
+      "style": "metal"
+    }
+  ]
 }

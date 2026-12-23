@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_144",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "十座廢墟裡，只有不到一座還留著能用的出口",
+      "style": "dark_wood"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）被連續不斷的閃電打中",
+      "trigger": "storm"
+    }
+  ]
 }

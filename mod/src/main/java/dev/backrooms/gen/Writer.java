@@ -70,8 +70,8 @@ public final class Writer {
             s = s.setValue(dev.backrooms.block.ExitDoorBlock.UPPER, upper);
         }
         chunk.setBlockState(m.set(x, y, z), s, false);
-        // 欄杆、玻璃片、柵欄：區塊完成時依鄰居連起來（跨區塊也會），和原版結構的做法一樣
-        if (s.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock || s.getBlock() instanceof net.minecraft.world.level.block.WallBlock)
+        // 欄杆、玻璃片、柵欄、樓梯轉角：區塊完成時依鄰居連起來（跨區塊也會），和原版結構的做法一樣
+        if (s.getBlock() instanceof net.minecraft.world.level.block.CrossCollisionBlock || s.getBlock() instanceof net.minecraft.world.level.block.WallBlock || s.getBlock() instanceof net.minecraft.world.level.block.StairBlock)
             chunk.markPosForPostprocessing(m);
     }
 

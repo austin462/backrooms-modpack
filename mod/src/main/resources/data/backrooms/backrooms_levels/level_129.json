@@ -1,19 +1,18 @@
 {
   "dimension": "backrooms:level_129",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_130",
-      "desc": "找到一扇奇怪的黑门可以通向Level 130，但有风险",
-      "style": "metal",
-      "weight": 3
+      "desc": "一扇奇怪的黑門（有風險）",
+      "style": "metal"
     },
     {
-      "how": "other",
-      "to": "backrooms:level_11_1",
-      "desc": "这会回到Level 11.1",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "找到一片柔軟的黑雪跳進去：Level 11.1（還沒做，先通往 Level 11）",
+      "trigger": "on:soft_black_snow"
     }
   ]
 }

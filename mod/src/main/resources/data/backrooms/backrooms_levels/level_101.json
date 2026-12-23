@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_101",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_0",
-      "desc": "说出“我准备好回去了”总是会致人陷入昏迷，并在 Level 0 苏醒，通常伴有…",
-      "weight": 6
+      "desc": "在聊天欄說出「我準備好回去了」：你會昏過去，在 Level 0 醒來",
+      "trigger": "say:我準備好回去了|我准备好回去了|I'm ready to go back"
     }
   ]
 }

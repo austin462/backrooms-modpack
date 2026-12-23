@@ -1,5 +1,66 @@
 {
   "dimension": "backrooms:level_119",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "淺藍色的滑梯：藍色通道（還沒做，先通往任意一層）",
+      "trigger": "touch:minecraft.light_blue_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_26",
+      "desc": "紅色的滑梯：派對客那邊",
+      "trigger": "touch:minecraft.red_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_0",
+      "desc": "黃色的滑梯",
+      "trigger": "touch:minecraft.yellow_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_2",
+      "desc": "橙色的滑梯",
+      "trigger": "touch:minecraft.orange_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_276",
+      "desc": "橙色的滑梯",
+      "trigger": "touch:minecraft.orange_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "粉紅色的滑梯：會引來派對客",
+      "trigger": "touch:minecraft.pink_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "灰色、滿是污物的滑梯",
+      "trigger": "touch:minecraft.gray_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "米色的滑梯：終點（還沒做，先通往任意一層）",
+      "trigger": "touch:minecraft.brown_glazed_terracotta"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_6",
+      "desc": "黑色的滑梯：微笑者的房間（還沒做，先通往 Level 6）",
+      "trigger": "touch:minecraft.black_glazed_terracotta"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "極遠處的玻璃門",
+      "style": "glass"
+    }
+  ]
 }

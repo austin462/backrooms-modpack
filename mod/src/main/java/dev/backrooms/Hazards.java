@@ -1,6 +1,7 @@
 package dev.backrooms;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +25,7 @@ final class Hazards {
     /** Level 16 的雨林重力很弱；變成冰河期的地方就恢復正常。 */
     private static void gravity(ServerPlayer p) {
         String lv = p.level().dimension().location().getPath();
-        boolean weak = lv.equals("level_78") || lv.equals("level_16") && !iceAge(p);     // 78：太空站，幾乎沒有重力
+        boolean weak = lv.equals("level_78") || lv.equals("level_149") || lv.equals("level_16") && !iceAge(p);     // 78：太空站，幾乎沒有重力
         var g = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
         var fall = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE);
         if (g == null || fall == null || weak == g.hasModifier(WEAK)) return;
@@ -100,6 +101,29 @@ final class Hazards {
                 if (p.tickCount % 240 >= 20 || !p.level().canSeeSky(at.above()) || !p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) return;
                 warn(p, "rust");
                 if (p.getHealth() > 6) p.hurt(p.damageSources().magic(), 1); else p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 260, 0, true, false));
+            }
+            case "level_110", "level_129", "level_152", "level_168" -> { if (p.level().canSeeSky(at.above()) || p.level().dimension().location().getPath().equals("level_152")) cold(p, false); }
+            case "level_146", "level_159" -> { if (p.level().canSeeSky(at.above())) cold(p, false); }      // 暴風雪；進到屋裡就暖了
+            case "level_127" -> {      // 米黃色的牆看久了會頭痛、噁心
+                if (p.tickCount % 1800 < 20 && p.tickCount > 1800) { warn(p, "headache"); p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0, true, false)); }
+            }
+            case "level_141", "level_187" -> {      // 熔爐 56 度、永夏的田野：越跑越渴
+                if (p.tickCount % 400 < 20) { warn(p, "heat"); p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, p.isSprinting() ? 1 : 0, true, false)); }
+            }
+            case "level_154" -> { if (p.level().getBlockState(at).is(BuiltInRegistries.BLOCK.get(BackroomsMod.id("laser")))) p.hurt(p.damageSources().magic(), 3); }      // 光束會割人
+            case "level_166" -> {      // 站在燈照不到的地方，人會慢慢消失
+                if (p.level().getMaxLocalRawBrightness(at) > 2) { p.getPersistentData().putInt("backrooms_dark", 0); return; }
+                int n = p.getPersistentData().getInt("backrooms_dark") + 1; p.getPersistentData().putInt("backrooms_dark", n);
+                if (n > 6) { warn(p, "vanish"); p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false)); if (n > 14) p.hurt(p.damageSources().magic(), 2); }
+            }
+            case "level_172" -> {      // 纜椅坐得越久越冷
+                int n = p.isPassenger() ? p.getPersistentData().getInt("backrooms_lift") + 1 : 0; p.getPersistentData().putInt("backrooms_lift", n);
+                if (n > 60) cold(p, n > 420); if (n == 60 || n == 300) warn(p, "lift");
+            }
+            case "level_177" -> {      // 劇院的座椅：坐久了就不想站起來
+                if (!p.isPassenger()) return;
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 2, true, false));
+                if (p.tickCount % 100 < 20) { warn(p, "theatre"); p.hurt(p.damageSources().magic(), 2); }
             }
             default -> { }
         }

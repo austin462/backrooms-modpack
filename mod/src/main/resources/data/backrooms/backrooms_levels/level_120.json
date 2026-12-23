@@ -1,20 +1,17 @@
 {
   "dimension": "backrooms:level_120",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
-      "to": "backrooms:level_4_3",
-      "desc": "若要离开，你可以在服务器机房或漆黑走廊中发现可以把你带回Level 4.3的门…",
-      "style": "metal",
-      "weight": 3
+      "to": "backrooms:level_4",
+      "desc": "機房或黑走廊裡的門：回到 Level 4.3（還沒做，先通往 Level 4）",
+      "style": "metal"
     },
     {
-      "how": "door",
+      "how": "noclip",
       "to": "backrooms:level_70",
-      "desc": "若要离开，你可以在服务器机房或漆黑走廊中发现可以把你带回Level 4.3的门…",
-      "style": "metal",
-      "weight": 3
+      "desc": "從伺服器機房的牆壁切出"
     }
   ]
 }

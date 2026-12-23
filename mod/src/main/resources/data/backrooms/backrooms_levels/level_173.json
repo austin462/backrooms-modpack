@@ -1,72 +1,78 @@
 {
   "dimension": "backrooms:level_173",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_174",
-      "desc": "寻找到该层中的终点就可以来到 Level 174",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_66",
-      "desc": "进入瀑布后就可以来到 Level 66、Level 76、level-140、…",
-      "weight": 3
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_76",
-      "desc": "进入瀑布后就可以来到 Level 66、Level 76、level-140、…",
-      "weight": 3
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
     },
     {
-      "how": "threshold",
+      "how": "special",
+      "to": "backrooms:level_140",
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_2",
-      "desc": "进入瀑布后就可以来到 Level 66、Level 76、level-140、…",
-      "weight": 3
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_6",
-      "desc": "进入瀑布后就可以来到 Level 66、Level 76、level-140、…",
-      "weight": 3
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_994",
-      "desc": "进入瀑布后就可以来到 Level 66、Level 76、level-140、…",
-      "weight": 3
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_998",
-      "desc": "进入瀑布后就可以来到 Level 66、Level 76、level-140、…",
-      "weight": 3
+      "desc": "穿過瀑布",
+      "trigger": "touch:falls_bright"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_666",
-      "desc": "一些瀑布后的深坑可以去到 Level 666、Level 899、Level …",
-      "weight": 3
+      "desc": "瀑布後面的深坑",
+      "trigger": "touch:falls_deep"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_899",
-      "desc": "一些瀑布后的深坑可以去到 Level 666、Level 899、Level …",
-      "weight": 3
+      "desc": "瀑布後面的深坑",
+      "trigger": "touch:falls_deep"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_532",
-      "desc": "一些瀑布后的深坑可以去到 Level 666、Level 899、Level …",
-      "weight": 3
+      "desc": "瀑布後面的深坑",
+      "trigger": "touch:falls_deep"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_6",
-      "desc": "一些瀑布后的深坑可以去到 Level 666、Level 899、Level …",
-      "weight": 3
+      "desc": "瀑布後面的深坑",
+      "trigger": "touch:falls_deep"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_174",
+      "desc": "洞窟的終點",
+      "trigger": "touch:cave_end"
     }
   ]
 }

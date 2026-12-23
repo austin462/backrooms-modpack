@@ -1,5 +1,24 @@
 {
   "dimension": "backrooms:level_123",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_1",
+      "desc": "原諒自己（在聊天欄說「我原諒自己」）：會來到一個安全的層級",
+      "trigger": "say:我原諒自己|我原谅自己|I forgive myself"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "原諒自己（在聊天欄說「我原諒自己」）：會來到一個安全的層級",
+      "trigger": "say:我原諒自己|我原谅自己|I forgive myself"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_14",
+      "desc": "原諒自己（在聊天欄說「我原諒自己」）：會來到一個安全的層級",
+      "trigger": "say:我原諒自己|我原谅自己|I forgive myself"
+    }
+  ]
 }

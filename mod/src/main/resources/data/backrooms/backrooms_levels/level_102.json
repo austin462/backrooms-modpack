@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_102",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "沒有任何出口的紀錄"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）走完五個房間，在最後那間什麼都沒有的白色房間裡接受它",
+      "trigger": "walk:minecraft.white_concrete:25"
+    }
+  ]
 }

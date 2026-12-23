@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_130",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "出院與否完全隨緣：過了一段隨機的時間，你會在入院前的地方醒來",
+      "trigger": "time:300-900"
+    }
+  ]
 }

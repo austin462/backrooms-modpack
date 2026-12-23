@@ -1,16 +1,30 @@
 {
   "dimension": "backrooms:level_156",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_52",
-      "desc": "出口一般会带你到Level 52，但它也有很小的几率会带你到Level 117"
+      "desc": "更衣室對面、帶出口標誌的黑色門",
+      "style": "stairwell"
     },
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_52",
+      "desc": "更衣室對面、帶出口標誌的黑色門",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_52",
+      "desc": "更衣室對面、帶出口標誌的黑色門",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_117",
-      "desc": "出口一般会带你到Level 52，但它也有很小的几率会带你到Level 117"
+      "desc": "更衣室對面、帶出口標誌的黑色門",
+      "style": "stairwell"
     }
   ]
 }

@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_142",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）在沙坑裡坐下來，直到有人喊你回家",
+      "trigger": "on:minecraft.sand"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "再盪一次吧。閉上眼睛",
+      "trigger": "near:playground_swing:12"
+    }
+  ]
 }

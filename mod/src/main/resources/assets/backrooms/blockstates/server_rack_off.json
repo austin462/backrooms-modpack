@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "backrooms:block/server_rack_off"
+    }
+  }
+}

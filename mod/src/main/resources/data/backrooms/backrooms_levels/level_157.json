@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_157",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "坐下來，下完初等挑戰的那盤棋（贏或輸都能走）",
+      "trigger": "near:table_chess:3"
+    }
+  ]
 }

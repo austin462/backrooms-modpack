@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_165",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "找到地標：公路盡頭的穀倉。景象在那裡會露出破綻",
+      "style": "wooden"
+    }
+  ]
 }

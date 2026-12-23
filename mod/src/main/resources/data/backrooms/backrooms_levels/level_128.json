@@ -1,18 +1,12 @@
 {
   "dimension": "backrooms:level_128",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_19",
-      "desc": "你说你是从Level 19来的，我有点想知道故事的其它部分",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_4",
-      "desc": "就先到这里吧，然后你准备好去Level 4",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "爬上懸在空中的房間，穿過牆上的破口：會到那個房間原本所屬的層級",
+      "trigger": "touch:wall_hole"
     }
   ]
 }

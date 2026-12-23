@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_145",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_563",
-      "desc": "目前Level 145唯一已知的出口通向Level 563，而这个出口则会将流…",
-      "weight": 3
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "極少見：牢房裡多了第三扇門，木頭做的",
+      "style": "wooden"
     }
   ]
 }

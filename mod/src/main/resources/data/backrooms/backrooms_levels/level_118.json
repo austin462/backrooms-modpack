@@ -1,5 +1,24 @@
 {
   "dimension": "backrooms:level_118",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "森林裡格格不入的東西：一扇立著的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "森林裡格格不入的東西：一座電梯",
+      "style": "elevator"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "森林裡格格不入的東西：幾株玉米",
+      "trigger": "near:minecraft.hay_block:4"
+    }
+  ]
 }

@@ -697,6 +697,8 @@ def dim(skylight, ambient, time, effects):
 
 INDOOR_SKY, REAL_SKY = f"{NS}:indoor", "minecraft:overworld"
 for k, d in {"moon": dim(False, 0.55, 18000, INDOOR_SKY),        # 24：黑色天空、被照亮的模型
+             "lit": dim(False, 0.3, 18000, INDOOR_SKY),          # 101–200 裡照片很亮的室內
+             "blank": dim(False, 0.85, 18000, INDOOR_SKY),       # 138、155：一片白
              "gloom": dim(True, 0.14, 13800, INDOOR_SKY),        # 28、42：沒有太陽的微光
              "sky_day": dim(True, 0.0, 5000, REAL_SKY),
              "dusk": dim(True, 0.08, 13150, REAL_SKY),           # 39：永恆的黃昏
@@ -709,7 +711,8 @@ for k, d in {"moon": dim(False, 0.55, 18000, INDOOR_SKY),        # 24：黑色�
 
 import levels_21_50  # noqa: E402
 import levels_51_100  # noqa: E402
-OWN = levels_21_50.build(E, S) | levels_51_100.build(E, S)
+import levels_101_200  # noqa: E402
+OWN = levels_21_50.build(E, S) | levels_51_100.build(E, S) | levels_101_200.build(E, S)
 
 for lid, r in WIKI.items():
     n = r["n"]
@@ -771,6 +774,11 @@ MSG = {
     "exit.not_yet": ("It won't budge yet.", "它現在還打不開。", "它现在还打不开。"),
     "exit.sleepy": ("Your eyelids grow heavy…", "眼皮越來越重……", "眼皮越来越重……"),
     "hazard.absolute_zero": ("The cold here is absolute.", "這裡的寒冷是絕對的。", "这里的寒冷是绝对的。"),
+    "hazard.headache": ("The beige walls press on your eyes. Your head is splitting.", "米黃色的牆壓著你的眼睛，頭痛欲裂。", "米黄色的墙压着你的眼睛，头痛欲裂。"),
+    "hazard.heat": ("It is far too hot. You are burning through water and food.", "熱得受不了。體力和水分流失得很快。", "热得受不了。体力和水分流失得很快。"),
+    "hazard.lift": ("The chair keeps going. It is colder than it was a minute ago.", "纜椅還在往前。比一分鐘前更冷了。", "缆椅还在往前。比一分钟前更冷了。"),
+    "hazard.theatre": ("The seat is so comfortable. Why would you ever get up?", "座椅好舒服。為什麼還要站起來呢？", "座椅好舒服。为什么还要站起来呢？"),
+    "hazard.vanish": ("The dark is taking you apart. Get back under a street lamp.", "黑暗正在把你一點一點抹掉。快回到路燈底下。", "黑暗正在把你一点一点抹掉。快回到路灯底下。"),
     "hazard.digest": ("The seat is warm. And wet. It is digesting you.", "椅子是溫的，還濕濕的。它正在消化你。", "椅子是温的，还湿湿的。它正在消化你。"),
     "hazard.sewage": ("The black water burns.", "黑色的水在灼燒你。", "黑色的水在灼烧你。"),
     "hazard.rust": ("You are breathing rust. Cover your head.", "你正在吸進鐵鏽。找個東西罩住頭。", "你正在吸进铁锈。找个东西罩住头。"),

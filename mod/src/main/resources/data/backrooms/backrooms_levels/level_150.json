@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_150",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "受鑄者帶你走過鑄造廠，到一扇他們守著的門",
+      "style": "rusty"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_151",
+      "desc": "從樹木切出"
+    }
+  ]
 }

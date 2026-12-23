@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_151",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "密道盡頭藏著的活板門（書櫃其實推得開）",
+      "trigger": "walk:minecraft.sculk:1"
+    }
+  ]
 }

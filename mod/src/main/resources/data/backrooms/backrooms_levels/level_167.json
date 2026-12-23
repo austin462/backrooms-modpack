@@ -1,36 +1,42 @@
 {
   "dimension": "backrooms:level_167",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_98",
-      "desc": "Level 98",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "離開棒球場足夠遠",
+      "trigger": "far:420"
     },
     {
-      "how": "other",
-      "to": "backrooms:level_132",
-      "desc": "Level 132",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_9",
+      "desc": "離開棒球場足夠遠",
+      "trigger": "far:420"
     },
     {
-      "how": "other",
-      "to": "backrooms:level_153",
-      "desc": "Level 153",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_94",
+      "desc": "離開棒球場足夠遠",
+      "trigger": "far:420"
     },
     {
-      "how": "other",
-      "to": "backrooms:level_220",
-      "desc": "Level 220",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_147",
+      "desc": "離開棒球場足夠遠",
+      "trigger": "far:420"
     },
     {
-      "how": "other",
-      "to": "backrooms:level_648",
-      "desc": "Level 648",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_159",
+      "desc": "離開棒球場足夠遠",
+      "trigger": "far:420"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_167",
+      "desc": "離開棒球場足夠遠",
+      "trigger": "far:420"
     }
   ]
 }

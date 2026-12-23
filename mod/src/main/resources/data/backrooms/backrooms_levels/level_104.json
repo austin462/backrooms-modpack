@@ -1,19 +1,24 @@
 {
   "dimension": "backrooms:level_104",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_73",
-      "desc": "在避世所内穿过一扇带有“🜛”标志的门将会把流浪者带至Level 73的银色城堡内",
-      "style": "metal",
-      "weight": 3
+      "desc": "避世所裡一扇帶有「🜛」標誌的門，通往銀色城堡",
+      "style": "dark_wood"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_183",
-      "desc": "逐步穿过避世所的较为清洁处，这些地点与Level 183相连通",
-      "weight": 3
+      "desc": "在避世所裡比較乾淨的外院待一會",
+      "trigger": "near:minecraft.hay_block:10"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "沉進沼澤裡，有機會漂到另一個濕地層級",
+      "trigger": "swim:33-38"
     }
   ]
 }

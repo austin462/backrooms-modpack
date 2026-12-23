@@ -1,30 +1,36 @@
 {
   "dimension": "backrooms:level_158",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "双鱼站的楼梯将通往Level 11",
-      "weight": 3
+      "desc": "雙魚站的樓梯",
+      "style": "stairwell"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_2",
-      "desc": "在列车到达前进入将可能通往Level 2",
-      "weight": 3
+      "desc": "走進地鐵隧道的深處",
+      "trigger": "walk:minecraft.sculk:1"
     },
     {
-      "how": "other",
+      "how": "special",
+      "to": "backrooms:level_59",
+      "desc": "走進地鐵隧道的深處",
+      "trigger": "walk:minecraft.sculk:1"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_317",
-      "desc": "在卫生间的镜子上画一个钻石将来到Level 317",
-      "weight": 3
+      "desc": "在洗手間的鏡子上畫一個鑽石",
+      "trigger": "touch:washroom_mirror"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_714",
-      "desc": "使用信息亭的“声音测试”将轻松访问Level 714",
-      "weight": 3
+      "desc": "使用資訊亭的「聲音測試」",
+      "trigger": "touch:sound_kiosk"
     }
   ]
 }

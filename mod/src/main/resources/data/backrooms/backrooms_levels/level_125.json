@@ -1,24 +1,30 @@
 {
   "dimension": "backrooms:level_125",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_121",
-      "desc": "Level 125 可以通过从起点的海上行驶离开，此时流浪者将会遇见 Leve…",
-      "weight": 3
+      "desc": "翻過西邊的雪山，從起點出海：Level 121",
+      "trigger": "west:170"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_100",
-      "desc": "Level 125 可以通过从起点的海上行驶离开，此时流浪者将会遇见 Leve…",
-      "weight": 3
+      "desc": "翻過西邊的雪山，從起點出海：Level 100",
+      "trigger": "west:170"
     },
     {
-      "how": "noclip",
+      "how": "door",
       "to": "backrooms:level_10",
-      "desc": "在”道路的尽头“标志更远处可以发现存在扭曲的农舍，进入农舍后流浪者将会切入 L…",
-      "weight": 3
+      "desc": "「道路的盡頭」之後，扭曲的農舍",
+      "style": "wooden"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_135",
+      "desc": "在建築開始扭曲的地方之後，繼續往前走太遠",
+      "trigger": "far:1500"
     }
   ]
 }

@@ -1,78 +1,84 @@
 {
   "dimension": "backrooms:level_141",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_1",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
-      "style": "elevator"
+      "desc": "鍋爐房裡的樓梯",
+      "style": "stairwell"
     },
     {
       "how": "door",
       "to": "backrooms:level_2",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
-      "style": "elevator"
+      "desc": "鍋爐房裡的樓梯",
+      "style": "stairwell"
     },
     {
       "how": "door",
       "to": "backrooms:level_3",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
-      "style": "elevator"
+      "desc": "鍋爐房裡的樓梯",
+      "style": "stairwell"
     },
     {
       "how": "door",
       "to": "backrooms:level_4",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "desc": "鍋爐房裡的電梯",
       "style": "elevator"
     },
     {
       "how": "door",
       "to": "backrooms:level_5",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "desc": "鍋爐房裡的電梯",
       "style": "elevator"
     },
     {
       "how": "door",
       "to": "backrooms:level_6",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
-      "style": "elevator"
-    },
-    {
-      "how": "door",
-      "to": "backrooms:level_102",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "desc": "鍋爐房裡的電梯",
       "style": "elevator"
     },
     {
       "how": "door",
       "to": "backrooms:level_65",
-      "desc": "若你能在此找到一座楼梯或电梯，那么它们将可以把你带往Level 1，Level…",
+      "desc": "鍋爐房裡的電梯",
       "style": "elevator"
     },
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_102",
+      "desc": "隧道裡旁邊帶有數字的門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_401",
-      "desc": "据说曾有一人抵达了Level 401，但该报道未经证实",
-      "weight": 3
+      "desc": "隧道裡旁邊帶有數字的門",
+      "style": "metal"
     },
     {
-      "how": "noclip",
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "隧道裡旁邊帶有數字的門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_40",
+      "desc": "隧道裡旁邊帶有數字的門",
+      "style": "metal"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_5",
-      "desc": "在休息室内穿过开放管道不仅能使你抵达Level 5，亦可让你切入Level 2",
-      "weight": 3
+      "desc": "員工休息室裡一根開放的管道",
+      "trigger": "touch:propane_pipe"
     },
     {
-      "how": "noclip",
-      "to": "backrooms:level_2",
-      "desc": "在休息室内穿过开放管道不仅能使你抵达Level 5，亦可让你切入Level 2",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_2",
-      "desc": "这会使你来到Level 2或Level 14",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_40",
+      "desc": "冷卻鍋爐的冰階：Level -5（還沒做，先通往 Level 40）",
+      "trigger": "touch:minecraft.blue_ice"
     }
   ]
 }

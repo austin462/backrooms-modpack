@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_155",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "跟著遠處的紅點走，那是通往 Level 11 的共用出口",
+      "trigger": "near:minecraft.red_concrete:3"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_174",
+      "desc": "切入用火鹽同種材料砌成的牆（很危險）",
+      "trigger": "touch:fire_salt_wall"
+    }
+  ]
 }

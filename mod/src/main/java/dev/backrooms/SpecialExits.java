@@ -28,6 +28,7 @@ import net.minecraft.world.phys.AABB;
  * sky                   在冰河期的地方抬頭看著天空（每秒有機率）
  * storm                 露天時被閃電打中
  * fall                  掉出這一層
+ * say:一句話|另一種寫法   在聊天欄說出這句話（標點、空白、大小寫不計）
  * follow / matrix / label:號碼   由各自的程式處理
  * </pre>
  * 同一種 trigger 有好幾個目的地時：看得到的東西（方塊）由位置決定，永遠一樣；其他依權重隨機。
@@ -183,6 +184,21 @@ public final class SpecialExits {
         for (BlockPos q : BlockPos.betweenClosed(BlockPos.containing(b.minX, b.minY, b.minZ), BlockPos.containing(b.maxX, b.maxY, b.maxZ)))
             if (is(p.level().getBlockState(q), id)) return q.immutable();
         return null;
+    }
+
+    private static String plain(String s) { return s.toLowerCase(java.util.Locale.ROOT).replaceAll("[\\p{P}\\p{S}\\s]", ""); }
+
+    /** 說出了一句話。 */
+    static void said(ServerPlayer p, String text) {
+        if (p.isOnPortalCooldown() || p.isSpectator()) return;
+        String t = plain(text);
+        for (Exit e : LevelGraph.get(p.level().dimension()).special()) {
+            if (!e.trigger().startsWith("say:")) continue;
+            for (String one : e.trigger().substring(4).split("\\|")) if (!t.isEmpty() && t.contains(plain(one))) {
+                go(p, e.trigger(), p.getRandom().nextLong());
+                return;
+            }
+        }
     }
 
     /** 右鍵點了一個方塊。 */

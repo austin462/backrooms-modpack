@@ -1,18 +1,23 @@
 {
   "dimension": "backrooms:level_139",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_11",
-      "desc": "这将通向一个安全且很可能有人存在的层级，如 Level 11 或 Level 1",
-      "weight": 3
+      "desc": "完成勇者的試煉：爬到火山頂，跳進火山口",
+      "trigger": "on:lava_mouth"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "这将通向一个安全且很可能有人存在的层级，如 Level 11 或 Level 1",
-      "weight": 3
+      "desc": "完成勇者的試煉：爬到火山頂，跳進火山口",
+      "trigger": "on:lava_mouth"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:back",
+      "desc": "拒絕試煉：你會回到來時的層級，以及來時的處境"
     }
   ]
 }

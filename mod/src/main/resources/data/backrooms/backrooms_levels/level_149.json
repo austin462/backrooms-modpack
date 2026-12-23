@@ -1,11 +1,18 @@
 {
   "dimension": "backrooms:level_149",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_37",
-      "desc": "走进屏障深处，有极小概率可切出到Level 37 或level-140"
+      "desc": "一直走到最外圈的屏障深處（機率很低）",
+      "trigger": "far:1000"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_149",
+      "desc": "掉下去：底下的強風會把你送回某座島",
+      "trigger": "fall"
     }
   ]
 }
