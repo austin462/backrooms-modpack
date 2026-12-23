@@ -74,6 +74,7 @@ public final class CommonEvents {
         dev.backrooms.entity.Bosses.tidy(player);
         if (here != null) { Stages.second(player); dev.backrooms.entity.Bosses.second(player); }
         Stages.ail(player);
+        Home.second(player);
         if (!player.isAlive()) return;
 
         float sanity = Sanity.get(player);
@@ -107,11 +108,11 @@ public final class CommonEvents {
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
         // 家在哪裡、上一個做好的層：死了也記得
-        for (String k : new String[] {"backrooms_home", "backrooms_home_back", "backrooms_built"}) {
+        for (String k : Home.REMEMBER) {
             var tag = event.getOriginal().getPersistentData().get(k);
             if (tag != null) event.getEntity().getPersistentData().put(k, tag.copy());
         }
-        if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer old && (Levels.isBackrooms(old.level().dimension()) || dev.backrooms.obj.Visits.isVisit(old))) {
+        if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer old && (Levels.isBackrooms(old.level().dimension()) || Home.inside(old.level()) || dev.backrooms.obj.Visits.isVisit(old))) {
             DIED_INSIDE.add(old.getUUID());
         }
     }

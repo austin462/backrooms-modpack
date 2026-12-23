@@ -1,7 +1,11 @@
 """Level 21–50 的方塊：id, 種類, 亮度, 英, 繁, 簡。種類見 ModBlocks.MORE。"""
 BLOCKS3 = [
     ("work_lamp", "handlamp", 14, "Work Lamp", "工作燈", "工作灯"),
-    ("home_anchor", "anchor", 7, "Homeward Anchor", "歸途錨", "归途锚"),
+    ("home_sky", "shell", 0, "Painted Sky", "畫上去的天空", "画上去的天空"),
+    ("home_cloud", "shell", 0, "Painted Cloud", "畫上去的雲", "画上去的云"),
+    ("home_hill", "shell", 0, "Painted Meadow", "畫上去的草坡", "画上去的草坡"),
+    ("home_hill_far", "shell", 0, "Painted Hills", "畫上去的遠山", "画上去的远山"),
+    ("home_wallpaper", "shell", 0, "Peeled Wall", "剝落的牆", "剥落的墙"),
     ("striped_carpet", "cube", 0, "Striped Carpet", "條紋地毯", "条纹地毯"),
     ("moon_paint", "cube", 0, "Lead Paint Crust", "鉛漆月壤", "铅漆月壤"),
     ("moon_plastic", "cube", 0, "Moon Plastic", "月球塑膠", "月球塑料"),
@@ -140,5 +144,5 @@ BLOCKS3 = [
     ("seat_blue", "seat", 0, "Blue Sofa", "藍色沙發", "蓝色沙发"),
     ("barbed_wire", "wire", 0, "Barbed Wire", "帶刺鐵絲網", "带刺铁丝网"),
 ]
-CUBES = [b[0] for b in BLOCKS3 if b[1] in ("cube", "slip", "lamp")]
+CUBES = [b[0] for b in BLOCKS3 if b[1] in ("cube", "slip", "lamp", "shell")]
 OF = lambda kind: [b[0] for b in BLOCKS3 if b[1] == kind]  # noqa: E731

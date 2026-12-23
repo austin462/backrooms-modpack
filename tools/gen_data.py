@@ -49,6 +49,7 @@ LEVELS = {
     "meadow": ("outdoor_day", 0xBFDCF0),
     "book_loop": ("liminal", 0x2A1E14),
     "sack": ("liminal", 0x3A2A1A),
+    "home": ("home", 0xBFDCF0),        # 家（Home.java）
 }
 # 環境音：沒有自己的就借用相近的，None = 只有洞穴氛圍音
 AMBIENT = {"level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
@@ -82,6 +83,9 @@ def outdoor_type(time):
 
 w(f"data/{NS}/dimension_type/outdoor_night.json", outdoor_type(18000))
 w(f"data/{NS}/dimension_type/outdoor_day.json", outdoor_type(6000))
+home = outdoor_type(6000)              # 家：床可以睡（不會爆炸）
+home.update({"natural": True, "bed_works": True, "ambient_light": 0.12})
+w(f"data/{NS}/dimension_type/home.json", home)
 stars = outdoor_type(18000)          # Level 14：無垠閃耀的星空
 stars["effects"] = "minecraft:overworld"
 w(f"data/{NS}/dimension_type/outdoor_stars.json", stars)
@@ -100,7 +104,7 @@ for lid, (dtype, fog) in LEVELS.items():
         },
     })
     effects = {
-        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "level_16": 0x6E9CDC, "meadow": 0x78B0E8}.get(lid, fog),
+        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "level_16": 0x6E9CDC, "meadow": 0x78B0E8, "home": 0x78B0E8}.get(lid, fog),
         "water_color": WATER.get(lid, (0x3F5A4A, 0))[0],
         "water_fog_color": WATER.get(lid, (0, 0x1A2A22))[1],
         "grass_color": 0x4A5A3A if lid == "level_9" else 0x8AA860,
@@ -211,9 +215,7 @@ for b in OF("seat"):      # 模型朝北：椅背在南面，坐著的人面向�
     w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
 w(f"assets/{NS}/models/block/work_lamp.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/work_lamp", "leg": "minecraft:block/iron_block", "k": "minecraft:block/black_concrete", "particle": f"{NS}:block/work_lamp"},
   "elements": [box([4, 0, 4], [12, 2, 12], "#k"), box([5, 2, 5], [11, 9, 11]), box([4.5, 9, 4.5], [11.5, 10, 11.5], "#k"), box([7, 10, 7.5], [9, 11, 8.5], "#leg")]})
-w(f"assets/{NS}/models/block/home_anchor.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/home_anchor", "s": "minecraft:block/smooth_stone", "particle": f"{NS}:block/home_anchor"},
-  "elements": [box([1, 0, 1], [15, 3, 15], "#s"), box([3, 3, 3], [13, 13, 13]), box([2, 13, 2], [14, 15, 14], "#s")]})
-for b in OF("handlamp") + OF("anchor"):
+for b in OF("handlamp"):
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
 w(f"assets/{NS}/models/item/home_key.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/home_key"}})
@@ -280,7 +282,7 @@ w(f"assets/{NS}/blockstates/stagnant_fluid.json", {"variants": {"": {"model": f"
 # 只有燈具挖得下來；牆、地板、天花板比照強化深板岩，不掉東西（ModBlocks.solid）
 import shutil  # noqa: E402
 shutil.rmtree(os.path.join(RES, "data", NS, "loot_table", "blocks"), ignore_errors=True)
-LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("arcade") + OF("handlamp") + OF("anchor")
+LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("arcade") + OF("handlamp")
 for b in LAMPS:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
@@ -338,6 +340,15 @@ w(f"data/{NS}/loot_table/chests/barrel_items.json", {"type": "minecraft:chest", 
 w(f"data/{NS}/loot_table/chests/boss.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
     item(f"{NS}:almond_water", 8, 2, 4), item("minecraft:golden_apple", 5, 1, 2), item("minecraft:diamond", 6, 1, 3), item("minecraft:iron_ingot", 6, 4, 10), item("minecraft:gold_ingot", 4, 3, 8),
     item("minecraft:ender_pearl", 4, 1, 3), item(f"{NS}:battery", 4, 3, 6), item("minecraft:experience_bottle", 5, 4, 10), item("minecraft:totem_of_undying", 1), item("minecraft:netherite_scrap", 2)]}]})
+# 家裡的物資：夠用，不夠揮霍。食物櫃吃完每小時補一次（Home.java）
+HOME_BOX = lambda name, rolls, *e: w(f"data/{NS}/loot_table/chests/{name}.json", {"type": "minecraft:chest", "pools": [{"rolls": rolls, "entries": list(e)}]})
+HOME_BOX("home_food", {"type": "minecraft:uniform", "min": 4, "max": 6}, item("minecraft:bread", 10, 3, 6), item("minecraft:baked_potato", 8, 3, 6), item("minecraft:cooked_beef", 5, 2, 4),
+         item(f"{NS}:almond_water", 8, 1, 2), item("minecraft:apple", 6, 2, 4), item("minecraft:cookie", 4, 4, 8), item("minecraft:honey_bottle", 3, 1, 2))
+HOME_BOX("home_garden", 5, item("minecraft:wheat_seeds", 6, 3, 8), item("minecraft:bone_meal", 6, 4, 8), item("minecraft:oak_sapling", 4, 1, 2), item("minecraft:sugar_cane", 4, 2, 4),
+         item("minecraft:pumpkin_seeds", 3, 1, 3), item("minecraft:stone_hoe", 2), item("minecraft:bucket", 2))
+HOME_BOX("home_medicine", 4, item(f"{NS}:almond_water", 10, 2, 3), item("minecraft:golden_apple", 3), item("minecraft:honey_bottle", 5, 1, 2), item("minecraft:paper", 3, 2, 5))
+HOME_BOX("home_tools", 7, item("minecraft:iron_ingot", 8, 4, 8), item("minecraft:coal", 8, 6, 12), item(f"{NS}:battery", 7, 2, 4), item("minecraft:torch", 8, 8, 16), item("minecraft:oak_log", 7, 6, 12),
+         item("minecraft:iron_pickaxe", 3), item("minecraft:shield", 3), item("minecraft:string", 5, 3, 6), item("minecraft:leather", 4, 2, 5), item("minecraft:arrow", 4, 8, 16))
 for d in ("madness", "infection", "radiation", "eruption", "kraken", "swallowed"):
     w(f"data/{NS}/damage_type/{d}.json", {"message_id": f"{NS}.{d}", "scaling": "never", "exhaustion": 0.1})
 w("data/minecraft/tags/damage_type/bypasses_armor.json", {"values": [f"{NS}:{d}" for d in ("madness", "infection", "radiation", "swallowed")]})
@@ -357,11 +368,7 @@ w(f"data/{NS}/recipe/battery.json", {
     "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
     "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
     "result": {"id": f"{NS}:battery", "count": 2}})
-# 回家：錨（固定點）與鑰匙，後室裡撿得到的材料就做得出來
-w(f"data/{NS}/recipe/home_anchor.json", {
-    "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PIP", "IBI", "PIP"],
-    "key": {"P": {"tag": "minecraft:planks"}, "I": {"item": "minecraft:iron_ingot"}, "B": {"item": f"{NS}:battery"}},
-    "result": {"id": f"{NS}:home_anchor", "count": 1}})
+# 家門鑰匙：走過 15 層會拿到第一把，丟了可以再做
 w(f"data/{NS}/recipe/home_key.json", {
     "type": "minecraft:crafting_shaped", "category": "tools", "pattern": ["I ", "IB", " A"],
     "key": {"I": {"item": "minecraft:iron_ingot"}, "B": {"item": f"{NS}:battery"}, "A": {"item": f"{NS}:almond_water"}},
@@ -768,13 +775,14 @@ MSG = {
     "push.solid": ("This wall is solid. Look for one that flickers black and buzzes.", "這面牆是實心的。找那種會閃黑、會嗡嗡響的牆。"),
     "push.none": ("Nothing gives way. This level has other ways out.", "牆紋絲不動。這一層得找別的出路。", "墙纹丝不动。这一层得找别的出路。"),
     "unrecorded": ("Nobody has mapped this level yet. A green door, never far away, leads back to %s.", "這一層還沒有人記錄過。附近一定有一扇綠色的門，可以回到 %s。"),
-    "home.set": ("This is home now.", "這裡就是家了。"),
     "home.not_here": ("It only works inside the Backrooms.", "只有在後室裡才有用。"),
-    "home.none": ("You have no home yet. Place a Homeward Anchor and use it.", "你還沒有家。放一個歸途錨，對它按右鍵。"),
-    "home.gone": ("Your anchor is gone. So is the way home.", "你的錨不見了，回家的路也斷了。"),
+    "home.locked": ("The key turns, but there is no door yet. Levels explored: %s/%s", "鑰匙轉得動，但還沒有門。走過的層：%s/%s"),
+    "home.unlocked": ("There is a key in your pocket. It was not there a moment ago. (Fifteen levels: hold use on the House Key to go home.)", "你的口袋裡多了一把鑰匙，剛才還沒有的。（走過 15 層：按住右鍵使用家門鑰匙，就能回家）"),
+    "home.restock": ("The pantry has been refilled. You live alone.", "食物櫃又滿了。你是一個人住的。"),
+    "home.rested": ("You slept. Really slept.", "你睡著了。真的睡著了。"),
+    "home.lost": ("You kept a quarter of what you carried. The rest is still lying in %s, at %s, %s, %s.", "你只保住了身上四分之一的東西。其餘的還躺在 %s（%s, %s, %s）。"),
     "home.home": ("You are home.", "你回到家了。"),
     "home.back": ("You are back where you left off.", "你回到了剛才離開的地方。"),
-    "home.no_back": ("There is nowhere to go back to.", "沒有可以回去的地方。"),
     "home.woke": ("You wake up at home.", "你在家裡醒來。"),
     "home.hunted": ("Something is hunting you. The key will not turn.", "有東西正盯著你，鑰匙轉不動。"),
     "stage.nap": ("Just five more minutes...", "再躺五分鐘就好……"),
@@ -985,8 +993,10 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     for b, names in BLOCK_NAMES.items():
         L[f"block.{NS}.{b}"] = names[idx]
     L[f"item.{NS}.almond_water"] = ("Almond Water", "杏仁水", "杏仁水")[idx]
+    L["gamerule.backroomsDeathLoss"] = ("Backrooms: percentage of items lost on death", "後室：死亡時失去的物品百分比", "后室：死亡时失去的物品百分比")[idx]
+    L[f"{NS}.level.home"] = ("Home", "家", "家")[idx]
     L[f"item.{NS}.home_key"] = ("House Key", "家門鑰匙", "家门钥匙")[idx]
-    L[f"item.{NS}.home_key.tip"] = ("Hold use for 5 seconds: go home. At home: go back where you left.", "按住右鍵 5 秒：回家。在家裡用：回到剛才離開的地方", "按住右键 5 秒：回家。在家里用：回到刚才离开的地方")[idx]
+    L[f"item.{NS}.home_key.tip"] = ("Hold use for 5 seconds: go home (after exploring 15 levels). At home: go back where you left.", "走過 15 層後，按住右鍵 5 秒：回家。在家裡用：回到剛才離開的地方", "走过 15 层后，按住右键 5 秒：回家。在家里用：回到刚才离开的地方")[idx]
     L[f"item.{NS}.flashlight"] = ("Flashlight", "手電筒", "手电筒")[idx]
     L[f"item.{NS}.battery"] = ("Battery", "電池", "电池")[idx]
     L[f"block.{NS}.flashlight_beam"] = ("Flashlight Beam", "手電筒光", "手电筒光")[idx]

@@ -29,7 +29,7 @@
 	task.5DEF1776941FAF0C.title: "Read it"
 	quest.37B03550F1D3705B.title: "Home"
 	quest.37B03550F1D3705B.quest_subtitle: "Somewhere you can always go back to."
-	quest.37B03550F1D3705B.quest_desc: ["&eHomeward Anchor&r: 4 planks, 4 iron ingots, 1 battery. Place it on any Backrooms level and &eright-click it&r: that is home.", "&eHouse Key&r: 2 iron ingots, 1 battery, 1 almond water. &eHold right-click for five seconds&r to go home; use it again near home to return to where you were. Three-minute cooldown; useless while something is hunting you.", "If you die in the Backrooms you wake up at home. Without one, you wake up on Level 0.", "", "It does not lead back to reality. Home can only be here."]
+	quest.37B03550F1D3705B.quest_desc: ["After &efifteen different levels&r a &eHouse Key&r turns up in your pocket. &eHold use for five seconds&r on any Backrooms level to go home: a house of your own in a walled garden. The walls cannot be broken.", "It has food, tools, a vegetable patch, workstations and a bed. An empty pantry refills itself every hour. Sanity recovers at home, and a night's sleep restores it all.", "Use the key again at home, or walk into the &egreen door&r in the wall, to return to where you were. Three-minute cooldown; useless while something is hunting you.", "Lost the key? 2 iron ingots, 1 battery, 1 almond water.", "", "&eDying in the Backrooms&r: you keep a quarter of what you carry, the rest drops where you fell. If you have a home you wake up there, otherwise on Level 0."]
 	task.57789AD8CF225684.title: "Read it"
 	quest.02D2EB8F5F8CC8E3.title: "Boiled Frogs"
 	quest.02D2EB8F5F8CC8E3.quest_subtitle: "It will not tell you at the start."

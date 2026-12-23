@@ -217,6 +217,7 @@ public final class ObjectLife {
             seen.add(StringTag.valueOf(lv));
             d.put("seen", seen);
             int n = seen.size();
+            if (n == dev.backrooms.Home.NEED) dev.backrooms.Home.unlocked(p);
             if (n == 6 || n == 15 || n == 40 || n == 100) medal(p);
         }
         // ---- 證明過自己的人會收到阿爾戈斯之眼的邀請 ----

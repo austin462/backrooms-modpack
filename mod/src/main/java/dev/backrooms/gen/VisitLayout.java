@@ -13,6 +13,7 @@ public record VisitLayout(String kind) implements Layout {
     @Override
     public void column(Writer w, int x, int z, long seed) {
         switch (kind) {
+            case "home" -> { }     // 空的：房間由 Home.java 放
             case "meadow" -> {   // 平緩起伏、一路開滿花的草地
                 int h = FLOOR + (int) Math.round(1.5 * Math.sin(x / 23.0) + 1.5 * Math.cos(z / 29.0)) - 1;
                 w.fill(x, FLOOR - 8, h - 1, z, s(Blocks.DIRT));

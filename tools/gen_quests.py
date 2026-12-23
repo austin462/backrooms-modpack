@@ -99,17 +99,19 @@ HANDBOOK = [
             "&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.",
             "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
             "&eNoclips&r: thin walls &eflicker black, shed crumbs and hum&r (within twelve blocks, every three seconds). Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
-    ("home", 7.5, 0, "backrooms:home_anchor", text(
+    ("home", 7.5, 0, "backrooms:home_key", text(
         "家", "一個你可以一直回去的地方。", [
-            "&e歸途錨&r：木板×4、鐵錠×4、電池×1。放在後室任何一層，對它&e按右鍵&r，那裡就是家。",
-            "&e家門鑰匙&r：鐵錠×2、電池×1、杏仁水×1。&e按住右鍵五秒&r回家；在家附近再用一次，回到剛才離開的地方。冷卻三分鐘，被拆錨、被追殺時不能用。",
-            "死在後室，也會在家裡醒來。沒有家的人醒在 Level 0。",
-            "", "回不了現實。家只能在這裡。"],
+            "&e走過 15 個不同的層&r之後，你的口袋裡會多出一把&e家門鑰匙&r。在後室任何一層&e按住右鍵五秒&r，就會回到家：一棟只屬於你的房子，和一個被牆圍起來的院子。牆挖不動。",
+            "家裡有食物、工具、菜園、工作台和床。食物櫃吃完，每隔一小時會自己補滿。待在家裡理智會回升，睡一覺就全滿。",
+            "在家再用一次鑰匙，或走進牆上那扇&e綠色的門&r，會回到剛才離開的地方。冷卻三分鐘，被追殺時不能用。",
+            "鑰匙丟了可以再做：鐵錠×2、電池×1、杏仁水×1。",
+            "", "&e死在後室&r：身上的東西只留得住四分之一，其餘的掉在原地。有家的人在家裡醒來，沒有家的人醒在 Level 0。"],
         "Home", "Somewhere you can always go back to.", [
-            "&eHomeward Anchor&r: 4 planks, 4 iron ingots, 1 battery. Place it on any Backrooms level and &eright-click it&r: that is home.",
-            "&eHouse Key&r: 2 iron ingots, 1 battery, 1 almond water. &eHold right-click for five seconds&r to go home; use it again near home to return to where you were. Three-minute cooldown; useless while something is hunting you.",
-            "If you die in the Backrooms you wake up at home. Without one, you wake up on Level 0.",
-            "", "It does not lead back to reality. Home can only be here."])),
+            "After &efifteen different levels&r a &eHouse Key&r turns up in your pocket. &eHold use for five seconds&r on any Backrooms level to go home: a house of your own in a walled garden. The walls cannot be broken.",
+            "It has food, tools, a vegetable patch, workstations and a bed. An empty pantry refills itself every hour. Sanity recovers at home, and a night's sleep restores it all.",
+            "Use the key again at home, or walk into the &egreen door&r in the wall, to return to where you were. Three-minute cooldown; useless while something is hunting you.",
+            "Lost the key? 2 iron ingots, 1 battery, 1 almond water.",
+            "", "&eDying in the Backrooms&r: you keep a quarter of what you carry, the rest drops where you fell. If you have a home you wake up there, otherwise on Level 0."])),
     ("stages", 7.5, 1.5, "minecraft:candle", text(
         "溫水煮青蛙", "它不會一開始就告訴你。", [
             "有些層&e待得越久、或走得越遠，就越糟&r：",

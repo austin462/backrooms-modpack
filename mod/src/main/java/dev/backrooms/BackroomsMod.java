@@ -11,6 +11,7 @@ public class BackroomsMod {
     public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     public BackroomsMod(IEventBus modBus) {
+        Home.rules();
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.BLOCK_ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);

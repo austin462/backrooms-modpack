@@ -193,8 +193,9 @@ public final class ModBlocks {
                 case "liquid" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Tar::new, solid(MapColor.COLOR_BLACK, SoundType.HONEY_BLOCK).noCollission().noOcclusion());
                 case "handlamp" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.HandLamp::new,
                         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).instabreak().noOcclusion().sound(SoundType.LANTERN).lightLevel(x -> s.light()).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
-                case "anchor" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.HomeAnchorBlock::new,
-                        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f, 1200f).noOcclusion().sound(SoundType.LODESTONE).lightLevel(x -> s.light()));
+                case "shell" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.HomeWallBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(-1f, 3600000f).noLootTable().sound(SoundType.STONE).isValidSpawn((a, c, d, e) -> false)
+                                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
                 case "digit" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Digit::new, hard);
                 case "arcade" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.ArcadeBlock::new,
                         fixture(MapColor.STONE, SoundType.METAL).strength(4f, 6f).lightLevel(x -> x.getValue(dev.backrooms.block.ArcadeBlock.LIT) && x.getValue(dev.backrooms.block.ArcadeBlock.UPPER) ? 9 : 0));

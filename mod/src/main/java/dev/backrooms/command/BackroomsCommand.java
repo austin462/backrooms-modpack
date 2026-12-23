@@ -158,6 +158,7 @@ public final class BackroomsCommand {
                     dev.backrooms.Stages.skip(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"));
                     return 1;
                 })))
+                .then(Commands.literal("home").requires(s -> s.hasPermission(2)).executes(c -> { dev.backrooms.Home.visit(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("boss").requires(s -> s.hasPermission(2)).then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer()).executes(c -> {
                     var p = c.getSource().getPlayerOrException();
                     int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");

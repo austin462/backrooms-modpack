@@ -66,6 +66,7 @@ public class ExitDoorBlock extends Block {
         if (level.isClientSide || !(entity instanceof ServerPlayer sp) || sp.isSpectator() || sp.isOnPortalCooldown()) return;
         if (style.equals("return")) {
             level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.9f);
+            if (dev.backrooms.Home.inside(level)) { dev.backrooms.Home.leave(sp); return; }
             Noclip.travel(sp, Noclip.lastBuilt(sp), Noclip.Mode.DOOR);
             return;
         }
