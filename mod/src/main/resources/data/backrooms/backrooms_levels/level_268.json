@@ -1,5 +1,11 @@
 {
   "dimension": "backrooms:level_268",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "沒有人進去過，所以也沒有人出來過"
+    }
+  ]
 }

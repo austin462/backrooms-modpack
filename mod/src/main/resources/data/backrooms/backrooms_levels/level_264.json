@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_264",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "搭你來時的那部電梯",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "電梯不開門時，門衛室",
+      "style": "metal"
+    }
+  ]
 }

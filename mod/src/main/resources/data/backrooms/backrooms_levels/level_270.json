@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_270",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "河底的鋼鐵缺口：在電腦前解開密碼（待十二秒）",
+      "trigger": "near:steel_breach:12"
+    }
+  ]
 }

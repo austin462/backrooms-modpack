@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_259",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "器官置換結束後，在睡著的地方醒來",
+      "trigger": "time:240-120"
+    }
+  ]
 }

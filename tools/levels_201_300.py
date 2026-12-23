@@ -100,4 +100,32 @@ def build(E, S):
     L[248] = dict(kind="HOTEL", dtype="lit", fog=0x6A6458, far=70, drain=0.12, exits=[E("door", "level_5", "走廊裡某一扇可以切出的門", "One of the doors can be noclipped through", style="dark_wood"), E("door", "level_0", "電梯裡沒有標數字的按鈕", "The unnumbered button in the lift", style="elevator")])
     L[249] = dict(kind="FIELD", dtype="gloom", fog=0x7A8084, far=100, sky=0x7A8084, grass=0x5A6A4A, drain=0.05, exits=[S("late:shed_floor:180", "back", "等下葬結束，再回到棚屋裡", "Once the burial is over, go back into the shed")])
     L[250] = dict(kind="FIELD", dtype="outdoor_night", fog=0x141C30, far=250, sky=0x0A1024, grass=0x4A7A4A, water=0x1A2A4A, drain=-0.1, exits=[S("leap", "back", "抬頭看著雙星，往上跳", "Look up at the twin stars and jump")])
+    L[251] = dict(kind="POOL", dtype="lit", fog=0x141014, far=50, water=0x3A4A34, drain=0.18, exits=[
+        E("door", "level_890", "有機率出現在門廳的出口門", "The exit door that sometimes appears in a foyer", style="metal"), S("touch:vine_pillar", "level_58", "觸摸一根跟植株相似的支柱", "Touch a pillar that looks like a plant"), E("noclip", "level_33", "從地面切出", "Noclip through the floor")])
+    L[252] = dict(kind="LIBRARY", dtype="outdoor_night", fog=0x0C0E1C, far=220, sky=0x05060E, drain=0.2, exits=[E("other", "unknown", "離開過的人都解釋不了自己是怎麼出去的", "Nobody who left can explain how they did it")])
+    L[253] = dict(kind="MALL", fog=0x2A2420, far=50, drain=0.2, exits=[
+        S("touch:till", "level_3", "在「路邊小店」的櫃檯拿走大筆錢", "Take the money from the till in the Roadside Shop"), E("door", "level_11", "逃出「兒童天地」", "Escape Children's World", style="blue")])
+    L[255] = dict(kind="INDUSTRIAL", dtype="gloom", fog=0x5A5450, far=110, sky=0x6A625C, drain=0.15, exits=[
+        S("touch:truck_door", "level_238", "鑽進停在空地上的卡車", "Climb into a parked truck"), *many((2, 3), "進入工廠裡的房間", "Enter a room inside the factory", "metal")])
+    L[256] = dict(kind="LIMINAL", fog=0x05050C, far=60, drain=0.25, exits=[E("other", "unknown", "「肯定有出口之類的東西」", "\"There must be an exit or something\"")])
+    L[257] = dict(kind="FIELD", dtype="gloom", fog=0x9AA89E, far=180, sky=0x8A9A90, grass=0x6A7A5A, drain=0.12, exits=[unknown])
+    L[258] = dict(kind="DARK", fog=0x1A0204, far=20, drain=0.35, exits=[E("other", "unknown", "天花板上寫著「出口」的洞，沒有人從那裡出去過", "The hole marked EXIT in the ceiling; nobody has left through it")])
+    L[259] = dict(kind="CAVE", fog=0x3A1014, far=60, drain=0.2, exits=[S("time:240-120", "back", "器官置換結束後，在睡著的地方醒來", "Once your organs have been replaced, you wake where you fell asleep")])
+    L[260] = dict(kind="SNOW", dtype="outdoor_night", fog=0x0C2A1E, far=240, sky=0x04140E, drain=-0.05, exits=[S("low:80", "level_93", "從高原邊緣跳下去", "Jump off the edge of the plateau")])
+    L[261] = dict(kind="OCEAN", dtype="sunset", fog=0xC88A50, far=230, sky=0x8A5A3A, water=0x1A4A5A, drain=0.05, exits=[unknown])
+    L[262] = dict(kind="DARK", dtype="moon", fog=0x02030C, far=170, sky=0x01020A, drain=0.1, exits=[
+        S("late:concept_punish:25", "level_52", "在「懲罰」的概念裡睡著", "Fall asleep in the concept of Punishment"), S("late:concept_privacy:25", "level_12", "在「隱私」的概念裡睡著", "Fall asleep in the concept of Privacy"),
+        S("late:concept_space:25", "level_78", "在「空間」的概念裡睡著", "Fall asleep in the concept of Space"), S("late:concept_peace:25", "level_63", "在「和平」的概念裡睡著", "Fall asleep in the concept of Peace")])
+    L[263] = dict(kind="HOTEL", dtype="lit", fog=0x5A1454, far=150, drain=-0.05, exits=[S("touch:static_door", "back", "轉身，走進雜訊構成的門", "Turn around and walk through the door of static")])
+    L[264] = dict(kind="MALL", fog=0x0A0406, far=45, drain=0.25, exits=[E("door", "back", "搭你來時的那部電梯", "The lift that brought you here", style="elevator"), E("door", "back", "電梯不開門時，門衛室", "The guard room, if the lift will not open", style="metal")])
+    L[265] = dict(kind="FOREST", dtype="outdoor_night", fog=0x141C2C, far=150, sky=0x0A1426, grass=0x3A5A3A, drain=0.12, exits=[E("other", "unknown", "不管往哪走，前面都還是同一個村子", "Whichever way you walk, the same village is ahead")])
+    L[266] = dict(kind="FOREST", dtype="gloom", fog=0x9AA0A0, far=100, sky=0xA0A6A6, drain=0.18, exits=[
+        E("door", "level_11", "向下的電梯，從一棟公寓裡出來", "A lift going down, out into an apartment block", style="elevator"), S("touch:dirty_mirror", "level_148", "從層級中心附近不潔的壁鏡切出", "Noclip through the unclean mirror near the centre")])
+    L[267] = dict(kind="FIELD", dtype="cycle", fog=0xB8CCD4, far=220, sky=0x7AB4DC, grass=0x4AA83A, water=0x2A7AB4, drain=-0.1, exits=[unknown])
+    L[268] = dict(kind="LIMINAL", dtype="lit", fog=0x4A360C, far=45, drain=0.08, exits=[E("other", "unknown", "沒有人進去過，所以也沒有人出來過", "Nobody has ever got in, so nobody has ever come out")])
+    L[269] = dict(kind="FOREST", dtype="moon", fog=0x1C222C, far=110, sky=0x0C1018, grass=0x4A5A4A, drain=0.12, exits=[S("far:170", "anywhere", "穿過樹林；它通往大多數的其他層級", "Walk through the woods; they lead to most other levels")])
+    L[270] = dict(kind="DESERT", dtype="dusk", fog=0x7A0C0C, far=240, sky=0x5A0808, water=0xA01010, drain=0.15, exits=[S("near:steel_breach:12", "anywhere", "河底的鋼鐵缺口：在電腦前解開密碼（待十二秒）", "The steel breach under a river: solve its cipher (stay twelve seconds)")])
+    L[273] = dict(kind="CAVE", fog=0x040404, far=36, water=0x2A2E2A, drain=0.2, exits=[
+        S("swim", "level_7", "跳進水坑", "Jump into a puddle"), S("touch:mine_key_a", "level_850", "照編號路線找到層級密鑰", "Follow the numbered route to a Level Key"), S("touch:mine_key_b", "level_159", "危險路線上的層級密鑰", "The Level Key on the dangerous route")])
+    L[275] = dict(kind="LIMINAL", dtype="lit", fog=0x4A4A44, far=70, drain=0.1, exits=[S("time:180-180", "anywhere", "過了一段說不準的時間，你會穿過電梯的地板", "After an uncertain time you fall through the lift floor")])
     return L

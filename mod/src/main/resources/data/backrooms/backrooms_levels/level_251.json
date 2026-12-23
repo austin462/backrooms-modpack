@@ -1,25 +1,23 @@
 {
   "dimension": "backrooms:level_251",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_890",
-      "desc": "进入一扇有一定概率会出现在门厅处的出口门，将会切入Level 890",
-      "style": "metal",
-      "weight": 3
+      "desc": "有機率出現在門廳的出口門",
+      "style": "metal"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_58",
-      "desc": "触摸一只与植株相似的支柱将会切入Level 58",
-      "weight": 3
+      "desc": "觸摸一根跟植株相似的支柱",
+      "trigger": "touch:vine_pillar"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_33",
-      "desc": "切出地面将会来到Level 33",
-      "weight": 3
+      "desc": "從地面切出"
     }
   ]
 }

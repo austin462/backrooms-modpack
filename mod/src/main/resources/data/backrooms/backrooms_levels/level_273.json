@@ -1,12 +1,24 @@
 {
   "dimension": "backrooms:level_273",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_7",
-      "desc": "可以通过跳入水坑来切出，它们通往Level 7",
-      "weight": 3
+      "desc": "跳進水坑",
+      "trigger": "swim"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_850",
+      "desc": "照編號路線找到層級密鑰",
+      "trigger": "touch:mine_key_a"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_159",
+      "desc": "危險路線上的層級密鑰",
+      "trigger": "touch:mine_key_b"
     }
   ]
 }

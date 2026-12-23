@@ -1,18 +1,18 @@
 {
   "dimension": "backrooms:level_266",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "之后它会从此层级内切出，在Level 11内的某栋公寓楼内出现",
-      "weight": 3
+      "desc": "向下的電梯，從一棟公寓裡出來",
+      "style": "elevator"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_148",
-      "desc": "找到一面在层级中心附近的不沽的壁镜并从此切出会将流浪者带至Level 148",
-      "weight": 3
+      "desc": "從層級中心附近不潔的壁鏡切出",
+      "trigger": "touch:dirty_mirror"
     }
   ]
 }

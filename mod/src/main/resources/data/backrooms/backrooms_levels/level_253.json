@@ -1,18 +1,18 @@
 {
   "dimension": "backrooms:level_253",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_3",
-      "desc": "流浪者可以选择在“路边小店”的柜台取走大量钱款，使自己被提前传送至一危险层级，…",
-      "weight": 6
+      "desc": "在「路邊小店」的櫃檯拿走大筆錢",
+      "trigger": "touch:till"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "流浪者可以选择在“路边小店”的柜台取走大量钱款，使自己被提前传送至一危险层级，…",
-      "weight": 6
+      "desc": "逃出「兒童天地」",
+      "style": "blue"
     }
   ]
 }

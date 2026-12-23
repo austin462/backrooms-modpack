@@ -293,7 +293,7 @@ for b in LAMPS:
 w("data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{NS}:{b}" for b in LAMPS + ["jade_ore", "sage_ore"]]})
 w("data/minecraft/tags/block/mineable/axe.json", {"values": []})
 w("data/minecraft/tags/block/climbable.json", {"values": [f"{NS}:gel_climb"]})
-for _b in ("gel", "gel_skin"):   # 半透明
+for _b in ("gel", "gel_skin", "aurora", "bubble_glass"):   # 半透明
     w(f"assets/{NS}/models/block/{_b}.json", {"parent": "minecraft:block/cube_all", "render_type": "minecraft:translucent", "textures": {"all": f"{NS}:block/{_b}"}})
 w("data/minecraft/tags/block/stairs.json", {"values": [f"{NS}:damp_carpet_stairs"]})
 # 生成器拿來當牆／地板／屋頂的原版方塊：在後室裡一樣難挖（家具、作物、箱子不在這裡）

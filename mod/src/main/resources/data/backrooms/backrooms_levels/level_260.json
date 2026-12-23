@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_260",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_93",
+      "desc": "從高原邊緣跳下去",
+      "trigger": "low:80"
+    }
+  ]
 }

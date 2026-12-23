@@ -1089,15 +1089,15 @@
 	task.66B84AA521BD24C7.title: "抵达 Level 250"
 	quest.7C80323234F9E844.title: "Level 251「情人游船」"
 	quest.7C80323234F9E844.quest_subtitle: "M.E.G. 层级档案"
-	quest.7C80323234F9E844.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l少量实体&r", "", "Level 251是一处年代久远的“情人隧道”景点，由诸多坐落于成片隧道所成之网络中的分支水道组成，每条水道内都会有一或二条狭窄的走道。尽管其中的大量隧道在一分为二前可达1英里之长，Level 251却保持着一个相对较小的规模。隧道内灯具破旧，光照昏暗，时常会无法发出不足以完全照亮特定区域的亮度，导致其处在一种长期黑暗的状态。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7C80323234F9E844.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l少量实体&r", "", "Level 251是一处年代久远的“情人隧道”景点，由诸多坐落于成片隧道所成之网络中的分支水道组成，每条水道内都会有一或二条狭窄的走道。尽管其中的大量隧道在一分为二前可达1英里之长，Level 251却保持着一个相对较小的规模。隧道内灯具破旧，光照昏暗，时常会无法发出不足以完全照亮特定区域的亮度，导致其处在一种长期黑暗的状态。", "", "情人游船：发霉的爱情隧道。水很浅，前面那个声音叫得出你的名字。", "", "&a&l纪录过的走法&r", "・有机率出现在门厅的出口门", "・触摸一根跟植株相似的支柱", "・从地面切出", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.46226280ABC6495F.title: "抵达 Level 251"
 	quest.075D7F9E1EFBC41A.title: "Level 252「完全对称」"
 	quest.075D7F9E1EFBC41A.quest_subtitle: "M.E.G. 层级档案"
-	quest.075D7F9E1EFBC41A.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "完全对称是一间老旧的天文台，似乎对观察者呈现镜像，只有房间中心的望远镜没有映射。从这台望远镜里，你可以看到一些星星，但它们的排列丝毫不与前厅相符。太空本身连同行星亦镜像对称。只有已经历过“对称化”的人才能看到完整的对称之美。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.075D7F9E1EFBC41A.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "完全对称是一间老旧的天文台，似乎对观察者呈现镜像，只有房间中心的望远镜没有映射。从这台望远镜里，你可以看到一些星星，但它们的排列丝毫不与前厅相符。太空本身连同行星亦镜像对称。只有已经历过“对称化”的人才能看到完整的对称之美。", "", "完全对称：老天文台。除了望远镜，一切都有左右两份——包括天上的行星。", "", "&a&l纪录过的走法&r", "・离开过的人都解释不了自己是怎么出去的", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.0F4CE29277CF8994.title: "抵达 Level 252"
 	quest.7DCC99E7D05986AA.title: "Level 253「五家店」"
 	quest.7DCC99E7D05986AA.quest_subtitle: "M.E.G. 层级档案"
-	quest.7DCC99E7D05986AA.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "多数流浪者遇见的第一家店铺是“路边小店”。这是典型的英国式便利店，通常可于前厅加油站旁边找到。该店铺给人以昏黑暗淡的感觉。墙壁苍白，地板呈现瓦砖样排列。照明全部关闭，店内无实体居住。“路边小店”是Level 253最小的店铺，因此上架的商品非常有限，包括：报纸，丰富的杏仁水、傻瓜口香糖、幸运豆奶及巧克力、糖果（袋装）等甜品。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7DCC99E7D05986AA.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "多数流浪者遇见的第一家店铺是“路边小店”。这是典型的英国式便利店，通常可于前厅加油站旁边找到。该店铺给人以昏黑暗淡的感觉。墙壁苍白，地板呈现瓦砖样排列。照明全部关闭，店内无实体居住。“路边小店”是Level 253最小的店铺，因此上架的商品非常有限，包括：报纸，丰富的杏仁水、傻瓜口香糖、幸运豆奶及巧克力、糖果（袋装）等甜品。", "", "五家店：便利店、裁缝店、五金店、餐厅、儿童天地。越往里走，店越不对劲。", "", "&a&l纪录过的走法&r", "・在「路边小店」的柜台拿走大笔钱", "・逃出「儿童天地」", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.1327A2EE1451DE5E.title: "抵达 Level 253"
 	quest.25CA20B9A78B78BA.title: "Level 254「Starry Nights」"
 	quest.25CA20B9A78B78BA.quest_subtitle: "M.E.G. 层级档案"
@@ -1105,67 +1105,67 @@
 	task.0174BCD1C0E70829.title: "抵达 Level 254"
 	quest.29E6DD6DF110DC3E.title: "Level 255「死亡工厂」"
 	quest.29E6DD6DF110DC3E.quest_subtitle: "M.E.G. 层级档案"
-	quest.29E6DD6DF110DC3E.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l环境危害&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l无害实体&r", "", "我即将称之为 Level 255 的整个区域，是一座自行运作的迷宫，由多座相同的混凝土建筑组成，而其内部为同样相似的房间与空间所构成。这些等距分布的地块，布局就如一座呈 L 型的老式砖厂，而剩余空间内则有一处闲置的停车场。我须再次提醒你们，这儿的每一块地都完全相同。我可能会走上好几英里，迷失在这些工厂（每座总面积近 50 万平方英尺）构成的网格迷宫之中。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.29E6DD6DF110DC3E.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l环境危害&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l无害实体&r", "", "我即将称之为 Level 255 的整个区域，是一座自行运作的迷宫，由多座相同的混凝土建筑组成，而其内部为同样相似的房间与空间所构成。这些等距分布的地块，布局就如一座呈 L 型的老式砖厂，而剩余空间内则有一处闲置的停车场。我须再次提醒你们，这儿的每一块地都完全相同。我可能会走上好几英里，迷失在这些工厂（每座总面积近 50 万平方英尺）构成的网格迷宫之中。", "", "死亡工厂：每一座工厂都一模一样，煤灰像雪一样落下。别问肉是从哪来的。", "", "&a&l纪录过的走法&r", "・钻进停在空地上的卡车", "・进入工厂里的房间", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.792DAC54F9D2650B.title: "抵达 Level 255"
 	quest.59E72B7377274F5F.title: "Level 256「演示场景」"
 	quest.59E72B7377274F5F.quest_subtitle: "M.E.G. 层级档案"
-	quest.59E72B7377274F5F.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 256 是后室的第 257 个层级，表现为一处废弃的技术演示与展览中心。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.59E72B7377274F5F.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 256 是后室的第 257 个层级，表现为一处废弃的技术演示与展览中心。", "", "演示场景：废弃的技术展示中心。萤幕上播的是你，从背后拍的。", "", "&a&l纪录过的走法&r", "・「肯定有出口之类的东西」", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.17987B6B77F35C7B.title: "抵达 Level 256"
 	quest.49A5A447BD45097F.title: "Level 257「夕阳的紫罗兰色调」"
 	quest.49A5A447BD45097F.quest_subtitle: "M.E.G. 层级档案"
-	quest.49A5A447BD45097F.quest_desc: ["{image:backrooms:textures/card/5ffa0da408c5.png width:210 height:28 align:center}", "", "&#EA8DF7◆&r &l紫罗兰之生&r", "&#EA8DF7◆&r &l紫罗兰之爱&r", "&#EA8DF7◆&r &l紫罗兰之死&r", "", "紫罗兰的原野与森林，花香越往深处越沉重。页面本身是一封情书。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.49A5A447BD45097F.quest_desc: ["{image:backrooms:textures/card/5ffa0da408c5.png width:210 height:28 align:center}", "", "&#EA8DF7◆&r &l紫罗兰之生&r", "&#EA8DF7◆&r &l紫罗兰之爱&r", "&#EA8DF7◆&r &l紫罗兰之死&r", "", "紫罗兰的原野与森林，花香越往深处越沉重。页面本身是一封情书。", "", "夕阳的紫罗兰色调：紫罗兰原野、紫罗兰森林。他在窗下种了一座玻璃穹顶给你。", "", "&a&l纪录过的走法&r", "・没有任何出口的纪录", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.0A4698E6394AEC06.title: "抵达 Level 257"
 	quest.27B338B0B825AC33.title: "Level 258「地毯房」"
 	quest.27B338B0B825AC33.quest_subtitle: "M.E.G. 层级档案"
-	quest.27B338B0B825AC33.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l无已知出口&r", "", "Level 258有时被称为“地毯房”，是一个铺满了潮湿的红色长绒地毯的盒形空间，长2.5英尺，宽2英尺，高8英尺；仅有的不同之处是一个写着“出口”的小标识牌，以及一个大小约为1英尺×2英尺的洞，均位于天花板上。地毯的厚度约为2.5英寸，覆盖着一种气味非常令人作呕的液体，如同汗液或尿液一般。墙壁和地板摸起来都黏糊糊、湿漉漉的，让处于本层级中的任何流浪者都感到心烦意乱，生不如死。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.27B338B0B825AC33.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l无已知出口&r", "", "Level 258有时被称为“地毯房”，是一个铺满了潮湿的红色长绒地毯的盒形空间，长2.5英尺，宽2英尺，高8英尺；仅有的不同之处是一个写着“出口”的小标识牌，以及一个大小约为1英尺×2英尺的洞，均位于天花板上。地毯的厚度约为2.5英寸，覆盖着一种气味非常令人作呕的液体，如同汗液或尿液一般。墙壁和地板摸起来都黏糊糊、湿漉漉的，让处于本层级中的任何流浪者都感到心烦意乱，生不如死。", "", "地毯房：站著刚刚好，躺下就不行。墙是湿的，头顶上有个写著「出口」的洞。", "", "&a&l纪录过的走法&r", "・天花板上写著「出口」的洞，没有人从那里出去过", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.593A02F5DE437452.title: "抵达 Level 258"
 	quest.0610EDD00E1A2EC0.title: "Level 259「躯体」"
 	quest.0610EDD00E1A2EC0.quest_subtitle: "M.E.G. 层级档案"
-	quest.0610EDD00E1A2EC0.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "躯体是一座铺有红墙纸的空房间。房间下方是一种材质未明的管道，内部流过人血。管道穿过壁纸，随着流浪者心脏收缩的单调声音有韵律节奏地跳动着。尽管进入层级者的意识保持稳定，但当他们在这个层级内停留越长时间，身体就会发生越来越多的不可逆转的变化。该层级会将人体的患病部位更改为其健康版本。这个过程本身是无痛的。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0610EDD00E1A2EC0.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "躯体是一座铺有红墙纸的空房间。房间下方是一种材质未明的管道，内部流过人血。管道穿过壁纸，随着流浪者心脏收缩的单调声音有韵律节奏地跳动着。尽管进入层级者的意识保持稳定，但当他们在这个层级内停留越长时间，身体就会发生越来越多的不可逆转的变化。该层级会将人体的患病部位更改为其健康版本。这个过程本身是无痛的。", "", "躯体：你走在一个人的里面。心跳越来越慢，等它把你换完，你就能醒来。", "", "&a&l纪录过的走法&r", "・器官置换结束后，在睡著的地方醒来", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.585DD87DB8650726.title: "抵达 Level 259"
 	quest.6F96BF2005A907DD.title: "Level 260「阈限极光」"
 	quest.6F96BF2005A907DD.quest_subtitle: "M.E.G. 层级档案"
-	quest.6F96BF2005A907DD.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "级。Level 260 是一块被雪覆盖的冻原。它位于一片大小适中的高原，且常年处于夜晚或黄昏的状态。据观测，Level 260 的高原缺乏山脉或峡谷等显著地貌特征——此层级的地形只存在湖泊和微幅凹陷；与通常高原地区的边缘地貌特征不同，此层级的高原边缘呈现突兀的近角度垂直。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6F96BF2005A907DD.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "级。Level 260 是一块被雪覆盖的冻原。它位于一片大小适中的高原，且常年处于夜晚或黄昏的状态。据观测，Level 260 的高原缺乏山脉或峡谷等显著地貌特征——此层级的地形只存在湖泊和微幅凹陷；与通常高原地区的边缘地貌特征不同，此层级的高原边缘呈现突兀的近角度垂直。", "", "阈限极光：没有山、没有星星以外的光。高原的边缘是直直切下去的。", "", "&a&l纪录过的走法&r", "・从高原边缘跳下去", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.4041B6D7BEBECFDE.title: "抵达 Level 260"
 	quest.53D30E59ACB963A8.title: "Level 261「平台」"
 	quest.53D30E59ACB963A8.quest_subtitle: "M.E.G. 层级档案"
-	quest.53D30E59ACB963A8.quest_desc: ["{image:backrooms:textures/card/d2a90a7e7424.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l不安全&r", "&#CCA036◆&r &l不稳定&r", "&#CCA036◆&r &l存在阿尔戈斯之眼&r", "", "平台是阿尔戈斯之眼的一座海上堡垒。该设施外形类似现代石油钻井平台，可确信是一座前沿基地，为阿尔戈斯之眼在后室内海洋层级中的活动提供支持。据观察，平台内存在大量便利设施，包括居民建筑、储物单元、油罐、以及在各主要结构之间的夹层，用于收纳不同型号的巡逻舰。该设施的面积据估计超过25万平方英尺。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.53D30E59ACB963A8.quest_desc: ["{image:backrooms:textures/card/d2a90a7e7424.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l不安全&r", "&#CCA036◆&r &l不稳定&r", "&#CCA036◆&r &l存在阿尔戈斯之眼&r", "", "平台是阿尔戈斯之眼的一座海上堡垒。该设施外形类似现代石油钻井平台，可确信是一座前沿基地，为阿尔戈斯之眼在后室内海洋层级中的活动提供支持。据观察，平台内存在大量便利设施，包括居民建筑、储物单元、油罐、以及在各主要结构之间的夹层，用于收纳不同型号的巡逻舰。该设施的面积据估计超过25万平方英尺。", "", "平台：阿尔戈斯之眼的海上堡垒。他们会救你，也会搜你的背包。", "", "&a&l纪录过的走法&r", "・没有任何出口的纪录", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.36348BA145F1700D.title: "抵达 Level 261"
 	quest.4E314B84DECEFD6C.title: "Level 262"
 	quest.4E314B84DECEFD6C.quest_subtitle: "M.E.G. 层级档案"
-	quest.4E314B84DECEFD6C.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l可预测的&r", "&#F7E375◆&r &l持续的&r", "&#F7E375◆&r &l概念性实体侵扰&r", "", "“域层级”。新现实不断诞生、旧现实不断毁灭，极不稳定，几乎无法建立据点；需要层级秘钥才能进入。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4E314B84DECEFD6C.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l可预测的&r", "&#F7E375◆&r &l持续的&r", "&#F7E375◆&r &l概念性实体侵扰&r", "", "“域层级”。新现实不断诞生、旧现实不断毁灭，极不稳定，几乎无法建立据点；需要层级秘钥才能进入。", "", "域层级：每一颗球都是一个概念。在哪个概念里睡著，就会在哪里醒来。", "", "&a&l纪录过的走法&r", "・在「惩罚」的概念里睡著", "・在「隐私」的概念里睡著", "・在「空间」的概念里睡著", "・在「和平」的概念里睡著", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6D411D86ACE4FC0A.title: "抵达 Level 262"
 	quest.00A7855079B2ECC1.title: "Level 263「绮丽粉红」"
 	quest.00A7855079B2ECC1.quest_subtitle: "M.E.G. 层级档案"
-	quest.00A7855079B2ECC1.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l单一善意实体&r", "", "这里只有绮丽的粉红和轻柔的静电声。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.00A7855079B2ECC1.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l单一善意实体&r", "", "这里只有绮丽的粉红和轻柔的静电声。", "", "绮丽粉红：她是粉红色的，窗外是轻柔的杂讯。「拜托来看看我！」", "", "&a&l纪录过的走法&r", "・转身，走进杂讯构成的门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.64906150C8234527.title: "抵达 Level 263"
 	quest.640EB79F5105B7F8.title: "Level 264「Barnaby Bun的欢乐百货城」"
 	quest.640EB79F5105B7F8.quest_subtitle: "M.E.G. 层级档案"
-	quest.640EB79F5105B7F8.quest_desc: ["{image:backrooms:textures/card/16675c47a538.png width:210 height:28 align:center}", "", "&#CDEEFF◆&r &l重要文件&r", "&#CDEEFF◆&r &l变化现实&r", "&#CDEEFF◆&r &l已记录现象&r", "", "Barnaby Bun的欢乐百货城类似于一家废弃的80年代儿童派对餐厅。虽然这家餐厅的历史并不长，但根据已有资料，自Barnaby Bun欢乐百货城背后的公司在1990年破产后，它在不到一年之后也随之倒闭。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.640EB79F5105B7F8.quest_desc: ["{image:backrooms:textures/card/16675c47a538.png width:210 height:28 align:center}", "", "&#CDEEFF◆&r &l重要文件&r", "&#CDEEFF◆&r &l变化现实&r", "&#CDEEFF◆&r &l已记录现象&r", "", "Barnaby Bun的欢乐百货城类似于一家废弃的80年代儿童派对餐厅。虽然这家餐厅的历史并不长，但根据已有资料，自Barnaby Bun欢乐百货城背后的公司在1990年破产后，它在不到一年之后也随之倒闭。", "", "Barnaby Bun 的欢乐百货城：1990 年就倒闭的儿童派对餐厅。黑暗里有两点红光。", "", "&a&l纪录过的走法&r", "・搭你来时的那部电梯", "・电梯不开门时，门卫室", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6C2A263CD298BA2B.title: "抵达 Level 264"
 	quest.7DD27C8876BCCED3.title: "Level 265「山村」"
 	quest.7DD27C8876BCCED3.quest_subtitle: "M.E.G. 层级档案"
-	quest.7DD27C8876BCCED3.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 265 是一片永夜的阿尔卑斯山脉，规模未知。从层级内任何位置看去，北境之光始终占据地平线；除此以外，天空没有其他特征——没有星星，没有月亮，也没有云层。一盏永不熄灭的提灯和一块破旧的路牌标记着一条狭窄的岩壁通道，这是已知唯一进入该层级的路径。通道通向一片避风的山谷，谷中有一个看起来长期存在的小型定居点。流浪者们采用了路牌上印着的名字：山村。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7DD27C8876BCCED3.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 265 是一片永夜的阿尔卑斯山脉，规模未知。从层级内任何位置看去，北境之光始终占据地平线；除此以外，天空没有其他特征——没有星星，没有月亮，也没有云层。一盏永不熄灭的提灯和一块破旧的路牌标记着一条狭窄的岩壁通道，这是已知唯一进入该层级的路径。通道通向一片避风的山谷，谷中有一个看起来长期存在的小型定居点。流浪者们采用了路牌上印着的名字：山村。", "", "山村：不管往哪走，翻过下一座山，前面还是这个村子。", "", "&a&l纪录过的走法&r", "・不管往哪走，前面都还是同一个村子", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.45452782042EEA66.title: "抵达 Level 265"
 	quest.12D4024A7D318644.title: "Level 266「碾（碎）」"
 	quest.12D4024A7D318644.quest_subtitle: "M.E.G. 层级档案"
-	quest.12D4024A7D318644.quest_desc: ["{image:backrooms:textures/card/c443bdf52a2a.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l非实体危害&r", "", "Level 266由一大簇硕大无比的浮空树根构成， 而这些树根都是由相当小的灰色树干上延伸而来。 层级中央的森林与前厅的针叶林类似；然而这里的森林早已片叶不存，甚至掉落了部分树枝，而其中又有一些树枝在异常的高度上被切下。在林地外围层级表面的斜坡则随离层级中心的距离增加而发生高度的陡降，直到这些树根在90°垂直方向上生长。而此后树根则似乎一直沿此方向无限生长。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.12D4024A7D318644.quest_desc: ["{image:backrooms:textures/card/c443bdf52a2a.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l非实体危害&r", "", "Level 266由一大簇硕大无比的浮空树根构成， 而这些树根都是由相当小的灰色树干上延伸而来。 层级中央的森林与前厅的针叶林类似；然而这里的森林早已片叶不存，甚至掉落了部分树枝，而其中又有一些树枝在异常的高度上被切下。在林地外围层级表面的斜坡则随离层级中心的距离增加而发生高度的陡降，直到这些树根在90°垂直方向上生长。而此后树根则似乎一直沿此方向无限生长。", "", "碾（碎）：巨大的树根浮在雾里，慢慢地动。洞一打开，就不会再打开第二次。", "", "&a&l纪录过的走法&r", "・向下的电梯，从一栋公寓里出来", "・从层级中心附近不洁的壁镜切出", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.01695940A840ED4D.title: "抵达 Level 266"
 	quest.663E13B8B38FD241.title: "Level 267「我们的家？」"
 	quest.663E13B8B38FD241.quest_subtitle: "M.E.G. 层级档案"
-	quest.663E13B8B38FD241.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "一座无人的孤岛，有奇特的动物与植被。页面是一封写给某人的信：“我还在这里等你。”", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.663E13B8B38FD241.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "一座无人的孤岛，有奇特的动物与植被。页面是一封写给某人的信：“我还在这里等你。”", "", "我们的家？：一座很美的岛。河流进湖里，有人在这里等了你三年。", "", "&a&l纪录过的走法&r", "・没有任何出口的纪录", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.0E9D56779E3AF450.title: "抵达 Level 267"
 	quest.709CA3D5E7DD16E3.title: "Level 268「卫生间」"
 	quest.709CA3D5E7DD16E3.quest_subtitle: "M.E.G. 层级档案"
-	quest.709CA3D5E7DD16E3.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "卫生间是一个仅含有一个马桶、一盏电灯的房间。当流浪者迫切需要如厕时，通往该房间的门就会在他们身边2-5米内自行出现。然而此时有需求的流浪者无法通过任何方法进入该房间，因为门总会在他们赶到的前一瞬间关闭。组成该房间的门与墙壁均已被证明是坚不可摧的。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.709CA3D5E7DD16E3.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "卫生间是一个仅含有一个马桶、一盏电灯的房间。当流浪者迫切需要如厕时，通往该房间的门就会在他们身边2-5米内自行出现。然而此时有需求的流浪者无法通过任何方法进入该房间，因为门总会在他们赶到的前一瞬间关闭。组成该房间的门与墙壁均已被证明是坚不可摧的。", "", "卫生间：你终于找到了一间厕所。门在你走到之前关上，里面有人在笑。", "", "&a&l纪录过的走法&r", "・没有人进去过，所以也没有人出来过", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6BBFB3B3F58C3B9F.title: "抵达 Level 268"
 	quest.73CB7BAB9BBF16D4.title: "Level 269「月光中的天狗」"
 	quest.73CB7BAB9BBF16D4.quest_subtitle: "M.E.G. 层级档案"
-	quest.73CB7BAB9BBF16D4.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 269 为一种黑暗沉闷的墓园，墓园内会有月光透过天上的云层射入。该层级被四面八方且绵延数里的密集常青森林包围。夜空中的星星排序与地球上或是任何太阳系内行星所见的排序完全不匹配。多数星星表现出独特的特征，比如异常的颜色或是大小。天空中所有的这些迹象都表示存在某种大气干涉造物（「烁耀」），意味着该宇宙中并不存在其它行星。Level 269 是仅存的行星。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.73CB7BAB9BBF16D4.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 269 为一种黑暗沉闷的墓园，墓园内会有月光透过天上的云层射入。该层级被四面八方且绵延数里的密集常青森林包围。夜空中的星星排序与地球上或是任何太阳系内行星所见的排序完全不匹配。多数星星表现出独特的特征，比如异常的颜色或是大小。天空中所有的这些迹象都表示存在某种大气干涉造物（「烁耀」），意味着该宇宙中并不存在其它行星。Level 269 是仅存的行星。", "", "月光中的天狗：墓碑上是那些从来没存在过的人。树林通往大多数的层级。", "", "&a&l纪录过的走法&r", "・穿过树林；它通往大多数的其他层级", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.5461C9AF3273162E.title: "抵达 Level 269"
 	quest.78C6FEE153C5ECB2.title: "Level 270「红色世界」"
 	quest.78C6FEE153C5ECB2.quest_subtitle: "M.E.G. 层级档案"
-	quest.78C6FEE153C5ECB2.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "Level 270为一片空旷辽阔之景，绵延而深远的河流与湖泊毫无章法地勾连于此。现于此处的地形数量不多，依报告所言仅有几处相距数里的峭壁及陡坡坐落于此。诞生自『恒星』的红色亮光自地平线传入视线，据报道称，由于其令人费解的性质，这种光亮会为流浪者穿越旷野时的寻向带来麻烦。报告称来自恒星的红光会引发各式各样的视觉乱象，其几乎无法与现实相辨，能扭曲流浪者对三维空间的感知。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.78C6FEE153C5ECB2.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "Level 270为一片空旷辽阔之景，绵延而深远的河流与湖泊毫无章法地勾连于此。现于此处的地形数量不多，依报告所言仅有几处相距数里的峭壁及陡坡坐落于此。诞生自『恒星』的红色亮光自地平线传入视线，据报道称，由于其令人费解的性质，这种光亮会为流浪者穿越旷野时的寻向带来麻烦。报告称来自恒星的红光会引发各式各样的视觉乱象，其几乎无法与现实相辨，能扭曲流浪者对三维空间的感知。", "", "红色世界：红太阳、红河、红地平线。喝了这里的水，你会看到更多红色。", "", "&a&l纪录过的走法&r", "・河底的钢铁缺口：在电脑前解开密码（待十二秒）", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.15C2684CD7A63F59.title: "抵达 Level 270"
 	quest.7DC663CA3BFA92AB.title: "Level 271（尚无记录）"
 	quest.7DC663CA3BFA92AB.quest_subtitle: "M.E.G. 层级档案"
@@ -1177,7 +1177,7 @@
 	task.44A9B53B5C27170C.title: "抵达 Level 272"
 	quest.4914117B6FCEE36D.title: "Level 273「无尽废矿」"
 	quest.4914117B6FCEE36D.quest_subtitle: "M.E.G. 层级档案"
-	quest.4914117B6FCEE36D.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "每行进一百米，你就会遇到一个岔路口。每个不同方向的分岔都对应一个随机数字（从0到9）。数字写在一个标志上。这些数字同路径的具体方向无关，似乎是随机生成的。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4914117B6FCEE36D.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "每行进一百米，你就会遇到一个岔路口。每个不同方向的分岔都对应一个随机数字（从0到9）。数字写在一个标志上。这些数字同路径的具体方向无关，似乎是随机生成的。", "", "无尽废矿：每一百公尺一个岔口，每条路一个数字。听到管子轰隆作响，就快跑。", "", "&a&l纪录过的走法&r", "・跳进水坑", "・照编号路线找到层级密钥", "・危险路线上的层级密钥", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.53FFFD766985DC3B.title: "抵达 Level 273"
 	quest.7E89B26D38BD6758.title: "Level 274（尚无记录）"
 	quest.7E89B26D38BD6758.quest_subtitle: "M.E.G. 层级档案"
@@ -1185,7 +1185,7 @@
 	task.41F178BD4AD8C2CA.title: "抵达 Level 274"
 	quest.7F107E7E7CEFE68E.title: "Level 275「Parkson的电梯」"
 	quest.7F107E7E7CEFE68E.quest_subtitle: "M.E.G. 层级档案"
-	quest.7F107E7E7CEFE68E.quest_desc: ["{image:backrooms:textures/card/ba3a4fc6c30c.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l层级安全，页面不安全&r", "", "继续阅读前须注意，任何时候，仅有一名流浪者可存在于该层级。当他人已在层级内时，进入该层级的任何尝试都不会起作用。Level 275由两部分组成：门厅和电梯。门厅是多数流浪者进入层级后，立刻出现的地点。该部分是一个小过道，侧边有枫木平台，天花板浇筑混凝土，地板呈白色棋盘状，门在流浪者进入后会立刻神秘消失。没有已知方法在此区域逃离本层级，流浪者没有其他选择，只能继续前进。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7F107E7E7CEFE68E.quest_desc: ["{image:backrooms:textures/card/ba3a4fc6c30c.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l层级安全，页面不安全&r", "", "继续阅读前须注意，任何时候，仅有一名流浪者可存在于该层级。当他人已在层级内时，进入该层级的任何尝试都不会起作用。Level 275由两部分组成：门厅和电梯。门厅是多数流浪者进入层级后，立刻出现的地点。该部分是一个小过道，侧边有枫木平台，天花板浇筑混凝土，地板呈白色棋盘状，门在流浪者进入后会立刻神秘消失。没有已知方法在此区域逃离本层级，流浪者没有其他选择，只能继续前进。", "", "Parkson 的电梯：Question 和 Rose 向你问好。坐多久，由电梯决定。", "", "&a&l纪录过的走法&r", "・过了一段说不准的时间，你会穿过电梯的地板", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6E7E70199F378914.title: "抵达 Level 275"
 	quest.2DBD9ECCD66E35A5.title: "Level 276「蜂巢」"
 	quest.2DBD9ECCD66E35A5.quest_subtitle: "M.E.G. 层级档案"

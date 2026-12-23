@@ -1,13 +1,12 @@
 {
   "dimension": "backrooms:level_275",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "door",
-      "to": "backrooms:level_5",
-      "desc": "那么，事情是这样的：去Level 5，等到你看见特定的一扇红色门为止，你知道我…",
-      "style": "metal",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "過了一段說不準的時間，你會穿過電梯的地板",
+      "trigger": "time:180-180"
     }
   ]
 }
