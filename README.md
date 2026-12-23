@@ -202,3 +202,7 @@ cd pack && packwiz refresh && packwiz curseforge export && packwiz modrinth expo
 層級設定、名稱與出口說明來自 [Backrooms Wiki 中文分部](https://backrooms-wiki-cn.wikidot.com/) 與 [Backrooms Wiki](https://backrooms-wiki.wikidot.com/)（CC BY-SA 3.0）。
 
 建議給遊戲 4 GB 記憶體：1000 個維度大約多吃 600 MB，沒有人在的層幾乎不耗效能。
+
+## 層級檔案卡
+
+- **層級檔案卡**：FTB 任務書的「層級檔案」有 Level 0–999 每層一張卡（生存難度、三個特徵、介紹），照 Wiki 頁首的樣子做，每 50 層一頁；去過的層才會出現。資料：`tools/parse_cards.py` → `tools/level_cards.json`，手寫補充在 `tools/card_fixes.py`，排版在 `tools/cards.py`。

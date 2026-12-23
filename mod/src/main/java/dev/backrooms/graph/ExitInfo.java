@@ -19,6 +19,10 @@ public final class ExitInfo {
         player.sendSystemMessage(Component.literal("━━ ").withStyle(ChatFormatting.GOLD)
                 .append(levelName(dim).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
                 .append(Component.literal(" ━━").withStyle(ChatFormatting.GOLD)));
+        // Wiki 頁首的檔案卡：生存難度、安全、穩定、實體（tools/cards.py）
+        String card = "backrooms.card." + dim.location().getPath();
+        if (net.minecraft.locale.Language.getInstance().has(card))
+            player.sendSystemMessage(Component.translatable(card).withStyle(ChatFormatting.RED));
         if (node.all().isEmpty()) {
             player.sendSystemMessage(Component.translatable("backrooms.exits.none").withStyle(ChatFormatting.GRAY));
             return;

@@ -4,7 +4,7 @@ import json
 
 設計：這不是「通關清單」。沒有獎勵；手冊讀完一條才出現下一條（物資只能照原版方式取得）。
 - 第一章「M.E.G. 流浪者手冊」：講解機制。每一條讀完勾選即可。
-- 第二章「層級檔案」：每個層級一條。抵達過才會出現，像一本自己慢慢填滿的圖鑑。
+- 「層級檔案」群組：0～999 每層一張檔案卡（生存難度、三個特徵、介紹；cards.py），每 50 層一頁。抵達過才會出現。
 - 第三章「物品檔案」：每件 Object 一條，拿到（設施是看到）之後才出現，寫明功能、副作用與獲取方式（objects_def.py）。
 - 第四章「材料與其他」：做東西會用到的材料。
 """
@@ -13,6 +13,7 @@ import os
 
 from opencc import OpenCC
 
+import cards
 from objects_def import M, O, PLACES, RECIPES, SHOPS
 
 T2S = OpenCC("t2s").convert
@@ -401,17 +402,32 @@ def more_levels():
         yield (n, (zh_name, en_name), icon, [zh, "", "&a&l紀錄過的走法&r", *["・" + x for x in ways]], [en])
 
 
+PER_PAGE = 50
+GROUP = qid("group:archive")
+PAGE_ICON = ["backrooms:yellow_wallpaper", "backrooms:exit_sign", "backrooms:fluorescent_light", "backrooms:pool_tile"]
+# 還沒蓋好的層級，用 Wiki 頁面的類型挑圖示
+KIND_ICON = {"CONCRETE": "minecraft:light_gray_concrete", "LIMINAL": "backrooms:yellow_wallpaper", "DARK": "minecraft:black_concrete",
+             "CITY": "minecraft:stone_bricks", "FOREST": "minecraft:oak_sapling", "OCEAN": "minecraft:water_bucket", "HOUSE": "minecraft:oak_door",
+             "FIELD": "minecraft:grass_block", "INDUSTRIAL": "backrooms:rusty_pipes", "CAVE": "minecraft:pointed_dripstone", "LIBRARY": "minecraft:bookshelf",
+             "MALL": "backrooms:mall_shutter", "DESERT": "minecraft:sand", "OFFICE": "backrooms:office_carpet", "HOTEL": "minecraft:red_carpet",
+             "HOSPITAL": "minecraft:white_bed", "SNOW": "minecraft:snow_block", "WAREHOUSE": "minecraft:barrel", "SCHOOL": "minecraft:lectern", "POOL": "backrooms:pool_tile"}
+
+
+def page_id(start):
+    return qid(f"chapter:archive:{start}")
+
+
 def snbt_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def chapter_file(fname, cid, icon, order, quests):
+def chapter_file(fname, cid, icon, order, quests, group=""):
     with open(os.path.join(OUT, "chapters", f"{fname}.snbt"), "w", encoding="utf-8") as f:
         f.write(f"""{{
 \tdefault_hide_dependency_lines: false
 \tdefault_quest_shape: ""
 \tfilename: "{fname}"
-\tgroup: ""
+\tgroup: "{group}"
 \ticon: {{ id: "{icon}" }}
 \tid: "{cid}"
 \torder_index: {order}
@@ -519,21 +535,28 @@ def main():
 }
 """)
     with open(os.path.join(OUT, "chapter_groups.snbt"), "w", encoding="utf-8") as f:
-        f.write("{\n\tchapter_groups: [ ]\n}\n")
+        f.write('{\n\tchapter_groups: [{ id: "%s" }]\n}\n' % GROUP)
 
-    hb_id, ar_id = qid("chapter:handbook"), qid("chapter:archive")
+    hb_id = qid("chapter:handbook")
+    wiki = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wiki_levels.json"), encoding="utf-8"))
+    kinds = {v["n"]: v["kind"] for v in wiki.values() if v["lang"] != "none"}
+    res = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod", "src", "main", "resources", "assets", "backrooms", "lang")
     hb = [quest_snbt("hb:" + k, x, y, icon, f'{{ id: "{qid("task:hb:" + k)}", type: "checkmark" }}', "square",
                      [] if i == 0 else [f'\t\t\tdependencies: ["{qid("quest:hb:" + HANDBOOK[i - 1][0])}"]', "\t\t\thide_until_deps_complete: true"])
           for i, (k, x, y, icon, _) in enumerate(HANDBOOK)]
     chapter_file("handbook", hb_id, "minecraft:writable_book", 0, hb)
 
-    ar = []
-    for i, (lvl, _, icon, _, _) in enumerate(ARCHIVE):
-        col, row = (i % 7) * 1.5, (i // 7) * 1.5
-        ar.append(quest_snbt(f"ar:{lvl}", col, row, icon,
-                             f'{{ id: "{qid(f"task:ar:{lvl}")}", type: "dimension", dimension: "backrooms:level_{lvl}" }}',
-                             "circle", ["\t\t\tinvisible: true"]))
-    chapter_file("archive", ar_id, "backrooms:exit_sign", 1, ar)
+    cards.reset()
+    known = {q[0]: q for q in ARCHIVE}
+    for start in range(0, 1000, PER_PAGE):
+        ar = []
+        for i in range(PER_PAGE):
+            n = start + i
+            icon = known[n][2] if n in known else KIND_ICON.get(kinds.get(n), "backrooms:exit_sign")
+            ar.append(quest_snbt(f"ar:{n}", (i % 10) * 1.5, (i // 10) * 1.5, icon,
+                                 f'{{ id: "{qid(f"task:ar:{n}")}", type: "dimension", dimension: "backrooms:level_{n}" }}',
+                                 "circle", ["\t\t\tinvisible: true"]))
+        chapter_file(f"archive_{start:03d}", page_id(start), PAGE_ICON[start // PER_PAGE % len(PAGE_ICON)], start // PER_PAGE, ar, GROUP)
 
     objs, mats = object_quests()
     ob_id, mt_id = qid("chapter:objects"), qid("chapter:materials")
@@ -544,21 +567,27 @@ def main():
         out = [f"\tchapter.{ob_id}.title: {snbt_str({'zh_tw': '物品檔案（Object）', 'zh_cn': '物品档案（Object）', 'en_us': 'Object Archive'}[lang])}",
                f"\tchapter.{mt_id}.title: {snbt_str({'zh_tw': '材料與其他', 'zh_cn': '材料与其他', 'en_us': 'Materials'}[lang])}",
                f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
-               f"\tchapter.{ar_id}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
+               f"\tchapter_group.{GROUP}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
+        out += [f'\tchapter.{page_id(s)}.title: "Level {s}–{s + PER_PAGE - 1}"' for s in range(0, 1000, PER_PAGE)]
         for k, *_, t in HANDBOOK:
             title, sub, desc = t[lang]
             q = qid("quest:hb:" + k)
             out += [f"\tquest.{q}.title: {snbt_str(title)}", f"\tquest.{q}.quest_subtitle: {snbt_str(sub)}",
                     f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]",
                     f"\ttask.{qid('task:hb:' + k)}.title: {snbt_str({'zh_tw': '讀完了', 'zh_cn': '读完了', 'en_us': 'Read it'}[lang])}"]
-        for lvl, (zh, en), _, zl, el in ARCHIVE:
-            q = qid(f"quest:ar:{lvl}")
-            name = {"zh_tw": f"Level {lvl}「{zh}」", "zh_cn": T2S(f"Level {lvl}「{zh}」"), "en_us": f"Level {lvl}" if en == f"Level {lvl}" else f"Level {lvl} - {en}"}[lang]
-            desc = {"zh_tw": zl, "zh_cn": [T2S(l) for l in zl], "en_us": el}[lang]
+        names = json.load(open(os.path.join(res, lang + ".json"), encoding="utf-8"))
+        for n in range(1000):
+            q = qid(f"quest:ar:{n}")
+            name = names[f"backrooms.level.level_{n}"].replace(" —「", "「")
+            desc = cards.page(n, lang)
+            if n in known:
+                _, _, _, zl, el = known[n]
+                desc += [""] + {"zh_tw": zl, "zh_cn": [T2S(l) for l in zl], "en_us": el}[lang]
+            desc += ["", {"zh_tw": "&8整理自後室 Wiki（CC BY-SA 3.0）&r", "zh_cn": "&8整理自后室 Wiki（CC BY-SA 3.0）&r", "en_us": "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"}[lang]]
             out += [f"\tquest.{q}.title: {snbt_str(name)}",
-                    f"\tquest.{q}.quest_subtitle: {snbt_str({'zh_tw': 'M.E.G. 層級紀錄', 'zh_cn': 'M.E.G. 层级记录', 'en_us': 'M.E.G. level record'}[lang])}",
+                    f"\tquest.{q}.quest_subtitle: {snbt_str({'zh_tw': 'M.E.G. 層級檔案', 'zh_cn': 'M.E.G. 层级档案', 'en_us': 'M.E.G. level file'}[lang])}",
                     f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]",
-                    f"\ttask.{qid(f'task:ar:{lvl}')}.title: {snbt_str({'zh_tw': f'抵達 Level {lvl}', 'zh_cn': f'抵达 Level {lvl}', 'en_us': f'Reach Level {lvl}'}[lang])}"]
+                    f"\ttask.{qid(f'task:ar:{n}')}.title: {snbt_str({'zh_tw': f'抵達 Level {n}', 'zh_cn': f'抵达 Level {n}', 'en_us': f'Reach Level {n}'}[lang])}"]
         for k, _, _, blk, t in objs + mats:
             title, sub, desc = t[lang]
             q = qid("quest:" + k)
@@ -569,7 +598,7 @@ def main():
                 out.append(f"\ttask.{qid('task:' + k)}.title: {snbt_str({'zh_tw': '見過了', 'zh_cn': '见过了', 'en_us': 'Seen it'}[lang])}")
         with open(os.path.join(OUT, "lang", f"{lang}.snbt"), "w", encoding="utf-8") as f:
             f.write("{\n" + "\n".join(out) + "\n}\n")
-    print("quests ok:", len(HANDBOOK), "handbook,", len(ARCHIVE), "archive,", len(objs), "objects,", len(mats), "materials")
+    print("quests ok:", len(HANDBOOK), "handbook,", len(ARCHIVE), "built levels, 1000 cards,", len(objs), "objects,", len(mats), "materials")
 
 
 if __name__ == "__main__":

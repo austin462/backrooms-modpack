@@ -1,0 +1,512 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "archive_100"
+	group: "31B8FB487B196A25"
+	icon: { id: "backrooms:fluorescent_light" }
+	id: "38567E2DB2E4C32F"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0CD5ECA3C279DF85"
+			icon: { id: "backrooms:graffiti_mailbox" }
+			shape: "circle"
+			x: 0.0d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "12EB58C8F1F41B38", type: "dimension", dimension: "backrooms:level_100" }]
+			rewards: [ ]
+		}
+		{
+			id: "7FED43E3F6BDEDE6"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 1.5d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "797AFEB69F4416F6", type: "dimension", dimension: "backrooms:level_101" }]
+			rewards: [ ]
+		}
+		{
+			id: "1CA359B66C3F7947"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 3.0d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "33F37A4B764165C9", type: "dimension", dimension: "backrooms:level_102" }]
+			rewards: [ ]
+		}
+		{
+			id: "3C639FE518DCF263"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 4.5d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "664639D0F7B8172E", type: "dimension", dimension: "backrooms:level_103" }]
+			rewards: [ ]
+		}
+		{
+			id: "0D0FB16BFFDB31D9"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 6.0d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "6A1B5BD218012686", type: "dimension", dimension: "backrooms:level_104" }]
+			rewards: [ ]
+		}
+		{
+			id: "027F69836A970509"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 7.5d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "34D8198E037C0588", type: "dimension", dimension: "backrooms:level_105" }]
+			rewards: [ ]
+		}
+		{
+			id: "0F25F1603F92800F"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 9.0d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "347C0511A0746C6C", type: "dimension", dimension: "backrooms:level_106" }]
+			rewards: [ ]
+		}
+		{
+			id: "3C1F4CF07D4A4B8C"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 10.5d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "4AFB85FF91DBF5B1", type: "dimension", dimension: "backrooms:level_107" }]
+			rewards: [ ]
+		}
+		{
+			id: "281099FB807761CB"
+			icon: { id: "minecraft:oak_sapling" }
+			shape: "circle"
+			x: 12.0d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "233E9CA6026EB110", type: "dimension", dimension: "backrooms:level_108" }]
+			rewards: [ ]
+		}
+		{
+			id: "23EA96948C8DC8D1"
+			icon: { id: "minecraft:white_bed" }
+			shape: "circle"
+			x: 13.5d
+			y: 0.0d
+			invisible: true
+			tasks: [{ id: "4044E046ED3CDEF4", type: "dimension", dimension: "backrooms:level_109" }]
+			rewards: [ ]
+		}
+		{
+			id: "7E74D79DFAB2A623"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 0.0d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "7ACF933460EF5973", type: "dimension", dimension: "backrooms:level_110" }]
+			rewards: [ ]
+		}
+		{
+			id: "41BF600B54947A52"
+			icon: { id: "minecraft:lectern" }
+			shape: "circle"
+			x: 1.5d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "52BAC35976DE8A75", type: "dimension", dimension: "backrooms:level_111" }]
+			rewards: [ ]
+		}
+		{
+			id: "2EACA6E5599FCD44"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 3.0d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "0811961A8861D198", type: "dimension", dimension: "backrooms:level_112" }]
+			rewards: [ ]
+		}
+		{
+			id: "40A4ACFFC59DDDE3"
+			icon: { id: "backrooms:rusty_pipes" }
+			shape: "circle"
+			x: 4.5d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "4F3AE8E5934AB220", type: "dimension", dimension: "backrooms:level_113" }]
+			rewards: [ ]
+		}
+		{
+			id: "149830F47DE274A6"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 6.0d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "4E7C551B6E078884", type: "dimension", dimension: "backrooms:level_114" }]
+			rewards: [ ]
+		}
+		{
+			id: "55183FC9F3A858E4"
+			icon: { id: "minecraft:bookshelf" }
+			shape: "circle"
+			x: 7.5d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "6392259D1283F925", type: "dimension", dimension: "backrooms:level_115" }]
+			rewards: [ ]
+		}
+		{
+			id: "15A953A37338EE68"
+			icon: { id: "minecraft:stone_bricks" }
+			shape: "circle"
+			x: 9.0d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "5BCBFEAA5BE1463D", type: "dimension", dimension: "backrooms:level_116" }]
+			rewards: [ ]
+		}
+		{
+			id: "06A4DAEF8E89E5E2"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 10.5d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "3514F0D3424580C9", type: "dimension", dimension: "backrooms:level_117" }]
+			rewards: [ ]
+		}
+		{
+			id: "519AA8DFFC717BBA"
+			icon: { id: "minecraft:black_concrete" }
+			shape: "circle"
+			x: 12.0d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "79B324307BC63E5F", type: "dimension", dimension: "backrooms:level_118" }]
+			rewards: [ ]
+		}
+		{
+			id: "5C53B42B441F1FEE"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 13.5d
+			y: 1.5d
+			invisible: true
+			tasks: [{ id: "53A03672E219B28B", type: "dimension", dimension: "backrooms:level_119" }]
+			rewards: [ ]
+		}
+		{
+			id: "68D3D857356AC94E"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 0.0d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "1F3ED31AF3DB270B", type: "dimension", dimension: "backrooms:level_120" }]
+			rewards: [ ]
+		}
+		{
+			id: "1FA59A161150123D"
+			icon: { id: "minecraft:oak_sapling" }
+			shape: "circle"
+			x: 1.5d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "431778D0689D22DE", type: "dimension", dimension: "backrooms:level_121" }]
+			rewards: [ ]
+		}
+		{
+			id: "7B25B84E9DC6296A"
+			icon: { id: "backrooms:mall_shutter" }
+			shape: "circle"
+			x: 3.0d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "014A65E06D8533A4", type: "dimension", dimension: "backrooms:level_122" }]
+			rewards: [ ]
+		}
+		{
+			id: "08302EEB23D8DB0A"
+			icon: { id: "minecraft:oak_door" }
+			shape: "circle"
+			x: 4.5d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "6DB5A65A7BB5B08B", type: "dimension", dimension: "backrooms:level_123" }]
+			rewards: [ ]
+		}
+		{
+			id: "3F3EA94300A3EB4C"
+			icon: { id: "minecraft:stone_bricks" }
+			shape: "circle"
+			x: 6.0d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "64A794C3EEC85525", type: "dimension", dimension: "backrooms:level_124" }]
+			rewards: [ ]
+		}
+		{
+			id: "49725323328E3FEA"
+			icon: { id: "minecraft:grass_block" }
+			shape: "circle"
+			x: 7.5d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "56CE99BD74EA464E", type: "dimension", dimension: "backrooms:level_125" }]
+			rewards: [ ]
+		}
+		{
+			id: "43E6FEE73B56503F"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 9.0d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "7778FDBCF5B44BF6", type: "dimension", dimension: "backrooms:level_126" }]
+			rewards: [ ]
+		}
+		{
+			id: "01CB63130D0128BB"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 10.5d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "69A34957560525A8", type: "dimension", dimension: "backrooms:level_127" }]
+			rewards: [ ]
+		}
+		{
+			id: "17CA7C5E6E492E84"
+			icon: { id: "minecraft:grass_block" }
+			shape: "circle"
+			x: 12.0d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "66EF1DAE6237D9C9", type: "dimension", dimension: "backrooms:level_128" }]
+			rewards: [ ]
+		}
+		{
+			id: "372CD327B89E8F16"
+			icon: { id: "minecraft:oak_sapling" }
+			shape: "circle"
+			x: 13.5d
+			y: 3.0d
+			invisible: true
+			tasks: [{ id: "157293D4320B9AE2", type: "dimension", dimension: "backrooms:level_129" }]
+			rewards: [ ]
+		}
+		{
+			id: "6E9098437D846BE4"
+			icon: { id: "minecraft:white_bed" }
+			shape: "circle"
+			x: 0.0d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "6B21AE764F6CDF7A", type: "dimension", dimension: "backrooms:level_130" }]
+			rewards: [ ]
+		}
+		{
+			id: "54023A117967FA2C"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 1.5d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "5E77A002C88DE6DE", type: "dimension", dimension: "backrooms:level_131" }]
+			rewards: [ ]
+		}
+		{
+			id: "0794303C62F0AB9F"
+			icon: { id: "minecraft:bookshelf" }
+			shape: "circle"
+			x: 3.0d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "37E7A3356143A55F", type: "dimension", dimension: "backrooms:level_132" }]
+			rewards: [ ]
+		}
+		{
+			id: "75C864C34D695861"
+			icon: { id: "minecraft:bookshelf" }
+			shape: "circle"
+			x: 4.5d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "7A6D899A9BC0AD6E", type: "dimension", dimension: "backrooms:level_133" }]
+			rewards: [ ]
+		}
+		{
+			id: "2D3D417C27446E84"
+			icon: { id: "minecraft:water_bucket" }
+			shape: "circle"
+			x: 6.0d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "7D656EA897327933", type: "dimension", dimension: "backrooms:level_134" }]
+			rewards: [ ]
+		}
+		{
+			id: "5A053AC8B734807D"
+			icon: { id: "minecraft:water_bucket" }
+			shape: "circle"
+			x: 7.5d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "78EB53936C670776", type: "dimension", dimension: "backrooms:level_135" }]
+			rewards: [ ]
+		}
+		{
+			id: "253255A276B047D3"
+			icon: { id: "minecraft:lectern" }
+			shape: "circle"
+			x: 9.0d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "3B002FC6D2FE5754", type: "dimension", dimension: "backrooms:level_136" }]
+			rewards: [ ]
+		}
+		{
+			id: "1522E93DA2F82943"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 10.5d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "48FF2043913A1279", type: "dimension", dimension: "backrooms:level_137" }]
+			rewards: [ ]
+		}
+		{
+			id: "45C56387451A9846"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 12.0d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "2380066D3803E0B4", type: "dimension", dimension: "backrooms:level_138" }]
+			rewards: [ ]
+		}
+		{
+			id: "6C5EACCDDA284C1F"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 13.5d
+			y: 4.5d
+			invisible: true
+			tasks: [{ id: "4F509F28317C5114", type: "dimension", dimension: "backrooms:level_139" }]
+			rewards: [ ]
+		}
+		{
+			id: "7036D0C13D02BE41"
+			icon: { id: "minecraft:bookshelf" }
+			shape: "circle"
+			x: 0.0d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "11880CA4145814B1", type: "dimension", dimension: "backrooms:level_140" }]
+			rewards: [ ]
+		}
+		{
+			id: "08B5001BCC37C8C6"
+			icon: { id: "backrooms:rusty_pipes" }
+			shape: "circle"
+			x: 1.5d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "46FFC7D7E97252D2", type: "dimension", dimension: "backrooms:level_141" }]
+			rewards: [ ]
+		}
+		{
+			id: "7B697847327A2BC5"
+			icon: { id: "minecraft:stone_bricks" }
+			shape: "circle"
+			x: 3.0d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "458F6402452D0662", type: "dimension", dimension: "backrooms:level_142" }]
+			rewards: [ ]
+		}
+		{
+			id: "7E1AC16B091D33C5"
+			icon: { id: "backrooms:exit_sign" }
+			shape: "circle"
+			x: 4.5d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "5874C6952DCB05C3", type: "dimension", dimension: "backrooms:level_143" }]
+			rewards: [ ]
+		}
+		{
+			id: "076E64E1A19FC2F1"
+			icon: { id: "minecraft:grass_block" }
+			shape: "circle"
+			x: 6.0d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "45B7971D19F58D8F", type: "dimension", dimension: "backrooms:level_144" }]
+			rewards: [ ]
+		}
+		{
+			id: "318883D434F56F5F"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 7.5d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "0AE8D550F8A9213B", type: "dimension", dimension: "backrooms:level_145" }]
+			rewards: [ ]
+		}
+		{
+			id: "5BF2488D6A9DFCE1"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 9.0d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "57E5AE40358A4182", type: "dimension", dimension: "backrooms:level_146" }]
+			rewards: [ ]
+		}
+		{
+			id: "72617565EB857FFE"
+			icon: { id: "minecraft:bookshelf" }
+			shape: "circle"
+			x: 10.5d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "28AFC22BFE0CACC5", type: "dimension", dimension: "backrooms:level_147" }]
+			rewards: [ ]
+		}
+		{
+			id: "7746ABA8C6EA83C1"
+			icon: { id: "backrooms:yellow_wallpaper" }
+			shape: "circle"
+			x: 12.0d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "4012A221CD2FCCDD", type: "dimension", dimension: "backrooms:level_148" }]
+			rewards: [ ]
+		}
+		{
+			id: "5C9671C6E4F0ADE0"
+			icon: { id: "minecraft:light_gray_concrete" }
+			shape: "circle"
+			x: 13.5d
+			y: 6.0d
+			invisible: true
+			tasks: [{ id: "2F72C67DB044549F", type: "dimension", dimension: "backrooms:level_149" }]
+			rewards: [ ]
+		}
+	]
+}

@@ -5,6 +5,8 @@ import os
 
 from opencc import OpenCC
 
+import cards
+
 T2S = OpenCC("t2s").convert
 S2T = OpenCC("s2t").convert
 
@@ -656,6 +658,11 @@ for name, obj in GRAPH.items():
 
 # ---------- 佔位層級 Level 21–999（由 tools/parse_wiki.py 從 Wiki 整理成 tools/wiki_levels.json） ----------
 WIKI = json.load(open(os.path.join(os.path.dirname(__file__), "wiki_levels.json"), encoding="utf-8"))
+CARDS = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(__file__), "level_cards.json"), encoding="utf-8")).items()}
+for _r in WIKI.values():      # 索引頁的正式名稱（補上標題空白的、後來有中文的）
+    if (_nm := CARDS[_r["n"]]["name"]) and "不存在" not in _nm:
+        _r["name"] = _nm
+        _r["lang"] = "cn" if _r["n"] in (110, 119, 135) else _r["lang"]
 FOG_BY_KIND = {"LIMINAL": 0x6B6237, "OFFICE": 0x8A8F94, "HOTEL": 0x3A1A14, "MALL": 0xC8C8C8, "SCHOOL": 0x8A8F84,
                "HOSPITAL": 0xC8D4D4, "WAREHOUSE": 0x2E2E2E, "INDUSTRIAL": 0x1C120C, "POOL": 0xBFE3EA, "HOUSE": 0x6E6250,
                "LIBRARY": 0x3A2410, "DARK": 0x000000, "CAVE": 0x070707, "CONCRETE": 0x4A4A4A, "FIELD": 0xB8C4D0,
@@ -1036,6 +1043,8 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
             L[f"{NS}.exit.{lvl}.{i}"] = e["desc"] if idx == 1 else (EN_DESC[lvl][i] if idx == 0 else T2S(e["desc"]))
     for k, v in MSG.items():
         L[f"{NS}.{k}"] = (v[0], v[1], T2S(v[1]))[idx]
+    for n in range(1000):
+        L[f"{NS}.card.level_{n}"] = cards.chat(n)[idx]
     L[f"{NS}.level.anywhere"] = ("anywhere", "任何地方", "任何地方")[idx]
     L[f"{NS}.level.below_38"] = ("one of Levels 0-37", "Level 0～37 的其中一層", "Level 0～37 的其中一层")[idx]
     L[f"{NS}.level.back"] = ("the level you came from", "你來的那一層", "你来的那一层")[idx]
