@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_222",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "攤開李奧的傳單，用手指碰地圖",
+      "trigger": "touch:museum_map"
+    }
+  ]
 }

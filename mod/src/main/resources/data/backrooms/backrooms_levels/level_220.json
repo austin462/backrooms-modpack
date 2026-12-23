@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_220",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "地上的活板門，每一扇都通往不同的地方",
+      "trigger": "on:dirt_hatch"
+    }
+  ]
 }

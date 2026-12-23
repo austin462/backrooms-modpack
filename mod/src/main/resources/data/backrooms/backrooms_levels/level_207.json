@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_207",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "进入任一“纽约”里的建筑废墟之内将会来到Level 11",
-      "weight": 3
+      "desc": "走出五十英里，進到「紐約」的建築廢墟裡",
+      "style": "metal"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_9",
-      "desc": "进入此房屋会来到Level 9",
-      "weight": 3
+      "desc": "一棟在夜裡還保持完好的房子",
+      "style": "wooden"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_990",
-      "desc": "进入此建筑将会来到Level 990",
-      "weight": 3
+      "desc": "一棟雜草叢生的建築",
+      "style": "rusty"
     }
   ]
 }

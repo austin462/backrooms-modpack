@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_202",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_117",
+      "desc": "切進木框圍起來的黑板，掉到另一個有黑板的層級",
+      "trigger": "touch:chalk_frame"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_321",
+      "desc": "切進木框圍起來的黑板，掉到另一個有黑板的層級",
+      "trigger": "touch:chalk_frame"
+    }
+  ]
 }

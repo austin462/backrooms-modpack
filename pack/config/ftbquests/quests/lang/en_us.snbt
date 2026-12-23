@@ -889,103 +889,103 @@
 	task.271A7527CD2E701D.title: "Reach Level 200"
 	quest.64A984AF5BB5613C.title: "Level 201"
 	quest.64A984AF5BB5613C.quest_subtitle: "M.E.G. level file"
-	quest.64A984AF5BB5613C.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.64A984AF5BB5613C.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "A yellow and violet desert between a sea and an empty neon city. The sun is cut into slices.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.063F1B19A3B03427.title: "Reach Level 201"
 	quest.3E7D3DB700205C6B.title: "Level 202"
 	quest.3E7D3DB700205C6B.quest_subtitle: "M.E.G. level file"
-	quest.3E7D3DB700205C6B.quest_desc: ["{image:backrooms:textures/card/907cd9e2d4c8.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l严重环境危害&r", "&#F9823E◆&r &l少量敌对实体&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.3E7D3DB700205C6B.quest_desc: ["{image:backrooms:textures/card/907cd9e2d4c8.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l严重环境危害&r", "&#F9823E◆&r &l少量敌对实体&r", "", "A maze of chalkboards with no visible top. Do not believe the writing.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.15EA9E65E3B5759D.title: "Reach Level 202"
 	quest.424086E67A1666D8.title: "Level 203"
 	quest.424086E67A1666D8.quest_subtitle: "M.E.G. level file"
-	quest.424086E67A1666D8.quest_desc: ["{image:backrooms:textures/card/fbb383b52714.png width:210 height:28 align:center}", "", "&#CCB994◆&r &lThe wiki page gives no rating&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.424086E67A1666D8.quest_desc: ["{image:backrooms:textures/card/fbb383b52714.png width:210 height:28 align:center}", "", "&#CCB994◆&r &lThe wiki page gives no rating&r", "", "No way out. Baked, cracked earth under an endless day, and nothing else.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.7494EBD2839DBDE8.title: "Reach Level 203"
 	quest.0B40C083093AB604.title: "Level 204"
 	quest.0B40C083093AB604.quest_subtitle: "M.E.G. level file"
-	quest.0B40C083093AB604.quest_desc: ["{image:backrooms:textures/card/fc4137979654.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &lUnsafe&r", "&#F5B23D◆&r &lSecure&r", "&#F5B23D◆&r &lLow entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.0B40C083093AB604.quest_desc: ["{image:backrooms:textures/card/fc4137979654.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &lUnsafe&r", "&#F5B23D◆&r &lSecure&r", "&#F5B23D◆&r &lLow entity count&r", "", "A jungle like the Amazon, with never a drop of rain. There is an iceberg on the lake.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.6AFACB8F9B92907B.title: "Reach Level 204"
 	quest.480A509A5DDD5E1D.title: "Level 205"
 	quest.480A509A5DDD5E1D.quest_subtitle: "M.E.G. level file"
-	quest.480A509A5DDD5E1D.quest_desc: ["{image:backrooms:textures/card/68bb1c255dc6.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l缓和的敌意&r", "&#CCA036◆&r &l变化的属性&r", "&#CCA036◆&r &l存在性危机&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.480A509A5DDD5E1D.quest_desc: ["{image:backrooms:textures/card/68bb1c255dc6.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l缓和的敌意&r", "&#CCA036◆&r &l变化的属性&r", "&#CCA036◆&r &l存在性危机&r", "", "Endless night and a single lamp. You will meet another you here.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.0EF96A2B8116763C.title: "Reach Level 205"
 	quest.5DC56ACEB09F9E24.title: "Level 206"
 	quest.5DC56ACEB09F9E24.quest_subtitle: "M.E.G. level file"
-	quest.5DC56ACEB09F9E24.quest_desc: ["{image:backrooms:textures/card/c76dbdde475c.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &lSafety undetermined&r", "&#CCCCCC◆&r &lUnsecured&r", "&#CCCCCC◆&r &lPresence of entities undetermined&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.5DC56ACEB09F9E24.quest_desc: ["{image:backrooms:textures/card/c76dbdde475c.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &lSafety undetermined&r", "&#CCCCCC◆&r &lUnsecured&r", "&#CCCCCC◆&r &lPresence of entities undetermined&r", "", "Tunnels built out of ground bone. Nobody can say where the bodies went.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.451F146FE1956D55.title: "Reach Level 206"
 	quest.6B2F49EE2492934B.title: "Level 207"
 	quest.6B2F49EE2492934B.quest_subtitle: "M.E.G. level file"
-	quest.6B2F49EE2492934B.quest_desc: ["{image:backrooms:textures/card/5db1ebc83231.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全且不稳定&r", "&#CC3333◆&r &l环境危害&r", "&#CC3333◆&r &l少量实体&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.6B2F49EE2492934B.quest_desc: ["{image:backrooms:textures/card/5db1ebc83231.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全且不稳定&r", "&#CC3333◆&r &l环境危害&r", "&#CC3333◆&r &l少量实体&r", "", "Forty-eight states torn up and stuck together any old how.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.187D54696A0E24A8.title: "Reach Level 207"
 	quest.221496823576C7CB.title: "Level 208"
 	quest.221496823576C7CB.quest_subtitle: "M.E.G. level file"
-	quest.221496823576C7CB.quest_desc: ["{image:backrooms:textures/card/907cd9e2d4c8.png width:210 height:28 align:center}", "", "&#F9823E◆&r &lUnsafe&r", "&#F9823E◆&r &lUnsecure&r", "&#F9823E◆&r &lMedium entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.221496823576C7CB.quest_desc: ["{image:backrooms:textures/card/907cd9e2d4c8.png width:210 height:28 align:center}", "", "&#F9823E◆&r &lUnsafe&r", "&#F9823E◆&r &lUnsecure&r", "&#F9823E◆&r &lMedium entity count&r", "", "Towers crammed together; the streets below narrow until they vanish. Stay on the roofs.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.6DD518A046298854.title: "Reach Level 208"
 	quest.0A804C4F38E7E67D.title: "Level 209"
 	quest.0A804C4F38E7E67D.quest_subtitle: "M.E.G. level file"
-	quest.0A804C4F38E7E67D.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l未经证实的敌意实体？&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.0A804C4F38E7E67D.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l未经证实的敌意实体？&r", "", "A street corner at midnight. In the fog, only the chip shops are lit.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.1C843949FAD01933.title: "Reach Level 209"
 	quest.003F9B1ECD454E78.title: "Level 210"
 	quest.003F9B1ECD454E78.quest_subtitle: "M.E.G. level file"
-	quest.003F9B1ECD454E78.quest_desc: ["{image:backrooms:textures/card/a0b4c66de13e.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未定义&r", "&#CCCCCC◆&r &l环境无法预测&r", "&#CCCCCC◆&r &l实体无法预测&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.003F9B1ECD454E78.quest_desc: ["{image:backrooms:textures/card/a0b4c66de13e.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未定义&r", "&#CCCCCC◆&r &l环境无法预测&r", "&#CCCCCC◆&r &l实体无法预测&r", "", "Nine in the evening, twenty-five degrees, thirty-six white houses, and nothing outside.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.07485F407FD40C91.title: "Reach Level 210"
 	quest.7D4BE97DB82B6CCC.title: "Level 211"
 	quest.7D4BE97DB82B6CCC.quest_subtitle: "M.E.G. level file"
-	quest.7D4BE97DB82B6CCC.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.7D4BE97DB82B6CCC.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "An island whose caves rearrange themselves when you touch them.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.5C3E90F941360234.title: "Reach Level 211"
 	quest.06898A500EDF313B.title: "Level 212"
 	quest.06898A500EDF313B.quest_subtitle: "M.E.G. level file"
-	quest.06898A500EDF313B.quest_desc: ["{image:backrooms:textures/card/c9c4c77d6477.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l实体支配&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.06898A500EDF313B.quest_desc: ["{image:backrooms:textures/card/c9c4c77d6477.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l实体支配&r", "", "A wrecked terminal. Where the ceiling is torn open you can see another level.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.7B9EA685326481A0.title: "Reach Level 212"
 	quest.7204F40543A10A5F.title: "Level 213"
 	quest.7204F40543A10A5F.quest_subtitle: "M.E.G. level file"
-	quest.7204F40543A10A5F.quest_desc: ["{image:backrooms:textures/card/d69f40196620.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &lSafe&r", "&#33CCB3◆&r &lSustained communities&r", "&#33CCB3◆&r &lDevoid of harmful entities&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.7204F40543A10A5F.quest_desc: ["{image:backrooms:textures/card/d69f40196620.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &lSafe&r", "&#33CCB3◆&r &lSustained communities&r", "&#33CCB3◆&r &lDevoid of harmful entities&r", "", "Ollie's diner: yellow walls, red booths, food that is always hot. Only the way in leads out.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.448CB27B0A087364.title: "Reach Level 213"
 	quest.3ECAC7706CD47DDF.title: "Level 214"
 	quest.3ECAC7706CD47DDF.quest_subtitle: "M.E.G. level file"
-	quest.3ECAC7706CD47DDF.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.3ECAC7706CD47DDF.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "A thirteen-metre garden floating in a sky that never moves.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.4E51321EE60E2540.title: "Reach Level 214"
 	quest.17EA807B9AD71B3C.title: "Level 215"
 	quest.17EA807B9AD71B3C.quest_subtitle: "M.E.G. level file"
-	quest.17EA807B9AD71B3C.quest_desc: ["{image:backrooms:textures/card/c9c4c77d6477.png width:210 height:28 align:center}", "", "&#CC3333◆&r &lUnsafe&r", "&#CC3333◆&r &lUnsecure&r", "&#CC3333◆&r &lEntity infestation&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.17EA807B9AD71B3C.quest_desc: ["{image:backrooms:textures/card/c9c4c77d6477.png width:210 height:28 align:center}", "", "&#CC3333◆&r &lUnsafe&r", "&#CC3333◆&r &lUnsecure&r", "&#CC3333◆&r &lEntity infestation&r", "", "The windows are fake and the doors are locked. The traffic lights still greet an empty street.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.7DAE69C370295A93.title: "Reach Level 215"
 	quest.4DAA22347A694019.title: "Level 216"
 	quest.4DAA22347A694019.quest_subtitle: "M.E.G. level file"
-	quest.4DAA22347A694019.quest_desc: ["{image:backrooms:textures/card/f9a8499621ce.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且稳定&r", "&#CCA036◆&r &l持续性善意存在&r", "&#CCA036◆&r &l已遏制的威胁&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.4DAA22347A694019.quest_desc: ["{image:backrooms:textures/card/f9a8499621ce.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且稳定&r", "&#CCA036◆&r &l持续性善意存在&r", "&#CCA036◆&r &l已遏制的威胁&r", "", "A vast museum in an endless sunset. The corridors are never the same length twice.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.5A364E7ED5FC845E.title: "Reach Level 216"
 	quest.5FB765F3A91D7B0A.title: "Level 217"
 	quest.5FB765F3A91D7B0A.quest_subtitle: "M.E.G. level file"
-	quest.5FB765F3A91D7B0A.quest_desc: ["{image:backrooms:textures/card/f8196235dc18.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l实体出没未证实&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.5FB765F3A91D7B0A.quest_desc: ["{image:backrooms:textures/card/f8196235dc18.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l实体出没未证实&r", "", "No air and no sound: wrecked stations circling a planet nobody can land on.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.1D517F4EDC53DC4B.title: "Reach Level 217"
 	quest.09DCAB25B945FE38.title: "Level 218"
 	quest.09DCAB25B945FE38.quest_subtitle: "M.E.G. level file"
-	quest.09DCAB25B945FE38.quest_desc: ["{image:backrooms:textures/card/c890731aca71.png width:210 height:28 align:center}", "", "&#FE5040◆&r &lUnsafe&r", "&#FE5040◆&r &lUnsecure&r", "&#FE5040◆&r &lHigh entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.09DCAB25B945FE38.quest_desc: ["{image:backrooms:textures/card/c890731aca71.png width:210 height:28 align:center}", "", "&#FE5040◆&r &lUnsafe&r", "&#FE5040◆&r &lUnsecure&r", "&#FE5040◆&r &lHigh entity count&r", "", "Overgrown bunkers above; miles of graffiti below.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.7FEF70D558E842A1.title: "Reach Level 218"
 	quest.5FE26C2ED749BE66.title: "Level 219"
 	quest.5FE26C2ED749BE66.quest_subtitle: "M.E.G. level file"
-	quest.5FE26C2ED749BE66.quest_desc: ["{image:backrooms:textures/card/503600293488.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l异常性质&r", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l必然死亡&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.5FE26C2ED749BE66.quest_desc: ["{image:backrooms:textures/card/503600293488.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l异常性质&r", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l必然死亡&r", "", "Wake up, pack your bag, walk the foggy road to school. Then do it again.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.5F5F2A1E45CD9287.title: "Reach Level 219"
 	quest.3909E079F084F66F.title: "Level 220"
 	quest.3909E079F084F66F.quest_subtitle: "M.E.G. level file"
-	quest.3909E079F084F66F.quest_desc: ["{image:backrooms:textures/card/c890731aca71.png width:210 height:28 align:center}", "", "&#FE5040◆&r &lUnsafe&r", "&#FE5040◆&r &lUnsecure&r", "&#FE5040◆&r &lHigh entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.3909E079F084F66F.quest_desc: ["{image:backrooms:textures/card/c890731aca71.png width:210 height:28 align:center}", "", "&#FE5040◆&r &lUnsafe&r", "&#FE5040◆&r &lUnsecure&r", "&#FE5040◆&r &lHigh entity count&r", "", "Collapsing dirt tunnels, some of them straight up and down. They can hear you dig.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.428B15AE318491BC.title: "Reach Level 220"
 	quest.5AF3F4B7B33B9117.title: "Level 221"
 	quest.5AF3F4B7B33B9117.quest_subtitle: "M.E.G. level file"
-	quest.5AF3F4B7B33B9117.quest_desc: ["{image:backrooms:textures/card/d9fc653d9ad0.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全性各有差异&r", "&#CCA036◆&r &l现实扭曲性构造&r", "&#CCA036◆&r &l变化莫测的实体&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.5AF3F4B7B33B9117.quest_desc: ["{image:backrooms:textures/card/d9fc653d9ad0.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全性各有差异&r", "&#CCA036◆&r &l现实扭曲性构造&r", "&#CCA036◆&r &l变化莫测的实体&r", "", "From an absurdly big cafeteria out into other people's dreams, and on into the Void.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.7BC1F1E4F7646478.title: "Reach Level 221"
 	quest.3D0C388358652936.title: "Level 222"
 	quest.3D0C388358652936.quest_subtitle: "M.E.G. level file"
-	quest.3D0C388358652936.quest_desc: ["{image:backrooms:textures/card/f9a8499621ce.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且稳定&r", "&#CCA036◆&r &l持续性善意存在&r", "&#CCA036◆&r &l已遏制的威胁&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.3D0C388358652936.quest_desc: ["{image:backrooms:textures/card/f9a8499621ce.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且稳定&r", "&#CCA036◆&r &l持续性善意存在&r", "&#CCA036◆&r &l已遏制的威胁&r", "", "Leo's museum: a round hall three floors high, with wings that cross each other.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.0169CC6B6142E40C.title: "Reach Level 222"
 	quest.7A17F5FFC921EE2A.title: "Level 223"
 	quest.7A17F5FFC921EE2A.quest_subtitle: "M.E.G. level file"
-	quest.7A17F5FFC921EE2A.quest_desc: ["{image:backrooms:textures/card/fc4137979654.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l安全&r", "&#F5B23D◆&r &l不稳定&r", "&#F5B23D◆&r &l极少量实体&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.7A17F5FFC921EE2A.quest_desc: ["{image:backrooms:textures/card/fc4137979654.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l安全&r", "&#F5B23D◆&r &l不稳定&r", "&#F5B23D◆&r &l极少量实体&r", "", "A cube of jelly adrift in green clouds. You can only stay inside the bubbles.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.43F7F151D9F040FB.title: "Reach Level 223"
 	quest.2E54B6B126F3CA92.title: "Level 224"
 	quest.2E54B6B126F3CA92.quest_subtitle: "M.E.G. level file"
-	quest.2E54B6B126F3CA92.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.2E54B6B126F3CA92.quest_desc: ["{image:backrooms:textures/card/51f82e9b7822.png width:210 height:28 align:center}", "", "&#FFD440◆&r &lSafe&r", "&#FFD440◆&r &lSecure&r", "&#FFD440◆&r &lMinimal entity count&r", "", "A mall with no shop names and no power. The birds watch from upstairs.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.2036B321417F5EC5.title: "Reach Level 224"
 	quest.03AAC7B1E5184E20.title: "Level 225"
 	quest.03AAC7B1E5184E20.quest_subtitle: "M.E.G. level file"
-	quest.03AAC7B1E5184E20.quest_desc: ["{image:backrooms:textures/card/907cd9e2d4c8.png width:210 height:28 align:center}", "", "&#F9823E◆&r &lUnsafe&r", "&#F9823E◆&r &lUnsecure&r", "&#F9823E◆&r &lMedium entity count&r", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
+	quest.03AAC7B1E5184E20.quest_desc: ["{image:backrooms:textures/card/907cd9e2d4c8.png width:210 height:28 align:center}", "", "&#F9823E◆&r &lUnsafe&r", "&#F9823E◆&r &lUnsecure&r", "&#F9823E◆&r &lMedium entity count&r", "", "A dazzling white corridor. Every fifteen minutes it cures you a little more.", "", "&8From the Backrooms Wiki (CC BY-SA 3.0)&r"]
 	task.44EFAEE3265C934A.title: "Reach Level 225"
 	quest.027E06ECAA2F7385.title: "Level 226"
 	quest.027E06ECAA2F7385.quest_subtitle: "M.E.G. level file"

@@ -1,12 +1,36 @@
 {
   "dimension": "backrooms:level_214",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_369",
+      "desc": "走進來時的那扇花園大門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_165",
+      "desc": "走進來時的那扇花園大門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_10",
+      "desc": "走進來時的那扇花園大門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_84",
+      "desc": "走進來時的那扇花園大門",
+      "style": "metal"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_371",
-      "desc": "自Level 214跳下并坠入天空盒内会将流浪者带至蓝色通道或是Level 3…",
-      "weight": 3
+      "desc": "從花園邊緣跳進天空盒",
+      "trigger": "fall"
     }
   ]
 }

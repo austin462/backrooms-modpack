@@ -1,55 +1,60 @@
 {
   "dimension": "backrooms:level_215",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_9",
-      "desc": "在Level 215边缘处的雾中行走有概率来到Level 9",
-      "weight": 3
+      "desc": "離開「多快好省」雜貨店",
+      "style": "white"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "離開「多快好省」雜貨店",
+      "style": "white"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "沒有名字的房子",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_52",
+      "desc": "沒有名字的房子",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_109",
+      "desc": "沒有名字的房子",
+      "style": "dark_wood"
     },
     {
       "how": "door",
       "to": "backrooms:level_167",
-      "desc": "在进入港畔球场的大门时偶尔将流浪者带到Level 167",
-      "style": "metal",
-      "weight": 3
+      "desc": "港畔球場的大門",
+      "style": "metal"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_974",
-      "desc": "港畔酒店的房间有时会通向Level 974，或者将流浪者带到Level 13",
-      "weight": 3
+      "desc": "港畔酒店的房間",
+      "style": "elevator"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_13",
-      "desc": "港畔酒店的房间有时会通向Level 974，或者将流浪者带到Level 13",
-      "weight": 3
+      "desc": "港畔酒店的房間",
+      "style": "stairwell"
     },
     {
-      "how": "noclip",
-      "to": "backrooms:level_9",
-      "desc": "离开“多快好省”杂货店有时会切入Level 9，Level 11或者level…",
-      "weight": 3
-    },
-    {
-      "how": "noclip",
-      "to": "backrooms:level_11",
-      "desc": "离开“多快好省”杂货店有时会切入Level 9，Level 11或者level…",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_1",
-      "desc": "当流浪者进入本档案未提及的其他建筑时，有概率来到Level 1，52或者109",
-      "weight": 3
-    },
-    {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_100",
-      "desc": "有Jodi组织的人传言说跳进港口的水中可以切入Level 100",
-      "weight": 3
+      "desc": "（傳言）跳進港口的水裡",
+      "trigger": "swim:0-60"
     }
   ]
 }

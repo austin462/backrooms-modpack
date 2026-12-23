@@ -1,18 +1,24 @@
 {
   "dimension": "backrooms:level_224",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_35",
-      "desc": "流浪者会被丢到多种不同的层级，根据已知记录记载，包括但不限于Level 35、…",
-      "weight": 3
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "停在樓層之間的電梯",
+      "style": "elevator"
     },
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_35",
+      "desc": "購物中心的前門",
+      "style": "glass"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_102",
-      "desc": "流浪者会被丢到多种不同的层级，根据已知记录记载，包括但不限于Level 35、…",
-      "weight": 3
+      "desc": "購物中心的前門",
+      "style": "glass"
     }
   ]
 }

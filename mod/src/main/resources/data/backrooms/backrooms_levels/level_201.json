@@ -1,18 +1,24 @@
 {
   "dimension": "backrooms:level_201",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
-      "to": "backrooms:level_25",
-      "desc": "切入一台街机也可能来到Level 25或Level 40",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "在城市裡找到電視櫃，切進顯示著目的地的頻道",
+      "trigger": "touch:static_tv"
     },
     {
-      "how": "noclip",
+      "how": "special",
+      "to": "backrooms:level_25",
+      "desc": "切入一台街機",
+      "trigger": "touch:arcade_blue"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_40",
-      "desc": "切入一台街机也可能来到Level 25或Level 40",
-      "weight": 3
+      "desc": "切入一台街機",
+      "trigger": "touch:arcade_red"
     }
   ]
 }

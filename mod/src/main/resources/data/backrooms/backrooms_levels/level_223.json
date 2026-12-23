@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_223",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "穿過凝膠，從方塊底部掉出去",
+      "trigger": "fall"
+    }
+  ]
 }

@@ -1,5 +1,30 @@
 {
   "dimension": "backrooms:level_216",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_222",
+      "desc": "大堂的雙開門，櫃檯人員可以切換通往哪裡",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_226",
+      "desc": "大堂的雙開門，櫃檯人員可以切換通往哪裡",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "大堂的雙開門，櫃檯人員可以切換通往哪裡",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "大堂的雙開門，櫃檯人員可以切換通往哪裡",
+      "style": "dark_wood"
+    }
+  ]
 }

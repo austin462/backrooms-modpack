@@ -1,13 +1,24 @@
 {
   "dimension": "backrooms:level_212",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "坐上一架飛機，等它起飛",
+      "trigger": "near:plane_floor:20"
+    },
+    {
       "how": "door",
-      "to": "backrooms:level_11_3",
-      "desc": "自航站楼的一扇门离开将会使流浪者来到Level 11.3内",
-      "style": "metal",
-      "weight": 3
+      "to": "backrooms:level_11",
+      "desc": "航廈的門（Wiki：Level 11.3，還沒做）",
+      "style": "white"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "從停機坪外的懸崖跳進藍色通道",
+      "trigger": "fall"
     }
   ]
 }

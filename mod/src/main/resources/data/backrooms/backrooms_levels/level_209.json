@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_209",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_34",
-      "desc": "坠入此检查井以来到Level 34",
-      "weight": 3
+      "desc": "街角盡頭的檢查井",
+      "trigger": "on:manhole"
     },
     {
-      "how": "noclip",
+      "how": "door",
       "to": "backrooms:level_20",
-      "desc": "顺着通风管道行进至其末端可让流浪者自天花板处坠落至Level 20内的随机一个…",
-      "weight": 3
+      "desc": "儲藏區架子頂上的通風管",
+      "style": "vent"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_69",
-      "desc": "跟随它们进入迷雾的边际，可让流浪者在Level 69内醒来",
-      "weight": 3
+      "desc": "霧散開時，跟著路上的防滑標誌走",
+      "trigger": "walk:anti_slip:12"
     }
   ]
 }

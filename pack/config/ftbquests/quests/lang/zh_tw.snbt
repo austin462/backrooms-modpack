@@ -889,103 +889,103 @@
 	task.271A7527CD2E701D.title: "抵達 Level 200"
 	quest.64A984AF5BB5613C.title: "Level 201「美 學」"
 	quest.64A984AF5BB5613C.quest_subtitle: "M.E.G. 層級檔案"
-	quest.64A984AF5BB5613C.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "本層級的主體是一個廣闊的沙漠，含有黃色和紫羅蘭色的沙子，綿延10,000,000平方千米，約等於3個美國的國土面積。沙漠總體溫度在15ºC到20ºC之間。在沙漠最溫暖的一邊有一個海洋，在沙漠最寒冷的一邊有一座無人但充滿活力的城市。沙漠的其餘部分完全被高山環繞。本層級恆定的溫度分佈可能與太陽的位置有關。這顆橙色和粉紅色交融的太陽直觀上有我們熟知的太陽的6倍大。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.64A984AF5BB5613C.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "本層級的主體是一個廣闊的沙漠，含有黃色和紫羅蘭色的沙子，綿延10,000,000平方千米，約等於3個美國的國土面積。沙漠總體溫度在15ºC到20ºC之間。在沙漠最溫暖的一邊有一個海洋，在沙漠最寒冷的一邊有一座無人但充滿活力的城市。沙漠的其餘部分完全被高山環繞。本層級恆定的溫度分佈可能與太陽的位置有關。這顆橙色和粉紅色交融的太陽直觀上有我們熟知的太陽的6倍大。", "", "美學：黃與紫羅蘭色的沙漠，一邊是海，一邊是沒有人的霓虹城。太陽被水平線切成一塊一塊。", "", "&a&l紀錄過的走法&r", "・在城市裡找到電視櫃，切進顯示著目的地的頻道", "・切入一台街機", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.063F1B19A3B03427.title: "抵達 Level 201"
 	quest.3E7D3DB700205C6B.title: "Level 202「粉筆長廊」"
 	quest.3E7D3DB700205C6B.quest_subtitle: "M.E.G. 層級檔案"
-	quest.3E7D3DB700205C6B.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l嚴重環境危害&r", "&#F9823E◆&r &l少量敵對實體&r", "", "Level 202，或稱粉筆長廊，內部是一堵堵黑板形成的牆壁，牆壁構成了一座可能無限大的迷宮。其主要結構為走廊，約3米寬（合約10英尺），無大型房間存在。該層級整體被濃霧籠罩，能見度僅有約10至15米（合約30至50英尺）。空氣中的粉筆灰可能會造成窒息，因此建議攜帶口罩。站在該層級中仰頭看時，只能看到牆壁延伸並消失在黑暗中。未知層級上方是天花板還是天空，至今還未找到牆壁的盡頭。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3E7D3DB700205C6B.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l嚴重環境危害&r", "&#F9823E◆&r &l少量敵對實體&r", "", "Level 202，或稱粉筆長廊，內部是一堵堵黑板形成的牆壁，牆壁構成了一座可能無限大的迷宮。其主要結構為走廊，約3米寬（合約10英尺），無大型房間存在。該層級整體被濃霧籠罩，能見度僅有約10至15米（合約30至50英尺）。空氣中的粉筆灰可能會造成窒息，因此建議攜帶口罩。站在該層級中仰頭看時，只能看到牆壁延伸並消失在黑暗中。未知層級上方是天花板還是天空，至今還未找到牆壁的盡頭。", "", "粉筆長廊：黑板砌成的迷宮，抬頭看不到頂。別相信牆上的字。", "", "&a&l紀錄過的走法&r", "・切進木框圍起來的黑板，掉到另一個有黑板的層級", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.15EA9E65E3B5759D.title: "抵達 Level 202"
 	quest.424086E67A1666D8.title: "Level 203「此路不通。」"
 	quest.424086E67A1666D8.quest_subtitle: "M.E.G. 層級檔案"
-	quest.424086E67A1666D8.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "無邊無際的平坦大地，乾裂如灰燼，頭頂是永恆白晝的烈日。沒有山、水、森林或建築，也沒有任何人。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.424086E67A1666D8.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "無邊無際的平坦大地，乾裂如灰燼，頭頂是永恆白晝的烈日。沒有山、水、森林或建築，也沒有任何人。", "", "此路不通。烤乾的裂石，永遠的白天，沒有別的了。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7494EBD2839DBDE8.title: "抵達 Level 203"
 	quest.0B40C083093AB604.title: "Level 204「大叢林」"
 	quest.0B40C083093AB604.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0B40C083093AB604.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l少量實體&r", "", "Level 204是一個內部類似於巴西亞馬孫雨林的雨林層級。此層級內長滿了各類熱帶植物，包括大王花、異木棉樹、竹棕椰、風鈴木和多種其他亞馬遜所有的熱帶樹種。而這些生長於此的植物，與其在前廳的同類不同，無需依賴水源生存。而這一推斷的證據在於該層級外觀上類似雨林系統，實則缺少任何形式的降水，而其溼度水平則與沙漠相近。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0B40C083093AB604.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l少量實體&r", "", "Level 204是一個內部類似於巴西亞馬孫雨林的雨林層級。此層級內長滿了各類熱帶植物，包括大王花、異木棉樹、竹棕椰、風鈴木和多種其他亞馬遜所有的熱帶樹種。而這些生長於此的植物，與其在前廳的同類不同，無需依賴水源生存。而這一推斷的證據在於該層級外觀上類似雨林系統，實則缺少任何形式的降水，而其溼度水平則與沙漠相近。", "", "大叢林：像亞馬遜，卻一滴雨也不下。河流匯進一座湖，湖上漂著冰山。", "", "&a&l紀錄過的走法&r", "・切入湖上的冰山", "・切進洞穴裡那灘液體鎵", "・走到叢林慢慢變回遊戲畫面為止", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.6AFACB8F9B92907B.title: "抵達 Level 204"
 	quest.480A509A5DDD5E1D.title: "Level 205「克隆林」"
 	quest.480A509A5DDD5E1D.quest_subtitle: "M.E.G. 層級檔案"
-	quest.480A509A5DDD5E1D.quest_desc: ["{image:backrooms:textures/card/3a8fa23f0a5d.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l緩和的敵意&r", "&#CCA036◆&r &l變化的屬性&r", "&#CCA036◆&r &l存在性危機&r", "", "Level 205，亦稱克隆林，呈現為一片無垠的非歐幾里德森林，這裡僅矗立著一根名為“紐帶”The Nexus的孤燈柱。周圍生長著盤虯的針葉林。據M.E.G.推測，克隆林是一種悖論消解機制：當源自同一原始時間線的實體兩個並存版本在此相遇時，它們將被迫相互對抗，若使用紅色剪線鉗剪斷燈柱的導線，其中一個版本將會被強制相位剝離而消亡。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.480A509A5DDD5E1D.quest_desc: ["{image:backrooms:textures/card/3a8fa23f0a5d.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l緩和的敵意&r", "&#CCA036◆&r &l變化的屬性&r", "&#CCA036◆&r &l存在性危機&r", "", "Level 205，亦稱克隆林，呈現為一片無垠的非歐幾里德森林，這裡僅矗立著一根名為“紐帶”The Nexus的孤燈柱。周圍生長著盤虯的針葉林。據M.E.G.推測，克隆林是一種悖論消解機制：當源自同一原始時間線的實體兩個並存版本在此相遇時，它們將被迫相互對抗，若使用紅色剪線鉗剪斷燈柱的導線，其中一個版本將會被強制相位剝離而消亡。", "", "克隆林：永夜裡只有一盞燈。你會在這裡遇見另一個你。", "", "&a&l紀錄過的走法&r", "・剪斷燈柱和電箱之間的電線，被慢慢拉向那盞燈", "・鐵絲網圍牆附近的那口井", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0EF96A2B8116763C.title: "抵達 Level 205"
 	quest.5DC56ACEB09F9E24.title: "Level 206「白骨森森」"
 	quest.5DC56ACEB09F9E24.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5DC56ACEB09F9E24.quest_desc: ["{image:backrooms:textures/card/912e931e7758.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不穩定&r", "&#CCCCCC◆&r &l未探明實體存在&r", "", "待定層級117是一個有限大的、以特殊形式排列的一系列地下墓窟和石質幽閉地道，完全由骨頭和牙齒組成。除了那些燈和電線，我也不知道它們是什麼做成的。該層級結構獨特，但僅由地道組成，這些地道要麼由被粉碎的，難以與洞窟裡的石頭區分的骨頭構成，要麼由覆蓋在層級內特定的牆壁上的更大更明顯的骨頭構成。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5DC56ACEB09F9E24.quest_desc: ["{image:backrooms:textures/card/912e931e7758.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不穩定&r", "&#CCCCCC◆&r &l未探明實體存在&r", "", "待定層級117是一個有限大的、以特殊形式排列的一系列地下墓窟和石質幽閉地道，完全由骨頭和牙齒組成。除了那些燈和電線，我也不知道它們是什麼做成的。該層級結構獨特，但僅由地道組成，這些地道要麼由被粉碎的，難以與洞窟裡的石頭區分的骨頭構成，要麼由覆蓋在層級內特定的牆壁上的更大更明顯的骨頭構成。", "", "白骨森森：把骨頭磨碎再砌起來的地道。沒有人說得清楚墳裡的人去了哪。", "", "&a&l紀錄過的走法&r", "・十字路口左邊的那口井", "・被水淹沒的房間裡還有另一口井，沒人知道通往哪裡", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.451F146FE1956D55.title: "抵達 Level 206"
 	quest.6B2F49EE2492934B.title: "Level 207「葬身碎墟」"
 	quest.6B2F49EE2492934B.quest_subtitle: "M.E.G. 層級檔案"
-	quest.6B2F49EE2492934B.quest_desc: ["{image:backrooms:textures/card/359735911dbe.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全且不穩定&r", "&#CC3333◆&r &l環境危害&r", "&#CC3333◆&r &l少量實體&r", "", "Level 207被假定為一無限的非歐幾里得層級，由48塊前廳的美國各州土地組成。在流浪者進入此層級時，他們一般會來到他們於前廳內曾住地所在的州。然而，若此流浪者從未在美國本土居住過，那麼他們將會被傳送至隨機一個州內。層級內可以觀察到晝夜循環；但該晝夜循環似乎與這些地點在前廳內的地理位置相關。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6B2F49EE2492934B.quest_desc: ["{image:backrooms:textures/card/359735911dbe.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全且不穩定&r", "&#CC3333◆&r &l環境危害&r", "&#CC3333◆&r &l少量實體&r", "", "Level 207被假定為一無限的非歐幾里得層級，由48塊前廳的美國各州土地組成。在流浪者進入此層級時，他們一般會來到他們於前廳內曾住地所在的州。然而，若此流浪者從未在美國本土居住過，那麼他們將會被傳送至隨機一個州內。層級內可以觀察到晝夜循環；但該晝夜循環似乎與這些地點在前廳內的地理位置相關。", "", "葬身碎墟：四十八州被撕碎，再胡亂拼在一起。", "", "&a&l紀錄過的走法&r", "・走出五十英里，進到「紐約」的建築廢墟裡", "・一棟在夜裡還保持完好的房子", "・一棟雜草叢生的建築", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.187D54696A0E24A8.title: "抵達 Level 207"
 	quest.221496823576C7CB.title: "Level 208「樓頂奔跑」"
 	quest.221496823576C7CB.quest_subtitle: "M.E.G. 層級檔案"
-	quest.221496823576C7CB.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 208類似於一座廣袤無垠的城市，其建築密度比大多數其他城市層級都要大。本層級中的建築相當高，最矮的也有不止七層，其中位於本層級中心的建築是最大的。這些大樓很容易讓人想到美國城市中的大樓，尤其是紐約市曼哈頓地區的大樓。這些建築與現實世界中的非常相似，同樣是由堅固的水泥、磚頭和玻璃建造的，並且具有明確劃分的樓層。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.221496823576C7CB.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 208類似於一座廣袤無垠的城市，其建築密度比大多數其他城市層級都要大。本層級中的建築相當高，最矮的也有不止七層，其中位於本層級中心的建築是最大的。這些大樓很容易讓人想到美國城市中的大樓，尤其是紐約市曼哈頓地區的大樓。這些建築與現實世界中的非常相似，同樣是由堅固的水泥、磚頭和玻璃建造的，並且具有明確劃分的樓層。", "", "樓頂奔跑：密到擠在一起的大樓。底下的路越來越窄，最後消失。", "", "&a&l紀錄過的走法&r", "・電梯門", "・木門", "・多層停車場的門", "・巨大的空房間", "・狹窄的隔間", "・被水淹沒的房間", "・凌亂的房間", "・雜草叢生的房間", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.6DD518A046298854.title: "抵達 Level 208"
 	quest.0A804C4F38E7E67D.title: "Level 209「哦嘿，炸魚薯條」"
 	quest.0A804C4F38E7E67D.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0A804C4F38E7E67D.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l未經證實的敵意實體？&r", "", "Level 209表現為一鋪有鵝卵石的現代街角，兩邊分別向南北方向延伸至極遠之處，被籠罩在一廣闊無際的午夜天空下。層級的街角邊分佈著英式“炸魚薯條”商鋪。街角北部區域表現出的長度約為南側的兩倍。除此之外，目前我們尚不清楚此層級的總體大小為何（見迷霧部分以獲取更多信息）。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0A804C4F38E7E67D.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l未經證實的敵意實體？&r", "", "Level 209表現為一鋪有鵝卵石的現代街角，兩邊分別向南北方向延伸至極遠之處，被籠罩在一廣闊無際的午夜天空下。層級的街角邊分佈著英式“炸魚薯條”商鋪。街角北部區域表現出的長度約為南側的兩倍。除此之外，目前我們尚不清楚此層級的總體大小為何（見迷霧部分以獲取更多信息）。", "", "哦嘿，炸魚薯條：午夜的街角，霧裡只有店舖亮著。", "", "&a&l紀錄過的走法&r", "・街角盡頭的檢查井", "・儲藏區架子頂上的通風管", "・霧散開時，跟著路上的防滑標誌走", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1C843949FAD01933.title: "抵達 Level 209"
 	quest.003F9B1ECD454E78.title: "Level 210「公寓」"
 	quest.003F9B1ECD454E78.quest_subtitle: "M.E.G. 層級檔案"
-	quest.003F9B1ECD454E78.quest_desc: ["{image:backrooms:textures/card/c7d4f2d8574f.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未定義&r", "&#CCCCCC◆&r &l環境無法預測&r", "&#CCCCCC◆&r &l實體無法預測&r", "", "Level 210是一個狹小，封閉，以多個類似公寓單元為中心的空間。公寓呈現出意大利式建築特徵，建築之間的空間有大約750平方米。該層級沒有晝夜循環，時間永遠停止在9:00左右。整個層級的溫度保持在較為宜人的25°C，層級中偶爾會散發乾淨衣服的氣味，氣味的來源暫且未知。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.003F9B1ECD454E78.quest_desc: ["{image:backrooms:textures/card/c7d4f2d8574f.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未定義&r", "&#CCCCCC◆&r &l環境無法預測&r", "&#CCCCCC◆&r &l實體無法預測&r", "", "Level 210是一個狹小，封閉，以多個類似公寓單元為中心的空間。公寓呈現出意大利式建築特徵，建築之間的空間有大約750平方米。該層級沒有晝夜循環，時間永遠停止在9:00左右。整個層級的溫度保持在較為宜人的25°C，層級中偶爾會散發乾淨衣服的氣味，氣味的來源暫且未知。", "", "公寓：晚上九點，二十五度，三十六棟白房子。外面什麼都沒有。", "", "&a&l紀錄過的走法&r", "・等。待滿六小時（遊戲裡是六分鐘）就會睡著，醒來已經在別的地方", "・和「我們」吃晚餐時，讓「我們」不高興兩次", "・（危險）弄壞外圍那道看不見的屏障", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.07485F407FD40C91.title: "抵達 Level 210"
 	quest.7D4BE97DB82B6CCC.title: "Level 211「胃黏膜」"
 	quest.7D4BE97DB82B6CCC.quest_subtitle: "M.E.G. 層級檔案"
-	quest.7D4BE97DB82B6CCC.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 211是後室的第212層。M.E.G.正在嘗試繪製此層級的多洞穴系統。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7D4BE97DB82B6CCC.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 211是後室的第212層。M.E.G.正在嘗試繪製此層級的多洞穴系統。", "", "胃黏膜：一座島，裡面的洞會趁你碰它的時候換位置。", "", "&a&l紀錄過的走法&r", "・繞著島的海灘走", "・探索洞穴外面的森林", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5C3E90F941360234.title: "抵達 Level 211"
 	quest.06898A500EDF313B.title: "Level 212「航班永無休止」"
 	quest.06898A500EDF313B.quest_subtitle: "M.E.G. 層級檔案"
-	quest.06898A500EDF313B.quest_desc: ["{image:backrooms:textures/card/a1f8174f5f60.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不穩定&r", "&#CC3333◆&r &l實體支配&r", "", "外觀與一毀滅後機場類似的Level 212是無限延伸的。因其現在所處的狀態，其與被毀滅前的自身相比沒有任何相近之處，但與Level 1更為相像。Level 212內有通常可在一個機場內所能找到的各式房間，包含如下種類：", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.06898A500EDF313B.quest_desc: ["{image:backrooms:textures/card/a1f8174f5f60.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不穩定&r", "&#CC3333◆&r &l實體支配&r", "", "外觀與一毀滅後機場類似的Level 212是無限延伸的。因其現在所處的狀態，其與被毀滅前的自身相比沒有任何相近之處，但與Level 1更為相像。Level 212內有通常可在一個機場內所能找到的各式房間，包含如下種類：", "", "航班永無休止：炸爛的航廈。天花板裂開的地方，看得見另一層。", "", "&a&l紀錄過的走法&r", "・坐上一架飛機，等它起飛", "・航廈的門（Wiki：Level 11.3，還沒做）", "・從停機坪外的懸崖跳進藍色通道", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7B9EA685326481A0.title: "抵達 Level 212"
 	quest.7204F40543A10A5F.title: "Level 213「Ollie餐館」"
 	quest.7204F40543A10A5F.quest_subtitle: "M.E.G. 層級檔案"
-	quest.7204F40543A10A5F.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "level-4內的M.E.G.Omega基地，週末都有空閒時間，或可優先通過ten.RB|ude.gem.sutcedortalrongisnom#ten.RB|ude.gem.sutcedortalrongisnom進行聯繫。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7204F40543A10A5F.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "level-4內的M.E.G.Omega基地，週末都有空閒時間，或可優先通過ten.RB|ude.gem.sutcedortalrongisnom#ten.RB|ude.gem.sutcedortalrongisnom進行聯繫。", "", "Ollie 餐館：黃牆、紅卡座，菜一直都是熱的。只有來時的那扇門能走。", "", "&a&l紀錄過的走法&r", "・來時的那扇門，通往樞紐（樞紐還沒做，先隨機）", "・同一扇門，偶爾會走進 Level 11", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.448CB27B0A087364.title: "抵達 Level 213"
 	quest.3ECAC7706CD47DDF.title: "Level 214「懺悔花園」"
 	quest.3ECAC7706CD47DDF.quest_subtitle: "M.E.G. 層級檔案"
-	quest.3ECAC7706CD47DDF.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 214曾是一個更大型層級的碎片之一，亦被人稱作“懺悔花園”，即一片邊長為13米的正方形空間，疑似處於一個“天空盒”之內。一條石子小徑，一個獨立花園區域和包圍著場地的精鍛鐵柵欄構成了層級的整體佈局，而雛菊、薔薇灌木叢和一棵榛子樹則佔據了花園內剩餘的空間。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3ECAC7706CD47DDF.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 214曾是一個更大型層級的碎片之一，亦被人稱作“懺悔花園”，即一片邊長為13米的正方形空間，疑似處於一個“天空盒”之內。一條石子小徑，一個獨立花園區域和包圍著場地的精鍛鐵柵欄構成了層級的整體佈局，而雛菊、薔薇灌木叢和一棵榛子樹則佔據了花園內剩餘的空間。", "", "懺悔花園：十三格見方的花園，浮在一個不會動的天空裡。", "", "&a&l紀錄過的走法&r", "・走進來時的那扇花園大門", "・從花園邊緣跳進天空盒", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.4E51321EE60E2540.title: "抵達 Level 214"
 	quest.17EA807B9AD71B3C.title: "Level 215「港畔景觀」"
 	quest.17EA807B9AD71B3C.quest_subtitle: "M.E.G. 層級檔案"
-	quest.17EA807B9AD71B3C.quest_desc: ["{image:backrooms:textures/card/a1f8174f5f60.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不穩定&r", "&#CC3333◆&r &l實體橫行&r", "", "Level 215是一個由各式各樣的城市街道組合而成的閾限空間，其天空永遠籠罩在一種厚重而沉悶的霧氣中，顯得十分黯淡。該層級中發現的大多數建築物的風格與前廳中的北美城鎮類似。儘管該層級看起來並沒有居民，但城鎮中的基礎設施和建築物仍然處於維護良好的狀態。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.17EA807B9AD71B3C.quest_desc: ["{image:backrooms:textures/card/a1f8174f5f60.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不穩定&r", "&#CC3333◆&r &l實體橫行&r", "", "Level 215是一個由各式各樣的城市街道組合而成的閾限空間，其天空永遠籠罩在一種厚重而沉悶的霧氣中，顯得十分黯淡。該層級中發現的大多數建築物的風格與前廳中的北美城鎮類似。儘管該層級看起來並沒有居民，但城鎮中的基礎設施和建築物仍然處於維護良好的狀態。", "", "港畔景觀：窗戶是假的，門是鎖的，紅綠燈還在跟沒有人的街道打招呼。", "", "&a&l紀錄過的走法&r", "・離開「多快好省」雜貨店", "・沒有名字的房子", "・港畔球場的大門", "・港畔酒店的房間", "・（傳言）跳進港口的水裡", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7DAE69C370295A93.title: "抵達 Level 215"
 	quest.4DAA22347A694019.title: "Level 216「宏偉博覽館」"
 	quest.4DAA22347A694019.quest_subtitle: "M.E.G. 層級檔案"
-	quest.4DAA22347A694019.quest_desc: ["{image:backrooms:textures/card/ef2db1fec6ff.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且穩定&r", "&#CCA036◆&r &l持續性善意存在&r", "&#CCA036◆&r &l已遏制的威脅&r", "", "建築的內部由白色石灰華砌塊築成，配以深色胡桃木鑲板和白色大理石飾條。館內由走廊和大型展廳構成，展品就陳列在展廳裡。該層級的外部只能通過拱形窗看到，窗外通常是夕陽下的郊區小鎮或英式花園；因為這裡沒有晝夜循環。這使整個層級始終籠罩在一片橙色的暮光之中。館內總體十分寂靜，只有通風系統的嗡鳴和鐘擺的滴答聲不時打破。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4DAA22347A694019.quest_desc: ["{image:backrooms:textures/card/ef2db1fec6ff.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且穩定&r", "&#CCA036◆&r &l持續性善意存在&r", "&#CCA036◆&r &l已遏制的威脅&r", "", "建築的內部由白色石灰華砌塊築成，配以深色胡桃木鑲板和白色大理石飾條。館內由走廊和大型展廳構成，展品就陳列在展廳裡。該層級的外部只能通過拱形窗看到，窗外通常是夕陽下的郊區小鎮或英式花園；因為這裡沒有晝夜循環。這使整個層級始終籠罩在一片橙色的暮光之中。館內總體十分寂靜，只有通風系統的嗡鳴和鐘擺的滴答聲不時打破。", "", "宏偉博覽館：窗外永遠是夕陽，走廊每次都不一樣長。", "", "&a&l紀錄過的走法&r", "・大堂的雙開門，櫃檯人員可以切換通往哪裡", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5A364E7ED5FC845E.title: "抵達 Level 216"
 	quest.5FB765F3A91D7B0A.title: "Level 217「太空垃圾場」"
 	quest.5FB765F3A91D7B0A.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5FB765F3A91D7B0A.quest_desc: ["{image:backrooms:textures/card/7ceaf68a5e38.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l實體出沒未證實&r", "", "本層級為一由眾多機械殘骸所組成的太空廢料場，這些殘骸包括空間站的部分區塊、衛星和其他無法辨別的物品，這些物件中尚且存在著可用乃至潛在宜居者。因本層級絕大多數區域都是真空的，故認定此環境下實體是無法生存的，而它們在增壓模塊的存在性仍屬待定狀態。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5FB765F3A91D7B0A.quest_desc: ["{image:backrooms:textures/card/7ceaf68a5e38.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l實體出沒未證實&r", "", "本層級為一由眾多機械殘骸所組成的太空廢料場，這些殘骸包括空間站的部分區塊、衛星和其他無法辨別的物品，這些物件中尚且存在著可用乃至潛在宜居者。因本層級絕大多數區域都是真空的，故認定此環境下實體是無法生存的，而它們在增壓模塊的存在性仍屬待定狀態。", "", "太空垃圾場：沒有空氣，沒有聲音，只有太空站的碎片繞著一顆不能降落的行星。", "", "&a&l紀錄過的走法&r", "・走進太空站的另一個艙段", "・時空異常：待久了，會突然被丟到別的層級", "・掉向行星。沒有人知道怎麼降落", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1D517F4EDC53DC4B.title: "抵達 Level 217"
 	quest.09DCAB25B945FE38.title: "Level 218「亡人裏」"
 	quest.09DCAB25B945FE38.quest_subtitle: "M.E.G. 層級檔案"
-	quest.09DCAB25B945FE38.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l大量實體&r", "", "Level 218是一片由潮溼且黑暗的隧道及地堡間組成的複雜地下網絡，主要可由地面上的建築群及構造抵達。218層內找到的大多表面都已遭由各類無賴及人渣留下的形形色色的塗鴉損壞。即便如此，“亡人裡”仍是B.N.T.G.所保全層級間的一條貿易捷徑。應當提及的是，本層級亦起著作為窮兇極惡之徒的樞紐這一作用——即那些為其他形式之社會所放逐者。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.09DCAB25B945FE38.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l大量實體&r", "", "Level 218是一片由潮溼且黑暗的隧道及地堡間組成的複雜地下網絡，主要可由地面上的建築群及構造抵達。218層內找到的大多表面都已遭由各類無賴及人渣留下的形形色色的塗鴉損壞。即便如此，“亡人裡”仍是B.N.T.G.所保全層級間的一條貿易捷徑。應當提及的是，本層級亦起著作為窮兇極惡之徒的樞紐這一作用——即那些為其他形式之社會所放逐者。", "", "亡人里：地面上是長滿藤蔓的碉堡，地底下是好幾哩的塗鴉。", "", "&a&l紀錄過的走法&r", "・走進地面上的森林", "・在這裡失蹤的人，通常會出現在 Level 215", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7FEF70D558E842A1.title: "抵達 Level 218"
 	quest.5FE26C2ED749BE66.title: "Level 219「美好昔日」"
 	quest.5FE26C2ED749BE66.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5FE26C2ED749BE66.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l異常性質&r", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l必然死亡&r", "", "Level 219由數個區域組成，通常會隨本層級時間推移而逐漸出現。一名流浪者最開始會發現自己身處一片看起來像是現代房屋的區域內，隨後的是一條公路，最後的則是一座學校。這些區域的循環將會不斷重複，直至流浪者身亡。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5FE26C2ED749BE66.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l異常性質&r", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l必然死亡&r", "", "Level 219由數個區域組成，通常會隨本層級時間推移而逐漸出現。一名流浪者最開始會發現自己身處一片看起來像是現代房屋的區域內，隨後的是一條公路，最後的則是一座學校。這些區域的循環將會不斷重複，直至流浪者身亡。", "", "美好昔日：起床、收書包、走過起霧的馬路、上學。然後再來一次。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5F5F2A1E45CD9287.title: "抵達 Level 219"
 	quest.3909E079F084F66F.title: "Level 220「泥土實驗室」"
 	quest.3909E079F084F66F.quest_subtitle: "M.E.G. 層級檔案"
-	quest.3909E079F084F66F.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l大量實體&r", "", "Level 220由泥土和石頭構成的黑暗隧道組成。要想在這些隧道里看清四周，流浪者必須攜帶手電筒或其他光源。這些隧道有些極度幽閉且走向怪異。例如，有些隧道直上直下，而有些角度刁鑽。這些隧道的表面摸起來像是泥土和石頭，在某些區域堅硬而緻密，而其他區域則柔軟且有彈性。然而，試圖挖透牆壁非常困難，所產生的噪音會吸引實體，泥牆也有可能倒塌。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3909E079F084F66F.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l大量實體&r", "", "Level 220由泥土和石頭構成的黑暗隧道組成。要想在這些隧道里看清四周，流浪者必須攜帶手電筒或其他光源。這些隧道有些極度幽閉且走向怪異。例如，有些隧道直上直下，而有些角度刁鑽。這些隧道的表面摸起來像是泥土和石頭，在某些區域堅硬而緻密，而其他區域則柔軟且有彈性。然而，試圖挖透牆壁非常困難，所產生的噪音會吸引實體，泥牆也有可能倒塌。", "", "泥土實驗室：會塌的泥隧道，直上直下。挖牆的聲音，牠們聽得見。", "", "&a&l紀錄過的走法&r", "・地上的活板門，每一扇都通往不同的地方", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.428B15AE318491BC.title: "抵達 Level 220"
 	quest.5AF3F4B7B33B9117.title: "Level 221「夢幻景象」"
 	quest.5AF3F4B7B33B9117.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5AF3F4B7B33B9117.quest_desc: ["{image:backrooms:textures/card/7f1d50d8b570.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全性各有差異&r", "&#CCA036◆&r &l現實扭曲性構造&r", "&#CCA036◆&r &l變化莫測的實體&r", "", "Level 221主體由到訪過其中的人員的夢境組成，在地圖上約為一個圓形。此層級的一切物質——涵蓋從其中建築，到其中地形、其中實體的一切——皆曾只存在於從前的到訪者的夢境中。每當一位新人進入“創世”時，其皆將把人員作為數據來源，使用其夢境中的有意義物件構建並擴展其本身。因此，流浪者永遠無法得知“創世”在其到來前的樣貌。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5AF3F4B7B33B9117.quest_desc: ["{image:backrooms:textures/card/7f1d50d8b570.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全性各有差異&r", "&#CCA036◆&r &l現實扭曲性構造&r", "&#CCA036◆&r &l變化莫測的實體&r", "", "Level 221主體由到訪過其中的人員的夢境組成，在地圖上約為一個圓形。此層級的一切物質——涵蓋從其中建築，到其中地形、其中實體的一切——皆曾只存在於從前的到訪者的夢境中。每當一位新人進入“創世”時，其皆將把人員作為數據來源，使用其夢境中的有意義物件構建並擴展其本身。因此，流浪者永遠無法得知“創世”在其到來前的樣貌。", "", "夢幻景象：從一間大到不像話的學生餐廳，走進別人作過的夢，最後走進虛空。", "", "&a&l紀錄過的走法&r", "・靠近虛空的任何地方切出", "・刻著「存在」的鐵門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7BC1F1E4F7646478.title: "抵達 Level 221"
 	quest.3D0C388358652936.title: "Level 222「最初之源」"
 	quest.3D0C388358652936.quest_subtitle: "M.E.G. 層級檔案"
-	quest.3D0C388358652936.quest_desc: ["{image:backrooms:textures/card/ef2db1fec6ff.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且穩定&r", "&#CCA036◆&r &l持續性善意存在&r", "&#CCA036◆&r &l已遏制的威脅&r", "", "一個靠近Level 222中心的房間，展示著後室古代時期的磚石和大理石工藝遺物。其中大部分來自失落一族定居點的廢墟。Level 222被視為一個“馴化層級”，出於特定的教育和保存目的，已被精心養護了兩千多年。層級內設有一個專用的主廳，共三層樓，每層都延伸出特殊的側翼。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3D0C388358652936.quest_desc: ["{image:backrooms:textures/card/ef2db1fec6ff.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全且穩定&r", "&#CCA036◆&r &l持續性善意存在&r", "&#CCA036◆&r &l已遏制的威脅&r", "", "一個靠近Level 222中心的房間，展示著後室古代時期的磚石和大理石工藝遺物。其中大部分來自失落一族定居點的廢墟。Level 222被視為一個“馴化層級”，出於特定的教育和保存目的，已被精心養護了兩千多年。層級內設有一個專用的主廳，共三層樓，每層都延伸出特殊的側翼。", "", "原始資料：李奧的博物館。三層樓的圓廳，翼廊會自己交叉。", "", "&a&l紀錄過的走法&r", "・攤開李奧的傳單，用手指碰地圖", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0169CC6B6142E40C.title: "抵達 Level 222"
 	quest.7A17F5FFC921EE2A.title: "Level 223「凝膠」"
 	quest.7A17F5FFC921EE2A.quest_subtitle: "M.E.G. 層級檔案"
-	quest.7A17F5FFC921EE2A.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l安全&r", "&#F5B23D◆&r &l不穩定&r", "&#F5B23D◆&r &l極少量實體&r", "", "Level 223是一個幾乎完全由凝膠組成的半透明立方體。該立方體的外接圓直徑為六百米，在其內部可以找到數個長方體氣穴。目前看來，試圖在此層級內長時間生存是不可行的。在整個層級內僅能找到少量的物品與實體。在層級內出現的實體包括肢團以及數個地棲怪——這些實體都處於某種休眠狀態，只有完全脫離凝膠之後才會開始攻擊。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7A17F5FFC921EE2A.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l安全&r", "&#F5B23D◆&r &l不穩定&r", "&#F5B23D◆&r &l極少量實體&r", "", "Level 223是一個幾乎完全由凝膠組成的半透明立方體。該立方體的外接圓直徑為六百米，在其內部可以找到數個長方體氣穴。目前看來，試圖在此層級內長時間生存是不可行的。在整個層級內僅能找到少量的物品與實體。在層級內出現的實體包括肢團以及數個地棲怪——這些實體都處於某種休眠狀態，只有完全脫離凝膠之後才會開始攻擊。", "", "凝膠：六百公尺寬的果凍方塊，漂在綠色的雲裡。能待的只有裡面的氣泡。", "", "&a&l紀錄過的走法&r", "・穿過凝膠，從方塊底部掉出去", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.43F7F151D9F040FB.title: "抵達 Level 223"
 	quest.2E54B6B126F3CA92.title: "Level 224「阿瓦隆」"
 	quest.2E54B6B126F3CA92.quest_subtitle: "M.E.G. 層級檔案"
-	quest.2E54B6B126F3CA92.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 224，又被稱為阿瓦隆Avelon，是一個大型購物中心，其中沒有任何店面，標牌或可用電力。儘管此處缺乏人工照明，透過天窗依舊可以觀測到連貫的晝夜循環。此層級資源豐富，但均受到嚴密看管，同時通過本層或將本層作為休息點均會是安全的。整個區域由一樓和二樓組成，其中排列著若干商店區、一個美食廣場、一箇中央廣場、一部電梯、以及多個連接兩層的樓梯間。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2E54B6B126F3CA92.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 224，又被稱為阿瓦隆Avelon，是一個大型購物中心，其中沒有任何店面，標牌或可用電力。儘管此處缺乏人工照明，透過天窗依舊可以觀測到連貫的晝夜循環。此層級資源豐富，但均受到嚴密看管，同時通過本層或將本層作為休息點均會是安全的。整個區域由一樓和二樓組成，其中排列著若干商店區、一個美食廣場、一箇中央廣場、一部電梯、以及多個連接兩層的樓梯間。", "", "阿瓦隆：沒有店名、沒有電的購物中心。鳥在二樓看著你。", "", "&a&l紀錄過的走法&r", "・停在樓層之間的電梯", "・購物中心的前門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.2036B321417F5EC5.title: "抵達 Level 224"
 	quest.03AAC7B1E5184E20.title: "Level 225「耀眼純淨」"
 	quest.03AAC7B1E5184E20.quest_subtitle: "M.E.G. 層級檔案"
-	quest.03AAC7B1E5184E20.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "流浪者在進入Level 225後，會發現自己身處一條有著瓷磚地板和白色牆面的混凝土長廊中。長廊的天花板上有一個“出口”標誌，它的燈光會時不時變暗幾秒鐘，但大部分時候是常亮的。建議來到本層級的流浪者設定一個15分鐘的倒計時，流浪者在接下來的15分鐘內可在本層級中安全活動。15分鐘後，本層級便會開始治好你。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.03AAC7B1E5184E20.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "流浪者在進入Level 225後，會發現自己身處一條有著瓷磚地板和白色牆面的混凝土長廊中。長廊的天花板上有一個“出口”標誌，它的燈光會時不時變暗幾秒鐘，但大部分時候是常亮的。建議來到本層級的流浪者設定一個15分鐘的倒計時，流浪者在接下來的15分鐘內可在本層級中安全活動。15分鐘後，本層級便會開始治好你。", "", "耀眼純淨：白得刺眼的長廊。每十五分鐘，它會再治好你一點。", "", "&a&l紀錄過的走法&r", "・跟著「出口」標誌走，貼著綠色寬標籤的門", "・第七次循環才會出現的米色門", "・待超過十五分鐘，它會「治好」你", "・你進來的那扇門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.44EFAEE3265C934A.title: "抵達 Level 225"
 	quest.027E06ECAA2F7385.title: "Level 226「斯拉姆城」"
 	quest.027E06ECAA2F7385.quest_subtitle: "M.E.G. 層級檔案"

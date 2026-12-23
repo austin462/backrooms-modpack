@@ -1,12 +1,24 @@
 {
   "dimension": "backrooms:level_217",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_78",
-      "desc": "进入Level 217内的空间站部件有时可无缝衔接至Level 78",
-      "weight": 3
+      "desc": "走進太空站的另一個艙段",
+      "style": "metal"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "時空異常：待久了，會突然被丟到別的層級",
+      "trigger": "late:180:300"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:unknown",
+      "desc": "掉向行星。沒有人知道怎麼降落",
+      "trigger": "fall"
     }
   ]
 }

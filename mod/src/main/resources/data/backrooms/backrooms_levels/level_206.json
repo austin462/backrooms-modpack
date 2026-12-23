@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_206",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_205",
+      "desc": "十字路口左邊的那口井",
+      "trigger": "touch:bone_well"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:unknown",
+      "desc": "被水淹沒的房間裡還有另一口井，沒人知道通往哪裡",
+      "trigger": "swim:0-60"
+    }
+  ]
 }

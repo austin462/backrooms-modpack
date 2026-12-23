@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_218",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_990",
+      "desc": "走進地面上的森林",
+      "trigger": "walk:minecraft.grass_block:60"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_215",
+      "desc": "在這裡失蹤的人，通常會出現在 Level 215",
+      "trigger": "late:300:600"
+    }
+  ]
 }

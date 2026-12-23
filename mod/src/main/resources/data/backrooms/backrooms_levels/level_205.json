@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_205",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "剪斷燈柱和電箱之間的電線，被慢慢拉向那盞燈",
+      "trigger": "near:electric_box:20"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_206",
+      "desc": "鐵絲網圍牆附近的那口井",
+      "trigger": "touch:bone_well"
+    }
+  ]
 }

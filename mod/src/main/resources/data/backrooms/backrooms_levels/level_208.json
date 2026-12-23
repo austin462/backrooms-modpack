@@ -1,78 +1,90 @@
 {
   "dimension": "backrooms:level_208",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_356",
-      "desc": "Level -1、Level 356",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_35",
-      "desc": "Level 35",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_70",
-      "desc": "Level 70、Level 102",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_102",
-      "desc": "Level 70、Level 102",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_71",
-      "desc": "Level 71、level-108、Level 175",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_175",
-      "desc": "Level 71、level-108、Level 175",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_145",
-      "desc": "Level 145、level-912",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_233",
-      "desc": "Level 233、Level 37",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_37",
-      "desc": "Level 233、Level 37",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_369",
-      "desc": "Level 369、Level 374",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_374",
-      "desc": "Level 369、Level 374",
-      "weight": 3
-    },
-    {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_225",
-      "desc": "Level 225、Level 365",
-      "weight": 3
+      "desc": "電梯門",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_365",
+      "desc": "電梯門",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_432",
+      "desc": "木門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_853",
+      "desc": "木門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_35",
+      "desc": "多層停車場的門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_71",
+      "desc": "巨大的空房間",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_175",
+      "desc": "巨大的空房間",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_145",
+      "desc": "狹窄的隔間",
+      "style": "white"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_233",
+      "desc": "被水淹沒的房間",
+      "style": "blue"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_37",
+      "desc": "被水淹沒的房間",
+      "style": "blue"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_70",
+      "desc": "凌亂的房間",
+      "style": "rusty"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_102",
+      "desc": "凌亂的房間",
+      "style": "rusty"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_369",
+      "desc": "雜草叢生的房間",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_374",
+      "desc": "雜草叢生的房間",
+      "style": "dark_wood"
     }
   ]
 }

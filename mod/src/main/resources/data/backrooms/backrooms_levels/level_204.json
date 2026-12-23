@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_204",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_129",
-      "desc": "切入冰山有时会将你传送至Level 129",
-      "weight": 3
+      "desc": "切入湖上的冰山",
+      "trigger": "touch:minecraft.packed_ice"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_75",
-      "desc": "切入一滩镓液体会使你来到Level 75",
-      "weight": 3
+      "desc": "切進洞穴裡那灘液體鎵",
+      "trigger": "touch:mercury"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_40",
-      "desc": "从Level 40切入Level 204者亦可以同样方式离开Level 204",
-      "weight": 3
+      "desc": "走到叢林慢慢變回遊戲畫面為止",
+      "trigger": "far:900"
     }
   ]
 }
