@@ -1,39 +1,36 @@
 {
   "dimension": "backrooms:level_247",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_11",
-      "desc": "在任意建筑中找到一扇格格不入的现代门会来到Level 11",
-      "style": "metal",
-      "weight": 3
+      "desc": "建築裡一扇格格不入的現代門",
+      "style": "glass"
     },
     {
       "how": "door",
       "to": "backrooms:level_901",
-      "desc": "在任意建筑中找到一扇沉重而损坏的钢铁门通常会去到Level 901，但有时也会…",
-      "style": "metal",
-      "weight": 3
+      "desc": "建築裡一扇沉重而損壞的鋼鐵門",
+      "style": "metal"
     },
     {
       "how": "door",
       "to": "backrooms:level_159",
-      "desc": "在任意建筑中找到一扇沉重而损坏的钢铁门通常会去到Level 901，但有时也会…",
-      "style": "metal",
-      "weight": 3
+      "desc": "建築裡一扇沉重而損壞的鋼鐵門",
+      "style": "metal"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_14",
-      "desc": "树洞有时会通往Level 14或者Level 797",
-      "weight": 3
+      "desc": "鑽進樹洞",
+      "trigger": "touch:tree_hollow"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_797",
-      "desc": "树洞有时会通往Level 14或者Level 797",
-      "weight": 3
+      "desc": "鑽進樹洞",
+      "trigger": "touch:tree_hollow"
     }
   ]
 }

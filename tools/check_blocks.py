@@ -12,3 +12,8 @@ for f in glob.glob(root + "/java/dev/backrooms/gen/*.java"):
         if not ok: bad.append((os.path.basename(f), m[1]))
 print("缺少：", bad) if bad else print("方塊名稱都對得上")
 sys.exit(bool(bad))
+import collections, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from blocks3 import BLOCKS3  # noqa: E402
+dup = [k for k, c in collections.Counter(b[0] for b in BLOCKS3).items() if c > 1]
+if dup: print("方塊 id 重複（遊戲會開不起來）：", dup); sys.exit(1)

@@ -1,18 +1,24 @@
 {
   "dimension": "backrooms:level_241",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_726",
-      "desc": "如此行动通常会使你置身Level 726，或是M.E.G.位于Level 1的…",
-      "weight": 6
+      "desc": "領養中心門廳裡標著「出口」的門",
+      "style": "glass"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_1",
-      "desc": "如此行动通常会使你置身Level 726，或是M.E.G.位于Level 1的…",
-      "weight": 6
+      "desc": "領養中心門廳裡標著「出口」的門",
+      "style": "glass"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "待滿十二小時（遊戲裡十二分鐘）會被送回原來的層級",
+      "trigger": "time:720-60"
     }
   ]
 }

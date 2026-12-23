@@ -10,7 +10,7 @@
 	quests: [
 		{
 			id: "322F3B4BC8DB194E"
-			icon: { id: "minecraft:grass_block" }
+			icon: { id: "backrooms:twin_star" }
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d

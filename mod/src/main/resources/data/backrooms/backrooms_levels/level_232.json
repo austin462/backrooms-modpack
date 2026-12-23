@@ -1,13 +1,12 @@
 {
   "dimension": "backrooms:level_232",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_5",
-      "desc": "穿过Level 232保险库的门口总会将流浪者带至Level 5",
-      "style": "metal",
-      "weight": 3
+      "desc": "走進那條什麼都沒賣的走廊，盡頭的保險庫",
+      "style": "metal"
     }
   ]
 }

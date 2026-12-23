@@ -1,20 +1,18 @@
 {
   "dimension": "backrooms:level_230",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_8",
-      "desc": "穿过一扇写有“咸味Sal的洞穴探险”的门会将你切入Level 8",
-      "style": "metal",
-      "weight": 3
+      "desc": "寫著「鹹味 Sal 的洞穴探險」的門",
+      "style": "blue"
     },
     {
       "how": "door",
       "to": "backrooms:level_90",
-      "desc": "穿过一扇写有“生锈Rick的房间改造”的门会将你切入Level 90",
-      "style": "metal",
-      "weight": 3
+      "desc": "寫著「生鏽 Rick 的房間改造」的門",
+      "style": "rusty"
     }
   ]
 }

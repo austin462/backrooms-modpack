@@ -1,5 +1,11 @@
 {
   "dimension": "backrooms:level_245",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "2002 年之後沒有已知的出口；最大的閾界只有兩毫米寬"
+    }
+  ]
 }

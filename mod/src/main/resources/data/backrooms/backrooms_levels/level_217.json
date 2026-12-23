@@ -12,7 +12,7 @@
       "how": "special",
       "to": "backrooms:anywhere",
       "desc": "時空異常：待久了，會突然被丟到別的層級",
-      "trigger": "late:180:300"
+      "trigger": "time:180-300"
     },
     {
       "how": "special",

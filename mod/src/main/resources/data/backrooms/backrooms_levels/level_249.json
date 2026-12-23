@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_249",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "等下葬結束，再回到棚屋裡",
+      "trigger": "late:shed_floor:180"
+    }
+  ]
 }

@@ -1,25 +1,24 @@
 {
   "dimension": "backrooms:level_235",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_34",
-      "desc": "蹦一张没有弹簧的蹦床会送你到Level 34",
-      "weight": 3
+      "desc": "在一張沒有彈簧的蹦床上跳",
+      "trigger": "walk:bare_trampoline:3"
     },
     {
-      "how": "noclip",
-      "to": "backrooms:level_6_1",
-      "desc": "切入一台自动售货机会送你到Level 6.1",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_6",
+      "desc": "切入一台自動販賣機（Wiki：Level 6.1，還沒做）",
+      "trigger": "touch:vending_machine_old"
     },
     {
       "how": "door",
       "to": "backrooms:level_236",
-      "desc": "找到一扇出口门会送你到Level 236",
-      "style": "metal",
-      "weight": 3
+      "desc": "出口門",
+      "style": "metal"
     }
   ]
 }

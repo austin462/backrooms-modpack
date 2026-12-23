@@ -1,13 +1,12 @@
 {
   "dimension": "backrooms:level_229",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_9",
-      "desc": "在任意房屋内部找到并进入一扇深色的门将通往Level 9",
-      "style": "metal",
-      "weight": 3
+      "desc": "任意房屋裡的深色門",
+      "style": "dark_wood"
     }
   ]
 }

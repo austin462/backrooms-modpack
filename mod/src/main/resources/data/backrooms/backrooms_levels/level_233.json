@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_233",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "接待櫃檯後面，一扇「化掉」了的門",
+      "style": "white"
+    }
+  ]
 }

@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_250",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "抬頭看著雙星，往上跳",
+      "trigger": "leap"
+    }
+  ]
 }

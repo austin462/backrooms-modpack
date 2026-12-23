@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_240",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "刻著火柴人的純白色門（Wiki 只寫了它是入口）",
+      "style": "white"
+    }
+  ]
 }

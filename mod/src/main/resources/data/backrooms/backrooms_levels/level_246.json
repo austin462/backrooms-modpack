@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_246",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "在夜裡從外圈的巨石柱切出",
+      "trigger": "near:henge_stone:20"
+    }
+  ]
 }

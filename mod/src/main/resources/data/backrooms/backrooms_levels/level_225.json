@@ -18,7 +18,7 @@
       "how": "special",
       "to": "backrooms:unknown",
       "desc": "待超過十五分鐘，它會「治好」你",
-      "trigger": "late:900:300"
+      "trigger": "time:900-300"
     },
     {
       "how": "door",

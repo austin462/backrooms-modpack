@@ -989,43 +989,43 @@
 	task.44EFAEE3265C934A.title: "抵达 Level 225"
 	quest.027E06ECAA2F7385.title: "Level 226「斯拉姆城」"
 	quest.027E06ECAA2F7385.quest_subtitle: "M.E.G. 层级档案"
-	quest.027E06ECAA2F7385.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "斯拉姆城是一座繁华的国际都市，位于维度位点O-00之中。容纳它的位点区域是一处辽阔的圆形地带，被一地的石头、泥土和无数在地球外壳中常见的物质所包围。此位点常被描述为一个空心地球。重力在地面附近较强，人们可以轻松地在位点内的所有表面上移动。虽然有人尝试挖掘O-00的墙壁，但没有发现其余任何开阔区域，更不用说挖掘有开启间位点门户的可能性。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.027E06ECAA2F7385.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "斯拉姆城是一座繁华的国际都市，位于维度位点O-00之中。容纳它的位点区域是一处辽阔的圆形地带，被一地的石头、泥土和无数在地球外壳中常见的物质所包围。此位点常被描述为一个空心地球。重力在地面附近较强，人们可以轻松地在位点内的所有表面上移动。虽然有人尝试挖掘O-00的墙壁，但没有发现其余任何开阔区域，更不用说挖掘有开启间位点门户的可能性。", "", "斯拉姆城：空心的地球，内壁全是城市。正中央，铁笼里关著一颗发光的「眼睛」。", "", "&a&l纪录过的走法&r", "・位点之间的门户，会自己换位置", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.7251DD73BFBAC1E1.title: "抵达 Level 226"
 	quest.27DFB9660BDA5F2D.title: "Level 227「巨植群落」"
 	quest.27DFB9660BDA5F2D.quest_subtitle: "M.E.G. 层级档案"
-	quest.27DFB9660BDA5F2D.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "进入此层级的流浪者会来到一个天空被树木所掩蔽的巨大森林，而地面由可以生长草木以及其他植物的类似树干的木质组成。爬上林木的林冠处的流浪者会发现，他行走在其中的森林实质上都生长在一个行星大小的树木的其中一根树枝上。这棵树已然大到能够形成引力场。当流浪者走到树枝的底部时，在他们的眼里这棵树会像是颠倒过来了一样。从树枝上落下的流浪者们会直接落入下方的虚空，此时他们将被判定为已经死亡。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.27DFB9660BDA5F2D.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "进入此层级的流浪者会来到一个天空被树木所掩蔽的巨大森林，而地面由可以生长草木以及其他植物的类似树干的木质组成。爬上林木的林冠处的流浪者会发现，他行走在其中的森林实质上都生长在一个行星大小的树木的其中一根树枝上。这棵树已然大到能够形成引力场。当流浪者走到树枝的底部时，在他们的眼里这棵树会像是颠倒过来了一样。从树枝上落下的流浪者们会直接落入下方的虚空，此时他们将被判定为已经死亡。", "", "巨植群落：这整片森林，长在一棵行星大小的树的其中一根树枝上。", "", "&a&l纪录过的走法&r", "・待上一天到一年，会突然被切到别的层级", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.43802E70446B3D66.title: "抵达 Level 227"
 	quest.6550F19A010476F8.title: "Level 228「镜之迷宫」"
 	quest.6550F19A010476F8.quest_subtitle: "M.E.G. 层级档案"
-	quest.6550F19A010476F8.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "Level 228 为一连串被深浅不一的蓝绿红彩色亮光照亮的镜子迷宫。与前厅中其它大型迷宫一样，找到迷宫出口相对来说比较简单：举起右手碰墙，然后沿着右边墙一直走。真的，唯一能在这里让你死的就是缺乏补给。从入口到出口可能需要好几天，但你最后肯定能出来的。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6550F19A010476F8.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "Level 228 为一连串被深浅不一的蓝绿红彩色亮光照亮的镜子迷宫。与前厅中其它大型迷宫一样，找到迷宫出口相对来说比较简单：举起右手碰墙，然后沿着右边墙一直走。真的，唯一能在这里让你死的就是缺乏补给。从入口到出口可能需要好几天，但你最后肯定能出来的。", "", "镜之迷宫：蓝、绿、红的光，还有一千个你。右手扶墙，一直走。", "", "&a&l纪录过的走法&r", "・标著 11 的镜子，又快又安全", "・标著 196 的镜子，去补给", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.34CCDE26D2D21733.title: "抵达 Level 228"
 	quest.2945A7B6E933A649.title: "Level 229「时之沙」"
 	quest.2945A7B6E933A649.quest_subtitle: "M.E.G. 层级档案"
-	quest.2945A7B6E933A649.quest_desc: ["{image:backrooms:textures/card/c443bdf52a2a.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l脱水危害&r", "&#F9823E◆&r &l中量实体&r", "", "Level 229是一片面积约为92,000平方公里（35,521平方英里）的沙漠。本层级的温度恒定为38摄氏度（100.4华氏度），大部分原因是它永远处于白昼状态。恒定的温度加上严酷沙漠环境与缺乏可辨认的地标使流浪者很难在本层级中辨认方向。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2945A7B6E933A649.quest_desc: ["{image:backrooms:textures/card/c443bdf52a2a.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l脱水危害&r", "&#F9823E◆&r &l中量实体&r", "", "Level 229是一片面积约为92,000平方公里（35,521平方英里）的沙漠。本层级的温度恒定为38摄氏度（100.4华氏度），大部分原因是它永远处于白昼状态。恒定的温度加上严酷沙漠环境与缺乏可辨认的地标使流浪者很难在本层级中辨认方向。", "", "时之沙：永远的正午。沙子已经走进屋里，坐在你的房间。", "", "&a&l纪录过的走法&r", "・任意房屋里的深色门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.01F39E0998C199FB.title: "抵达 Level 229"
 	quest.6F27FC739E02DDB1.title: "Level 230「疑云港」"
 	quest.6F27FC739E02DDB1.quest_subtitle: "M.E.G. 层级档案"
-	quest.6F27FC739E02DDB1.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 230，也通常被称为“疑云港”，是一个破旧、腐败的港口。如今，该层级已成为后室中各个团体交易的热门地点之一。这里出现的资源包括一些旧水手服、饼干、风干的肉、曲奇饼干与杏仁水，他们会出现在一些板条箱里，并不定期地得到补充。以目前探索的极限推断，该层级的面积是无限大的。流浪者在Level 230内从集聚点出发探索过的最远距离大约是100英里（约161千米）。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6F27FC739E02DDB1.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 230，也通常被称为“疑云港”，是一个破旧、腐败的港口。如今，该层级已成为后室中各个团体交易的热门地点之一。这里出现的资源包括一些旧水手服、饼干、风干的肉、曲奇饼干与杏仁水，他们会出现在一些板条箱里，并不定期地得到补充。以目前探索的极限推断，该层级的面积是无限大的。流浪者在Level 230内从集聚点出发探索过的最远距离大约是100英里（约161千米）。", "", "疑云港：不会天亮的码头。箱子会自己补满，招牌上的名字都不像真的。", "", "&a&l纪录过的走法&r", "・写著「咸味 Sal 的洞穴探险」的门", "・写著「生锈 Rick 的房间改造」的门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.5BCDFE9B65D3703A.title: "抵达 Level 230"
 	quest.237EAB9FBE813A5A.title: "Level 231「资源之城」"
 	quest.237EAB9FBE813A5A.quest_subtitle: "M.E.G. 层级档案"
-	quest.237EAB9FBE813A5A.quest_desc: ["{image:backrooms:textures/card/fe12e721ed4a.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全&r", "&#CCA036◆&r &l限制进入&r", "&#CCA036◆&r &l翻新进行中&r", "", "Level 231是一片完全由B.N.T.G.拥有并管辖的城市环境。此层级于2016年11月19日被一群商人发现，切入点很快于12月9日被卖给B.N.T.G.。最初被殖民时，Level 231包含大量简易的废弃高楼，一片无垠、荒凉而多山的沙漠环绕着这些高楼。由于沙暴反复出现，这些建筑全部被风化；繁多的山丘也使得穿越地形费时耗力。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.237EAB9FBE813A5A.quest_desc: ["{image:backrooms:textures/card/fe12e721ed4a.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全&r", "&#CCA036◆&r &l限制进入&r", "&#CCA036◆&r &l翻新进行中&r", "", "Level 231是一片完全由B.N.T.G.拥有并管辖的城市环境。此层级于2016年11月19日被一群商人发现，切入点很快于12月9日被卖给B.N.T.G.。最初被殖民时，Level 231包含大量简易的废弃高楼，一片无垠、荒凉而多山的沙漠环绕着这些高楼。由于沙暴反复出现，这些建筑全部被风化；繁多的山丘也使得穿越地形费时耗力。", "", "资源之城：沙漠山丘上，一模一样的混凝土空楼。其中一扇窗透著黄光。", "", "&a&l纪录过的走法&r", "・没有任何出口的纪录", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.60A474C602ED0FC7.title: "抵达 Level 231"
 	quest.589E46095C3852A8.title: "Level 232「古董店」"
 	quest.589E46095C3852A8.quest_subtitle: "M.E.G. 层级档案"
-	quest.589E46095C3852A8.quest_desc: ["{image:backrooms:textures/card/be9a43387bcb.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l不安全&r", "&#CCA036◆&r &l不稳定&r", "&#CCA036◆&r &l精神危害&r", "", "Level 232是一片载满古董珍宝的无垠之地。层级中的每一区域都饰有时代各异，数不胜数的手工艺品。浓重的空气弥漫着自古旧书籍，陈年老木与远古遗尘而来的霉味，营造出了一种来自另一段时间的异样氛围。该层级具有Level 0的孤立效应，这意味着在层级中不可能找到其他人。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.589E46095C3852A8.quest_desc: ["{image:backrooms:textures/card/be9a43387bcb.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l不安全&r", "&#CCA036◆&r &l不稳定&r", "&#CCA036◆&r &l精神危害&r", "", "Level 232是一片载满古董珍宝的无垠之地。层级中的每一区域都饰有时代各异，数不胜数的手工艺品。浓重的空气弥漫着自古旧书籍，陈年老木与远古遗尘而来的霉味，营造出了一种来自另一段时间的异样氛围。该层级具有Level 0的孤立效应，这意味着在层级中不可能找到其他人。", "", "古董店：架子之间的迷宫。直到有一条走廊，什么都没有卖。", "", "&a&l纪录过的走法&r", "・走进那条什么都没卖的走廊，尽头的保险库", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.66E35C7EB00FEB66.title: "抵达 Level 232"
 	quest.31099C7B261AB768.title: "Level 233「暖水酒店」"
 	quest.31099C7B261AB768.quest_subtitle: "M.E.G. 层级档案"
-	quest.31099C7B261AB768.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "暖水酒店由一个疑似无穷无尽、外貌呈现为酒店的走廊及房间的综合体构成。此处没有生命迹象（实则令其变得更棒了）。大多数综合体都由不同的部分组成，例如走廊、酒店房间、员工休息室等等。这些地方大多都具备各异的设计和格局；这些设计中的一部分甚至会有“扭曲”迹象，仿若晕在了一块。该酒店另一个值得注意的显著之处在于它的餐厅。餐厅似乎没有任何食物供应。甚至连流浪者所要的必需品都没有。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.31099C7B261AB768.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "暖水酒店由一个疑似无穷无尽、外貌呈现为酒店的走廊及房间的综合体构成。此处没有生命迹象（实则令其变得更棒了）。大多数综合体都由不同的部分组成，例如走廊、酒店房间、员工休息室等等。这些地方大多都具备各异的设计和格局；这些设计中的一部分甚至会有“扭曲”迹象，仿若晕在了一块。该酒店另一个值得注意的显著之处在于它的餐厅。餐厅似乎没有任何食物供应。甚至连流浪者所要的必需品都没有。", "", "暖水酒店：绿色的水、绿色的砖，没有别的客人。待在这里，会慢慢不想走。", "", "&a&l纪录过的走法&r", "・接待柜台后面，一扇「化掉」了的门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.242F580F3C8E9810.title: "抵达 Level 233"
 	quest.38E279B5E4314808.title: "Level 234「监羁位面」"
 	quest.38E279B5E4314808.quest_subtitle: "M.E.G. 层级档案"
-	quest.38E279B5E4314808.quest_desc: ["{image:backrooms:textures/card/10d6d0b9aa67.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l实体横行&r", "", "“在偶然中切入这一幽暗的森林后，即刻便有一股令我晕厥的熏天臭气扑面而来。动物的眼眸与獠牙也在眼前的枝叶中浮现。一只精壮的狼人向我踱步而来，它的毛皮早已消失殆尽，退化为纯灰色。我预想着自己的死状。鲜活的血肉被从我的骸骨上剥离。五脏六腑皆被取食。但在刹那之间，这只野兽似乎因其过重的身躯而掉入了地下，我也晕了过去，最终在M.E.G.的“庇护所”前哨中安全地醒了过来。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.38E279B5E4314808.quest_desc: ["{image:backrooms:textures/card/10d6d0b9aa67.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l实体横行&r", "", "“在偶然中切入这一幽暗的森林后，即刻便有一股令我晕厥的熏天臭气扑面而来。动物的眼眸与獠牙也在眼前的枝叶中浮现。一只精壮的狼人向我踱步而来，它的毛皮早已消失殆尽，退化为纯灰色。我预想着自己的死状。鲜活的血肉被从我的骸骨上剥离。五脏六腑皆被取食。但在刹那之间，这只野兽似乎因其过重的身躯而掉入了地下，我也晕了过去，最终在M.E.G.的“庇护所”前哨中安全地醒了过来。", "", "监羁位面：先别出声。等那个绿色的方框亮起来，跑。", "", "&a&l纪录过的走法&r", "・趁绿光亮著时穿过传送门，由「庇护所」的人带往其他层级", "・从长绳梯爬下去", "・走过浓雾里的绳桥", "・拉著绳结渡口过水面", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.30715CF13BFADB75.title: "抵达 Level 234"
 	quest.5DFC217E4B4899CC.title: "Level 235「永无止境的蹦床乐园」"
 	quest.5DFC217E4B4899CC.quest_subtitle: "M.E.G. 层级档案"
-	quest.5DFC217E4B4899CC.quest_desc: ["{image:backrooms:textures/card/10d6d0b9aa67.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l中量实体&r", "", "Level 235是一片无尽的蹦床乐园，内含有大量的老化蹦床。墙壁可能为绿色、黄色或是紫色，且会散发出霉味。该层级内存在大量的杏仁水，可从散落在整座大楼内的自动售货机与喷泉中获得。有些房间被贴着“生日快乐”的玻璃门阻隔开。这些房间里存在盖有黄绿桌布的长塑料餐桌。椅子上坐有正在参加“生日派对”的无面灵。他们永远不会离开房间。桌上有大小不一的礼物，小的微不足道，大的能与人相当。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5DFC217E4B4899CC.quest_desc: ["{image:backrooms:textures/card/10d6d0b9aa67.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l中量实体&r", "", "Level 235是一片无尽的蹦床乐园，内含有大量的老化蹦床。墙壁可能为绿色、黄色或是紫色，且会散发出霉味。该层级内存在大量的杏仁水，可从散落在整座大楼内的自动售货机与喷泉中获得。有些房间被贴着“生日快乐”的玻璃门阻隔开。这些房间里存在盖有黄绿桌布的长塑料餐桌。椅子上坐有正在参加“生日派对”的无面灵。他们永远不会离开房间。桌上有大小不一的礼物，小的微不足道，大的能与人相当。", "", "永无止境的蹦床乐园：发霉的绿墙黄墙紫墙。贴著「生日快乐」的门，不要开。", "", "&a&l纪录过的走法&r", "・在一张没有弹簧的蹦床上跳", "・切入一台自动贩卖机（Wiki：Level 6.1，还没做）", "・出口门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.38CB38C9628AAAAF.title: "抵达 Level 235"
 	quest.6549547BD8F578A5.title: "Level 236「神秘谜题盒」"
 	quest.6549547BD8F578A5.quest_subtitle: "M.E.G. 层级档案"
@@ -1033,7 +1033,7 @@
 	task.36A73BE30627D67D.title: "抵达 Level 236"
 	quest.5422856F674DE988.title: "Level 237「相伴城镇」"
 	quest.5422856F674DE988.quest_subtitle: "M.E.G. 层级档案"
-	quest.5422856F674DE988.quest_desc: ["{image:backrooms:textures/card/7b54d4c0d650.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l环境危害&r", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l潜在情感创伤&r", "", "每位进入了Level 237的旅人都会来到一个共同的地点，即一处位于单轨铁路站内的月台之上。 该站台自带一个标牌，标牌上有用油漆写就的字迹，但已因年代久远而淡去，故此仅能从已被阳光晒白的木牌上细微的色调差别中辨别出几个斑驳的字母——写作坎贝尔维勒。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5422856F674DE988.quest_desc: ["{image:backrooms:textures/card/7b54d4c0d650.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l环境危害&r", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l潜在情感创伤&r", "", "每位进入了Level 237的旅人都会来到一个共同的地点，即一处位于单轨铁路站内的月台之上。 该站台自带一个标牌，标牌上有用油漆写就的字迹，但已因年代久远而淡去，故此仅能从已被阳光晒白的木牌上细微的色调差别中辨别出几个斑驳的字母——写作坎贝尔维勒。", "", "相伴城镇：红土上的铁路小镇。小镇变得越真，你就变得越淡。", "", "&a&l纪录过的走法&r", "・趁司机还看得见你，搭上列车", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.0B35906756440E82.title: "抵达 Level 237"
 	quest.506E8E37319A88B8.title: "Level 238（尚无记录）"
 	quest.506E8E37319A88B8.quest_subtitle: "M.E.G. 层级档案"
@@ -1041,51 +1041,51 @@
 	task.378303D0533BD454.title: "抵达 Level 238"
 	quest.4A9D9258CA48238C.title: "Level 239「出口异常」"
 	quest.4A9D9258CA48238C.quest_subtitle: "M.E.G. 层级档案"
-	quest.4A9D9258CA48238C.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "我仍记得我们是因为一个几乎偶然的请求才找到了它。到处都有传言说有种房间中的房间；一个无人返回的地方。 我不记得谁最先联系了我，但我认为，最好还是别提到哪怕一个可能用于推断出此地方位的信息。 无论任何情况，我都不会推荐别人试着找到这个地方。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4A9D9258CA48238C.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "我仍记得我们是因为一个几乎偶然的请求才找到了它。到处都有传言说有种房间中的房间；一个无人返回的地方。 我不记得谁最先联系了我，但我认为，最好还是别提到哪怕一个可能用于推断出此地方位的信息。 无论任何情况，我都不会推荐别人试着找到这个地方。", "", "出口异常：到处都是红色的「出口」，没有一个是真的。", "", "&a&l纪录过的走法&r", "・到处都是「出口」标志，没有一个是真的", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.4B0965D579B07158.title: "抵达 Level 239"
 	quest.0BE229631972C4AA.title: "Level 240「洛特卡湖的悲剧」"
 	quest.0BE229631972C4AA.quest_subtitle: "M.E.G. 层级档案"
-	quest.0BE229631972C4AA.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "页面是一份无垠城市的报纸，报道洛特卡湖的悲剧，没有正式的层级描述。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0BE229631972C4AA.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "页面是一份无垠城市的报纸，报道洛特卡湖的悲剧，没有正式的层级描述。", "", "洛特卡湖：只有小孩进得来的湖。水面底下有一双眼睛，牠没有恶意。", "", "&a&l纪录过的走法&r", "・刻著火柴人的纯白色门（Wiki 只写了它是入口）", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.5C0B5D404CD5B08B.title: "抵达 Level 240"
 	quest.4C45E6F9E4EDEC5B.title: "Level 241「所有狗狗的去处……」"
 	quest.4C45E6F9E4EDEC5B.quest_subtitle: "M.E.G. 层级档案"
-	quest.4C45E6F9E4EDEC5B.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l极少量实体&r", "", "Level 241由三个位处同一层级内的独立区域（见下文所述）构成。整个层级皆有犬类呼吸及其毛发的气味。由泥浆所构成的爪印亦在层级全境内随处可见。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4C45E6F9E4EDEC5B.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l极少量实体&r", "", "Level 241由三个位处同一层级内的独立区域（见下文所述）构成。整个层级皆有犬类呼吸及其毛发的气味。由泥浆所构成的爪印亦在层级全境内随处可见。", "", "所有狗狗的去处：领养中心、收容所，和右边那扇门后面的墓园。", "", "&a&l纪录过的走法&r", "・领养中心门厅里标著「出口」的门", "・待满十二小时（游戏里十二分钟）会被送回原来的层级", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.7FC0A9FC911FB071.title: "抵达 Level 241"
 	quest.23225ADDD2D8F8A0.title: "Level 242「朽烂之野」"
 	quest.23225ADDD2D8F8A0.quest_subtitle: "M.E.G. 层级档案"
-	quest.23225ADDD2D8F8A0.quest_desc: ["{image:backrooms:textures/card/7b54d4c0d650.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l实体数量稳定&r", "&#CC3733◆&r &l无解认知危害&r", "", "Level 242 由 M.E.G. 罗经点军团特遣小队『Psi-11』，『细胞因子风暴』及其他些许特工——共计 23 人——探索 Level 444 时发现。在他们原本的探索途中，特遣队伍遇到了一对巨大的古铜色双扇门。在请求并获取进入门中的批准后，特遣队伍完全进入了无线电静默状态。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.23225ADDD2D8F8A0.quest_desc: ["{image:backrooms:textures/card/7b54d4c0d650.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l实体数量稳定&r", "&#CC3733◆&r &l无解认知危害&r", "", "Level 242 由 M.E.G. 罗经点军团特遣小队『Psi-11』，『细胞因子风暴』及其他些许特工——共计 23 人——探索 Level 444 时发现。在他们原本的探索途中，特遣队伍遇到了一对巨大的古铜色双扇门。在请求并获取进入门中的批准后，特遣队伍完全进入了无线电静默状态。", "", "朽烂之野：地面是活的肉。塔从肉里长出来，越往上越像石头。", "", "&a&l纪录过的走法&r", "・藏在城堡某处的出口", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.342248BD98D32833.title: "抵达 Level 242"
 	quest.1C83A4B2F78E0661.title: "Level 243「空无」"
 	quest.1C83A4B2F78E0661.quest_subtitle: "M.E.G. 层级档案"
-	quest.1C83A4B2F78E0661.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "写有这些说明的便条以图钉钉在灯杆上。稍后，出现了相同的纸条，一张置于Level 0的地板上，另一张在枢纽中指向Level 1的门上用图钉钉着。推定以上述步骤可进入该层，但尚未有成功的案例。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.1C83A4B2F78E0661.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "写有这些说明的便条以图钉钉在灯杆上。稍后，出现了相同的纸条，一张置于Level 0的地板上，另一张在枢纽中指向Level 1的门上用图钉钉着。推定以上述步骤可进入该层，但尚未有成功的案例。", "", "空无：照纸条上的步骤做，就会来到这里。理论上。", "", "&a&l纪录过的走法&r", "・没有任何出口的纪录", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.55E3D1643640FCE0.title: "抵达 Level 243"
 	quest.2A56201117D3A602.title: "Level 244「Monsignor之幻象」"
 	quest.2A56201117D3A602.quest_subtitle: "M.E.G. 层级档案"
-	quest.2A56201117D3A602.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 244由一间稳定的“主厅”和一组不断交换、重复并改变的房间群构成，这些房间可通过随机出现或消失的走廊到达。此些房间内均含有抽象派艺术作品，例如大小各异的雕塑和画作。Level 244内仅有几类不同空间，但这些空间内的艺作在未被观察时常常重组或改变位置。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2A56201117D3A602.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 244由一间稳定的“主厅”和一组不断交换、重复并改变的房间群构成，这些房间可通过随机出现或消失的走廊到达。此些房间内均含有抽象派艺术作品，例如大小各异的雕塑和画作。Level 244内仅有几类不同空间，但这些空间内的艺作在未被观察时常常重组或改变位置。", "", "Monsignor 之幻象：这间美术馆知道你在。画在你没看的时候换位置。", "", "&a&l纪录过的走法&r", "・「空无间」里的出口，会带你去想去的地方", "・由这层决定你值不值得离开", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.1E3B245673634634.title: "抵达 Level 244"
 	quest.410C35DEA7BF7436.title: "Level 245「沉船之海」"
 	quest.410C35DEA7BF7436.quest_subtitle: "M.E.G. 层级档案"
-	quest.410C35DEA7BF7436.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l少量实体&r", "", "Scene-08.2是一片包含有岩石群岛（散落着沉船）的无垠海洋。Scene-08.2内的主要危害是恶劣的海洋环境，同时，另一个显著危害则是漂浮在Scene-08.2全境，直到不可避免地撞毁在一座岛屿上（抑或是搁浅）的无数空置船舶。其中一些硕大无朋者则可能会对试图在本层级航行的流浪者展现出危害性。尽管它们对流浪者展现出了危害性，但经证实这些船舶却也可以变得有所用处。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.410C35DEA7BF7436.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l少量实体&r", "", "Scene-08.2是一片包含有岩石群岛（散落着沉船）的无垠海洋。Scene-08.2内的主要危害是恶劣的海洋环境，同时，另一个显著危害则是漂浮在Scene-08.2全境，直到不可避免地撞毁在一座岛屿上（抑或是搁浅）的无数空置船舶。其中一些硕大无朋者则可能会对试图在本层级航行的流浪者展现出危害性。尽管它们对流浪者展现出了危害性，但经证实这些船舶却也可以变得有所用处。", "", "沉船之海：所有没回到港口的船，都会漂到这里，然后撞上去。", "", "&a&l纪录过的走法&r", "・2002 年之后没有已知的出口；最大的阈界只有两毫米宽", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.2FF4AD673C262A5C.title: "抵达 Level 245"
 	quest.10F1E016ED74F8EF.title: "Level 246「恐龙巷」"
 	quest.10F1E016ED74F8EF.quest_subtitle: "M.E.G. 层级档案"
-	quest.10F1E016ED74F8EF.quest_desc: ["{image:backrooms:textures/card/153c6c5f6287.png width:210 height:28 align:center}", "", "&#4051FF◆&r &l隐蔽消息&r", "&#4051FF◆&r &l时间异常&r", "&#4051FF◆&r &l神秘特性&r", "", "一座恐龙乐园。人造布景般的层级分为丛林、社区高原等几层，青柠色的天空下，昼夜像开关灯一样瞬间切换。只有社区高原允许人类居住。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.10F1E016ED74F8EF.quest_desc: ["{image:backrooms:textures/card/153c6c5f6287.png width:210 height:28 align:center}", "", "&#4051FF◆&r &l隐蔽消息&r", "&#4051FF◆&r &l时间异常&r", "&#4051FF◆&r &l神秘特性&r", "", "一座恐龙乐园。人造布景般的层级分为丛林、社区高原等几层，青柠色的天空下，昼夜像开关灯一样瞬间切换。只有社区高原允许人类居住。", "", "恐龙巷：两层石灰岩高原，像醉汉堆的蛋糕。只有晚上的巨石阵能离开。", "", "&a&l纪录过的走法&r", "・在夜里从外圈的巨石柱切出", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.1CFBE9FAF76A2223.title: "抵达 Level 246"
 	quest.5822DA7FB7BBD395.title: "Level 247「葱郁林地」"
 	quest.5822DA7FB7BBD395.quest_subtitle: "M.E.G. 层级档案"
-	quest.5822DA7FB7BBD395.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 247，俗称葱郁林地，是一片广阔的阔叶林，其中散落着小径，建筑，湖泊与河流。由于过于茂密，难以进行定位侦查，森林的规模不得而知。经报告指出森林本身会让流浪者感到舒适与放松。 此者加上清新健康的空气，因昼夜循环不存在而产生的漫漫曦光，以及始终宜人的气温，使得此处虽险象环生，却仍成了流浪者间交口赞誉的胜地。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5822DA7FB7BBD395.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 247，俗称葱郁林地，是一片广阔的阔叶林，其中散落着小径，建筑，湖泊与河流。由于过于茂密，难以进行定位侦查，森林的规模不得而知。经报告指出森林本身会让流浪者感到舒适与放松。 此者加上清新健康的空气，因昼夜循环不存在而产生的漫漫曦光，以及始终宜人的气温，使得此处虽险象环生，却仍成了流浪者间交口赞誉的胜地。", "", "葱郁林地：太密、太安静。别在这里待太久，它会开始长。", "", "&a&l纪录过的走法&r", "・建筑里一扇格格不入的现代门", "・建筑里一扇沉重而损坏的钢铁门", "・钻进树洞", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.11EF1D6522EC630B.title: "抵达 Level 247"
 	quest.481F99FA8E99769C.title: "Level 248「一条通向每一个现存维度的，有一定可能性导致现实无法逆转之崩塌的门径」"
 	quest.481F99FA8E99769C.quest_subtitle: "M.E.G. 层级档案"
-	quest.481F99FA8E99769C.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "PA52形似一系列装潢风格相对现代的酒店走廊，占地面积宽大，且结构延伸的长度似乎无尽。每条走廊均经分隔规划并岔出数条外观完全一致的结构，加之显著标识物的缺失，大大提升了在探索过程中把握方向的难度。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.481F99FA8E99769C.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "PA52形似一系列装潢风格相对现代的酒店走廊，占地面积宽大，且结构延伸的长度似乎无尽。每条走廊均经分隔规划并岔出数条外观完全一致的结构，加之显著标识物的缺失，大大提升了在探索过程中把握方向的难度。", "", "门径：酒店走廊、电梯、楼梯，楼层编号没有一个对得上。写档案的人已经疯了。", "", "&a&l纪录过的走法&r", "・走廊里某一扇可以切出的门", "・电梯里没有标数字的按钮", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.20E62FA088F90E60.title: "抵达 Level 248"
 	quest.6FE777729784BB95.title: "Level 249「你的葬礼」"
 	quest.6FE777729784BB95.quest_subtitle: "M.E.G. 层级档案"
-	quest.6FE777729784BB95.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l心智危害&r", "&#FFD440◆&r &l孤立&r", "&#FFD440◆&r &l实体绝迹&r", "", "“我感到这雨水仿若真实，但我却分毫未湿。灵车发动，人头攒动。我开始大声嚎哭起来，发自真心地向天哀求。无人顾我，无人搭话，乃至无人晓我。最终，我见证了这场小小葬礼，看见我的名字被镌刻其上。这是我的葬礼。 ”", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6FE777729784BB95.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l心智危害&r", "&#FFD440◆&r &l孤立&r", "&#FFD440◆&r &l实体绝迹&r", "", "“我感到这雨水仿若真实，但我却分毫未湿。灵车发动，人头攒动。我开始大声嚎哭起来，发自真心地向天哀求。无人顾我，无人搭话，乃至无人晓我。最终，我见证了这场小小葬礼，看见我的名字被镌刻其上。这是我的葬礼。 ”", "", "你的葬礼：墓园的棚屋、毛毛雨，和一群长得像你家人的人。", "", "&a&l纪录过的走法&r", "・等下葬结束，再回到棚屋里", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.7D46906A60EEDC50.title: "抵达 Level 249"
 	quest.322F3B4BC8DB194E.title: "Level 250「双星领域」"
 	quest.322F3B4BC8DB194E.quest_subtitle: "M.E.G. 层级档案"
-	quest.322F3B4BC8DB194E.quest_desc: ["{image:backrooms:textures/card/6856f3d08a31.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l偏远&r", "&#33CCB3◆&r &l无危险实体&r", "", "周围地区没有其他生命，唯一沙沙作响的是风声。两颗星星在上方河外星系的幻象中，看着你。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.322F3B4BC8DB194E.quest_desc: ["{image:backrooms:textures/card/6856f3d08a31.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l偏远&r", "&#33CCB3◆&r &l无危险实体&r", "", "周围地区没有其他生命，唯一沙沙作响的是风声。两颗星星在上方河外星系的幻象中，看着你。", "", "双星领域：芦苇、香蒲、一整片夜空。上面那两颗星星，正在看你。", "", "&a&l纪录过的走法&r", "・抬头看著双星，往上跳", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.66B84AA521BD24C7.title: "抵达 Level 250"
 	quest.7C80323234F9E844.title: "Level 251「情人游船」"
 	quest.7C80323234F9E844.quest_subtitle: "M.E.G. 层级档案"

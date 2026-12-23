@@ -1,5 +1,11 @@
 {
   "dimension": "backrooms:level_239",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "到處都是「出口」標誌，沒有一個是真的"
+    }
+  ]
 }

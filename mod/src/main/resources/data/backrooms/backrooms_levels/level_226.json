@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_226",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "位點之間的門戶，會自己換位置",
+      "style": "metal"
+    }
+  ]
 }

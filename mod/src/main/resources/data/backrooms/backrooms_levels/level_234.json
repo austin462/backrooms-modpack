@@ -1,24 +1,30 @@
 {
   "dimension": "backrooms:level_234",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "趁綠光亮著時穿過傳送門，由「庇護所」的人帶往其他層級",
+      "trigger": "touch:green_portal"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_710",
-      "desc": "自长绳梯爬下，并跳入Level 710",
-      "weight": 3
+      "desc": "從長繩梯爬下去",
+      "trigger": "on:knot_ladder"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_414",
-      "desc": "随在风中晃荡的绳桥穿越浓雾，你会重新出现在Level 414内",
-      "weight": 3
+      "desc": "走過濃霧裡的繩橋",
+      "trigger": "walk:knot_bridge:2"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_422",
-      "desc": "使用绳结渡口以将自身牵拉穿过水面并来到Level 422的一个小型水上浮动平台",
-      "weight": 3
+      "desc": "拉著繩結渡口過水面",
+      "trigger": "on:knot_ferry"
     }
   ]
 }

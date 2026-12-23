@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_228",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_11",
-      "desc": "想要找又快又安全的出口，那你可以去 Level 11",
-      "weight": 3
+      "desc": "標著 11 的鏡子，又快又安全",
+      "trigger": "touch:marked_mirror_11"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_196",
+      "desc": "標著 196 的鏡子，去補給",
+      "trigger": "touch:marked_mirror_196"
     }
   ]
 }

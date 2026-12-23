@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_244",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "「空無間」裡的出口，會帶你去想去的地方",
+      "style": "white"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "由這層決定你值不值得離開",
+      "trigger": "time:180-240"
+    }
+  ]
 }

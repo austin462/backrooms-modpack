@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_237",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "趁司機還看得見你，搭上列車",
+      "trigger": "sit:seat_green:25"
+    }
+  ]
 }

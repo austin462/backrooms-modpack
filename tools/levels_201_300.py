@@ -54,10 +54,10 @@ def build(E, S):
     L[216] = dict(kind="LIBRARY", dtype="dusk", fog=0x8A6238, far=150, sky=0xE09050, drain=0, exits=[
         *many((222, 226, 11, 1), "大堂的雙開門，櫃檯人員可以切換通往哪裡", "The double doors in the lobby; the desk decides where they lead", "dark_wood")])
     L[217] = dict(kind="INDUSTRIAL", dtype="moon", fog=0x04060C, far=250, sky=0x02030A, drain=0.12, exits=[
-        E("door", "level_78", "走進太空站的另一個艙段", "Step into another section of the station", style="metal"), S("late:180:300", "anywhere", "時空異常：待久了，會突然被丟到別的層級", "A space-time anomaly may throw you out if you stay long enough"),
+        E("door", "level_78", "走進太空站的另一個艙段", "Step into another section of the station", style="metal"), S("time:180-300", "anywhere", "時空異常：待久了，會突然被丟到別的層級", "A space-time anomaly may throw you out if you stay long enough"),
         S("fall", "unknown", "掉向行星。沒有人知道怎麼降落", "Fall towards the planet. Nobody knows how to land")])
     L[218] = dict(kind="CONCRETE", dtype="cycle", fog=0x4A4C44, far=120, sky=0x90A0A0, grass=0x4A8A34, drain=0.14, exits=[
-        S("walk:minecraft.grass_block:60", "level_990", "走進地面上的森林", "Walk into the forest on the surface"), S("late:300:600", "level_215", "在這裡失蹤的人，通常會出現在 Level 215", "Those who go missing here usually turn up in Level 215")])
+        S("walk:minecraft.grass_block:60", "level_990", "走進地面上的森林", "Walk into the forest on the surface"), S("time:420-300", "level_215", "在這裡失蹤的人，通常會出現在 Level 215", "Those who go missing here usually turn up in Level 215")])
     L[219] = dict(kind="SCHOOL", dtype="gloom", fog=0x9AA0A4, far=70, sky=0x9AA0A4, grass=0x6A8A4A, drain=0.14, exits=[unknown])
     L[220] = dict(kind="CAVE", fog=0x181008, far=50, drain=0.16, exits=[S("on:dirt_hatch", "anywhere", "地上的活板門，每一扇都通往不同的地方", "A trapdoor in the floor; each one leads somewhere else")])
     L[221] = dict(kind="SCHOOL", dtype="gloom", fog=0xD8DCE0, far=150, sky=0xE4E8EC, grass=0x7ABA6A, drain=0.04, exits=[
@@ -68,5 +68,36 @@ def build(E, S):
         E("door", "anywhere", "停在樓層之間的電梯", "The lift: any floor it has ever contained", style="elevator"), *many((35, 102), "購物中心的前門", "The front doors of the mall", "glass")])
     L[225] = dict(kind="HOSPITAL", dtype="lit", fog=0xF0F2F4, far=90, drain=0.06, exits=[
         E("door", "level_4", "跟著「出口」標誌走，貼著綠色寬標籤的門", "Follow the EXIT signs to the door with a wide green label", style="stairwell"), E("door", "level_60", "第七次循環才會出現的米色門", "A beige door that only shows up in the seventh cycle", style="white"),
-        S("late:900:300", "unknown", "待超過十五分鐘，它會「治好」你", "Stay more than fifteen minutes and it will \"cure\" you"), E("door", "back", "你進來的那扇門", "The door you came in by", style="metal")])
+        S("time:900-300", "unknown", "待超過十五分鐘，它會「治好」你", "Stay more than fifteen minutes and it will \"cure\" you"), E("door", "back", "你進來的那扇門", "The door you came in by", style="metal")])
+    L[226] = dict(kind="CITY", dtype="moon", fog=0x6A6460, far=230, sky=0x201C1A, drain=0.02, exits=[E("door", "anywhere", "位點之間的門戶，會自己換位置", "A portal between loci; they keep moving", style="metal")])
+    L[227] = dict(kind="FOREST", dtype="gloom", fog=0x9AAAA0, far=130, sky=0xB8C4C0, grass=0x3A7A3A, drain=0.08, exits=[S("time:240-240", "anywhere", "待上一天到一年，會突然被切到別的層級", "After a day to a year, you suddenly noclip somewhere else")])
+    L[228] = dict(kind="MALL", dtype="lit", fog=0x203A3A, far=70, drain=0, exits=[
+        S("touch:marked_mirror_11", "level_11", "標著 11 的鏡子，又快又安全", "The mirror marked 11: quick and safe"), S("touch:marked_mirror_196", "level_196", "標著 196 的鏡子，去補給", "The mirror marked 196: for supplies")])
+    L[229] = dict(kind="DESERT", dtype="sky_day", fog=0xE8CC94, far=240, sky=0x4A98D0, drain=0.1, exits=[E("door", "level_9", "任意房屋裡的深色門", "A dark door inside any house", style="dark_wood")])
+    L[230] = dict(kind="CITY", dtype="outdoor_night", fog=0x1A1E24, far=90, sky=0x0C1016, water=0x1A2A30, drain=0.06, exits=[
+        E("door", "level_8", "寫著「鹹味 Sal 的洞穴探險」的門", "The door reading \"Salty Sal's Spelunking\"", style="blue"), E("door", "level_90", "寫著「生鏽 Rick 的房間改造」的門", "The door reading \"Rusty Rick's Room Renovations\"", style="rusty")])
+    L[231] = dict(kind="CITY", dtype="cycle", fog=0xD0C8B8, far=240, sky=0xA8B8C4, drain=0.05, exits=[unknown])
+    L[232] = dict(kind="LIBRARY", dtype="lit", fog=0x3A2814, far=60, drain=0.08, exits=[E("door", "level_5", "走進那條什麼都沒賣的走廊，盡頭的保險庫", "The vault at the end of the one aisle with nothing on its shelves", style="metal")])
+    L[233] = dict(kind="POOL", dtype="lit", fog=0x8AB8A0, far=100, water=0x2A9A78, drain=-0.05, exits=[E("door", "anywhere", "接待櫃檯後面，一扇「化掉」了的門", "A half-melted door behind the front desk", style="white")])
+    L[234] = dict(kind="FOREST", dtype="outdoor_night", fog=0x3A4238, far=80, sky=0x1A2018, grass=0x4A5A34, water=0x3A4A3A, drain=0.2, exits=[
+        S("touch:green_portal", "anywhere", "趁綠光亮著時穿過傳送門，由「庇護所」的人帶往其他層級", "Get through the portal while it glows green; the people of Sanctuary guide you on"),
+        S("on:knot_ladder", "level_710", "從長繩梯爬下去", "Climb down the long rope ladder"), S("walk:knot_bridge:2", "level_414", "走過濃霧裡的繩橋", "Cross the rope bridge through the fog"), S("on:knot_ferry", "level_422", "拉著繩結渡口過水面", "Pull yourself across on the rope ferry")])
+    L[235] = dict(kind="MALL", dtype="lit", fog=0x4A5A3A, far=100, drain=0.1, exits=[
+        S("walk:bare_trampoline:3", "level_34", "在一張沒有彈簧的蹦床上跳", "Jump on a trampoline with no springs"), S("touch:vending_machine_old", "level_6", "切入一台自動販賣機（Wiki：Level 6.1，還沒做）", "Noclip into a vending machine (wiki: Level 6.1, not built yet)"), E("door", "level_236", "出口門", "An exit door", style="metal")])
+    L[237] = dict(kind="DESERT", dtype="sky_day", fog=0xD8B090, far=250, sky=0x2A62B8, drain=0.12, exits=[S("sit:seat_green:25", "anywhere", "趁司機還看得見你，搭上列車", "Board the train while the driver can still see you")])
+    L[239] = dict(kind="DARK", fog=0x080204, far=40, drain=0.2, exits=[E("other", "unknown", "到處都是「出口」標誌，沒有一個是真的", "EXIT signs everywhere, and none of them is real")])
+    L[240] = dict(kind="FOREST", dtype="cycle", fog=0xB8D0C8, far=170, sky=0x8AC0E0, grass=0x5AAA3A, water=0x2A6A8A, drain=-0.05, exits=[E("door", "back", "刻著火柴人的純白色門（Wiki 只寫了它是入口）", "The pure white door carved with stick figures (the wiki only names it as the way in)", style="white")])
+    L[241] = dict(kind="HOSPITAL", dtype="cycle", fog=0xC8D0C8, far=110, sky=0x9AC8E0, grass=0x5A9A3A, drain=-0.05, exits=[
+        *many((726, 1), "領養中心門廳裡標著「出口」的門", "The door marked EXIT in the lobby", "glass"), S("time:720-60", "back", "待滿十二小時（遊戲裡十二分鐘）會被送回原來的層級", "After twelve hours (twelve minutes in game) you are put back where you came from")])
+    L[242] = dict(kind="CAVE", dtype="gloom", fog=0x3A0A14, far=130, sky=0x5A0C18, drain=0.3, exits=[E("door", "anywhere", "藏在城堡某處的出口", "An exit hidden somewhere in the castle", style="metal")])
+    L[243] = dict(kind="DARK", fog=0x000000, far=60, drain=0.2, exits=[unknown])
+    L[244] = dict(kind="LIBRARY", dtype="lit", fog=0xC8C4BC, far=110, drain=0.05, exits=[
+        E("door", "anywhere", "「空無間」裡的出口，會帶你去想去的地方", "The exit in an empty room takes you where you want to go", style="white"), S("time:180-240", "back", "由這層決定你值不值得離開", "The level decides whether you deserve to leave")])
+    L[245] = dict(kind="OCEAN", dtype="gloom", fog=0x6A7880, far=200, sky=0x7A8890, water=0x1A3A4A, drain=0.12, exits=[E("other", "unknown", "2002 年之後沒有已知的出口；最大的閾界只有兩毫米寬", "No known exit since 2002; the largest threshold is two millimetres wide")])
+    L[246] = dict(kind="FIELD", dtype="cycle", fog=0xC8D890, far=250, sky=0xA8D850, grass=0x5AA030, water=0x1A2A4A, drain=0.08, exits=[S("near:henge_stone:20", "anywhere", "在夜裡從外圈的巨石柱切出", "Noclip out of the outer ring of standing stones at night")])
+    L[247] = dict(kind="FOREST", dtype="cycle", fog=0x5A7A4A, far=80, sky=0x8AA87A, grass=0x3A8A2A, drain=0.1, exits=[
+        E("door", "level_11", "建築裡一扇格格不入的現代門", "A modern door that does not belong in the building", style="glass"), *many((901, 159), "建築裡一扇沉重而損壞的鋼鐵門", "A heavy broken steel door", "metal"), *[S("touch:tree_hollow", f"level_{n}", "鑽進樹洞", "Climb into a tree hollow") for n in (14, 797)]])
+    L[248] = dict(kind="HOTEL", dtype="lit", fog=0x6A6458, far=70, drain=0.12, exits=[E("door", "level_5", "走廊裡某一扇可以切出的門", "One of the doors can be noclipped through", style="dark_wood"), E("door", "level_0", "電梯裡沒有標數字的按鈕", "The unnumbered button in the lift", style="elevator")])
+    L[249] = dict(kind="FIELD", dtype="gloom", fog=0x7A8084, far=100, sky=0x7A8084, grass=0x5A6A4A, drain=0.05, exits=[S("late:shed_floor:180", "back", "等下葬結束，再回到棚屋裡", "Once the burial is over, go back into the shed")])
+    L[250] = dict(kind="FIELD", dtype="outdoor_night", fog=0x141C30, far=250, sky=0x0A1024, grass=0x4A7A4A, water=0x1A2A4A, drain=-0.1, exits=[S("leap", "back", "抬頭看著雙星，往上跳", "Look up at the twin stars and jump")])
     return L
