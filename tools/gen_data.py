@@ -202,8 +202,9 @@ with open(os.path.join(RES, "backrooms_blocks3.json"), "w", encoding="utf-8") as
 ROT = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 
-def box(a, b, tex="#t", faces=("north", "south", "east", "west", "up", "down")):
-    return {"from": a, "to": b, "faces": {f: {"texture": tex} for f in faces}}
+def box(a, b, tex="#t", faces=("north", "south", "east", "west", "up", "down"), uv=None):
+    # 高過 16 的部分要自己給 uv，不然會取到圖集裡隔壁的材質
+    return {"from": a, "to": b, "faces": {f: {"texture": tex} | ({"uv": uv} if uv else {}) for f in faces}}
 
 
 def rot(model, facing):
@@ -212,7 +213,7 @@ def rot(model, facing):
 
 for b in OF("seat"):      # 模型朝北：椅背在南面，坐著的人面向北
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/{b}", "leg": "minecraft:block/iron_block", "particle": f"{NS}:block/{b}"},
-      "elements": [box([2, 7, 2], [14, 9, 14]), box([2, 9, 12], [14, 21, 14])] + [box([x, 0, z], [x + 1.5, 7, z + 1.5], "#t" if b == "seat_wood" else "#leg") for x in (2.5, 12) for z in (2.5, 12)]})
+      "elements": [box([2, 7, 2], [14, 9, 14]), box([2, 9, 12], [14, 21, 14], uv=[2, 2, 14, 14])] + [box([x, 0, z], [x + 1.5, 7, z + 1.5], "#t" if b == "seat_wood" else "#leg") for x in (2.5, 12) for z in (2.5, 12)]})
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {f"facing={d}": rot(f"{NS}:block/{b}", d) for d in ROT}})
     w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
 w(f"assets/{NS}/models/block/work_lamp.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/work_lamp", "leg": "minecraft:block/iron_block", "k": "minecraft:block/black_concrete", "particle": f"{NS}:block/work_lamp"},

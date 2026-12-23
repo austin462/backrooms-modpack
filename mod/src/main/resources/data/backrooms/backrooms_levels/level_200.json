@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_200",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "你關心這個幹嘛？",
+      "trigger": "time:1200-600"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:unknown",
+      "desc": "學校的地下室",
+      "trigger": "touch:basement_door"
+    }
+  ]
 }

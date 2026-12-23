@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_192",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_170",
-      "desc": "离开森林会前往Level 170，自此，把目光移开是安全的",
-      "weight": 3
+      "desc": "低著頭走直線，離開森林",
+      "trigger": "far:600"
     }
   ]
 }

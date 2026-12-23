@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_176",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_490",
+      "desc": "（英文 Wiki）崖壁房間深處的窄洞，通往錫安",
+      "trigger": "touch:narrow_cave"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_162",
+      "desc": "（英文 Wiki）浴室區的那個洞",
+      "trigger": "touch:minecraft.decorated_pot"
+    }
+  ]
 }

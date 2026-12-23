@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_177",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "每隔一千排座位，就有一處明確標記的出口",
+      "style": "dark_wood"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:unknown",
+      "desc": "座位之間的出口：進去的人再也沒有音訊",
+      "trigger": "touch:seat_gap"
+    }
+  ]
 }

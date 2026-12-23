@@ -10,7 +10,7 @@
 	quests: [
 		{
 			id: "0DB5D0F7BDEFF753"
-			icon: { id: "minecraft:stone_bricks" }
+			icon: { id: "backrooms:neighbour" }
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d

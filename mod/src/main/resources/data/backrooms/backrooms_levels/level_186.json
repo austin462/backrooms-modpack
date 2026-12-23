@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_186",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_60",
-      "desc": "如上所述，于火车站乘坐“山谷快车”将会把流浪者带至Level 60的火车站",
-      "weight": 3
+      "desc": "在火車站搭「山谷快車」",
+      "trigger": "near:valley_express:12"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_999",
+      "desc": "太靠近山谷的「邊緣」",
+      "trigger": "far:2600"
     }
   ]
 }

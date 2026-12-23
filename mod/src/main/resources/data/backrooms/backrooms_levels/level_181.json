@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_181",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_43",
-      "desc": "找到一个水坑，跳入其中，你将去往Level 43",
-      "weight": 3
+      "desc": "找到一個水坑，跳進去",
+      "trigger": "swim"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "待滿 18 個小時（遊戲裡是 18 分鐘），就會回到來時的層級",
+      "trigger": "time:1080-120"
     }
   ]
 }

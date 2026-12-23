@@ -1,20 +1,24 @@
 {
   "dimension": "backrooms:level_185",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_90",
-      "desc": "或者旅者可以不使用这些列车，离开此层级可以从走出一扇出厅大门或切出层级末端的墙…",
-      "style": "metal",
-      "weight": 3
+      "desc": "出廳大門",
+      "style": "wooden"
     },
     {
       "how": "door",
       "to": "backrooms:level_159",
-      "desc": "或者旅者可以不使用这些列车，离开此层级可以从走出一扇出厅大门或切出层级末端的墙…",
-      "style": "metal",
-      "weight": 3
+      "desc": "出廳大門",
+      "style": "glass"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "搭上一班列車，等它開（終點看指路牌）",
+      "trigger": "near:train_seat:20"
     }
   ]
 }

@@ -64,6 +64,8 @@ public final class Writer {
     public void set(int x, int y, int z, BlockState s) {
         if (y < minY || y >= maxY) return;
         if (sink != null) { sink.set(x, y, z, s); return; }
+        // 看不見的補光不能把燈柱、欄杆挖出一個洞
+        if (s.is(net.minecraft.world.level.block.Blocks.LIGHT) && chunk.getBlockState(m.set(x, y, z)).blocksMotion()) return;
         if (s.getBlock() instanceof dev.backrooms.block.ExitDoorBlock) {
             BlockState under = y > minY ? chunk.getBlockState(m.set(x, y - 1, z)) : null;
             boolean upper = under != null && under.is(s.getBlock()) && !under.getValue(dev.backrooms.block.ExitDoorBlock.UPPER);

@@ -1,5 +1,30 @@
 {
   "dimension": "backrooms:level_194",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_128",
+      "desc": "在森林裡徘徊得夠久",
+      "trigger": "far:380"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_9",
+      "desc": "在森林裡徘徊得夠久",
+      "trigger": "far:380"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_37",
+      "desc": "在森林裡徘徊得夠久",
+      "trigger": "far:380"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_10",
+      "desc": "在森林裡徘徊得夠久",
+      "trigger": "far:380"
+    }
+  ]
 }

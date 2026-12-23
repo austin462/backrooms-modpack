@@ -208,7 +208,10 @@ public final class ModBlocks {
 
     public static net.minecraft.world.level.block.state.BlockState more(String id) {
         var b = MORE.get(id);
-        if (b == null) throw new IllegalArgumentException("Unknown block " + id);
+        if (b == null) {   // 可以互動的擺設（拉霸機之類）是另外註冊的
+            return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(BackroomsMod.id(id))
+                    .orElseThrow(() -> new IllegalArgumentException("Unknown block " + id)).defaultBlockState();
+        }
         return b.get().defaultBlockState();
     }
 

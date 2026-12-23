@@ -388,6 +388,9 @@ MORE_LEVELS = {
     100: ("backrooms:graffiti_mailbox", "海邊的小鎮，片刻平靜。", "A seaside town, and a moment of peace."),
 }
 
+from quest_lines_101_200 import LINES as _HUNDREDS  # noqa: E402
+MORE_LEVELS.update(_HUNDREDS)
+
 
 def more_levels():
     here = os.path.dirname(os.path.abspath(__file__))

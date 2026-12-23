@@ -1,19 +1,18 @@
 {
   "dimension": "backrooms:level_182",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
-    {
-      "how": "threshold",
-      "to": "backrooms:level_32",
-      "desc": "若流浪者可在森林内朝任意方向走过足够长距离，那么他们将会被传送至Level 3…",
-      "weight": 3
-    },
     {
       "how": "door",
       "to": "backrooms:level_4",
-      "desc": "流浪者可走过温室穹顶的出口门以切入至Level 4",
-      "style": "metal",
-      "weight": 3
+      "desc": "溫室穹頂的出口門",
+      "style": "glass"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_32",
+      "desc": "在森林裡朝任何一個方向走得夠遠",
+      "trigger": "far:420"
     }
   ]
 }

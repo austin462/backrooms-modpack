@@ -1,31 +1,12 @@
 {
   "dimension": "backrooms:level_190",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_807",
-      "desc": "出口是通向门的一段阶梯，把你带到室外，你越过学校的大门后会被传送到Level …",
-      "style": "metal",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_11",
-      "desc": "Level 11的一条走廊里发现的危险标志（图片为示例）",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_4",
-      "desc": "纸张和笔通常可以在Level 4，Level 190和Level 11的办公室…",
-      "weight": 6
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_11",
-      "desc": "纸张和笔通常可以在Level 4，Level 190和Level 11的办公室…",
-      "weight": 6
+      "desc": "隨機出現的緊急逃生門：走出學校的大門",
+      "style": "metal"
     }
   ]
 }

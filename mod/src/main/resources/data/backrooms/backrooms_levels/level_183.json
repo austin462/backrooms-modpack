@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_183",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
-      "to": "backrooms:level_183_1",
-      "desc": "在没有被其他流浪者看到的情况下，在Level 183吃任何垃圾都会让你切出本层…",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "在一樓的天花板切出",
+      "trigger": "touch:clean_ceiling"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_37",
+      "desc": "（Wiki：在這裡吃垃圾會到 183.1，還沒做）守在乾淨得可疑的馬桶旁邊",
+      "trigger": "near:spotless_toilet:20"
     }
   ]
 }

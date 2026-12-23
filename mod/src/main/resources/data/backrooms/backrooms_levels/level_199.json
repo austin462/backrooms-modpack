@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_199",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "醒來。（廢墟中央，夢最薄的地方）",
+      "trigger": "near:dream_pillow:12"
+    }
+  ]
 }

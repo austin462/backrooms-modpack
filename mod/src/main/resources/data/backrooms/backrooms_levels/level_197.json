@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_197",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_108",
-      "desc": "有传言说区域1有一条昏暗的路可以通往Level 108，但尚未证实",
-      "weight": 3
+      "desc": "（傳言）從第一區外一條昏暗的路出去",
+      "trigger": "near:amethyst_crystal:180"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（三個流浪者這麼說）在區域 4 待得夠久，就會到你想去的地方",
+      "trigger": "near:onyx_crystal:240"
     }
   ]
 }

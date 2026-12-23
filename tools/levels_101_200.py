@@ -46,7 +46,7 @@ def build(E, S):
     L[113] = dict(kind="INDUSTRIAL", dtype="outdoor_night", fog=0x0E1016, far=230, sky=0x080A12, exits=[
         E("door", "level_11", "區域 א 廠房裡的出口門", "An exit door in the plants of area א", style="metal"),
         S("fall", "level_110", "從區域 ב 的邊緣跳下去", "Jump off the edge of area ב")])
-    L[114] = dict(kind="HOUSE", dtype="crescent", fog=0x020203, far=90, sky=0x000000, drain=0.05, exits=[
+    L[114] = dict(kind="HOUSE", dtype="lit", fog=0x020203, far=90, sky=0x000000, drain=0.05, exits=[
         S("late:minecraft.light_blue_wool:60", "level_9", "爬上藍色的床睡著", "Climb into the blue bed and fall asleep"),
         S("say:我好無聊|我好无聊|I'm bored", "level_25", "用沉悶的聲音說「我好無聊……」（打在聊天欄）", "Say \"I'm bored...\" in a dull voice (type it in chat)")])
     L[115] = dict(dtype="lit", kind="LIBRARY", fog=0x5A5040, far=120, exits=[
@@ -159,7 +159,7 @@ def build(E, S):
         unknown, S("sit:minecraft.black_concrete:240", "anywhere", "（Wiki 沒寫）在終端機前坐著等一封回信", "(Not on the wiki) Sit at the terminal and wait for an answer")])
     L[153] = dict(kind="LIBRARY", dtype="cycle", fog=0xD8CCB4, far=130, sky=0x9CB8CC, drain=0, exits=[
         S("near:blanche_book:4", "anywhere", "找到布蘭奇簽名的那本書，用食指從左到右劃過簽名", "Find the book Blanche signed and trace the signature from left to right")])
-    L[154] = dict(kind="LIMINAL", fog=0x060408, far=75, drain=0.12, exits=[
+    L[154] = dict(kind="LIMINAL", dtype="lit", fog=0x060408, far=75, drain=0.12, exits=[
         S("touch:hung_flag", "level_1", "走過光束房間，碰到並取下正中央的掛旗", "Cross the laser room and take down the flag in the middle")])
     L[155] = dict(kind="LIMINAL", dtype="blank", fog=0xF2F4F6, far=250, drain=0, exits=[
         S("near:minecraft.red_concrete:3", "level_11", "跟著遠處的紅點走，那是通往 Level 11 的共用出口", "Walk to the distant red dot: the shared way to Level 11"),
@@ -217,4 +217,65 @@ def build(E, S):
         S("near:minecraft.magma_block:900", "unknown", "一直待在爆炸的正下方", "Stay right beneath the blast")])
     L[175] = dict(kind="CITY", dtype="sky_day", fog=0xE8C48A, far=220, sky=0xE4BC80, grass=0xC8A060, water=0xB08A50, drain=0.04, exits=[
         S("touch:mine_dark", "anywhere", "從好萊塢大道與藤街口的樓梯往下，穿過走廊、再穿過礦坑，走到最暗的地方", "Down the stairs at Hollywood and Vine, through the corridors and the mine, to where it is darkest")])
+    L[176] = dict(kind="DESERT", dtype="cycle", fog=0xE8B888, far=220, sky=0x6AACE0, grass=0xB08A50, drain=0, exits=[
+        S("touch:narrow_cave", "level_490", "（英文 Wiki）崖壁房間深處的窄洞，通往錫安", "The narrow cave behind a cliff room, back towards Zion"),
+        S("touch:minecraft.decorated_pot", "level_162", "（英文 Wiki）浴室區的那個洞", "The hole in the bathing area")])
+    L[177] = dict(kind="LIBRARY", dtype="lit", fog=0x2A0A0A, far=250, drain=0.06, exits=[
+        E("door", "anywhere", "每隔一千排座位，就有一處明確標記的出口", "A clearly marked exit, one every thousand rows", style="dark_wood"),
+        S("touch:seat_gap", "unknown", "座位之間的出口：進去的人再也沒有音訊", "The exits between the seats: nobody who used one was heard from again")])
+    L[178] = dict(kind="HOUSE", dtype="lit", fog=0x3A2A1C, far=100, drain=0, exits=[
+        *[S("near:onsen_water:45", f"level_{n}", "在溫泉裡泡到睡著", "Stay in the hot spring until you fall asleep") for n in (66, 132)],
+        S("touch:dark_wall_spot", "back", "切入一面看起來更暗的牆", "Noclip into a wall that looks darker than the rest"),
+        S("far:900", "level_138", "走上好幾週，找到標著出口的小房間", "Walk for weeks until you find the little room marked as an exit")])
+    L[179] = dict(kind="MALL", dtype="lit", fog=0xB8B0A0, far=130, drain=0.01, exits=[
+        E("door", "back", "漆成和牆壁同一種顏色的門：原路走出去", "The door painted the same colour as the wall: back the way you came", style="wooden")])
+    L[180] = dict(kind="OCEAN", dtype="cycle", fog=0xB8CCD4, far=250, sky=0x86AECC, grass=0x6AA04A, water=0x2E6E9E, drain=0.02, exits=[
+        *[E("door", f"level_{n}", "莫提港的船運公司：照海圖搭船到別的層級", "The shipping office in Port Morty: sail on, by the charts", style="wooden") for n in (37, 7, 11, 134)]])
+    L[181] = dict(kind="CAVE", fog=0x1A2024, far=90, water=0x2A5A6A, drain=0.05, exits=[
+        S("swim", "level_43", "找到一個水坑，跳進去", "Find a puddle and jump in"), S("time:1080-120", "back", "待滿 18 個小時（遊戲裡是 18 分鐘），就會回到來時的層級", "Stay for 18 hours (18 minutes in game) and you are sent back")])
+    L[182] = dict(kind="FOREST", dtype="cycle", fog=0xB4D0C4, far=200, sky=0x86B8D0, grass=0x4C9A3C, water=0x8AB8A0, drain=0.04, exits=[
+        E("door", "level_4", "溫室穹頂的出口門", "The exit door of the dome", style="glass"), S("far:420", "level_32", "在森林裡朝任何一個方向走得夠遠", "Walk far enough through the forest in any direction")])
+    L[183] = dict(kind="POOL", dtype="lit", fog=0xC4DCE0, far=110, water=0x9AD8E8, drain=0.02, exits=[
+        S("touch:clean_ceiling", "back", "在一樓的天花板切出", "Noclip through the ceiling of the first floor"),
+        S("near:spotless_toilet:20", "level_37", "（Wiki：在這裡吃垃圾會到 183.1，還沒做）守在乾淨得可疑的馬桶旁邊", "(Wiki: eat rubbish to reach 183.1, not built yet) Linger by a suspiciously clean toilet")])
+    L[184] = dict(kind="FIELD", dtype="sky_day", fog=0xCCE0EE, far=240, sky=0x78B4EC, grass=0x86B048, drain=0, exits=[
+        S("near:field_signpost:3", "level_11", "跟著路標，順著同一條路走到底", "Follow the signposts along one road to the end"),
+        *many((11, 10, 168, 170), "進到廢棄的房子裡，再推門離開", "Go into an abandoned building and leave by its door", "wooden")])
+    L[185] = dict(kind="CITY", dtype="sky_day", fog=0xA89878, far=220, sky=0xB4B8BC, drain=0.01, exits=[
+        E("door", "level_90", "出廳大門", "The way out of the hall", style="wooden"), E("door", "level_159", "出廳大門", "The way out of the hall", style="glass"),
+        S("near:train_seat:20", "anywhere", "搭上一班列車，等它開（終點看指路牌）", "Board a train and wait for it to leave (the boards show where to)")])
+    L[186] = dict(kind="FIELD", dtype="cycle", fog=0xC4DCEC, far=250, sky=0x70B0EC, grass=0x74B44C, water=0x3A86B4, drain=0, exits=[
+        S("near:valley_express:12", "level_60", "在火車站搭「山谷快車」", "Take the Valley Express from the station"),
+        S("far:2600", "level_999", "太靠近山谷的「邊緣」", "Go too near the valley's Edge")])
+    L[187] = dict(kind="FIELD", dtype="cycle", fog=0xF0D8A0, far=250, sky=0x5AA0E8, grass=0xB8B040, drain=0.05, exits=[
+        *[S("near:edible_temple:90", f"level_{n}", "把一座異常建築整個吃下去（唯一的出口）", "Eat one of the anomalous buildings, all of it (the only exit)") for n in (52, 172)]])
+    L[188] = dict(kind="CONCRETE", dtype="lit", fog=0xB8BCC0, far=120, drain=0.16, exits=[
+        S("touch:vacant_window", "level_1", "空置的窗戶：Level 1.5（還沒做，先通往 Level 1）", "A vacant window: Level 1.5 (not built yet: leads to Level 1)"),
+        S("time:150-60", "back", "你切進來的那扇窗，兩三分鐘內還開著", "The window you came through stays open for two or three minutes")])
+    L[189] = dict(kind="MALL", dtype="lit", fog=0xD0D4D4, far=140, drain=0.02, exits=[
+        E("door", "level_11", "前門的雙開門", "The double doors at the front", style="glass"), *many((3, 141), "儲存點的消防出口", "A fire exit in the stockroom", "metal")])
+    L[190] = dict(kind="SCHOOL", dtype="cycle", fog=0xB4B8AC, far=110, sky=0x9CC0DC, grass=0x6A9A4A, drain=0.03, exits=[
+        E("door", "level_807", "隨機出現的緊急逃生門：走出學校的大門", "An emergency exit that turns up at random: out through the school gates", style="metal")])
+    L[191] = dict(kind="INDUSTRIAL", dtype="lit", fog=0x1C241C, far=120, drain=0.06, exits=[
+        E("door", "anywhere", "用一把「??? 鑰匙」打開任何一扇鎖住的門", "Open any locked door with a \"??? key\"", style="metal")])
+    L[192] = dict(kind="FOREST", dtype="cycle_fog", fog=0x2E382C, far=80, sky=0x46543E, grass=0x3E5A30, drain=0.16, exits=[
+        S("far:600", "level_170", "低著頭走直線，離開森林", "Keep your head down, walk in a straight line and leave the forest")])
+    L[193] = dict(kind="FIELD", dtype="gloom", fog=0x9AA49C, far=75, sky=0xA8B0A8, grass=0x5A8A48, drain=0.1, exits=[
+        S("time:900-600", "back", "和失去的人和解（多喝杏仁水，保持清醒）", "Make peace with your loss (almond water helps you keep your head)"),
+        S("near:empty_place:15", "unknown", "來地下與我們團聚吧。這裡很安全", "Come below and be with us. It is safe here")])
+    L[194] = dict(kind="FOREST", dtype="cycle", fog=0xB4D4C8, far=230, sky=0x78BCE0, grass=0x44A03C, water=0x3AB0B8, drain=0, exits=[
+        *[S("far:380", f"level_{n}", "在森林裡徘徊得夠久", "Wander the forest long enough") for n in (128, 9, 37, 10)]])
+    L[195] = dict(kind="FOREST", dtype="cycle", fog=0xA4A8AC, far=190, sky=0x9A9EA2, grass=0x8A948C, water=0xB8BCC4, drain=0.1, exits=[
+        S("touch:golden_nest", "level_46", "觸摸金子做的鳥巢", "Touch a nest made of gold"), S("touch:gallium_cave", "level_75", "走進由鎵組成的洞穴", "Enter a cave made of gallium")])
+    L[196] = dict(kind="HOTEL", dtype="lit", fog=0x6A5A48, far=110, drain=0.03, exits=[
+        *many((725, 7, 157, 202, 197), "門牌上畫著特別記號的門（箭頭、平靜的水面、奇怪的棋子、粉筆、空白）", "Doors with a special sign: arrows, still water, an odd chess piece, chalk, or nothing at all", "dark_wood")])
+    L[197] = dict(kind="CAVE", dtype="lit", fog=0x1C2A34, far=130, drain=0.03, exits=[
+        S("near:amethyst_crystal:180", "level_108", "（傳言）從第一區外一條昏暗的路出去", "(Rumour) A dim path out of the first zone"), S("near:onyx_crystal:240", "anywhere", "（三個流浪者這麼說）在區域 4 待得夠久，就會到你想去的地方", "(So three wanderers say) Stay in zone 4 long enough and you go where you wish")])
+    L[198] = dict(kind="FIELD", dtype="gloom", fog=0x6A6A54, far=150, sky=0x565C4C, grass=0x8A8A3A, drain=0.03, exits=[
+        S("touch:wind_wall", "anywhere", "走進風牆裡。風暴給過你一次和解的機會了", "Walk into the wall of wind. The storm gave you a chance to make amends")])
+    L[199] = dict(kind="FOREST", dtype="cycle", fog=0xC8D8F0, far=250, sky=0x9AB4F0, grass=0x4CC07A, water=0x6AB8F0, drain=0, exits=[
+        S("near:dream_pillow:12", "back", "醒來。（廢墟中央，夢最薄的地方）", "Wake up. (In the middle of a ruin, where the dream is thinnest)")])
+    L[200] = dict(kind="CITY", dtype="cycle", fog=0xD8E0E4, far=210, sky=0x86BCE8, grass=0x6CB050, drain=0, exits=[
+        S("time:1200-600", "anywhere", "你關心這個幹嘛？", "Why do you care about that?"),
+        S("touch:basement_door", "unknown", "學校的地下室", "The basement of the school")])
     return L

@@ -1,5 +1,30 @@
 {
   "dimension": "backrooms:level_180",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_37",
+      "desc": "莫提港的船運公司：照海圖搭船到別的層級",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_7",
+      "desc": "莫提港的船運公司：照海圖搭船到別的層級",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "莫提港的船運公司：照海圖搭船到別的層級",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_134",
+      "desc": "莫提港的船運公司：照海圖搭船到別的層級",
+      "style": "wooden"
+    }
+  ]
 }

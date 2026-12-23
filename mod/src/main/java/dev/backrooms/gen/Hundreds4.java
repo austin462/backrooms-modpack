@@ -287,7 +287,7 @@ final class Hundreds4 {
             double ex = fm(x, P) - 350 - 64, ez = fm(z, 460) - 230;                                               // 赤瞳：一顆完美的紅球
             { double e = ex * ex + ez * ez; if (e < 18 * 18) { int hh = (int) Math.sqrt(18 * 18 - e); w.set(x, 214 - hh, z, m("red_eye")); w.set(x, 214 + hh, z, m("red_eye")); if (e > 15 * 15) w.fill(x, 214 - hh, 214 + hh, z, m("red_eye")); } }
             if (ad <= 5) { double c = nn(seed, x, z, 5, 2153); w.set(x, g, z, c > 0.74 ? GRAVEL : c > 0.68 ? GRASS : ad < 0.6 && fm(z, 9) < 4 ? v(Blocks.YELLOW_TERRACOTTA) : mod(ModBlocks.ASPHALT)); if (c > 0.8) w.set(x, g, z, half(Blocks.COBBLESTONE_SLAB, false)); if (c > 0.68 && c < 0.72) w.set(x, g + 1, z, v(Blocks.SHORT_GRASS)); return; }
-            boolean works = u(seed, kz, 0, 2154) < 0.4; int p = (int) (d - 16), q = fz - 140;
+            boolean works = u(seed, kz, 0, 2154) < 0.55; int p = (int) (d - 16), q = fz - 140;
             if (works && p >= 0 && p < 90 && q >= 0 && q < 120) { foundry(w, x, z, p, q, F + 6 , g, seed); return; }
             if (d > 6 && d < 16 && works && q > 50 && q < 60) { w.set(x, g, z, GRAVEL); return; }
             if (Outdoor2.tree(w, x, z, g, 7, 21, ad < 14 ? 0.95 : 0.75, Blocks.SPRUCE_LOG, leaf(Blocks.SPRUCE_LEAVES), seed, 2155, (s, t) -> Math.abs(fm(s, P) - 350 - road(t)) > 8 ? ground(seed, s, t) : -40)) { if (ad <= 7) return; } if (u(seed, x, z, 2156) < 0.1) w.set(x, g + 1, z, v(Blocks.FERN));

@@ -174,7 +174,7 @@ final class Hundreds3 {
             w.fill(x, F - 2, F, z, v(Blocks.DARK_OAK_PLANKS)); w.fill(x, F + 18, F + 19, z, wall);
             if (aa == 16 || b == -10 || b == 15) { w.fill(x, F + 1, F + 18, z, wall); if (b == -10 && aa <= 8) w.fill(x, F + 4, F + 14, z, aa == 8 || aa == 0 ? WHITE : v(Blocks.LIGHT_GRAY_STAINED_GLASS)); if (b == -10 && aa < 8 && aa > 0) w.set(x, F + 9, z, WHITE); if (b == 15 && a == 6) exit(w, x, F + 1, z, "white"); return; }
             if (b == -9 && aa >= 6 && aa <= 11) w.fill(x, F + 1, F + 16, z, m("blue_curtain")); if (b == -9 && aa <= 12) w.set(x, F + 17, z, v(Blocks.DARK_OAK_FENCE)); if (b == -9 && aa == 5) w.fill(x, F + 12, F + 16, z, m("blue_curtain"));
-            if (a == 0 && b == -4) w.set(x, F + 5, z, glow(4));
+            if (a == 0 && b == -4) w.set(x, F + 5, z, glow(8)); if (fm(a, 10) == 0 && b == 6) w.set(x, F + 7, z, glow(7));
         }
     }
 

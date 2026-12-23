@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_193",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "和失去的人和解（多喝杏仁水，保持清醒）",
+      "trigger": "time:900-600"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:unknown",
+      "desc": "來地下與我們團聚吧。這裡很安全",
+      "trigger": "near:empty_place:15"
+    }
+  ]
 }
