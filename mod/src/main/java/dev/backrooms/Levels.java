@@ -82,6 +82,10 @@ public final class Levels {
         return new Info(ResourceKey.create(Registries.DIMENSION, BackroomsMod.id(id)), id, drain, fog, fogColor, indoor);
     }
 
+    public static ResourceKey<Level> numbered(int n) {
+        return ResourceKey.create(Registries.DIMENSION, BackroomsMod.id("level_" + n));
+    }
+
     public static Info of(ResourceKey<Level> key) {
         return BY_KEY.get(key);
     }

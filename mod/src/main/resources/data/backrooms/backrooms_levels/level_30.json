@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_30",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_30",
+      "desc": "掉下去：在另一座島上醒來",
+      "trigger": "fall"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）一直走，直到從這場夢裡醒來",
+      "trigger": "far:900"
+    }
+  ]
 }

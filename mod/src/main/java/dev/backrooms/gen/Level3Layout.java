@@ -123,6 +123,12 @@ public class Level3Layout implements Layout {
             w.fill(x, F + 1, F + 41, z, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST));
             return;
         }
+        // 電力房裡的汽車：坐上前座就會失去知覺（Level 69）
+        int ca = gx - 15, cb = gz - 15;
+        if (u(seed, fd(lx, G), fd(lz, G), 53) < 0.2 && ca >= -1 && ca <= 3 && cb >= -1 && cb <= 7) {
+            if (ca >= 0 && ca <= 2 && cb >= 0 && cb <= 5) { if (ca == 1 && cb == 3) { w.set(x, F + 1, z, Kit.seat("seat_black", Direction.NORTH)); } else Kit.car(w, x, F + 1, z, ca, cb, Blocks.GREEN_TERRACOTTA.defaultBlockState(), true, false, seed); if (ca == 1 && cb > 3) w.fill(x, F + 1, F + 3, z, Blocks.AIR.defaultBlockState()); }
+            return;
+        }
         boolean walk = ax <= 2 || az <= 2, rail = !walk && (ax == 3 || az == 3) && ax >= 3 && az >= 3;
         if (walk || rail) for (int y = F + 20; y <= F + 40; y += 20) { w.set(x, y, z, grate); if (rail) w.set(x, y + 1, z, bars); }
         if (ax == 0 && fm(lz, 24) == 12 && u(seed, x, z, 51) < 0.6) { w.fill(x, F + 56, HALL_CEIL - 1, z, chain); w.set(x, F + 55, z, bulb); w.set(x, F + 19, z, bulb); }

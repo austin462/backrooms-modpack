@@ -54,6 +54,7 @@ public final class ExitInfo {
             case DOOR -> LevelGraph.withStyle(node.doors(), e.style());
             case THRESHOLD -> node.thresholds();
             case NOCLIP -> node.noclip();
+            case SPECIAL -> node.special().stream().filter(x -> x.trigger().equals(e.trigger())).toList();
             case OTHER -> java.util.List.of(e);
         };
         int total = 0;

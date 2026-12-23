@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_50",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "那條路是否有盡頭？"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_51",
+      "desc": "（Wiki 沒寫）沿著筆直的路一直走",
+      "trigger": "far:1200"
+    }
+  ]
 }

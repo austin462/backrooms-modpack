@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_24",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "沿著路走到「藍洞」底下的 B.N.T.G. 塑膠工場正門（Wiki 只說礦工會指引出口，沒寫通往哪裡）",
+      "style": "metal"
+    }
+  ]
 }

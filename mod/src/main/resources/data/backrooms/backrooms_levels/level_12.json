@@ -1,51 +1,59 @@
 {
   "dimension": "backrooms:level_12",
-  "_note": "Wiki：「矩陣」探險隊發現的逃生路線可以把流浪者送到 Level 1、4、10、19、23、25、34 或 287；Level 13 頁面：Level 12 中隨機、平淡無奇的門通向 Level 13。",
+  "_note": "Wiki（SL12M「矩陣」探險紀錄）：坐在主房間的椅子上十五分鐘→試著開鎖著的門→到外面走進一扇一樣的門→等剛好一小時→再開主房間的門（Matrix.java）。Level 13 頁面：隨機、平淡無奇的門通向 Level 13。",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_4",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_10",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_19",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_23",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_25",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_34",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_287",
-      "desc": "探險隊發現的逃生路線"
+      "desc": "「矩陣」逃生步驟：坐主房間的椅子 → 試那扇鎖著的門 → 走進外面一樣的門 → 等剛好一小時再開門",
+      "trigger": "matrix"
     },
     {
       "how": "door",
       "to": "backrooms:level_13",
-      "desc": "隨機、平淡無奇的門",
+      "desc": "外面隨機、平淡無奇的門",
       "style": "wooden"
     }
   ]

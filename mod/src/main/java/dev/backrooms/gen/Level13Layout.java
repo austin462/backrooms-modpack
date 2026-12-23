@@ -136,7 +136,8 @@ public class Level13Layout implements Layout {
             w.set(x, b + 1, z, skirting);
             w.fill(x, b + 2, top - 1, z, outer ? plaster : beige);
             if (c == 0 && a == 4) {   // 大門（面向走廊）
-                BlockState exit = u(seed, unit, 0, 4) < 0.03 ? Exits.styled(ID, "wooden") : null;
+                double pick = u(seed, unit, 0, 4);
+                BlockState exit = pick < 0.03 ? Exits.styled(ID, "wooden") : pick < 0.045 ? Exits.styled(ID, "metal") : null;
                 if (exit != null) w.fill(x, b + 1, b + 2, z, exit); else door(w, x, z, b, in);
             } else if (c == 0 && a == 10 && u(seed, unit, 0, 5) < 0.02) {
                 // 壁紙顏色比較深黃的牆：貼著走就會切出到 Level 289（見 ThinWalls）
@@ -160,6 +161,7 @@ public class Level13Layout implements Layout {
             else if (a == 1 && c >= 2 && c <= 4) w.set(x, b + 1, z, Blocks.BIRCH_STAIRS.defaultBlockState().setValue(StairBlock.FACING, west)); // 沙發
             else if (a == 5 && c == 3) { w.set(x, b + 1, z, Blocks.DARK_OAK_SLAB.defaultBlockState()); w.set(x, b + 2, z, Blocks.BLACK_STAINED_GLASS.defaultBlockState()); } // 電視
             else if (a >= 2 && a <= 4 && c >= 2 && c <= 4) w.set(x, b + 1, z, Blocks.LIGHT_GRAY_CARPET.defaultBlockState());
+            else if (a == 9 && c == 4 && u(seed, unit, 0, 21) < 0.05) w.set(x, b + 1, z, ModBlocks.more("table_chess"));   // 自然出現的西洋棋盤（Level 157）
         } else if (bed) {
             if (a == 2 && (c == 10 || c == 11)) w.set(x, b + 1, z, Blocks.WHITE_BED.defaultBlockState().setValue(BedBlock.FACING, out)
                     .setValue(BedBlock.PART, c == 10 ? BedPart.HEAD : BedPart.FOOT));

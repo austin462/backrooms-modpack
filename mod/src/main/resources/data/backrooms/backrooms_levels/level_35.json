@@ -1,5 +1,24 @@
 {
   "dimension": "backrooms:level_35",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "眾多出口的其中之一（去哪裡沒有明確紀錄，建議遠離）",
+      "style": "stairwell"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_14",
+      "desc": "爬進救護車",
+      "trigger": "touch:siren"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_49",
+      "desc": "坐進軍用悍馬：瞬間昏迷",
+      "trigger": "on:minecraft.green_terracotta"
+    }
+  ]
 }

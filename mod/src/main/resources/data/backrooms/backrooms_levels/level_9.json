@@ -29,19 +29,22 @@
       "desc": "走進房屋（隨機）"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_113",
-      "desc": "沿著輸電線走"
+      "desc": "沿著輸電線走",
+      "trigger": "walk:minecraft.coarse_dirt:25"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_36",
-      "desc": "走路牌途中找到的機場"
+      "desc": "走路牌途中找到的機場",
+      "style": "glass"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_283",
-      "desc": "爬過遊樂場裡有白色發光窗戶的管道"
+      "desc": "爬過遊樂場裡有白色發光窗戶的管道",
+      "trigger": "on:minecraft.yellow_wool"
     }
   ]
 }

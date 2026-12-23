@@ -1,5 +1,23 @@
 {
   "dimension": "backrooms:level_47",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "noclip",
+      "to": "backrooms:anywhere",
+      "desc": "切出（這一層比別處容易得多）"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "站進枯樹的空樹幹裡",
+      "trigger": "on:minecraft.stripped_spruce_wood"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_23",
+      "desc": "樹皮翠綠、特別巨大的空心樹",
+      "trigger": "on:minecraft.warped_wart_block"
+    }
+  ]
 }

@@ -3,17 +3,19 @@
   "_note": "Wiki：出口在 130 / 43 / 233，和 0、1、2 沒有直接連結。沒有回到現實的出口。",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_130",
-      "desc": "浸入水中"
+      "desc": "浸入水中",
+      "trigger": "drown:0-60"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_43",
-      "desc": "封閉、陰暗的隧道"
+      "desc": "封閉、陰暗的隧道",
+      "trigger": "walk:minecraft.dark_prismarine:3"
     },
     {
-      "how": "other",
+      "how": "threshold",
       "to": "backrooms:level_233",
       "desc": "走廊有小機率連到 Level 233 相同的走廊"
     }

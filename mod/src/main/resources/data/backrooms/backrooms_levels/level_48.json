@@ -1,29 +1,29 @@
 {
   "dimension": "backrooms:level_48",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_581",
-      "desc": "Level 48 中的酒店有通往 Level 581 的大厅的道路",
-      "weight": 3
+      "desc": "酒店大廳深處的玻璃門",
+      "style": "glass"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_121",
-      "desc": "游到一个小湖的湖底会将会被传送到 Level 121",
-      "weight": 3
+      "desc": "游到小湖的湖底",
+      "trigger": "swim:0-18"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_10",
+      "desc": "森林裡隨機出現的農舍",
+      "style": "wooden"
     },
     {
       "how": "other",
       "to": "backrooms:level_100",
-      "desc": "在海滩上有很小的几率会被影子拖到 Level 100，这一点没有得到证实"
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_10",
-      "desc": "Level 48 的森林中可能会随机出现农舍，进出农舍将会被带到 Level …",
-      "weight": 3
+      "desc": "在海灘上被影子拖走（未證實）"
     }
   ]
 }

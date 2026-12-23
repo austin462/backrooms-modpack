@@ -114,7 +114,42 @@ public final class BackroomsCommand {
                     }
                     return 0;
                 })))
+                // 測試用：這一層的每種出口在附近各長了幾個、最近的在哪
+                .then(Commands.literal("census").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(16, 2000)).executes(c -> {
+                            String id = StringArgumentType.getString(c, "level");
+                            ServerLevel lvl = c.getSource().getServer().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dev.backrooms.BackroomsMod.id(id)));
+                            var gen = (dev.backrooms.gen.BackroomsChunkGenerator) lvl.getChunkSource().getGenerator();
+                            long seed = gen.seed(lvl.getChunkSource().randomState());
+                            int r = IntegerArgumentType.getInteger(c, "radius");
+                            var want = new java.util.TreeMap<String, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState>>();
+                            for (var e : dev.backrooms.graph.LevelGraph.get(id).doors()) {
+                                var b = dev.backrooms.ModBlocks.DOORS_BY_STYLE.getOrDefault(e.style(), dev.backrooms.ModBlocks.EXIT_DOOR).get();
+                                want.put("door " + e.style(), s -> s.is(b));
+                            }
+                            for (var e : dev.backrooms.graph.LevelGraph.get(id).special()) {
+                                String[] a = e.trigger().split(":");
+                                if (a.length > 1 && java.util.List.of("in", "on", "touch", "near", "use", "walk", "kneel").contains(a[0])) want.put(a[0] + " " + a[1],
+                                        s -> dev.backrooms.SpecialExits.is(s, a[1]) && (!a[0].equals("use") || !(s.getBlock() instanceof dev.backrooms.block.ArcadeBlock) || s.getValue(dev.backrooms.block.ArcadeBlock.LIT)));
+                                if (a[0].equals("label")) want.put("label", s -> s.is(dev.backrooms.ModBlocks.more("door_digit").getBlock()));
+                            }
+                            var count = new java.util.TreeMap<String, long[]>();
+                            for (String k : want.keySet()) count.put(k, new long[] {0, Long.MAX_VALUE, 0, 0, 0});
+                            var w = new dev.backrooms.gen.Writer((x, y, z, s) -> {
+                                if (s.isAir()) return;
+                                want.forEach((k, t) -> { if (t.test(s)) { long[] n = count.get(k); n[0]++; long dd = (long) x * x + (long) z * z; if (dd < n[1]) { n[1] = dd; n[2] = x; n[3] = y; n[4] = z; } } });
+                            }, 0, 320);
+                            for (int x = -r; x < r; x++) for (int z = -r; z < r; z++) gen.layoutFor().column(w, x, z, seed);
+                            StringBuilder sb = new StringBuilder(id);
+                            count.forEach((k, n) -> sb.append(" | ").append(k).append(" x").append(n[0]).append(n[0] == 0 ? "" : " @" + n[2] + "," + n[3] + "," + n[4]));
+                            c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                            return 1;
+                        }))))
                 // 測試用：告訴你最近的薄牆在哪
+                .then(Commands.literal("skip").requires(s -> s.hasPermission(2)).then(Commands.argument("seconds", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 3600)).executes(c -> {
+                    dev.backrooms.Matrix.skip(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"));
+                    return 1;
+                })))
                 .then(Commands.literal("thin").requires(s -> s.hasPermission(2)).executes(c -> {
                     BlockPos b = dev.backrooms.ThinWalls.nearest(c.getSource().getPlayerOrException());
                     c.getSource().sendSuccess(() -> Component.literal(b == null ? "none" : "thin " + b.toShortString()), false);

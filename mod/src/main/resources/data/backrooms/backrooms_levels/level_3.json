@@ -21,9 +21,10 @@
       "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_69",
-      "desc": "坐上電力房裡汽車的前座，失去知覺"
+      "desc": "坐上電力房裡汽車的前座，失去知覺",
+      "trigger": "touch:seat_black"
     }
   ]
 }

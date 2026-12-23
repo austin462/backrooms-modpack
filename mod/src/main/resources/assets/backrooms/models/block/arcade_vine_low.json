@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "backrooms:block/arcade_vine_side",
+    "side": "backrooms:block/arcade_vine_side",
+    "front": "backrooms:block/arcade_vine_low"
+  }
+}

@@ -45,9 +45,10 @@
       "style": "stairwell"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_157",
-      "desc": "觸摸房間裡自然出現的西洋棋盤"
+      "desc": "觸摸房間裡自然出現的西洋棋盤",
+      "trigger": "use:table_chess"
     },
     {
       "how": "door",
@@ -65,14 +66,16 @@
       "desc": "切入壁紙顏色比較深黃的牆"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_387",
-      "desc": "進入任何公寓建築（幾乎沒有紀錄）"
+      "desc": "進入任何公寓建築（幾乎沒有紀錄）",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_280",
-      "desc": "（罕見）樓梯開始沒有盡頭地往上延伸"
+      "desc": "（罕見）樓梯開始沒有盡頭地往上延伸",
+      "trigger": "walk:minecraft.stone_brick_stairs:75"
     }
   ]
 }

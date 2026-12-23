@@ -30,6 +30,7 @@ public final class ThinWalls {
     }
 
     static boolean thin(ServerLevel level, BlockPos pos, BlockState s) {
+        if (s.is(net.minecraft.world.level.block.Blocks.RED_STAINED_GLASS)) return false;      // Level 20 的遊戲螢幕：輸了才走（SpecialExits）
         String id = level.dimension().location().getPath();
         // Wiki：Level 13 壁紙顏色比較深黃的牆、Level 11 的窗戶
         if (id.equals("level_13") && s.is(ModBlocks.YELLOW_WALLPAPER.get())) return true;

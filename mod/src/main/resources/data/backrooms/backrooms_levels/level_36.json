@@ -1,36 +1,12 @@
 {
   "dimension": "backrooms:level_36",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_11",
-      "desc": "例如，Level 11 有多个通往永恒机场的入口，它们分别连接到 #9、#28…",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_367",
-      "desc": "Level 367",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_828",
-      "desc": "Level 828",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_750",
-      "desc": "Level 750",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_186",
-      "desc": "Level 186",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "登機門：號碼就是目的地層級，等航班廣播後登機",
+      "trigger": "label:*"
     }
   ]
 }

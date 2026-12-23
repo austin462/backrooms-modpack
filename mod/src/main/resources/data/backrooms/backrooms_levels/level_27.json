@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_27",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "走上瀑布旁的樓梯，沿著溪流穿過隧道",
+      "trigger": "touch:minecraft.black_concrete"
+    }
+  ]
 }

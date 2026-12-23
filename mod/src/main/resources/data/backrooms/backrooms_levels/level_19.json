@@ -9,9 +9,10 @@
       "style": "wooden"
     },
     {
-      "how": "other",
-      "to": "backrooms:unknown",
-      "desc": "溫暖的光芒將會是你的出口"
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "溫暖的光芒將會是你的出口",
+      "trigger": "touch:minecraft.shroomlight"
     }
   ]
 }

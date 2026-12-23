@@ -24,6 +24,22 @@ public class Level12Layout implements Layout {
     final BlockState white = ModBlocks.st(ModBlocks.VOID_WHITE);
     final BlockState air = Blocks.AIR.defaultBlockState();
 
+    private static final int C0 = (REGION - ROOM) / 2;
+
+    public static boolean inRoom(int x, int z) {
+        int lx = fm(x, REGION) - C0, lz = fm(z, REGION) - C0;
+        return lx >= 0 && lz >= 0 && lx < ROOM && lz < ROOM;
+    }
+
+    /** 這一帶主房間的那扇門。 */
+    public static net.minecraft.core.BlockPos roomDoor(int x, int z) {
+        return new net.minecraft.core.BlockPos(fd(x, REGION) * REGION + C0 + ROOM / 2, F + 1, fd(z, REGION) * REGION + C0);
+    }
+
+    /** 你總是在主房間裡醒來。 */
+    @Override
+    public net.minecraft.core.BlockPos spawn(int x, int z, long seed) { return roomDoor(x, z).offset(2, 0, 3); }
+
     @Override
     public void column(Writer w, int x, int z, long seed) {
         int lx = fm(x, REGION), lz = fm(z, REGION);
@@ -45,8 +61,8 @@ public class Level12Layout implements Layout {
         int y = sunk ? F : F + 1;
         Direction d = Direction.from2DDataValue(ri(seed, x, z, 3, 4));
         switch (ri(seed, x, z, 4, 9)) {
-            case 0 -> w.set(x, y, z, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, d));       // 椅子
-            case 1 -> { w.set(x, y, z, Blocks.OAK_FENCE.defaultBlockState()); w.set(x, y + 1, z, Blocks.OAK_PRESSURE_PLATE.defaultBlockState()); } // 桌子
+            case 0 -> w.set(x, y, z, ModBlocks.more("seat_wood").setValue(dev.backrooms.block.SeatBlock.FACING, d));       // 椅子
+            case 1 -> w.set(x, y, z, ModBlocks.more("table_wood")); // 桌子
             case 2 -> w.set(x, y, z, Blocks.BARREL.defaultBlockState());                                          // 抽屜
             case 3 -> w.set(x, y, z, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false));   // 燈具
             case 4 -> w.set(x, y, z, Blocks.BOOKSHELF.defaultBlockState());
@@ -77,7 +93,7 @@ public class Level12Layout implements Layout {
             return;
         }
         if (edge) { w.fill(x, F + 3, F + 4, z, white); return; }   // 角落的開口
-        if (ox == 4 && oz == 4) { w.set(x, F + 1, z, Blocks.OAK_FENCE.defaultBlockState()); w.set(x, F + 2, z, Blocks.OAK_PRESSURE_PLATE.defaultBlockState()); }
-        if (ox == 4 && oz == 5) w.set(x, F + 1, z, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+        if (ox == 4 && oz == 4) w.set(x, F + 1, z, ModBlocks.more("table_wood"));
+        if (ox == 4 && oz == 5) w.set(x, F + 1, z, ModBlocks.more("seat_wood").setValue(dev.backrooms.block.SeatBlock.FACING, Direction.NORTH));
     }
 }

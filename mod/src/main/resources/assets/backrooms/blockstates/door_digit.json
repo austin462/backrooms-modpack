@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "n=0": {
+      "model": "backrooms:block/door_digit_0"
+    },
+    "n=1": {
+      "model": "backrooms:block/door_digit_1"
+    },
+    "n=2": {
+      "model": "backrooms:block/door_digit_2"
+    },
+    "n=3": {
+      "model": "backrooms:block/door_digit_3"
+    },
+    "n=4": {
+      "model": "backrooms:block/door_digit_4"
+    },
+    "n=5": {
+      "model": "backrooms:block/door_digit_5"
+    },
+    "n=6": {
+      "model": "backrooms:block/door_digit_6"
+    },
+    "n=7": {
+      "model": "backrooms:block/door_digit_7"
+    },
+    "n=8": {
+      "model": "backrooms:block/door_digit_8"
+    },
+    "n=9": {
+      "model": "backrooms:block/door_digit_9"
+    },
+    "n=10": {
+      "model": "backrooms:block/door_digit_10"
+    },
+    "n=11": {
+      "model": "backrooms:block/door_digit_11"
+    }
+  }
+}

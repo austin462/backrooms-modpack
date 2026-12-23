@@ -19,9 +19,10 @@
       "desc": "一扇令人感到極冷的巨大鐵門"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_6_1",
-      "desc": "意外被電線絆倒"
+      "desc": "意外被電線絆倒",
+      "trigger": "trip"
     }
   ]
 }

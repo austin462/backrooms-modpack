@@ -3,9 +3,9 @@
   "_note": "Wiki：進出 Level 15 非常困難，目前只記錄過兩種方式；唯一可能的出口是引擎室後方發著白光的門框。",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:unknown",
-      "desc": "引擎室後方散發白光、裡面像夜空的門框"
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "引擎室後方散發白光、裡面像夜空的門框（通往哪裡沒有紀錄）"
     }
   ]
 }

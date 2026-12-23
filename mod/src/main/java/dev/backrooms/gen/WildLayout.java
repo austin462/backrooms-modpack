@@ -41,7 +41,9 @@ public class WildLayout implements Layout {
             int tx = cx * 26 + 9 + ri(seed, cx, cz, 6, 8), tz = cz * 26 + 9 + ri(seed, cx, cz, 7, 8), tall = 18 + ri(seed, cx, cz, 9, 34);
             boolean near = Math.abs(x - tx) <= 9 && Math.abs(z - tz) <= 9 && u(seed, cx, cz, 8) < 0.7;
             if (near && giant(w, x, z, tx, tz, tall, 8, deadLog, null, seed) == 2) {      // 覆沙的枯樹（Wiki：爬上去通往 Level 46）
-                w.set(x, F + tall + 1, z, sand);
+                w.set(x, F + tall + 1, z, Blocks.SUSPICIOUS_SAND.defaultBlockState());
+            } else if (near && x == tx + 2 && z == tz) {       // 樹皮上可以抓著爬的裂縫
+                w.fill(x, F + 1, F + tall + 1, z, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, net.minecraft.core.Direction.EAST));
             } else if (u(seed, x, z, 10) < 0.25) {
                 w.set(x, F + 1, z, snow);
             }

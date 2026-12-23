@@ -1,26 +1,24 @@
 {
   "dimension": "backrooms:level_31",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_40",
-      "desc": "在游戏厅切入任何一台正在运行的游戏机，即可传送至 Level 40",
-      "weight": 3
+      "desc": "切入遊戲廳裡任何一台運作中的遊戲機",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
     },
     {
-      "how": "door",
+      "how": "special",
       "to": "backrooms:level_70",
-      "desc": "在该层级中找到一扇刻有数字 70 的白色门扉，即可通往 Level 70",
-      "style": "white",
-      "weight": 3
+      "desc": "刻著數字 70 的白色門扉",
+      "trigger": "label:70"
     },
     {
       "how": "door",
       "to": "backrooms:level_232",
-      "desc": "”的门，即可抵达 Level 232",
-      "style": "metal",
-      "weight": 3
+      "desc": "美食廣場標著「僅限員工！」的門",
+      "style": "metal"
     }
   ]
 }

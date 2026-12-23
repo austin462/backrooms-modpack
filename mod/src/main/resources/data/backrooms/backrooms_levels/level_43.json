@@ -1,74 +1,72 @@
 {
   "dimension": "backrooms:level_43",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_62",
-      "desc": "要离开该层，你可以通过在第一区域的灌木丛中行进一两个小时，来进入Level 6…",
-      "weight": 3
+      "desc": "在公園區的灌木叢裡走上很久",
+      "trigger": "far:500"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_9",
-      "desc": "要离开该层，你可以通过在第一区域的灌木丛中行进一两个小时，来进入Level 6…",
-      "weight": 3
+      "desc": "在公園區的灌木叢裡走上很久",
+      "trigger": "far:500"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_58",
-      "desc": "某些废弃的设施和景点可通向Level 58",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_72",
-      "desc": "你也可以通过在第二区域行进数周来进入Level 72或Level 33",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_33",
-      "desc": "你也可以通过在第二区域行进数周来进入Level 72或Level 33",
-      "weight": 3
+      "desc": "某些廢棄的遊樂設施",
+      "trigger": "on:minecraft.purple_concrete"
     },
     {
       "how": "door",
       "to": "backrooms:level_65",
-      "desc": "你可以通过电梯进入Level 65",
-      "style": "elevator",
-      "weight": 3
+      "desc": "主樓的電梯",
+      "style": "elevator"
     },
     {
-      "how": "threshold",
+      "how": "door",
+      "to": "backrooms:level_33",
+      "desc": "主樓深處的玻璃門",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_72",
+      "desc": "主樓深處的玻璃門",
+      "style": "glass"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_40",
-      "desc": "游玩一个正常运作的街机机将使你进入Level 40",
-      "weight": 3
+      "desc": "玩一台正常運作的街機",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_2",
-      "desc": "可在穿过员工大厅时进入Level 2或Level 4",
-      "weight": 3
+      "desc": "穿過員工大廳",
+      "style": "metal"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_4",
-      "desc": "可在穿过员工大厅时进入Level 2或Level 4",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_85",
-      "desc": "在最终阶段找到一处开放地带，上面有一艘船，由此可进入Level 85",
-      "weight": 3
+      "desc": "穿過員工大廳",
+      "style": "metal"
     },
     {
       "how": "door",
       "to": "backrooms:level_34",
-      "desc": "在最终阶段通过一扇舱门可以进入Level 34",
-      "style": "metal",
-      "weight": 3
+      "desc": "艙門",
+      "style": "vent"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_85",
+      "desc": "找到開闊水邊的那艘船",
+      "trigger": "touch:ship_hull"
     }
   ]
 }

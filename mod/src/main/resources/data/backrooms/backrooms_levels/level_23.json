@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_23",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_7",
-      "desc": "在进入层级核心的水库后，将随机切入Level 7 或Level 121的海洋中间",
-      "weight": 3
+      "desc": "沿著深綠巨人的藤梯爬到最深處，潛進水之心",
+      "trigger": "swim:0-42"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_121",
-      "desc": "在进入层级核心的水库后，将随机切入Level 7 或Level 121的海洋中间",
-      "weight": 3
+      "desc": "沿著深綠巨人的藤梯爬到最深處，潛進水之心",
+      "trigger": "swim:0-42"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_43",
-      "desc": "还有机会切入Level 43 的一个展品中",
-      "weight": 3
+      "desc": "潛進水之心（有機會切入 Level 43 的展品裡）",
+      "trigger": "swim:0-42"
     }
   ]
 }

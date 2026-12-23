@@ -38,9 +38,10 @@
       "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:dangerous",
-      "desc": "在霓虹區輸掉遊戲（一定會去到危險的層級）"
+      "desc": "在霓虹區輸掉遊戲（一定會去到危險的層級）",
+      "trigger": "touch:minecraft.red_stained_glass"
     }
   ]
 }

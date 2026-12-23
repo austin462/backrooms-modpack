@@ -1,76 +1,72 @@
 {
   "dimension": "backrooms:level_40",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_9",
-      "desc": "要离开十分容易，只需要找到上文提到的旋转门，就可以到达 Level 9，Lev…",
-      "style": "metal",
-      "weight": 3
+      "desc": "旋轉門",
+      "style": "glass"
     },
     {
       "how": "door",
       "to": "backrooms:level_10",
-      "desc": "要离开十分容易，只需要找到上文提到的旋转门，就可以到达 Level 9，Lev…",
-      "style": "metal",
-      "weight": 3
+      "desc": "旋轉門",
+      "style": "glass"
     },
     {
       "how": "door",
       "to": "backrooms:level_11",
-      "desc": "要离开十分容易，只需要找到上文提到的旋转门，就可以到达 Level 9，Lev…",
-      "style": "metal",
-      "weight": 3
+      "desc": "旋轉門",
+      "style": "glass"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_0",
-      "desc": "找到一片仅供职员使用区域并进入以到达 Level 0",
-      "weight": 3
+      "desc": "僅供職員使用的區域",
+      "style": "white"
     },
     {
-      "how": "threshold",
-      "to": "backrooms:level_98",
-      "desc": "找到一个垃圾桶并走进去，可以到达 Level 98",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_176",
-      "desc": "在储藏室坐得太久会到达 Level 176",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_81",
-      "desc": "找到一台动物主题的游戏街机“动物饲养员”并游玩，这会让你到达 Level 81",
-      "weight": 3
-    },
-    {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_5",
-      "desc": "找到一段生锈的旧楼梯会把你带向 Level 5 的锅炉房",
-      "weight": 3
+      "desc": "生鏽的舊樓梯，通往 Level 5 的鍋爐房",
+      "style": "stairwell"
     },
     {
       "how": "door",
       "to": "backrooms:level_1",
-      "desc": "找到一扇生锈的金属门可以到达 Level 1",
-      "style": "metal",
-      "weight": 3
+      "desc": "生鏽的金屬門",
+      "style": "rusty"
     },
     {
-      "how": "noclip",
+      "how": "special",
+      "to": "backrooms:level_98",
+      "desc": "走進垃圾桶",
+      "trigger": "touch:minecraft.composter"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_176",
+      "desc": "在儲藏室待太久",
+      "trigger": "near:minecraft.barrel:60"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_81",
+      "desc": "玩「動物飼養員」街機",
+      "trigger": "use:arcade_zoo"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_302",
-      "desc": "游玩一个包含宽阔的土路、湖泊和高山的未命名街机游戏并使用切出可以到达 Leve…",
-      "weight": 3
+      "desc": "玩那台沒有名字、有土路和湖的街機",
+      "trigger": "use:arcade_blue"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_121",
-      "desc": "在 Level 40 中找到一个被藤蔓和污渍所覆盖的游戏机会将你带向 Leve…",
-      "weight": 3
+      "desc": "被藤蔓和污漬覆蓋的遊戲機",
+      "trigger": "use:arcade_vine"
     }
   ]
 }

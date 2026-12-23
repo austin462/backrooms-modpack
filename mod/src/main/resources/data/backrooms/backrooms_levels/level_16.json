@@ -3,9 +3,10 @@
   "_note": "Wiki：找到並爬上一棵覆蓋著沙子的樹會通往 Level 46；Level 20 頁面：在 Level 16 寒冷的時候看向天空，有機率被傳送到 Level 20。",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_46",
-      "desc": "找到並爬上一棵覆蓋著沙子的樹"
+      "desc": "找到並爬上一棵覆蓋著沙子的樹",
+      "trigger": "on:minecraft.suspicious_sand"
     },
     {
       "how": "noclip",

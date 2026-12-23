@@ -64,6 +64,7 @@ public class ExitDoorBlock extends Block {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (level.isClientSide || !(entity instanceof ServerPlayer sp) || sp.isSpectator() || sp.isOnPortalCooldown()) return;
+        if (dev.backrooms.Matrix.door(sp, pos) || dev.backrooms.DoorNumber.flight(sp, pos)) return;
         // 留聲機還在響的時候，門打不開
         boolean jammed = dev.backrooms.obj.Props.doorsLocked(sp);
         if ((jammed || exit(level, pos) == null) && level.getGameTime() % 40 != 0) return;   // 鎖著：每兩秒才提示一次
@@ -72,6 +73,8 @@ public class ExitDoorBlock extends Block {
     }
 
     private LevelGraph.Exit exit(Level level, BlockPos pos) {
+        var numbered = dev.backrooms.DoorNumber.exit(level, pos);
+        if (numbered != null) return numbered;
         // 同一扇門永遠通往同一個地方
         return LevelGraph.pick(LevelGraph.withStyle(LevelGraph.get(level.dimension()).doors(), style), G.h(0, pos.getX(), pos.getZ(), pos.getY()));
     }

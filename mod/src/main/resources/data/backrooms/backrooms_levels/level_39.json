@@ -1,78 +1,63 @@
 {
   "dimension": "backrooms:level_39",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "noclip",
       "to": "backrooms:level_63",
-      "desc": "有时切出 Level 39 的山丘就会到达 Level 63，坠入Level …",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_129",
-      "desc": "如果边界区域开始下雪，那么便可以直接进入 Level 129",
-      "weight": 3
+      "desc": "切出山丘"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_170",
-      "desc": "切出 Level 39 的树木偶尔会将你带到 Level 170",
-      "weight": 3
+      "desc": "切出樹木"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_192",
-      "desc": "切出 Level 39 的地面偶尔会将你带到 Level 192",
-      "weight": 3
+      "desc": "切出地面"
     },
     {
       "how": "door",
       "to": "backrooms:level_280",
-      "desc": "此层级中可能会找到一些小屋，若有人试图从门进入这些小屋，其最终会来到 Leve…",
-      "style": "metal",
-      "weight": 3
+      "desc": "路邊小屋的門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_300",
-      "desc": "偶尔 Level 39 的某些路径上会出现一些随机生成的木板，站在上面便就可以…",
-      "weight": 3
+      "desc": "站在小徑上憑空出現的木板上",
+      "trigger": "on:minecraft.oak_planks"
     },
     {
-      "how": "other",
-      "to": "backrooms:level_420",
-      "desc": "当 Level 39 的边界区域罕见的发生暴风雪时，你将会被直接带到 Leve…"
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_448",
-      "desc": "Level 39 中的某些路径会通向 Level 448 外部的泥土平原",
-      "weight": 3
-    },
-    {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_466",
-      "desc": "掉进 Level 39 的水坑中，将会导致你在 Level 466 的湖边醒来",
-      "weight": 3
+      "desc": "掉進水坑",
+      "trigger": "in:minecraft.water"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_129",
+      "desc": "邊界區域下起雪的地方",
+      "weight": 3,
+      "trigger": "on:minecraft.snow_block"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_420",
+      "desc": "邊界區域罕見的暴風雪",
+      "trigger": "on:minecraft.snow_block"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_448",
+      "desc": "沿著小徑走到外面的泥土平原",
+      "trigger": "far:900"
     },
     {
       "how": "other",
       "to": "backrooms:level_63_3",
-      "desc": "在 Level 39 的边界区域，你可以找到通往 Level 63.3 的桥梁",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_140",
-      "desc": "▋ Level 140 - \"The Dry Hill\" | ▋ Level …",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_170",
-      "desc": "▋ Level 140 - \"The Dry Hill\" | ▋ Level …",
-      "weight": 3
+      "desc": "邊界區域的橋"
     }
   ]
 }

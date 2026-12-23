@@ -8,14 +8,16 @@
       "desc": "找到一條小徑，沿著它走很久"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_184",
-      "desc": "在小麥中找到一片芥花田並走進去"
+      "desc": "在小麥中找到一片芥花田並走進去",
+      "trigger": "in:minecraft.dandelion"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_7",
-      "desc": "在湖中游泳（會進入水域層級，研究中）"
+      "desc": "在湖中游泳（會進入水域層級，研究中）",
+      "trigger": "swim"
     }
   ]
 }

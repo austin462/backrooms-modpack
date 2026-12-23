@@ -43,6 +43,12 @@ public class Level9Layout implements Layout {
             }
             return;
         }
+        if (oz == ROAD + 3 || oz == ROAD + 4) {     // 輸電線下踩出來的土路（Level 113）
+            ground(w, x, z, Blocks.COARSE_DIRT.defaultBlockState());
+            if (oz == ROAD + 3 && fm(x, 42) == 0) w.fill(x, F + 1, F + 14, z, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState());
+            w.set(x, F + 14, z, Blocks.IRON_BARS.defaultBlockState());
+            return;
+        }
         ground(w, x, z, GRASS);
         int bx = fd(x, BLOCK), bz = fd(z, BLOCK);
         int ix = ox - (ROAD + 2), iz = oz - (ROAD + 2);       // 0..69
@@ -50,6 +56,9 @@ public class Level9Layout implements Layout {
         int lx = ix - lotX * LOT, lz = iz - lotZ * LOT;       // 0..34
         long lot = h(seed, bx * 2L + lotX, bz * 2L + lotZ, 1);
 
+        double odd = u(seed, lot, 0, 20);
+        if (odd < 0.05) { playground(w, x, z, lx, lz); return; }
+        if (odd < 0.08) { airport(w, x, z, lx, lz); return; }
         if (lx == 0 && u(seed, lot, lz, 2) < 0.8 && lz > 2) w.set(x, F + 1, z, FENCE);   // 圍籬
         // 枯死的大樹
         if (u(seed, lot, 0, 10) < 0.7 && giant(w, x, z, bx * BLOCK + ROAD + 2 + lotX * LOT + 29, bz * BLOCK + ROAD + 2 + lotZ * LOT + 6, 11 + ri(seed, lot, 0, 11, 8), 5, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(), null, seed) == 2) return;
@@ -85,5 +94,38 @@ public class Level9Layout implements Layout {
             if (lz == z0 && (lx == door || lx == door + 1) && y <= F + 2) s = air; // 前門
             w.set(x, y, z, s);
         }
+        if (lz == z0 && lx == door && u(seed, lot, 0, 21) < 0.08) {      // 走進房屋（隨機）→ Level 53
+            BlockState d = Exits.styled("level_9", "metal");
+            if (d != null) w.fill(x, F + 1, F + 2, z, d);
+        }
+    }
+
+    /** 遊樂場：一條有白色發光窗戶的管道，爬進去就會到 Level 283。 */
+    void playground(Writer w, int x, int z, int a, int b) {
+        BlockState yellow = Blocks.YELLOW_CONCRETE.defaultBlockState(), red = Blocks.RED_CONCRETE.defaultBlockState();
+        if (a > 2 && b > 4 && a < 32 && b < 32) w.set(x, F, z, Blocks.SAND.defaultBlockState());
+        int s = b - 16;
+        if (a >= 6 && a <= 26 && Math.abs(s) <= 1) {
+            w.set(x, F + 1, z, s == 0 && a > 9 && a < 23 ? Blocks.YELLOW_WOOL.defaultBlockState() : a == 6 || a == 26 ? Blocks.SMOOTH_STONE_SLAB.defaultBlockState() : yellow);
+            if (a == 6 || a == 26) return;
+            if (s != 0) w.fill(x, F + 2, F + 3, z, fm(a, 4) == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : yellow);
+            w.set(x, F + 4, z, yellow);
+        } else if ((a == 10 || a == 20) && (b == 24 || b == 28)) w.fill(x, F + 1, F + 6, z, red);
+        else if (b == 24 && a > 10 && a < 20 || b == 28 && a > 10 && a < 20) w.set(x, F + 6, z, red);
+        else if (b == 26 && (a == 13 || a == 17)) w.set(x, F + 1, z, Blocks.DARK_OAK_SLAB.defaultBlockState());
+    }
+
+    /** 路牌途中找到的機場航廈：玻璃門通往 Level 36。 */
+    void airport(Writer w, int x, int z, int a, int b) {
+        if (a < 2 || a > 32 || b < 8 || b > 30) return;
+        boolean e = a == 2 || a == 32 || b == 8 || b == 30;
+        BlockState white = Blocks.WHITE_CONCRETE.defaultBlockState();
+        w.set(x, F, z, ModBlocks.st(ModBlocks.WAITING_TILE));
+        w.set(x, F + 10, z, white);
+        if (e) {
+            w.fill(x, F + 1, F + 9, z, fm(a + b, 4) == 0 || a == 17 ? white : Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+            if (b == 8 && a == 17) { BlockState d = Exits.styled("level_9", "glass"); if (d != null) w.fill(x, F + 1, F + 2, z, d); w.fill(x, F + 5, F + 7, z, ModBlocks.more("plane_sign")); }
+        } else if (fm(a, 8) == 4 && fm(b, 8) == 4) w.set(x, F + 9, z, ModBlocks.st(ModBlocks.FLUORESCENT_LIGHT));
+        else if (b == 20 && a > 6 && a < 28) w.fill(x, F + 5, F + 6, z, ModBlocks.more("departure_board"));
     }
 }

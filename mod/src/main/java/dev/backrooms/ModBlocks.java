@@ -82,9 +82,11 @@ public final class ModBlocks {
     public static final DeferredBlock<ExitDoorBlock> DARK_WOOD_DOOR = door("dark_wood_door", "dark_wood", MapColor.COLOR_BROWN, SoundType.WOOD);
     public static final DeferredBlock<ExitDoorBlock> VENT_GRATE = door("vent_grate", "vent", MapColor.METAL, SoundType.METAL);
     public static final DeferredBlock<ExitDoorBlock> BLUE_DOOR = door("blue_door", "blue", MapColor.COLOR_BLUE, SoundType.WOOD);
-    public static final java.util.Map<String, DeferredBlock<ExitDoorBlock>> DOORS_BY_STYLE = java.util.Map.of(
+    public static final java.util.Map<String, DeferredBlock<ExitDoorBlock>> DOORS_BY_STYLE = new java.util.HashMap<>(java.util.Map.of(
             "metal", EXIT_DOOR, "wooden", WOODEN_DOOR, "white", WHITE_DOOR, "glass", GLASS_DOOR, "elevator", ELEVATOR_DOOR,
-            "stairwell", STAIRWELL_DOOR, "dark_wood", DARK_WOOD_DOOR, "vent", VENT_GRATE, "blue", BLUE_DOOR);
+            "stairwell", STAIRWELL_DOOR, "dark_wood", DARK_WOOD_DOOR, "vent", VENT_GRATE, "blue", BLUE_DOOR));
+    public static final DeferredBlock<ExitDoorBlock> RUSTY_DOOR = door("rusty_door", "rusty", MapColor.TERRACOTTA_ORANGE, SoundType.METAL);
+    static { DOORS_BY_STYLE.put("rusty", RUSTY_DOOR); }
 
     public static final DeferredBlock<dev.backrooms.block.ThresholdBlock> THRESHOLD = BLOCKS.registerBlock("threshold",
             dev.backrooms.block.ThresholdBlock::new,
@@ -165,6 +167,41 @@ public final class ModBlocks {
             PROPS.put(s.kind().id(), BLOCKS.registerBlock(s.kind().id(), p -> new dev.backrooms.block.PropBlock(s.kind(), p),
                     BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(s.hard(), s.hard() < 0 ? 3600000f : 3f).noOcclusion()
                             .lightLevel(st -> st.getValue(dev.backrooms.block.PropBlock.USED) ? 0 : s.kind().light()).sound(SoundType.METAL)));
+    }
+
+    /** Level 21–50 的方塊（tools/blocks3.py → backrooms_blocks3.json）。 */
+    private static final java.util.Map<String, DeferredBlock<? extends Block>> MORE = new java.util.LinkedHashMap<>();
+
+    private record MoreSpec(String id, String kind, int light) {}
+
+    static {
+        var in = ModBlocks.class.getResourceAsStream("/backrooms_blocks3.json");
+        java.util.List<MoreSpec> specs = in == null ? java.util.List.of() : new com.google.gson.Gson().fromJson(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8),
+                new com.google.gson.reflect.TypeToken<java.util.List<MoreSpec>>() {}.getType());
+        for (MoreSpec s : specs) {
+            var hard = solid(MapColor.STONE, SoundType.STONE).lightLevel(b -> s.light());
+            var soft = fixture(MapColor.STONE, SoundType.WOOD).noOcclusion().lightLevel(b -> s.light());
+            DeferredBlock<? extends Block> b = switch (s.kind()) {
+                case "slip" -> BLOCKS.registerSimpleBlock(s.id(), solid(MapColor.WOOD, SoundType.WOOD).friction(0.985f));
+                case "lamp" -> BLOCKS.registerSimpleBlock(s.id(), fixture(MapColor.STONE, SoundType.GLASS).lightLevel(x -> s.light()));
+                case "seat" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.SeatBlock::new, soft);
+                case "table" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Table::new, soft);
+                case "cross" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Cross::new, soft.noCollission());
+                case "wire" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Wire::new, soft.noCollission());
+                case "liquid" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Tar::new, solid(MapColor.COLOR_BLACK, SoundType.HONEY_BLOCK).noCollission().noOcclusion());
+                case "digit" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Digit::new, hard);
+                case "arcade" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.ArcadeBlock::new,
+                        fixture(MapColor.STONE, SoundType.METAL).strength(4f, 6f).lightLevel(x -> x.getValue(dev.backrooms.block.ArcadeBlock.LIT) && x.getValue(dev.backrooms.block.ArcadeBlock.UPPER) ? 9 : 0));
+                default -> BLOCKS.registerSimpleBlock(s.id(), hard);
+            };
+            MORE.put(s.id(), b);
+        }
+    }
+
+    public static net.minecraft.world.level.block.state.BlockState more(String id) {
+        var b = MORE.get(id);
+        if (b == null) throw new IllegalArgumentException("Unknown block " + id);
+        return b.get().defaultBlockState();
     }
 
     /** 方塊的預設狀態，給生成器用。 */

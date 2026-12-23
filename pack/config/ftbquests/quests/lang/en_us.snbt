@@ -135,10 +135,126 @@
 	quest.45C76F9291C26545.quest_subtitle: "M.E.G. level record"
 	quest.45C76F9291C26545.quest_desc: ["The waiting hall and the Neon Zone.", "", "The staff-only doors are the recommended exit. &cDo not lose a game in the Neon Zone.&r"]
 	task.477EAAC5AA525D56.title: "Reach Level 20"
+	quest.452BDEADF9BA7087.title: "Level 21"
+	quest.452BDEADF9BA7087.quest_subtitle: "M.E.G. level record"
+	quest.452BDEADF9BA7087.quest_desc: ["Endless corridors lined with doors; the number above a door tells you where it goes. Nothing ever enters the central plaza."]
+	task.553A57253F6C1D60.title: "Reach Level 21"
+	quest.12DFFAE9B506FE87.title: "Level 22"
+	quest.12DFFAE9B506FE87.quest_subtitle: "M.E.G. level record"
+	quest.12DFFAE9B506FE87.quest_desc: ["A collapsed parking garage of rubble and rusted cars. Some pits go all the way down."]
+	task.5E3FA83B9EB6A5E5.title: "Reach Level 22"
+	quest.0707CCC2AA162336.title: "Level 23"
+	quest.0707CCC2AA162336.quest_subtitle: "M.E.G. level record"
+	quest.0707CCC2AA162336.quest_desc: ["A forest that lets in almost no light, glowing caves beneath it, and the Heart of Water at the very bottom."]
+	task.77B6D58EFEC8AC72.title: "Reach Level 23"
+	quest.6D5849491F1C40D9.title: "Level 24"
+	quest.6D5849491F1C40D9.quest_subtitle: "M.E.G. level record"
+	quest.6D5849491F1C40D9.quest_desc: ["A plastic scale model of the Moon under a thick coat of paint. The only way out is at the bottom of the Blue Hole."]
+	task.2C81D26D4CA699D2.title: "Reach Level 24"
+	quest.5535DB6B78BFA24C.title: "Level 25"
+	quest.5535DB6B78BFA24C.quest_subtitle: "M.E.G. level record"
+	quest.5535DB6B78BFA24C.quest_desc: ["Dusty arcade halls. Nearly every cabinet is smashed; the few still lit can send you elsewhere."]
+	task.392E8D1DD095B12D.title: "Reach Level 25"
+	quest.429C48866F219C09.title: "Level 26"
+	quest.429C48866F219C09.quest_subtitle: "M.E.G. level record"
+	quest.429C48866F219C09.quest_desc: ["A cruise ship in green fog, with an endless party below deck. &cDo not trust them. =)&r"]
+	task.7CF4F557D05BB6B8.title: "Reach Level 26"
+	quest.7292C1CBFB574D8E.title: "Level 27"
+	quest.7292C1CBFB574D8E.quest_subtitle: "M.E.G. level record"
+	quest.7292C1CBFB574D8E.quest_desc: ["A small limestone hot spring with no entities. Follow the stream back to where you came from."]
+	task.058F447BF2D5CA30.title: "Reach Level 27"
+	quest.4ABC1089591F9A14.title: "Level 28"
+	quest.4ABC1089591F9A14.quest_subtitle: "M.E.G. level record"
+	quest.4ABC1089591F9A14.quest_desc: ["A blue prairie under a dark sky, ringed by mountains around a stormstone fortress. No rain, only lightning."]
+	task.709FFB53184E61A2.title: "Reach Level 28"
+	quest.6A820E9407A45651.title: "Level 29"
+	quest.6A820E9407A45651.quest_subtitle: "M.E.G. level record"
+	quest.6A820E9407A45651.quest_desc: ["An island nation whose mountains shelter farms and a town. Leaving the island is very dangerous."]
+	task.1CC7BE9121405406.title: "Reach Level 29"
+	quest.0337CECD20C56C0C.title: "Level 30"
+	quest.0337CECD20C56C0C.quest_subtitle: "M.E.G. level record"
+	quest.0337CECD20C56C0C.quest_desc: ["Grass islands adrift in a daytime sky. Is this a dream?"]
+	task.20110BCB090FDEC6.title: "Reach Level 30"
+	quest.75BB2A2E16CDDCCE.title: "Level 31"
+	quest.75BB2A2E16CDDCCE.quest_subtitle: "M.E.G. level record"
+	quest.75BB2A2E16CDDCCE.quest_desc: ["An endless looping roller rink with an arcade and a food court. It is safe here."]
+	task.64CECAA658A11565.title: "Reach Level 31"
+	quest.41DAEC31052026FB.title: "Level 32"
+	quest.41DAEC31052026FB.quest_subtitle: "M.E.G. level record"
+	quest.41DAEC31052026FB.quest_desc: ["A forest of endless night hung with skeletons. Find her, kneel, and mind your manners."]
+	task.1D38578BAA449C5F.title: "Reach Level 32"
+	quest.58611C94269ACB44.title: "Level 33"
+	quest.58611C94269ACB44.quest_subtitle: "M.E.G. level record"
+	quest.58611C94269ACB44.quest_desc: ["A shopping mall that rots the further you go from the entrance."]
+	task.3581C7855B338DC6.title: "Reach Level 33"
+	quest.47A7AB188D5D9607.title: "Level 34"
+	quest.47A7AB188D5D9607.quest_subtitle: "M.E.G. level record"
+	quest.47A7AB188D5D9607.quest_desc: ["Low, pitch-black sewers. Switch off your flashlight if you see a Smiler."]
+	task.36340B7C77C8E7BC.title: "Reach Level 34"
+	quest.5E5827B3BBBE6EF3.title: "Level 35"
+	quest.5E5827B3BBBE6EF3.quest_subtitle: "M.E.G. level record"
+	quest.5E5827B3BBBE6EF3.quest_desc: ["A six-storey car park surrounded by a black abyss. Leave the hearse alone."]
+	task.5EC1D1C107E8E37A.title: "Reach Level 35"
+	quest.4A8AFAF1EA4F6E3F.title: "Level 36"
+	quest.4A8AFAF1EA4F6E3F.quest_subtitle: "M.E.G. level record"
+	quest.4A8AFAF1EA4F6E3F.quest_desc: ["An infinite terminal. The gate number is the destination; board when it is called."]
+	task.5D73F74FDDD42A4C.title: "Reach Level 36"
 	quest.7BAA2E42B763E991.title: "Level 37 - The Poolrooms"
 	quest.7BAA2E42B763E991.quest_subtitle: "M.E.G. level record"
 	quest.7BAA2E42B763E991.quest_desc: ["Bright, damp, white-tiled rooms and pools. Quiet. Too quiet.", "", "On the wiki, its exits lead to Levels 130, 43 and 233."]
 	task.77047A64B6BC9750.title: "Reach Level 37"
+	quest.4EF065D4FB6134BD.title: "Level 38"
+	quest.4EF065D4FB6134BD.quest_subtitle: "M.E.G. level record"
+	quest.4EF065D4FB6134BD.quest_desc: ["Where Levels 0 to 37 overlap."]
+	task.405B86F52596DDE9.title: "Reach Level 38"
+	quest.51044FCDA2114D3E.title: "Level 39"
+	quest.51044FCDA2114D3E.quest_subtitle: "M.E.G. level record"
+	quest.51044FCDA2114D3E.quest_desc: ["An oak forest in everlasting dusk with winding dirt paths. No entities at all."]
+	task.795D7A173929F045.title: "Reach Level 39"
+	quest.6C8CFC6C0359C663.title: "Level 40"
+	quest.6C8CFC6C0359C663.quest_subtitle: "M.E.G. level record"
+	quest.6C8CFC6C0359C663.quest_desc: ["Rockin' Pizza! A space-themed arcade out of the eighties."]
+	task.4F0C1B1971674161.title: "Reach Level 40"
+	quest.2A12F4EED0EC9F1D.title: "Level 41"
+	quest.2A12F4EED0EC9F1D.quest_subtitle: "M.E.G. level record"
+	quest.2A12F4EED0EC9F1D.quest_desc: ["A tar lake dotted with black sand islands under grey fog. &cDo not fall in.&r"]
+	task.2A6D29768E651B5D.title: "Reach Level 41"
+	quest.223E13183D84F9AE.title: "Level 42"
+	quest.223E13183D84F9AE.quest_subtitle: "M.E.G. level record"
+	quest.223E13183D84F9AE.quest_desc: ["A plain of dead grass under a dim purple sky, where floating pillars all lean toward a distant white light."]
+	task.3F5913A45C748176.title: "Reach Level 42"
+	quest.5FDBE71D3098A538.title: "Level 43"
+	quest.5FDBE71D3098A538.quest_subtitle: "M.E.G. level record"
+	quest.5FDBE71D3098A538.quest_desc: ["An abandoned water park and its enormous aquarium."]
+	task.32770B4646E0C6F2.title: "Reach Level 43"
+	quest.7E66FB5ECD04F0F2.title: "Level 44"
+	quest.7E66FB5ECD04F0F2.quest_subtitle: "M.E.G. level record"
+	quest.7E66FB5ECD04F0F2.quest_desc: ["A retail store that is being eaten away. Keep off the black liquid."]
+	task.2FF77FDED8219F69.title: "Reach Level 44"
+	quest.65ABD1DF2E04F6AD.title: "Level 45"
+	quest.65ABD1DF2E04F6AD.quest_subtitle: "M.E.G. level record"
+	quest.65ABD1DF2E04F6AD.quest_desc: ["Thirty-three buildings adrift in the dark. Everything inside is made of plastic."]
+	task.7EF2CA2395E994BC.title: "Reach Level 45"
+	quest.4AB5FD1BA37BAA73.title: "Level 46"
+	quest.4AB5FD1BA37BAA73.quest_subtitle: "M.E.G. level record"
+	quest.4AB5FD1BA37BAA73.quest_desc: ["A desert of ancient ruins, scorching by day and freezing by night."]
+	task.22B895D5F79833D8.title: "Reach Level 46"
+	quest.7780A7B7F0F8C5F6.title: "Level 47"
+	quest.7780A7B7F0F8C5F6.quest_subtitle: "M.E.G. level record"
+	quest.7780A7B7F0F8C5F6.quest_desc: ["A mossy forest, foggy by day. Look into the hollow trees."]
+	task.00896F58432C3E53.title: "Reach Level 47"
+	quest.054CD48A9BB86F6A.title: "Level 48"
+	quest.054CD48A9BB86F6A.quest_subtitle: "M.E.G. level record"
+	quest.054CD48A9BB86F6A.quest_desc: ["A beach where the sun never finishes setting."]
+	task.5131B281E06A29E3.title: "Reach Level 48"
+	quest.184F3CB511CF5F0B.title: "Level 49"
+	quest.184F3CB511CF5F0B.quest_subtitle: "M.E.G. level record"
+	quest.184F3CB511CF5F0B.quest_desc: ["Endless trenches. &cAnyone who leaves them dies at once.&r"]
+	task.0B51D1BAE1730138.title: "Reach Level 49"
+	quest.00734DE95AA6E2D9.title: "Level 50"
+	quest.00734DE95AA6E2D9.quest_subtitle: "M.E.G. level record"
+	quest.00734DE95AA6E2D9.quest_desc: ["A perfectly straight desert road lined with ownerless cars."]
+	task.7230ADF3F21C8913.title: "Reach Level 50"
 	quest.4C33C711558B5DF7.title: "Object 1: Almond Water"
 	quest.4C33C711558B5DF7.quest_desc: ["&6&lWhat it does&r", "Restores sanity and food; one bottle is about a meal. It is also the currency of the Backrooms. Variants: grey fills you up, green has caffeine, red cures illness but tires you. On some levels it is tainted, so boil it first.", "", "&a&lWhere it comes from&r", "Loose bottles on most levels."]
 	quest.4C33C711558B5DF7.quest_subtitle: "A fixture; it cannot be taken."

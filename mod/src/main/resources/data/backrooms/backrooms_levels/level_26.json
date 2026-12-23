@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_26",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "觸摸一張反轉、模糊失焦的派對海報",
+      "trigger": "touch:party_poster_reversed"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "直接跳船",
+      "trigger": "swim:31-60"
+    }
+  ]
 }

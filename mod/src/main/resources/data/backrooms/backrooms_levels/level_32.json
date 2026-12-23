@@ -1,5 +1,24 @@
 {
   "dimension": "backrooms:level_32",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_14",
+      "desc": "找到骷髏女皇的王座，恭敬地跪著（蹲下），直到她放你走",
+      "trigger": "kneel:bone_throne"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_39",
+      "desc": "找到骷髏女皇的王座，恭敬地跪著（蹲下），直到她放你走",
+      "trigger": "kneel:bone_throne"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_47",
+      "desc": "找到骷髏女皇的王座，恭敬地跪著（蹲下），直到她放你走",
+      "trigger": "kneel:bone_throne"
+    }
+  ]
 }

@@ -1,20 +1,18 @@
 {
   "dimension": "backrooms:level_44",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_11",
-      "desc": "要离开本层级，流浪者就不得不返回他们的始发处，抑或寻找一扇相似的门（通向 Le…",
-      "style": "metal",
-      "weight": 3
+      "desc": "和入口相似的金屬門",
+      "style": "metal"
     },
     {
       "how": "door",
       "to": "backrooms:level_9",
-      "desc": "要离开本层级，流浪者就不得不返回他们的始发处，抑或寻找一扇相似的门（通向 Le…",
-      "style": "metal",
-      "weight": 3
+      "desc": "和入口相似的金屬門",
+      "style": "metal"
     }
   ]
 }

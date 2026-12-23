@@ -18,6 +18,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /** 層與層之間的移動。目的地一律由層級連結圖（LevelGraph）決定。 */
 public final class Noclip {
+    /** 生存難度 5 或特別致命的層。 */
+    private static final int[] DANGEROUS = {2, 3, 5, 21, 26, 32, 41, 49};
     public enum Mode { NOCLIP, DOOR, THRESHOLD }
 
     /** 切出：只會去這一層連結圖裡 noclip 列出的地方。 */
@@ -51,6 +53,17 @@ public final class Noclip {
             sendHome(player);
             return;
         }
+        var data = player.getPersistentData();
+        if (LevelGraph.pseudo(to)) {
+            ResourceKey<Level> back = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
+                    net.minecraft.resources.ResourceLocation.parse(data.contains("backrooms_prev") ? data.getString("backrooms_prev") : "backrooms:level_11"));
+            boolean below = to.location().getPath().equals("below_38");
+            boolean danger = to.location().getPath().equals("dangerous");
+            if (below || danger || to.location().getPath().equals("anywhere") || !Levels.isBackrooms(back) || back == player.level().dimension()) {
+                do back = Levels.numbered(danger ? DANGEROUS[player.getRandom().nextInt(DANGEROUS.length)] : player.getRandom().nextInt(below ? 38 : 51)); while (back == player.level().dimension());
+            }
+            to = back;
+        }
         ServerLevel target = player.server.getLevel(to);
         if (target == null) {
             BackroomsMod.LOGGER.warn("Level graph points to missing dimension {}", to.location());
@@ -58,6 +71,8 @@ public final class Noclip {
         }
         RandomSource r = player.getRandom();
         BlockPos spot = findSafe(target, r.nextInt(40000) - 20000, r.nextInt(40000) - 20000, r);
+        if (to != player.level().dimension()) data.putString("backrooms_prev", player.level().dimension().location().toString());
+        SpecialExits.arrived(player, spot);
         arrive(player, target, spot, mode);
         player.displayClientMessage(dev.backrooms.graph.ExitInfo.levelName(to), true);
         dev.backrooms.graph.ExitInfo.send(player, to);
@@ -93,6 +108,18 @@ public final class Noclip {
     public static BlockPos findSafe(ServerLevel level, int x, int z, RandomSource r) {
         Levels.Info info = Levels.of(level.dimension());
         boolean indoor = info == null || info.indoor();
+        // 有些層只有某些地方能落腳（船上、島上、大樓裡），由那一層自己說
+        if (level.getChunkSource().getGenerator() instanceof dev.backrooms.gen.BackroomsChunkGenerator gen) {
+            for (int t = 0; t < 12; t++) {
+                BlockPos s = gen.layoutFor().spawn(x + (t == 0 ? 0 : r.nextInt(801) - 400), z + (t == 0 ? 0 : r.nextInt(801) - 400), gen.seed(level.getChunkSource().randomState()));
+                if (s == null) break;
+                level.getChunk(s);
+                for (int dx = 0; dx < 7; dx++) for (int k = 0; k < 13; k++) {      // 先試原本的高度，再往上下找
+                    BlockPos q = s.offset(dx, k % 2 == 0 ? -k / 2 : (k + 1) / 2, 0);
+                    if (level.getBlockState(q.below()).isSolid() && level.getBlockState(q).isAir() && level.getBlockState(q.above()).isAir()) return q;
+                }
+            }
+        }
         for (int attempt = 0; attempt < 64; attempt++) {
             int px = x + (attempt == 0 ? 0 : r.nextInt(33) - 16);
             int pz = z + (attempt == 0 ? 0 : r.nextInt(33) - 16);

@@ -224,6 +224,7 @@ public class Level5Layout implements Layout {
             if (d <= 2) w.fill(x, F + 22, top - 1, z, pipes);
             return;
         }
+        if (px == 9 && pz == 9 && u(seed, x, z, 23) < 0.12) Kit.arcade(w, x, F + 1, z, "arcade_red", Direction.SOUTH, true);   // 鍋爐房的街機（Level 40）
         // 交錯的管道：兩個方向、不同高度
         for (int j = 0; j < 4; j++) {
             if (Math.abs(pz - (j * 5 - 8)) <= (j & 1) && u(seed, fd(lz, 24), j, 13) < 0.7) w.fill(x, F + 25 + j * 4, F + 25 + j * 4 + (j & 1), z, pipes);

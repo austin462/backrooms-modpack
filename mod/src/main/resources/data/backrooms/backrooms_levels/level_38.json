@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_38",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:below_38",
+      "desc": "繼續走，直到周圍穩定成 Level 0～37 的其中一層",
+      "trigger": "far:220"
+    }
+  ]
 }

@@ -60,7 +60,12 @@ public class Level8Layout implements Layout {
         int g = ground(seed, x, z), r = roof(seed, x, z);
         w.set(x, 0, z, Blocks.BEDROCK.defaultBlockState());
         w.fill(x, 1, F - 12, z, deep);
-        if (r == 0) { rock(w, x, z, F - 11, TOP, seed); return; }
+        if (r == 0) {
+            rock(w, x, z, F - 11, TOP, seed);
+            int t = fm(z, 140) - 70, fl = WATER + 1;      // 銀色物質包裹的狹窄隧道（Level 75）
+            if (Math.abs(t) <= 1) { w.fill(x, fl, fl + 3, z, Blocks.IRON_BLOCK.defaultBlockState()); if (t == 0) w.fill(x, fl + 1, fl + 2, z, Blocks.AIR.defaultBlockState()); }
+            return;
+        }
         double room = r - Math.max(g, WATER);
         int down = (int) Math.min(cone(seed, x, z, 20, 34), room * 0.7), up = (int) Math.min(cone(seed, x, z, 30, 12), room * 0.3);
         rock(w, x, z, F - 11, Math.max(g, F - 11), seed);
@@ -71,6 +76,7 @@ public class Level8Layout implements Layout {
         int roofY = r;
         if (down > 0 && r - g > 12) { w.fill(x, r - down, r - 1, z, drip); roofY = r - down; }
         rock(w, x, z, r, TOP, seed);
+        if (top >= WATER && up == 0 && G.u(seed, G.fd(x, 48), G.fd(z, 48), 12) < 0.25 && Math.hypot(fm(x, 48) - 24, fm(z, 48) - 24) < 4.5) { w.set(x, top, z, ModBlocks.more("tar")); return; }   // 焦油坑（Level 41）
         int air = roofY - Math.max(top, WATER) - 1;
         if (air < 2) return;
         // 洞頂的螢光：一片一片的，像星空

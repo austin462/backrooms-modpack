@@ -115,6 +115,7 @@ public class Level37Layout implements Layout {
         boolean open = arch(across, F + 1, rad) || (side && arch(along, F + 1, 11));
         boolean path = side ? Math.abs(along) <= 2 : false;
         wet(w, x, z, !open || path ? 0 : fm(along, 16) < 3 ? 1 : 2);
+        if (path && across > 17 && u(seed, fd(x, 64), fd(z, 64), 115) < 0.35) w.set(x, F, z, net.minecraft.world.level.block.Blocks.DARK_PRISMARINE.defaultBlockState());     // 封閉、陰暗的隧道（Level 43）
         for (int y = F + 1; y <= F + 24; y++) {
             boolean hole = arch(across, y, rad) || (side && arch(along, y, 11));
             if (!hole) w.set(x, y, z, tile);

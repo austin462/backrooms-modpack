@@ -1,18 +1,18 @@
 {
   "dimension": "backrooms:level_29",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_114",
-      "desc": "尽管如此，理论上航行最后有可能进入 Level 114 或者 Level 284",
-      "weight": 3
+      "desc": "駕船離開島嶼，一直航行到這一層的盡頭（非常危險）",
+      "trigger": "far:700"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_284",
-      "desc": "尽管如此，理论上航行最后有可能进入 Level 114 或者 Level 284",
-      "weight": 3
+      "desc": "駕船離開島嶼，一直航行到這一層的盡頭（非常危險）",
+      "trigger": "far:700"
     }
   ]
 }

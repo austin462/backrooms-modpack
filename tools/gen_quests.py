@@ -1,3 +1,4 @@
+import json
 #!/usr/bin/env python3
 """產生 FTB Quests 任務書（SNBT）。輸出到 pack/config/ftbquests/quests/。
 
@@ -257,6 +258,53 @@ ARCHIVE = [
 ]
 
 
+# Level 21–50：一句描述＋從連結圖整理的出口（unlock 後才看得到，見 invisible）
+MORE_LEVELS = {
+    21: ("backrooms:striped_carpet", "極長的走廊，兩側全是門。門牌上的號碼會告訴你它通往哪裡。中央的小廣場永遠沒有實體。", "Endless corridors lined with doors; the number above a door tells you where it goes. Nothing ever enters the central plaza."),
+    22: ("backrooms:corrugated_rust", "垮掉的多層停車場，碎石與鏽車。有些坑一路通到底。", "A collapsed parking garage of rubble and rusted cars. Some pits go all the way down."),
+    23: ("minecraft:moss_block", "幾乎不透光的密林，底下是發光的洞穴；最深處是「水之心」。", "A forest that lets in almost no light, glowing caves beneath it, and the Heart of Water at the very bottom."),
+    24: ("backrooms:moon_paint", "塑膠做的月球模型，表面是一層厚厚的油漆。唯一的出口在藍洞底下。", "A plastic scale model of the Moon under a thick coat of paint. The only way out is at the bottom of the Blue Hole."),
+    25: ("backrooms:arcade_red", "積灰的街機廳。絕大多數都壞了，還亮著的那幾台能送你去別的層。", "Dusty arcade halls. Nearly every cabinet is smashed; the few still lit can send you elsewhere."),
+    26: ("backrooms:party_wall", "綠霧裡的遊輪，船艙下是無邊無際的派對。&c不要相信他們。=)&r", "A cruise ship in green fog, with an endless party below deck. &cDo not trust them. =)&r"),
+    27: ("backrooms:limestone", "一座小小的石灰岩溫泉，沒有任何實體。沿著溪流就會回到你來的地方。", "A small limestone hot spring with no entities. Follow the stream back to where you came from."),
+    28: ("minecraft:soul_lantern", "陰天下的藍色草原、群山、嵐石要塞。沒有雨，只有閃電。", "A blue prairie under a dark sky, ringed by mountains around a stormstone fortress. No rain, only lightning."),
+    29: ("minecraft:dark_oak_planks", "汪洋裡的島國，山脈圍著農田與小鎮。離開島嶼非常危險。", "An island nation whose mountains shelter farms and a town. Leaving the island is very dangerous."),
+    30: ("minecraft:grass_block", "漂在白天天空裡的草島。這是夢嗎？", "Grass islands adrift in a daytime sky. Is this a dream?"),
+    31: ("backrooms:rink_wood", "無盡的環狀旱冰場、遊戲廳、美食廣場。這裡是安全的。", "An endless looping roller rink with an arcade and a food court. It is safe here."),
+    32: ("backrooms:bone_throne", "樹上掛滿骷髏的永夜森林。找到她，跪下，不要失禮。", "A forest of endless night hung with skeletons. Find her, kneel, and mind your manners."),
+    33: ("backrooms:mall_shutter", "購物中心。離入口越遠，腐化得越嚴重。", "A shopping mall that rots the further you go from the entrance."),
+    34: ("backrooms:sewer_brick", "低矮漆黑的下水道。看見笑魘就關掉手電筒。", "Low, pitch-black sewers. Switch off your flashlight if you see a Smiler."),
+    35: ("backrooms:tire", "被黑暗深淵包圍的六層停車場。別碰靈車。", "A six-storey car park surrounded by a black abyss. Leave the hearse alone."),
+    36: ("backrooms:plane_sign", "無限的航廈。登機門號碼就是目的地，等廣播再登機。", "An infinite terminal. The gate number is the destination; board when it is called."),
+    38: ("backrooms:bulkhead_steel", "Level 0～37 互相重疊的地方。", "Where Levels 0 to 37 overlap."),
+    39: ("minecraft:oak_log", "永恆黃昏的橡樹林與蜿蜒的泥路。沒有任何實體。", "An oak forest in everlasting dusk with winding dirt paths. No entities at all."),
+    40: ("backrooms:arcade_carpet", "搖滾披薩！八〇年代的太空主題遊戲廳。", "Rockin' Pizza! A space-themed arcade out of the eighties."),
+    41: ("backrooms:black_sand", "灰霧下的焦油湖與黑沙小島。&c別掉下去。&r", "A tar lake dotted with black sand islands under grey fog. &cDo not fall in.&r"),
+    42: ("minecraft:dead_bush", "暗紫色天空下的枯草平原，飄浮的石柱全都朝向遠方的白光。", "A plain of dead grass under a dim purple sky, where floating pillars all lean toward a distant white light."),
+    43: ("minecraft:tube_coral_block", "廢棄的水上主題公園與它的巨大水族館。", "An abandoned water park and its enormous aquarium."),
+    44: ("backrooms:black_acid", "正在被腐蝕的零售店。別踩黑色的液體。", "A retail store that is being eaten away. Keep off the black liquid."),
+    45: ("backrooms:plastic_white", "漂在黑暗裡的三十三棟樓。裡面的東西全是塑膠做的。", "Thirty-three buildings adrift in the dark. Everything inside is made of plastic."),
+    46: ("minecraft:cut_sandstone", "白天酷熱、夜晚酷寒的沙漠與遠古廢墟。", "A desert of ancient ruins, scorching by day and freezing by night."),
+    47: ("minecraft:spruce_log", "苔蘚覆蓋的森林，白天起霧。看看那些空心的樹。", "A mossy forest, foggy by day. Look into the hollow trees."),
+    48: ("minecraft:sand", "永遠停在日落的海灘。", "A beach where the sun never finishes setting."),
+    49: ("backrooms:sandbag", "無盡的戰壕。&c離開戰壕的人都瞬間死亡。&r", "Endless trenches. &cAnyone who leaves them dies at once.&r"),
+    50: ("backrooms:asphalt", "一條筆直的沙漠公路，停著一輛輛沒有主人的車。", "A perfectly straight desert road lined with ownerless cars."),
+}
+
+
+def more_levels():
+    here = os.path.dirname(os.path.abspath(__file__))
+    res = os.path.join(here, "..", "mod", "src", "main", "resources")
+    lang = [json.load(open(os.path.join(res, "assets/backrooms/lang", x + ".json"), encoding="utf-8")) for x in ("zh_tw", "en_us")]
+    for n, (icon, zh, en) in MORE_LEVELS.items():
+        node = json.load(open(os.path.join(res, f"data/backrooms/backrooms_levels/level_{n}.json"), encoding="utf-8"))
+        zh_name, en_name = (x[f"backrooms.level.level_{n}"] for x in lang)
+        zh_name = zh_name.split("「", 1)[-1].rstrip("」")
+        en_name = en_name.split("—", 1)[-1].strip()
+        ways = list(dict.fromkeys(e["desc"] for e in node["exits"]))
+        yield (n, (zh_name, en_name), icon, [zh, "", "&a&l紀錄過的走法&r", *["・" + x for x in ways]], [en])
+
+
 def snbt_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -353,6 +401,8 @@ def object_quests():
 
 
 def main():
+    ARCHIVE.extend(more_levels())
+    ARCHIVE.sort(key=lambda q: q[0])
     os.makedirs(os.path.join(OUT, "chapters"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "lang"), exist_ok=True)
     for old in os.listdir(os.path.join(OUT, "chapters")):
@@ -407,7 +457,7 @@ def main():
                     f"\ttask.{qid('task:hb:' + k)}.title: {snbt_str({'zh_tw': '讀完了', 'zh_cn': '读完了', 'en_us': 'Read it'}[lang])}"]
         for lvl, (zh, en), _, zl, el in ARCHIVE:
             q = qid(f"quest:ar:{lvl}")
-            name = {"zh_tw": f"Level {lvl}「{zh}」", "zh_cn": T2S(f"Level {lvl}「{zh}」"), "en_us": f"Level {lvl} - {en}"}[lang]
+            name = {"zh_tw": f"Level {lvl}「{zh}」", "zh_cn": T2S(f"Level {lvl}「{zh}」"), "en_us": f"Level {lvl}" if en == f"Level {lvl}" else f"Level {lvl} - {en}"}[lang]
             desc = {"zh_tw": zl, "zh_cn": [T2S(l) for l in zl], "en_us": el}[lang]
             out += [f"\tquest.{q}.title: {snbt_str(name)}",
                     f"\tquest.{q}.quest_subtitle: {snbt_str({'zh_tw': 'M.E.G. 層級紀錄', 'zh_cn': 'M.E.G. 层级记录', 'en_us': 'M.E.G. level record'}[lang])}",

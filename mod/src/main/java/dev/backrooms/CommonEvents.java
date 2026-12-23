@@ -24,6 +24,7 @@ public final class CommonEvents {
     @SubscribeEvent
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         dev.backrooms.item.ObjectItem.onRightClickBlock(e);
+        if (!e.isCanceled() && e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && e.getEntity() instanceof ServerPlayer p) SpecialExits.used(p, e.getPos());
     }
 
     @SubscribeEvent
@@ -36,6 +37,7 @@ public final class CommonEvents {
         // Level 0 的洞底下就是虛空，掉得快，早一點接住（不然會先摔死）
         int bottom = player.level().getMinBuildHeight() + (here == Levels.LEVEL_0 || here == Levels.LEVEL_15 ? 7 : 2);
         if (here != null && player.getY() < bottom) {
+            if (SpecialExits.go(player, "fall", player.getRandom().nextLong())) return;
             Noclip.randomJump(player);
             return;
         }
@@ -45,7 +47,8 @@ public final class CommonEvents {
             Noclip.randomJump(player);
             return;
         }
-        if (here != null && player.tickCount % 20 == 0) ThinWalls.second(player);
+        if (here != null) SpecialExits.tick(player);
+        if (here != null && player.tickCount % 20 == 0) { ThinWalls.second(player); SpecialExits.second(player); Hazards.second(player); }
         if (here == Levels.LEVEL_0) Lobby.tick(player);
         else if (here != null) Dread.tick(player);
 
@@ -181,7 +184,7 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) { Lobby.forget(p); Dread.forget(p); }
+        if (event.getEntity() instanceof ServerPlayer p) { Lobby.forget(p); Dread.forget(p); Matrix.forget(p); }
     }
 
     @SubscribeEvent

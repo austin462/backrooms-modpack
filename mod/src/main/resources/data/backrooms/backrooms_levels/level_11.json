@@ -61,34 +61,40 @@
       "style": "blue"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_33",
-      "desc": "找到一座商場"
+      "desc": "找到一座商場",
+      "style": "glass"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_34",
-      "desc": "鑽進下水道的排水口"
+      "desc": "鑽進下水道的排水口",
+      "trigger": "on:sewer_grate"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_43",
-      "desc": "坐上一輛計程車（有機會）"
+      "desc": "坐上一輛計程車（有機會）",
+      "trigger": "touch:minecraft.yellow_concrete"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_55",
-      "desc": "找到一條小巷子（有機會）"
+      "desc": "找到一條小巷子（有機會）",
+      "trigger": "on:minecraft.cobbled_deepslate"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_59",
-      "desc": "走進地下地鐵站"
+      "desc": "走進地下地鐵站",
+      "trigger": "on:minecraft.polished_deepslate"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_60",
-      "desc": "走進任何一間洗衣店"
+      "desc": "走進任何一間洗衣店",
+      "style": "glass"
     },
     {
       "how": "door",
@@ -97,14 +103,16 @@
       "style": "metal"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_171",
-      "desc": "標有「Defratton City Hotel」的旅館"
+      "desc": "標有「Defratton City Hotel」的旅館",
+      "style": "glass"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_205",
-      "desc": "爬過通往空曠地帶的鐵絲網"
+      "desc": "爬過通往空曠地帶的鐵絲網",
+      "trigger": "on:minecraft.gravel"
     }
   ]
 }

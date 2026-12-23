@@ -9,9 +9,10 @@
       "style": "metal"
     },
     {
-      "how": "other",
-      "to": "backrooms:unknown",
-      "desc": "穿過一間不起眼的儲存室"
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "穿過一間不起眼的儲存室（通往哪裡沒有紀錄）",
+      "trigger": "near:minecraft.barrel:15"
     }
   ]
 }

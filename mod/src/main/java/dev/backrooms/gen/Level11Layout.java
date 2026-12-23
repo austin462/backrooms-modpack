@@ -32,10 +32,16 @@ public class Level11Layout implements Layout {
             if ((ox == 10 || ox == 11 || (ox == 5 || ox == 16) && fm(z, 24) < 12) && oz >= ROAD && fm(z, 8) < 4) s = WHITE_LINE;
             if ((oz == 10 || oz == 11 || (oz == 5 || oz == 16) && fm(x, 24) < 12) && ox >= ROAD && fm(x, 8) < 4) s = WHITE_LINE;
             ground(w, x, z, s);
+            long cell = h(seed, fd(x, BLOCK), fd(z, BLOCK), 30);
+            if (oz >= ROAD && (ox == 1 || ox == 20) && fm(z, 57) == 40) w.set(x, F, z, ModBlocks.more("sewer_grate"));       // 排水口（Level 34）
+            if (oz >= 40 && oz < 46 && ox >= 1 && ox <= 3 && u(seed, cell, 0, 32) < 0.3)                                    // 計程車（Level 43）
+                Kit.car(w, x, F + 1, z, ox - 1, oz - 40, Blocks.YELLOW_CONCRETE.defaultBlockState(), true, false, seed);
             return;
         }
         if (ox < ROAD + WALK || oz < ROAD + WALK) {
             ground(w, x, z, SIDEWALK);
+            long street = h(seed, fd(x, BLOCK), fd(z, BLOCK), 31);
+            if (oz >= ROAD + WALK && subway(w, x, z, ox - ROAD - 1, oz - 60, street, seed)) return;
             if ((ox == ROAD + 1 && fm(z, 38) == 8) || (oz == ROAD + 1 && fm(x, 38) == 8)) lamp(w, x, z);
             return;
         }
@@ -51,7 +57,15 @@ public class Level11Layout implements Layout {
             tree(w, x, z, x - fm(lx, 14) + 7, z - fm(lz, 14) + 7, 9);
             return;
         }
-        ground(w, x, z, SIDEWALK);
+        if (u(seed, lot, 0, 2) < 0.16) {     // 鐵絲網圍起來的空地（Level 205）
+            boolean fence = lx == 1 || lz == 1 || lx == size - 1 || lz == sizeZ - 1;
+            ground(w, x, z, lx > 1 && lz > 1 && lx < size - 1 && lz < sizeZ - 1 ? Blocks.GRAVEL.defaultBlockState() : SIDEWALK);
+            if (fence) w.fill(x, F + 1, F + 2, z, Blocks.IRON_BARS.defaultBlockState());
+            if ((lx == 0 || lz == 0) && fm(lx + lz, 12) == 6) w.set(x, F + 1, z, Blocks.BARREL.defaultBlockState());      // 踩著翻過去
+            return;
+        }
+        // 兩棟樓之間的小巷（Level 55）
+        ground(w, x, z, (lx == 0 || lx == 43) && Math.abs(lz - 22) <= 1 && lotX == 1 && u(seed, lot, 0, 33) < 0.5 ? Blocks.COBBLED_DEEPSLATE.defaultBlockState() : SIDEWALK);
         int x0 = 1, x1 = size - 1, z0 = 1, z1 = sizeZ - 1;
         if (lx < x0 || lx > x1 || lz < z0 || lz > z1) return;
 
@@ -86,5 +100,21 @@ public class Level11Layout implements Layout {
             w.fill(x, F + 1, F + 2, z, door != null ? door : air);
             if (door != null) w.set(x, F + 3, z, sign);
         }
+    }
+
+    /** 地鐵站入口：人行道上往下的樓梯，底下是月台（Level 59）。 */
+    boolean subway(Writer w, int x, int z, int a, int b, long street, long seed) {
+        if (u(seed, street, 0, 34) > 0.3 || a < 0 || a > 4 || b < 0 || b > 22) return false;
+        boolean side = a == 0 || a == 4 || b == 22;
+        BlockState tile = Blocks.WHITE_CONCRETE.defaultBlockState();
+        int y = F - Math.min(b / 2, 7);
+        w.fill(x, F - 9, F, z, tile);
+        if (side) { if (b < 14) w.set(x, F + 1, z, Blocks.IRON_BARS.defaultBlockState()); return true; }
+        w.fill(x, y + 1, b < 14 ? F : F - 3, z, air);
+        if (b < 14 && b % 2 == 0 && b > 0) w.set(x, y + 1, z, Kit.half(Blocks.SMOOTH_STONE_SLAB, false));
+        if (b > 16) w.set(x, y, z, Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+        if (a == 2 && b == 18) w.set(x, F - 2, z, Blocks.SEA_LANTERN.defaultBlockState());
+        if (b == 0 && a == 2) { w.set(x, F + 4, z, sign); }
+        return true;
     }
 }

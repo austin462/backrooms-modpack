@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_45",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_90",
-      "desc": "Level 90中在橡树附近的出口可能会通向这里",
-      "weight": 3
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "從「帝國大廈」的正門離開，回到樞紐（樞紐還沒做，先通往任意一層）",
+      "style": "glass"
     }
   ]
 }

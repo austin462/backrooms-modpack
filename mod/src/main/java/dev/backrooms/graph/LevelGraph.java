@@ -35,21 +35,28 @@ import net.minecraft.world.level.Level;
  * - door：門。門的樣式（style）決定它通往哪裡，玩家可以從外觀認出目的地。
  * - threshold：平滑閾界。一條逐漸「故障」成目標層樣貌的走廊，走到底就無縫進入目標層。
  * - noclip：切出。穿過薄牆、跑到結構外面、掉出地板（或沉到海底）時，只會去這些地方。
+ * - special：特別的走法（trigger 決定條件，見 SpecialExits），例如泡進水裡、玩一台機台、走很遠。
  * - other：只寫在說明裡、還沒有實作的方式。
  * 目的地模組包裡還沒有的出口不會生成，只會在進入層級時的「出口說明」裡標成「尚未開放」。
  * desc 是說明文字；語言檔裡有 backrooms.exit.<層>.<序號> 的話會優先用翻譯。
  */
 public final class LevelGraph extends SimpleJsonResourceReloadListener {
-    public enum How { DOOR, THRESHOLD, NOCLIP, OTHER }
+    public enum How { DOOR, THRESHOLD, NOCLIP, OTHER, SPECIAL }
 
-    public record Exit(How how, String style, ResourceKey<Level> to, int weight, String desc, int index) {
+    public record Exit(How how, String trigger, String style, ResourceKey<Level> to, int weight, String desc, int index) {
         /** 這個出口現在真的能用嗎？ */
-        public boolean open() { return how != How.OTHER && Levels.isBuilt(to); }
+        public boolean open() { return how != How.OTHER && (Levels.isBuilt(to) || pseudo(to)); }
     }
 
     /** doors / thresholds / noclip 只放能用的出口；all 是完整的說明清單。 */
-    public record Node(List<Exit> doors, List<Exit> thresholds, List<Exit> noclip, List<Exit> all) {
-        public static final Node EMPTY = new Node(List.of(), List.of(), List.of(), List.of());
+    public record Node(List<Exit> doors, List<Exit> thresholds, List<Exit> noclip, List<Exit> special, List<Exit> all) {
+        public static final Node EMPTY = new Node(List.of(), List.of(), List.of(), List.of(), List.of());
+    }
+
+    /** 不是真正的層：anywhere = 任何一層；back = 你來的那一層。 */
+    public static boolean pseudo(ResourceKey<Level> to) {
+        String p = to.location().getPath();
+        return p.equals("anywhere") || p.equals("back") || p.equals("below_38") || p.equals("dangerous");
     }
 
     private static volatile Map<ResourceKey<Level>, Node> nodes = Map.of();
@@ -94,7 +101,7 @@ public final class LevelGraph extends SimpleJsonResourceReloadListener {
                 legacy(o, "doors", How.DOOR, all);
                 legacy(o, "thresholds", How.THRESHOLD, all);
                 legacy(o, "noclip", How.NOCLIP, all);
-                map.put(dim, new Node(open(all, How.DOOR), open(all, How.THRESHOLD), open(all, How.NOCLIP), List.copyOf(all)));
+                map.put(dim, new Node(open(all, How.DOOR), open(all, How.THRESHOLD), open(all, How.NOCLIP), open(all, How.SPECIAL), List.copyOf(all)));
             } catch (Exception e) {
                 BackroomsMod.LOGGER.error("Bad backrooms level file {}: {}", id, e.toString());
             }
@@ -117,7 +124,7 @@ public final class LevelGraph extends SimpleJsonResourceReloadListener {
 
     private static Exit exit(JsonObject e, How forced, int index) {
         How how = forced != null ? forced : How.valueOf(e.get("how").getAsString().toUpperCase(java.util.Locale.ROOT));
-        return new Exit(how,
+        return new Exit(how, e.has("trigger") ? e.get("trigger").getAsString() : "",
                 // 沒寫樣式的門就是一般的金屬出口門
                 e.has("style") ? e.get("style").getAsString() : how == How.DOOR ? "metal" : "",
                 ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(e.get("to").getAsString())),

@@ -14,14 +14,16 @@
       "style": "vent"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_41",
-      "desc": "掉進焦油坑"
+      "desc": "掉進焦油坑",
+      "trigger": "in:tar"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_75",
-      "desc": "被銀色物質包裹的狹窄隧道"
+      "desc": "被銀色物質包裹的狹窄隧道",
+      "trigger": "walk:minecraft.iron_block:6"
     },
     {
       "how": "noclip",

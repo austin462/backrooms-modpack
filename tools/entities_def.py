@@ -209,7 +209,18 @@ SKIPPED = [1, 19, 21, 52, 55, 64, 65, 69, 74, 80, 82, 85, 106, 123, 125, 128, 12
            333, 350, 400, 404, 415, 500, 666, 699, 709, 720, 999]
 
 # 名字從 Wiki 抓下來會有雜訊，這裡修正
+# ---- 層級自己的原生實體：沒有編號，寫在層級頁裡（Level 24、30、31、32、40、41、46） ----
+E(9024, "spider", 0xD8D0B8, 0xA89878, "eyes", "passive", 16, 0, 0.22, s=1.3, w=5, grp=(3, 6), snd="none", lv=[24])               # 月蟎：無害，會避開人
+E(9030, "floater", 0x8A6AB0, 0xC8A8E0, "eyes", "hunter", 14, 3, 0.30, s=0.6, w=5, fx="hypnosis", aura=0.4, snd="none", lv=[30])     # 記憶潛伏者：小型魷魚
+E(9031, "humanoid", 0xE0B090, 0x30343C, "blank", "friendly", 30, 0, 0.23, w=6, talk=True, uniq=True, snd="none", lv=[31])        # 教練：條紋教練服、棕髮的無面人
+E(9032, "tall", 0xD8D0C0, 0x101014, "hollow", "stalker", 300, 0, 0.22, w=3, aura=0.3, uniq=True, snd="none", lv=[32])             # 骷髏女皇：高大、破舊的黑裙
+E(9040, "tall", 0xD8B090, 0x2868D8, "eyes", "friendly", 60, 0, 0.18, w=4, talk=True, uniq=True, snd="none", lv=[40])             # Pat：拉長的人形、亮藍襯衫
+E(9041, "serpent", 0x8A8478, 0x5A544A, "hollow", "ambush", 40, 7, 0.28, s=2.0, w=3, snd="silverfish", lv=[41])                    # 膠原利維坦：半石化的骨骼
+E(9046, "floater", 0xD8B870, 0xB08840, "hollow", "hunter", 24, 6, 0.32, s=1.4, w=5, snd="none", lv=[46])                          # 沙靈
+
 NAMES = {
+    9024: ("Moon Mite", "月蟎"), 9030: ("Memory Lurker", "記憶潛伏者"), 9031: ("The Coach", "教練"), 9032: ("The Skeleton Queen", "骷髏女皇"),
+    9040: ("Pat", "Pat"), 9041: ("Collagen Leviathan", "膠原利維坦"), 9046: ("Sand Spirit", "沙靈"),
     5: ("Clump", "肢團"), 11: ("Burster", "爆酸者"), 12: ("Dunk", "灌籃崽"), 14: ("Reviook", "地棲怪"),
     16: ("Nguithr'xurh", "Nguithr'xurh"), 17: ("Crawler", "爬菌"), 20: ("Scit", "旱蝦"), 22: ("Warning Kite", "警告風箏"),
     24: ("Death Rat", "屍鼠"), 26: ("Samantha", "薩曼莎"), 31: ("Camo Crawler", "迷彩爬行者"), 34: ("Dollface", "娃娃臉"),

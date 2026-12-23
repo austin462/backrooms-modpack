@@ -8,9 +8,10 @@
       "desc": "轉身離開"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:anywhere",
-      "desc": "跟著毛絨恐龍走一段時間（有時要很久）"
+      "desc": "跟著毛絨恐龍走一段時間（有時要很久）",
+      "trigger": "follow:e_198:60"
     }
   ]
 }

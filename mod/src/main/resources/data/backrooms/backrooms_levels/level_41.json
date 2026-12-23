@@ -1,24 +1,30 @@
 {
   "dimension": "backrooms:level_41",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_500",
+      "desc": "爬進海軍軍艦艦橋上的破窗",
+      "style": "glass"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_515",
-      "desc": "Level 515",
-      "weight": 3
+      "desc": "倒置太空梭的助推器噴嘴",
+      "style": "vent"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_612",
-      "desc": "Level 612",
-      "weight": 3
+      "desc": "石頭底座上奇怪的穀倉門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_626",
-      "desc": "Level 626",
-      "weight": 3
+      "desc": "擺弄被淹沒的燈塔裡閃爍的信標（右鍵）",
+      "trigger": "use:minecraft.beacon"
     }
   ]
 }

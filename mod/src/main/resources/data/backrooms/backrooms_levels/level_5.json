@@ -43,9 +43,10 @@
       "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_40",
-      "desc": "在鍋爐房玩街機遊戲機"
+      "desc": "在鍋爐房玩街機遊戲機",
+      "trigger": "use:arcade_red"
     },
     {
       "how": "door",
@@ -58,9 +59,10 @@
       "desc": "貝弗莉室裡巨大的木製大門"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_171",
-      "desc": "旅館裡被 M.E.G. 看守的那一側"
+      "desc": "旅館裡被 M.E.G. 看守的那一側",
+      "style": "dark_wood"
     }
   ]
 }

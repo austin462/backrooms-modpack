@@ -1,61 +1,59 @@
 {
   "dimension": "backrooms:level_28",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_10_1",
-      "desc": "坠入一口深渊池内有概率会将流浪者送入Level 10.1、Level 41或L…",
-      "weight": 3
+      "desc": "墜入深淵池",
+      "trigger": "in:tar"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_41",
-      "desc": "坠入一口深渊池内有概率会将流浪者送入Level 10.1、Level 41或L…",
-      "weight": 3
+      "desc": "墜入深淵池",
+      "trigger": "in:tar"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_88",
-      "desc": "坠入一口深渊池内有概率会将流浪者送入Level 10.1、Level 41或L…",
-      "weight": 3
+      "desc": "墜入深淵池",
+      "trigger": "in:tar"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_4",
-      "desc": "切入岚石要塞的一盏台灯内可抵Level 4或Level 5其一之中",
-      "weight": 3
+      "desc": "嵐石要塞裡的檯燈",
+      "trigger": "touch:minecraft.soul_lantern"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_5",
-      "desc": "切入岚石要塞的一盏台灯内可抵Level 4或Level 5其一之中",
-      "weight": 3
+      "desc": "嵐石要塞裡的檯燈",
+      "trigger": "touch:minecraft.soul_lantern"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_73",
-      "desc": "被一道闪电劈中时而会将流浪者带至Level 73处",
-      "weight": 3
+      "desc": "被閃電劈中",
+      "trigger": "storm"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_611",
-      "desc": "爬进铁匠铺的锻炉中可抵Level 611处",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_9_3",
-      "desc": "穿过本层级的森林则会使得流浪者进入Level 9.3处",
-      "weight": 3
+      "desc": "爬進鐵匠鋪的鍛爐",
+      "trigger": "touch:minecraft.blast_furnace"
     },
     {
       "how": "door",
       "to": "backrooms:level_381",
-      "desc": "切入岚石要塞中一扇锁上的门中可抵Level 381处",
-      "style": "metal",
-      "weight": 3
+      "desc": "要塞裡鎖上的門",
+      "style": "dark_wood"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:level_9_3",
+      "desc": "穿過這一層的森林"
     }
   ]
 }

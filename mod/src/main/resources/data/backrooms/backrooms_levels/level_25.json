@@ -1,5 +1,120 @@
 {
   "dimension": "backrooms:level_25",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_0",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_5",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_9",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_19",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_24",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_29",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_37",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_50",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_90",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_108",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_120",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_141",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_150",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_165",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_188",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_201",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_790",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_888",
+      "desc": "還亮著的街機（右鍵玩）",
+      "trigger": "use:arcade_red,arcade_blue,arcade_yellow"
+    }
+  ]
 }

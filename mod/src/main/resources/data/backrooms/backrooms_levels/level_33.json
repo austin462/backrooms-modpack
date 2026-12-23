@@ -1,12 +1,24 @@
 {
   "dimension": "backrooms:level_33",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "從 Level 11 進來的入口原路返回",
+      "style": "glass"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_22",
-      "desc": "如果你来自 Level 22，请从你身后的楼梯返回",
-      "weight": 3
+      "desc": "往下的樓梯",
+      "style": "stairwell"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_45",
+      "desc": "辦公室入口",
+      "style": "wooden"
     }
   ]
 }
