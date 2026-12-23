@@ -190,6 +190,22 @@ public final class BackroomsCommand {
                 .then(Commands.literal("objects").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("use").then(Commands.argument("id", StringArgumentType.word()).executes(BackroomsCommand::useObject)))
                         .then(Commands.argument("level", StringArgumentType.word()).then(Commands.argument("chunks", IntegerArgumentType.integer(1, 24)).executes(BackroomsCommand::objects))))
+                .then(Commands.literal("roofs").requires(s -> s.hasPermission(2)).then(Commands.argument("from", IntegerArgumentType.integer(0, 999))
+                        .then(Commands.argument("to", IntegerArgumentType.integer(0, 999)).executes(c -> {
+                            StringBuilder sb = new StringBuilder("open:");
+                            for (int n = IntegerArgumentType.getInteger(c, "from"); n <= IntegerArgumentType.getInteger(c, "to"); n++) {
+                                ServerLevel lvl = c.getSource().getServer().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dev.backrooms.BackroomsMod.id("level_" + n)));
+                                if (lvl == null || !dev.backrooms.Levels.of(lvl.dimension()).indoor()) continue;
+                                long t0 = System.nanoTime();
+                                boolean r = dev.backrooms.Bounds.roofed(lvl);
+                                long ms = (System.nanoTime() - t0) / 1000000;
+                                if (!r) sb.append(' ').append(n);
+                                if (ms > 400) sb.append('(').append(n).append(' ').append(ms).append("ms)");
+                            }
+                            String out = sb.toString();
+                            c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(out), false);
+                            return 1;
+                        }))))
                 .then(Commands.literal("check").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(levelNames(false), b))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(8, 512)).executes(BackroomsCommand::check))))
