@@ -104,15 +104,17 @@ public class Level1Layout implements Layout {
 
     void props(Writer w, int x, int z, int ox, int oz, int cx, int cz, int k, int base, long seed) {
         // 補給箱
-        if (ox == 12 && oz == 12 && u(seed, cx * 7L + k, cz, 50) < 0.09) {
+        if (ox == 12 && oz == 12 && u(seed, cx * 7L + k, cz, 50) < 0.14) {
             w.chest(x, base + 1, z, Direction.WEST, h(seed, x, z, 51 + k));
             return;
         }
         // 木桶堆
-        if (ox >= 12 && ox <= 14 && oz >= 4 && oz <= 6 && u(seed, cx * 7L + k, cz, 52) < 0.18) {
+        if (ox >= 12 && ox <= 14 && oz >= 4 && oz <= 6 && u(seed, cx * 7L + k, cz, 52) < 0.07) {
             int hgt = 1 + ri(seed, x, z, 53 + k, 3);
             w.fill(x, base + 1, base + hgt, z, barrel);
         }
+        // 有人留下的工作燈：可以拿走
+        if (ox == 11 && oz == 7 && u(seed, cx * 7L + k, cz, 54) < 0.08) w.set(x, base + 1, z, ModBlocks.more("work_lamp"));
     }
 
     void exitOrNoclip(Writer w, int x, int z, int ox, int oz, int cx, int cz, int k, int base, long seed) {

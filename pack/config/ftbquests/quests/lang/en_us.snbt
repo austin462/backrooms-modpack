@@ -5,7 +5,7 @@
 	chapter.5D0AE414509BB425.title: "Level Archive"
 	quest.39A84A42C383DD67.title: "This Is the Backrooms"
 	quest.39A84A42C383DD67.quest_subtitle: "A place with no ending."
-	quest.39A84A42C383DD67.quest_desc: ["This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.", "There is no boss, no credits screen, and &cno door back to reality&r.", "", "Walk slowly and look closely. All you can do is survive and record the places you see.", "", "Tick the checkmark once you have read each entry."]
+	quest.39A84A42C383DD67.quest_desc: ["This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.", "There is no credits screen, and &cno door back to reality&r. Some levels have a master; you do not have to win. See 'Their Masters'.", "", "Walk slowly and look closely. All you can do is survive and record the places you see.", "", "Tick the checkmark once you have read each entry."]
 	task.26F3C1501776B953.title: "Read it"
 	quest.7C87D82E325C2A2D.title: "If You're Not Careful..."
 	quest.7C87D82E325C2A2D.quest_subtitle: "...and noclip out of reality in the wrong areas."
@@ -25,8 +25,20 @@
 	task.09DEC92E409D12BF.title: "Read it"
 	quest.77D3C2A9B04B925C.title: "Three Kinds of Exits"
 	quest.77D3C2A9B04B925C.quest_subtitle: "Doors, thresholds, noclips."
-	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
+	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: thin walls &eflicker black, shed crumbs and hum&r (within twelve blocks, every three seconds). Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
 	task.5DEF1776941FAF0C.title: "Read it"
+	quest.37B03550F1D3705B.title: "Home"
+	quest.37B03550F1D3705B.quest_subtitle: "Somewhere you can always go back to."
+	quest.37B03550F1D3705B.quest_desc: ["&eHomeward Anchor&r: 4 planks, 4 iron ingots, 1 battery. Place it on any Backrooms level and &eright-click it&r: that is home.", "&eHouse Key&r: 2 iron ingots, 1 battery, 1 almond water. &eHold right-click for five seconds&r to go home; use it again near home to return to where you were. Three-minute cooldown; useless while something is hunting you.", "If you die in the Backrooms you wake up at home. Without one, you wake up on Level 0.", "", "It does not lead back to reality. Home can only be here."]
+	task.57789AD8CF225684.title: "Read it"
+	quest.02D2EB8F5F8CC8E3.title: "Boiled Frogs"
+	quest.02D2EB8F5F8CC8E3.quest_subtitle: "It will not tell you at the start."
+	quest.02D2EB8F5F8CC8E3.quest_desc: ["Some levels get worse &ethe longer you stay or the farther you go&r:", "- &eAttachment&r: comfortable, even good for your sanity. Then you cannot make yourself open the door (keep trying).", "- &eCorruption&r: worse the deeper you go. Turn back and it fades.", "- &eWatched&r, &eUnreality&r: leave, or turn on a light. Almond water cures unreality.", "- &eAbyssal Infection&r, &eRadiation Sickness&r: leaving does not cure them, almond water does. Radiation shows later than the dose."]
+	task.62EDDF630C2D344A.title: "Read it"
+	quest.6267A1147CE66347.title: "Their Masters"
+	quest.6267A1147CE66347.quest_subtitle: "You do not have to win."
+	quest.6267A1147CE66347.quest_desc: ["&eLevel 5&r, the Beverly Room: it will offer you a deal. Do not shake on it.", "&eLevel 7&r: the deep one fears light, the shallow one fears noise. Neither leaves its own water.", "&eLevel 9&r: when you hear hooves, find a wall.", "&eLevel 29&r: something sleeps under the whirlpool offshore. Stay away.", "&eLevel 32&r: do not follow the woman in orange. If you did, kneel.", "&eLevel 77&r's woods: the queen pauses before she spits.", "", "Get far enough away and they give up."]
+	task.3C913ECC8A190263.title: "Read it"
 	quest.6CE95DC64AB280E3.title: "The C.L.I.P.P. Protocol"
 	quest.6CE95DC64AB280E3.quest_subtitle: "When you arrive somewhere unfamiliar."
 	quest.6CE95DC64AB280E3.quest_desc: ["Wanderers on the wiki's Level 1 page recommend these five steps in a new place:", "&eC&rheck your environment: any threats? What kind of structure is around you?", "&eL&rocate an exit: doors, windows, thresholds, or noclipping back.", "&eI&rnspect the database: read the M.E.G. records to confirm the level and which exit is safe.", "&eP&rrepare your equipment: light, food, almond water.", "&eP&rerimeter your environment: set up a temporary safe zone."]

@@ -87,6 +87,8 @@ public final class ModBlocks {
             "stairwell", STAIRWELL_DOOR, "dark_wood", DARK_WOOD_DOOR, "vent", VENT_GRATE, "blue", BLUE_DOOR));
     public static final DeferredBlock<ExitDoorBlock> RUSTY_DOOR = door("rusty_door", "rusty", MapColor.TERRACOTTA_ORANGE, SoundType.METAL);
     static { DOORS_BY_STYLE.put("rusty", RUSTY_DOOR); }
+    /** 未記錄的層（101 以後）才有：回到上一個做好的層。 */
+    public static final DeferredBlock<ExitDoorBlock> RETURN_DOOR = door("return_door", "return", MapColor.COLOR_GREEN, SoundType.METAL);
 
     public static final DeferredBlock<dev.backrooms.block.ThresholdBlock> THRESHOLD = BLOCKS.registerBlock("threshold",
             dev.backrooms.block.ThresholdBlock::new,
@@ -189,6 +191,10 @@ public final class ModBlocks {
                 case "cross" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Cross::new, soft.noCollission());
                 case "wire" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Wire::new, soft.noCollission());
                 case "liquid" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Tar::new, solid(MapColor.COLOR_BLACK, SoundType.HONEY_BLOCK).noCollission().noOcclusion());
+                case "handlamp" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.HandLamp::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).instabreak().noOcclusion().sound(SoundType.LANTERN).lightLevel(x -> s.light()).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+                case "anchor" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.HomeAnchorBlock::new,
+                        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f, 1200f).noOcclusion().sound(SoundType.LODESTONE).lightLevel(x -> s.light()));
                 case "digit" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Digit::new, hard);
                 case "arcade" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.ArcadeBlock::new,
                         fixture(MapColor.STONE, SoundType.METAL).strength(4f, 6f).lightLevel(x -> x.getValue(dev.backrooms.block.ArcadeBlock.LIT) && x.getValue(dev.backrooms.block.ArcadeBlock.UPPER) ? 9 : 0));

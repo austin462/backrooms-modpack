@@ -2,7 +2,6 @@ package dev.backrooms;
 
 import dev.backrooms.gen.G;
 import dev.backrooms.graph.LevelGraph;
-import java.util.Collection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -26,7 +25,7 @@ public final class ThinWalls {
     /** 這一層切得出去嗎？（有切出目的地，或還沒整理出口） */
     static boolean canLeave(ServerLevel level) {
         LevelGraph.Node n = LevelGraph.get(level.dimension());
-        return Levels.isBackrooms(level.dimension()) && (!n.noclip().isEmpty() || n.all().isEmpty());
+        return Levels.isBackrooms(level.dimension()) && (!n.noclip().isEmpty() || n.all().isEmpty() || Noclip.unrecorded(level.dimension()));
     }
 
     static boolean thin(ServerLevel level, BlockPos pos, BlockState s) {
@@ -34,7 +33,7 @@ public final class ThinWalls {
         String id = level.dimension().location().getPath();
         // Wiki：Level 13 壁紙顏色比較深黃的牆、Level 11 的窗戶
         if (id.equals("level_13") && s.is(ModBlocks.YELLOW_WALLPAPER.get())) return true;
-        double p = id.equals("level_11") && s.getSoundType() == net.minecraft.world.level.block.SoundType.GLASS ? 0.35 : id.equals("level_0") ? 0.14 : 0.07;   // Level 0 只有這條路，多一點
+        double p = id.equals("level_11") && s.getSoundType() == net.minecraft.world.level.block.SoundType.GLASS ? 0.35 : id.equals("level_0") ? 0.2 : 0.07;   // Level 0 只有這條路，多一點
         return G.u(id.hashCode(), G.fd(pos.getX(), CELL), G.fd(pos.getZ(), CELL), 900) < p;
     }
 
@@ -103,30 +102,75 @@ public final class ThinWalls {
             lean(p, thin(level, below, level.getBlockState(below)) ? below : null);
             return;
         }
-        if (p.getRandom().nextInt(3) != 0) return;
-        Collection<Direction> dirs = Direction.Plane.HORIZONTAL.stream().toList();
-        for (Direction d : dirs) for (int i = 1; i <= 8; i++) {
-            BlockPos b = p.blockPosition().above().relative(d, i);
-            BlockState s = level.getBlockState(b);
-            if (s.isAir()) continue;
-            if (s.isCollisionShapeFullBlock(level, b) && thin(level, b, s)) { hint(p, b); return; }
-            break;
-        }
+        if (p.tickCount % 60 >= 20) return;
+        BlockPos b = nearest(p, 12);
+        if (b != null) { hint(p, b); glitch(p, b); return; }
         if (!info.indoor() && thin(level, below, level.getBlockState(below))) hint(p, below);
     }
 
-    /** 視線高度、腳邊走得到的最近薄牆（測試用）。 */
-    public static BlockPos nearest(ServerPlayer p) {
+    // ---------------- 閃爍：薄牆偶爾會「破圖」一下（只有自己看得到） ----------------
+
+    private record Glitch(ServerLevel level, java.util.List<BlockPos> at, int start, BlockState with) {}
+    private static final java.util.Map<java.util.UUID, Glitch> GLITCH = new java.util.HashMap<>();
+
+    static void forget(ServerPlayer p) { GLITCH.remove(p.getUUID()); }
+
+    /** 這一塊薄牆朝著玩家的那一面。 */
+    private static void glitch(ServerPlayer p, BlockPos b) {
+        ServerLevel level = p.serverLevel();
+        if (GLITCH.containsKey(p.getUUID())) return;
+        java.util.List<BlockPos> at = new java.util.ArrayList<>();
+        int x0 = G.fd(b.getX(), CELL) * CELL, z0 = G.fd(b.getZ(), CELL) * CELL;
+        for (int x = x0; x < x0 + CELL; x++) for (int z = z0; z < z0 + CELL; z++) for (int y = 0; y < 3; y++) {
+            BlockPos q = new BlockPos(x, p.getBlockY() + y, z);
+            BlockState s = level.getBlockState(q);
+            if (s.hasBlockEntity() || !s.isCollisionShapeFullBlock(level, q)) continue;
+            for (Direction d : Direction.Plane.HORIZONTAL) if (level.getBlockState(q.relative(d)).isAir()) { at.add(q); break; }
+        }
+        if (!at.isEmpty()) GLITCH.put(p.getUUID(), new Glitch(level, at, p.tickCount,
+                p.level().getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p.blockPosition().above()) >= 6 ? net.minecraft.world.level.block.Blocks.BLACK_CONCRETE.defaultBlockState()
+                        : ModBlocks.FLUORESCENT_LIGHT.get().defaultBlockState()));
+    }
+
+    /** 每 tick：黑 → 恢復 → 黑 → 恢復，前後半秒多一點。 */
+    public static void tick(ServerPlayer p) {
+        Glitch g = GLITCH.get(p.getUUID());
+        if (g == null) return;
+        int t = p.tickCount - g.start;
+        if (g.level != p.level() || t < 0) { GLITCH.remove(p.getUUID()); return; }
+        boolean black = t == 1 || t == 7, back = t == 5 || t >= 12;
+        if (black || back) for (BlockPos q : g.at) {
+            if (black && p.getRandom().nextInt(6) == 0) continue;      // 破得不整齊
+            p.connection.send(black ? new net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket(q, g.with)
+                    : new net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket(g.level, q));
+        }
+        if (t >= 12) GLITCH.remove(p.getUUID());
+    }
+
+    public static BlockPos nearest(ServerPlayer p) { return nearest(p, 24); }
+
+    /** 視線高度、腳邊走得到的最近薄牆；看得到的優先。 */
+    public static BlockPos nearest(ServerPlayer p, int max) {
+        BlockPos hidden = null, behind = null;
+        var look = p.getViewVector(1);
         ServerLevel level = p.serverLevel();
         if (!canLeave(level)) return null;
-        for (int r = 1; r <= 24; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+        for (int r = 1; r <= max; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
             if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
             BlockPos b = p.blockPosition().offset(dx, 0, dz);
             BlockState s = level.getBlockState(b);
             if (!s.isCollisionShapeFullBlock(level, b) || !thin(level, b, s)) continue;
-            for (Direction d : Direction.Plane.HORIZONTAL) if (level.getBlockState(b.relative(d)).isAir()) return b;
+            for (Direction d : Direction.Plane.HORIZONTAL) if (level.getBlockState(b.relative(d)).isAir()) {
+                var face = net.minecraft.world.phys.Vec3.atCenterOf(b.above()).add(d.getStepX() * 0.6, 0, d.getStepZ() * 0.6);
+                if (level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(), face, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                        net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                    if (face.subtract(p.getEyePosition()).normalize().dot(look) > 0.5) return b;       // 就在眼前的最優先
+                    if (behind == null) behind = b;
+                }
+                if (hidden == null) hidden = b;
+            }
         }
-        return null;
+        return behind != null ? behind : hidden;
     }
 
     private ThinWalls() {}

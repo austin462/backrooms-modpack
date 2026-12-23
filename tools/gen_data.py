@@ -142,7 +142,7 @@ w(f"assets/{NS}/blockstates/threshold.json", {"variants": {"": {"model": f"{NS}:
 w(f"assets/{NS}/models/block/threshold.json", {"textures": {"particle": f"{NS}:block/noclip_block"}})
 w(f"assets/{NS}/models/item/threshold.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/exit_sign"}})
 # 出口門：兩格高的一扇門（門框突出、門板內縮、有門把），上下半各一個模型
-DOORS = ["exit_door", "wooden_door", "white_door", "glass_door", "elevator_door", "stairwell_door", "dark_wood_door", "blue_door", "rusty_door"]
+DOORS = ["exit_door", "wooden_door", "white_door", "glass_door", "elevator_door", "stairwell_door", "dark_wood_door", "blue_door", "rusty_door", "return_door"]
 
 
 def door_model(b, upper):
@@ -209,6 +209,14 @@ for b in OF("seat"):      # 模型朝北：椅背在南面，坐著的人面向�
       "elements": [box([2, 7, 2], [14, 9, 14]), box([2, 9, 12], [14, 21, 14])] + [box([x, 0, z], [x + 1.5, 7, z + 1.5], "#t" if b == "seat_wood" else "#leg") for x in (2.5, 12) for z in (2.5, 12)]})
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {f"facing={d}": rot(f"{NS}:block/{b}", d) for d in ROT}})
     w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
+w(f"assets/{NS}/models/block/work_lamp.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/work_lamp", "leg": "minecraft:block/iron_block", "k": "minecraft:block/black_concrete", "particle": f"{NS}:block/work_lamp"},
+  "elements": [box([4, 0, 4], [12, 2, 12], "#k"), box([5, 2, 5], [11, 9, 11]), box([4.5, 9, 4.5], [11.5, 10, 11.5], "#k"), box([7, 10, 7.5], [9, 11, 8.5], "#leg")]})
+w(f"assets/{NS}/models/block/home_anchor.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/home_anchor", "s": "minecraft:block/smooth_stone", "particle": f"{NS}:block/home_anchor"},
+  "elements": [box([1, 0, 1], [15, 3, 15], "#s"), box([3, 3, 3], [13, 13, 13]), box([2, 13, 2], [14, 15, 14], "#s")]})
+for b in OF("handlamp") + OF("anchor"):
+    w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
+    w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
+w(f"assets/{NS}/models/item/home_key.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/home_key"}})
 for b in OF("table"):
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/{b}", "leg": "minecraft:block/iron_block", "particle": f"{NS}:block/{b}"},
       "elements": [box([0, 13, 0], [16, 16, 16]), box([7, 1, 7], [9, 13, 9], "#t" if b == "table_wood" else "#leg"), box([4, 0, 4], [12, 1, 12], "#t" if b == "table_wood" else "#leg")]})
@@ -272,7 +280,7 @@ w(f"assets/{NS}/blockstates/stagnant_fluid.json", {"variants": {"": {"model": f"
 # 只有燈具挖得下來；牆、地板、天花板比照強化深板岩，不掉東西（ModBlocks.solid）
 import shutil  # noqa: E402
 shutil.rmtree(os.path.join(RES, "data", NS, "loot_table", "blocks"), ignore_errors=True)
-LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("arcade")
+LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("arcade") + OF("handlamp") + OF("anchor")
 for b in LAMPS:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
@@ -319,6 +327,22 @@ SUPPLY_POOL = {
         item(f"{NS}:flashlight", 2),
     ]}
 
+# 木桶：一半是空的，另一半只有一點點
+w(f"data/{NS}/loot_table/chests/barrel.json", {"type": "minecraft:chest", "pools": [
+    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.55}], "entries": [{"type": "minecraft:loot_table", "value": f"{NS}:chests/barrel_items"}]},
+    {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.2}], "entries": [{"type": "minecraft:loot_table", "value": f"{NS}:chests/barrel_items"}]}]})
+w(f"data/{NS}/loot_table/chests/barrel_items.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
+    item(f"{NS}:almond_water", 10), item("minecraft:bread", 8, 1, 2), item("minecraft:baked_potato", 6, 1, 3), item("minecraft:torch", 9, 2, 5), item("minecraft:string", 6, 1, 4),
+    item("minecraft:stick", 6, 2, 6), item("minecraft:iron_nugget", 7, 3, 12), item("minecraft:paper", 5, 1, 4), item("minecraft:glass_bottle", 5, 1, 2), item(f"{NS}:battery", 4),
+    item("minecraft:coal", 5, 1, 4), item("minecraft:leather", 3, 1, 2), item("minecraft:bone", 3, 1, 3), item("minecraft:rotten_flesh", 4, 1, 4)]}]})
+w(f"data/{NS}/loot_table/chests/boss.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
+    item(f"{NS}:almond_water", 8, 2, 4), item("minecraft:golden_apple", 5, 1, 2), item("minecraft:diamond", 6, 1, 3), item("minecraft:iron_ingot", 6, 4, 10), item("minecraft:gold_ingot", 4, 3, 8),
+    item("minecraft:ender_pearl", 4, 1, 3), item(f"{NS}:battery", 4, 3, 6), item("minecraft:experience_bottle", 5, 4, 10), item("minecraft:totem_of_undying", 1), item("minecraft:netherite_scrap", 2)]}]})
+for d in ("madness", "infection", "radiation", "eruption", "kraken", "swallowed"):
+    w(f"data/{NS}/damage_type/{d}.json", {"message_id": f"{NS}.{d}", "scaling": "never", "exhaustion": 0.1})
+w("data/minecraft/tags/damage_type/bypasses_armor.json", {"values": [f"{NS}:{d}" for d in ("madness", "infection", "radiation", "swallowed")]})
+w("data/minecraft/tags/damage_type/no_knockback.json", {"values": [f"{NS}:{d}" for d in ("madness", "infection", "radiation", "swallowed", "kraken")]})
+
 # 物品（Object）：模型、戰利品表、語言（見 tools/gen_objects.py）
 import gen_objects  # noqa: E402
 OBJ_LANG = gen_objects.write(w, SUPPLY_POOL)
@@ -333,6 +357,15 @@ w(f"data/{NS}/recipe/battery.json", {
     "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
     "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
     "result": {"id": f"{NS}:battery", "count": 2}})
+# 回家：錨（固定點）與鑰匙，後室裡撿得到的材料就做得出來
+w(f"data/{NS}/recipe/home_anchor.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PIP", "IBI", "PIP"],
+    "key": {"P": {"tag": "minecraft:planks"}, "I": {"item": "minecraft:iron_ingot"}, "B": {"item": f"{NS}:battery"}},
+    "result": {"id": f"{NS}:home_anchor", "count": 1}})
+w(f"data/{NS}/recipe/home_key.json", {
+    "type": "minecraft:crafting_shaped", "category": "tools", "pattern": ["I ", "IB", " A"],
+    "key": {"I": {"item": "minecraft:iron_ingot"}, "B": {"item": f"{NS}:battery"}, "A": {"item": f"{NS}:almond_water"}},
+    "result": {"id": f"{NS}:home_key", "count": 1}})
 # 沒有樹的層：把箱子、木桶拆成木板，才有第一把鎬
 for box in ("chest", "barrel"):
     w(f"data/{NS}/recipe/planks_from_{box}.json", {
@@ -732,8 +765,93 @@ MSG = {
     "entry.1": ("You lean into the wall. Keep walking…", "你把身體壓在牆上。繼續往前走……", "你把身体压在墙上。继续往前走……"),
     "entry.2": ("The wall feels a little soft…", "牆摸起來有點軟……", "墙摸起来有点软……"),
     "entry.3": ("You can hear fluorescent lights buzzing.", "你聽見日光燈的嗡嗡聲。", "你听见日光灯的嗡嗡声。"),
-    "push.solid": ("This wall is solid. Try somewhere else.", "這面牆是實心的，換個地方試試。", "这面墙是实心的，换个地方试试。"),
+    "push.solid": ("This wall is solid. Look for one that flickers black and buzzes.", "這面牆是實心的。找那種會閃黑、會嗡嗡響的牆。"),
     "push.none": ("Nothing gives way. This level has other ways out.", "牆紋絲不動。這一層得找別的出路。", "墙纹丝不动。这一层得找别的出路。"),
+    "unrecorded": ("Nobody has mapped this level yet. A green door, never far away, leads back to %s.", "這一層還沒有人記錄過。附近一定有一扇綠色的門，可以回到 %s。"),
+    "home.set": ("This is home now.", "這裡就是家了。"),
+    "home.not_here": ("It only works inside the Backrooms.", "只有在後室裡才有用。"),
+    "home.none": ("You have no home yet. Place a Homeward Anchor and use it.", "你還沒有家。放一個歸途錨，對它按右鍵。"),
+    "home.gone": ("Your anchor is gone. So is the way home.", "你的錨不見了，回家的路也斷了。"),
+    "home.home": ("You are home.", "你回到家了。"),
+    "home.back": ("You are back where you left off.", "你回到了剛才離開的地方。"),
+    "home.no_back": ("There is nowhere to go back to.", "沒有可以回去的地方。"),
+    "home.woke": ("You wake up at home.", "你在家裡醒來。"),
+    "home.hunted": ("Something is hunting you. The key will not turn.", "有東西正盯著你，鑰匙轉不動。"),
+    "stage.nap": ("Just five more minutes...", "再躺五分鐘就好……"),
+    "stage.forget": ("Which pocket did you put it in?", "你剛剛把東西放在哪個口袋？"),
+    "stage.12.0": ("The chairs are out of sight. White, in every direction.", "已經看不到桌椅了。每個方向都是白的。"),
+    "stage.12.1": ("You have been walking in a straight line. You think.", "你一直走直線。應該吧。"),
+    "stage.12.2": ("Someone is walking beside you, just out of view.", "有人走在你旁邊，剛好在視線外。"),
+    "stage.12.3": ("You no longer remember what the room looked like.", "你想不起那個房間長什麼樣子了。"),
+    "stage.13.0": ("It is quite cosy here, actually.", "其實這裡還滿舒服的。"),
+    "stage.13.1": ("You catch yourself calling one of the rooms \"mine\".", "你發現自己把其中一間叫作「我房間」。"),
+    "stage.13.2": ("Why did you want to leave, again?", "你當初為什麼想離開？"),
+    "stage.13.3": ("You live here. You have always lived here.", "你住在這裡。你一直都住在這裡。"),
+    "stage.13.stay0": ("Your hand is on the handle. Maybe tomorrow.", "手已經放在門把上了。還是明天再說吧。"),
+    "stage.13.stay1": ("You forgot to turn off the kettle.", "水好像還在燒，先回去看看。"),
+    "stage.13.stay2": ("It is late. Going out now would be silly.", "這麼晚了，現在出門太傻了。"),
+    "stage.13.stay3": ("You turn around before you know it.", "回過神來，你已經轉身了。"),
+    "stage.19.0": ("Was that box there before?", "那個箱子剛剛就在那裡嗎？"),
+    "stage.19.1": ("Someone moved downstairs. There is no downstairs.", "樓下有人在走動。這裡沒有樓下。"),
+    "stage.19.2": ("The attic smells like your grandmother's house.", "這閣樓聞起來像外婆家。"),
+    "stage.19.3": ("You can no longer tell which of these things are real.", "你分不出哪些東西是真的了。"),
+    "stage.20": ("It is getting colder. It gets colder the deeper you go.", "越往下越冷。"),
+    "stage.31.0": ("You've been skating a while, kid. Lace up and head for the door.", "你已經溜很久了，孩子。鞋帶綁好，往門口走吧。"),
+    "stage.31.1": ("I'm not joking. Closing time. You don't want to be here for it.", "我沒在開玩笑。要打烊了，你不會想待到那個時候。"),
+    "stage.31.2": ("Out. Now. Please.", "出去。現在。拜託。"),
+    "stage.33.0": ("The lights here are dimmer. The signs are a little wrong.", "這裡的燈比較暗，招牌也有點不對。"),
+    "stage.33.1": ("Mould on the tiles. No shop has a name any more.", "地磚開始發霉，店家都沒有名字了。"),
+    "stage.33.2": ("The mall is rotting, and it is noticing you.", "商場正在腐爛，而且它注意到你了。"),
+    "stage.33.3": ("It is burning somewhere ahead. You should have turned back.", "前面有地方在燒。你早該回頭的。"),
+    "stage.38.0": ("The walls lean in, just slightly.", "牆壁好像往內傾了一點。"),
+    "stage.38.1": ("You keep hearing your own footsteps, late.", "你一直聽到自己的腳步聲，慢了半拍。"),
+    "stage.38.2": ("Something here has learned your name.", "這裡有什麼東西學會了你的名字。"),
+    "stage.38.3": ("You are not walking deeper. It is swallowing.", "不是你越走越深，是它在往下吞。"),
+    "stage.52.0": ("You are being looked at.", "有人在看你。"),
+    "stage.52.1": ("Every wall has a side facing you.", "每一面牆都有一面朝著你。"),
+    "stage.52.2": ("They do not blink any more.", "它們不再眨眼了。"),
+    "stage.52.3": ("Do not look back at them.", "不要回看它們。"),
+    "stage.64.0": ("You have been in the dark for a while. So has it.", "你在黑暗裡待了一陣子。它也是。"),
+    "stage.64.1": ("The breathing is not yours.", "那個呼吸聲不是你的。"),
+    "stage.64.2": ("Find a light.", "去找光。"),
+    "stage.64.3": ("FIND A LIGHT.", "去 找 光。"),
+    "stage.74.hush": ("The applause stops. Every seat is empty. It has been empty this whole time.", "掌聲停了。每個座位都是空的。一直都是空的。"),
+    "stage.74.0": ("Something moved in the wings.", "側幕裡有東西動了一下。"),
+    "stage.74.1": ("The spotlight is looking for somebody.", "聚光燈正在找人。"),
+    "stage.74.2": ("The show is not over.", "表演還沒結束。"),
+    "stage.74.3": ("You are the show.", "你就是表演。"),
+    "stage.79": ("The machine knocks once. The whole level answers.", "機器敲了一下，整層都跟著震。"),
+    "stage.92": ("The clicking gets faster the further in you go.", "越往裡面走，喀喀聲越密。"),
+    "stage.93.0": ("The mountain wakes up. FIND A ROOF.", "山醒了。快找屋頂！"),
+    "stage.93.1": ("Rocks are falling.", "石頭開始掉下來了。"),
+    "stage.93.2": ("The mountain goes back to sleep.", "山又睡著了。"),
+    "boss.18.talk0": ("Ah. A guest. Do sit down.", "啊，有客人。請坐。"),
+    "boss.18.talk1": ("You are frightened. I could take that away from you.", "你在害怕。我可以把它拿走。"),
+    "boss.18.talk2": ("A handshake is all it takes. A gentleman's agreement.", "握個手就好。君子協定。（右鍵＝握手）"),
+    "boss.18.talk3": ("You would never be afraid again.", "你再也不會感到恐懼。"),
+    "boss.18.talk4": ("You hesitate. I find that... disappointing.", "你在猶豫。這讓我……有點失望。"),
+    "boss.18.talk5": ("Last chance, my friend.", "最後一次機會了，朋友。"),
+    "boss.18.doubt": ("Then you doubt me.", "所以，你懷疑我。"),
+    "boss.18.half": ("Enough manners.", "禮貌到此為止。"),
+    "boss.18.deal": ("A pleasure doing business. I shall be watching.", "合作愉快。我會一直看著你。"),
+    "boss.9032.arrive": ("You followed her. They always do.", "你跟著她來了。他們總是如此。"),
+    "boss.9032.mercy": ("You know your place. Go. Call it a dream.", "你懂分寸。走吧，就當是一場夢。"),
+    "boss.9032.insolent": ("On your knees, or in pieces.", "不跪，那就碎成一塊一塊。"),
+    "boss.9032.run": ("How amusing. Run, then. Run!", "有意思。那就跑吧，跑！"),
+    "boss.9032.bored": ("...You bore me.", "……沒意思了。"),
+    "boss.hint.bow": ("Kneel (hold sneak).", "跪下（按住蹲下）。"),
+    "boss.hint.run": ("Do not stop moving.", "不要停下來。"),
+    "boss.hint.charge": ("It lifts its sword. Get a wall behind you and step aside.", "他舉起劍了。背對一面牆，然後閃開。"),
+    "boss.hint.stunned": ("It hit the wall. Now!", "他撞上去了，就是現在！"),
+    "boss.hint.hooves": ("Hoofbeats. There are no horses here.", "馬蹄聲。這裡沒有馬。"),
+    "boss.hint.deep": ("Something vast turns towards you. It has never seen light.", "有個巨大的東西轉向你。牠從沒見過光。"),
+    "boss.hint.shallow": ("It heard you. Swim slowly. Loud noises hurt it.", "牠聽見你了。慢慢游。巨大的聲響會讓牠難受。"),
+    "boss.hint.light": ("It recoils from the light.", "牠避開了光。"),
+    "boss.hint.deaf": ("The noise stuns it.", "巨響讓牠昏了頭。"),
+    "boss.hint.quiet": ("It cannot hear you.", "牠聽不見你。"),
+    "boss.hint.web": ("It spits. Move!", "牠吐絲了，快離開原地！"),
+    "boss.hint.queen": ("The brood goes silent. Something bigger is coming.", "幼體突然安靜了。更大的要來了。"),
+    "boss.hint.whirl": ("The current is pulling you in. Get out while you can.", "水流正把你往裡面拉。趁還走得掉快離開。"),
     "push.thin": ("The wall is giving way…", "牆在往後退……", "墙在往后退……"),
     "hazard.trench": ("Rifles in no man's land have found you. GET BACK IN THE TRENCH.", "無人區的步槍已經瞄準你了。快回戰壕裡！", "无人区的步枪已经瞄准你了。快回战壕里！"),
     "flight.wait": ("Flight to Level %s is not boarding yet. Please wait %s s.", "前往 Level %s 的航班尚未開始登機，請再等候 %s 秒。"),
@@ -784,6 +902,7 @@ for b in BLOCKS2:
     BLOCK_NAMES[b[0]] = (b[1], b[2], b[3])
 for b in BLOCKS3:
     BLOCK_NAMES[b[0]] = b[3:6]
+BLOCK_NAMES["return_door"] = ("Way Back", "回頭的門", "回头的门")
 BLOCK_NAMES["rusty_door"] = ("Rusty Door", "生鏽的門", "生锈的门")
 LEVEL_NAMES = {
     "level_0": ("Level 0 — The Lobby", "Level 0 —「大廳」", "Level 0 —「大厅」"),
@@ -866,6 +985,8 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     for b, names in BLOCK_NAMES.items():
         L[f"block.{NS}.{b}"] = names[idx]
     L[f"item.{NS}.almond_water"] = ("Almond Water", "杏仁水", "杏仁水")[idx]
+    L[f"item.{NS}.home_key"] = ("House Key", "家門鑰匙", "家门钥匙")[idx]
+    L[f"item.{NS}.home_key.tip"] = ("Hold use for 5 seconds: go home. At home: go back where you left.", "按住右鍵 5 秒：回家。在家裡用：回到剛才離開的地方", "按住右键 5 秒：回家。在家里用：回到刚才离开的地方")[idx]
     L[f"item.{NS}.flashlight"] = ("Flashlight", "手電筒", "手电筒")[idx]
     L[f"item.{NS}.battery"] = ("Battery", "電池", "电池")[idx]
     L[f"block.{NS}.flashlight_beam"] = ("Flashlight Beam", "手電筒光", "手电筒光")[idx]
@@ -910,6 +1031,11 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"{NS}.level.back"] = ("the level you came from", "你來的那一層", "你来的那一层")[idx]
     L[f"{NS}.hud.sanity"] = ("Sanity %s", "理智 %s", "理智 %s")[idx]
     L[f"death.attack.{NS}.acid"] = ("%1$s dissolved in the black liquid", "%1$s 溶進了黑色的液體裡", "%1$s 溶进了黑色的液体里")[idx]
+    for k, v in {"madness": ("%1$s lost their mind", "%1$s 失去了理智"), "infection": ("%1$s was taken by the living abyss", "%1$s 被活體深淵侵染了"),
+                 "radiation": ("%1$s stayed in the hot zone too long", "%1$s 在輻射區待太久了"), "eruption": ("%1$s was buried by the eruption", "%1$s 被火山碎屑埋住了"),
+                 "kraken": ("%1$s was dragged into the whirlpool", "%1$s 被捲進了漩渦"), "swallowed": ("The ground swallowed %1$s whole", "大地把 %1$s 吞了下去")}.items():
+        for s in ("", ".player"):
+            L[f"death.attack.{NS}.{k}{s}"] = (v[0], v[1], T2S(v[1]))[idx]
     L[f"death.attack.{NS}.acid.player"] = L[f"death.attack.{NS}.acid"]
     L[f"subtitles.{NS}.noclip"] = ("Reality tears", "現實撕裂", "现实撕裂")[idx]
     L[f"subtitles.{NS}.level0.voices"] = ("Someone speaks", "有人在說話？", "有人在说话？")[idx]

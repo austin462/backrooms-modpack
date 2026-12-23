@@ -154,6 +154,33 @@ public final class BackroomsCommand {
                     dev.backrooms.Matrix.skip(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"));
                     return 1;
                 })))
+                .then(Commands.literal("stay").requires(s -> s.hasPermission(2)).then(Commands.argument("seconds", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 36000)).executes(c -> {
+                    dev.backrooms.Stages.skip(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"));
+                    return 1;
+                })))
+                .then(Commands.literal("boss").requires(s -> s.hasPermission(2)).then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer()).executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n");
+                    if (!dev.backrooms.entity.Bosses.IDS.contains(n)) { c.getSource().sendFailure(Component.literal("bosses: " + dev.backrooms.entity.Bosses.IDS)); return 0; }
+                    if (n == 299) {                                  // 牠哪裡都不去：把人送到漩渦外圈
+                        var l = p.serverLevel();
+                        double[] w = dev.backrooms.gen.Rot.whirl(((dev.backrooms.gen.BackroomsChunkGenerator) l.getChunkSource().getGenerator()).seed(l.getChunkSource().randomState()), p.getBlockX(), p.getBlockZ());
+                        p.teleportTo(w[0] + 55, 33, w[1]);
+                        return 1;
+                    }
+                    boolean ok = n == 9007 || n == 9107 ? dev.backrooms.entity.Bosses.spawn(p, n, p.position().add(16, -4, 0), true) != null
+                            : dev.backrooms.entity.Bosses.near(p, n, 8, 16, n == 900 || n == 9077);
+                    c.getSource().sendSuccess(() -> Component.literal("boss: " + ok), false);
+                    return ok ? 1 : 0;
+                })))
+                .then(Commands.literal("find").requires(s -> s.hasPermission(2)).then(Commands.argument("block", StringArgumentType.word()).executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    var id = StringArgumentType.getString(c, "block");
+                    var at = net.minecraft.core.BlockPos.findClosestMatch(p.blockPosition(), 64, 24, q -> p.level().isLoaded(q)
+                            && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(q).getBlock()).getPath().equals(id));
+                    c.getSource().sendSuccess(() -> Component.literal("find: " + at.map(net.minecraft.core.BlockPos::toShortString).orElse("none")), false);
+                    return at.isPresent() ? 1 : 0;
+                })))
                 .then(Commands.literal("thin").requires(s -> s.hasPermission(2)).executes(c -> {
                     BlockPos b = dev.backrooms.ThinWalls.nearest(c.getSource().getPlayerOrException());
                     c.getSource().sendSuccess(() -> Component.literal(b == null ? "none" : "thin " + b.toShortString()), false);

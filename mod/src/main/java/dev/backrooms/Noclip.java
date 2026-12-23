@@ -36,10 +36,35 @@ public final class Noclip {
             // 還沒整理出口的層級：切出時回到較前面的層，不會被困住
             int r = player.getRandom().nextInt(10);
             travel(player, (r < 6 ? Levels.LEVEL_0 : r < 8 ? Levels.LEVEL_1 : Levels.LEVEL_2).key(), Mode.NOCLIP);
+        } else if (unrecorded(player.level().dimension())) {
+            travel(player, lastBuilt(player), Mode.NOCLIP);
         } else if (Levels.isBackrooms(player.level().dimension())) {
             // 這層切不出去：只會在同一層的別處醒來
             travel(player, player.level().dimension(), Mode.NOCLIP);
         }
+    }
+
+    private static final String BUILT = "backrooms_built";
+
+    /** 還沒做專屬地形的層（Level 101 以後）。 */
+    public static boolean unrecorded(ResourceKey<Level> k) {
+        String p = k.location().getPath();
+        if (!k.location().getNamespace().equals(BackroomsMod.MODID) || !p.startsWith("level_")) return false;
+        try { return Integer.parseInt(p.substring(6)) > 100; } catch (NumberFormatException e) { return false; }
+    }
+
+    /** 最近待過的、有專屬地形的層。 */
+    public static ResourceKey<Level> lastBuilt(ServerPlayer p) {
+        String s = p.getPersistentData().getString(BUILT);
+        return s.isEmpty() ? Levels.LEVEL_1.key() : ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse(s));
+    }
+
+    /** 直接到某一點（回家用），不經過連結圖。 */
+    public static void to(ServerPlayer p, ServerLevel level, BlockPos at) {
+        if (level != p.level()) p.getPersistentData().putString("backrooms_prev", p.level().dimension().location().toString());
+        p.stopRiding();
+        SpecialExits.arrived(p, at);
+        arrive(p, level, at, Mode.NOCLIP);
     }
 
     public static void travel(ServerPlayer player, ResourceKey<Level> to, Mode mode) {
@@ -66,8 +91,11 @@ public final class Noclip {
         RandomSource r = player.getRandom();
         BlockPos spot = findSafe(target, r.nextInt(40000) - 20000, r.nextInt(40000) - 20000, r);
         if (to != player.level().dimension()) data.putString("backrooms_prev", player.level().dimension().location().toString());
+        if (Levels.isBackrooms(player.level().dimension()) && !unrecorded(player.level().dimension()) && unrecorded(to))
+            data.putString(BUILT, player.level().dimension().location().toString());
         SpecialExits.arrived(player, spot);
         arrive(player, target, spot, mode);
+        if (unrecorded(to)) player.sendSystemMessage(Component.translatable("backrooms.unrecorded", dev.backrooms.graph.ExitInfo.levelName(lastBuilt(player))).withStyle(net.minecraft.ChatFormatting.GREEN));
         player.displayClientMessage(dev.backrooms.graph.ExitInfo.levelName(to), true);
         dev.backrooms.graph.ExitInfo.send(player, to);
     }

@@ -26,7 +26,7 @@ public final class ModEntities {
         for (dev.backrooms.entity.EntityDef d : dev.backrooms.entity.EntityDef.ALL) {
             String id = "e_" + d.n();
             MOBS.put(d.n(), ENTITIES.register(id, () -> EntityType.Builder.<dev.backrooms.entity.BackroomsEntity>of(
-                    dev.backrooms.entity.BackroomsEntity::new, MobCategory.MONSTER).sized(d.w(), d.h())
+                    dev.backrooms.entity.Bosses.IDS.contains(d.n()) ? dev.backrooms.entity.BossEntity::new : dev.backrooms.entity.BackroomsEntity::new, MobCategory.MONSTER).sized(d.w(), d.h())
                     .eyeHeight(d.h() * 0.85f).clientTrackingRange(10).build(id)));
         }
     }
@@ -39,7 +39,7 @@ public final class ModEntities {
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, Math.max(1, d.dmg() * 0.75))
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, d.spd())
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.FLYING_SPEED, d.spd() * 1.6)
-                    .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 32)
+                    .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, dev.backrooms.entity.Bosses.IDS.contains(d.n()) ? 64 : 32)
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, d.still() ? 1 : 0)
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, 1)
                     .build());

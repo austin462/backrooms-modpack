@@ -16,7 +16,9 @@ HANDHELD = {"gun", "rifle", "baton", "squirt", "lantern"}
 ORES = {"jade_ore": ("福友玉礦", "Friend Jade Ore", "object_101", 1), "sage_ore": ("聖晶礦", "Sage Crystal Ore", "object_82", 3)}
 
 EFFECTS = {"repellent": ("Repellent", "驅笑"), "babel": ("Babel", "巴別"), "sight": ("Second Sight", "看穿"), "persuasion": ("Persuasion", "說服力"),
-           "numb": ("Numb", "失去觸覺"), "acid": ("Acid Spit", "酸性唾液"), "clarity": ("Clarity", "頭腦清醒"), "hush": ("Hush", "寂靜")}
+           "numb": ("Numb", "失去觸覺"), "acid": ("Acid Spit", "酸性唾液"), "clarity": ("Clarity", "頭腦清醒"), "hush": ("Hush", "寂靜"),
+           "attachment": ("Attachment", "依戀"), "corruption": ("Corruption", "腐化"), "watched": ("Watched", "被注視"), "unreality": ("Unreality", "失真"),
+           "infection": ("Abyssal Infection", "深淵侵染"), "radiation": ("Radiation Sickness", "輻射病")}
 
 
 def nid(x):

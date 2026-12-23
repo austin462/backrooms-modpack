@@ -1,5 +1,7 @@
 """Level 21–50 的方塊：id, 種類, 亮度, 英, 繁, 簡。種類見 ModBlocks.MORE。"""
 BLOCKS3 = [
+    ("work_lamp", "handlamp", 14, "Work Lamp", "工作燈", "工作灯"),
+    ("home_anchor", "anchor", 7, "Homeward Anchor", "歸途錨", "归途锚"),
     ("striped_carpet", "cube", 0, "Striped Carpet", "條紋地毯", "条纹地毯"),
     ("moon_paint", "cube", 0, "Lead Paint Crust", "鉛漆月壤", "铅漆月壤"),
     ("moon_plastic", "cube", 0, "Moon Plastic", "月球塑膠", "月球塑料"),

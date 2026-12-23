@@ -126,14 +126,14 @@ final class Thirties {
 
     /** 33 無盡購物體驗：空蕩蕩的購物中心。離入口越遠越腐化：發霉、斷電、積水、長草、牆壁剝落。 */
     static final class L33 extends Kit {
-        static final int K = 1400, C = 72, S = 11, N = 3;
+        static final int K = 2880, C = 72, S = 11, N = 3;
         final BlockState tile = ModBlocks.st(ModBlocks.WAITING_TILE), wallS = ModBlocks.st(ModBlocks.DRYWALL), ceil = ModBlocks.st(ModBlocks.CEILING_TILE), slab = ModBlocks.st(ModBlocks.WAREHOUSE_CONCRETE);
 
         L33() { super("level_33"); }
 
         static double decay(long seed, int x, int z) {
             double dx = fm(x, K) - K / 2.0, dz = fm(z, K) - K / 2.0;
-            return Math.max(0, Math.min(1, Math.sqrt(dx * dx + dz * dz) / 640 + (nn(seed, x, z, 40, 331) - 0.5) * 0.3 - 0.08));
+            return Math.max(0, Math.min(1, Math.sqrt(dx * dx + dz * dz) / 1300 + (nn(seed, x, z, 40, 331) - 0.5) * 0.3 - 0.08));
         }
 
         @Override public BlockPos spawn(int x, int z, long seed) { return at(fd(x, K) * K + K / 2 / C * C + C + 5, F + 1, fd(z, K) * K + K / 2 / C * C + C + 30); }
@@ -185,7 +185,8 @@ final class Thirties {
                 int a = fm(ox, 5), b = fm(oz, 4);
                 if (rot > 0.7 && r < 0.4) return;
                 if (a == 2 && b == 1) w.set(x, y + 1, z, m("table_white")); else if (b == 1 && (a == 1 || a == 3)) w.set(x, y + 1, z, seat("seat_red", a == 1 ? Direction.EAST : Direction.WEST));
-            } else if (rot > 0.62 && r < 0.2) w.set(x, y + 1, z, v(Blocks.SHORT_GRASS));
+            } else if (rot > 0.92 && r < 0.05) { w.set(x, y, z, v(Blocks.NETHERRACK)); w.set(x, y + 1, z, v(Blocks.FIRE)); }                 // 最深處：還在燒
+            else if (rot > 0.62 && r < 0.2) w.set(x, y + 1, z, v(Blocks.SHORT_GRASS));
             else if (r > 0.9993) w.chest(x, y + 1, z, Direction.SOUTH, h(seed, x, z, 342));
         }
 

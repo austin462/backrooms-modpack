@@ -198,7 +198,7 @@ def texture(e):
     rnd = random.Random(e["n"] * 31)
     for p in a["parts"]:
         for i, c in enumerate(p["cubes"]):
-            base = c1 if c["c"] == 1 else c2
+            base = c1 if c["c"] == 1 else rgb(e.get("c3", e["c2"])) if c["c"] == 3 else c2
             for fname, rect in faces(c).items():
                 pattern(img, rect, e.get("pat"), base * SHADE[fname], c2 * SHADE[fname], rnd, fname)
             if p.get("face") and i == p.get("facecube", 0) and e["face"] != "none":

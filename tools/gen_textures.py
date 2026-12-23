@@ -722,6 +722,8 @@ def clear():
 
 def third():
     r = rng(2100)
+    a = base((226, 170, 36), 4, 71); a[3:12, 3:13] = (255, 250, 220); a[3:12, ::3] = (150, 110, 26); a[13:] = (52, 50, 48); T("work_lamp", a)          # 籠罩著的工作燈
+    a = base((70, 74, 82), 4, 72); _frame(a, (42, 44, 50)); a[4:12, 4:12] = (34, 36, 42); a[6:10, 6:10] = (255, 196, 96); a[7:9, 7:9] = (255, 240, 200); T("home_anchor", a)
     a = base((150, 138, 122), 3, 1)                                  # 21：棕灰條紋地毯
     a[2:6] = np.array((98, 84, 72)) + r.normal(0, 3, (4, 16, 1)); a[10:14] = np.array((98, 84, 72)) + r.normal(0, 3, (4, 16, 1))
     T("striped_carpet", a)
@@ -1065,6 +1067,7 @@ def fourth():
 
 
 def tall_doors():
+    tall_door("return_door", (46, 116, 74), 41, window_door, (28, 74, 48))
     tall_door("rusty_door", (122, 70, 42), 31, lambda a: (window_door(a), stains(a[:16], 3, 4, 3, 0.7), stains(a[16:], 4, 5, 3, 0.66)), (80, 46, 30))
     tall_door("wooden_door", (112, 78, 46), 12, panels, (84, 58, 34))
     tall_door("dark_wood_door", (58, 38, 24), 17, panels, (40, 26, 16))

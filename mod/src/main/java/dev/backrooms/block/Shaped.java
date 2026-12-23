@@ -54,6 +54,13 @@ public final class Shaped {
         }
     }
 
+    /** 工作燈：一碰就拆得下來，拿在手上也會亮。 */
+    public static class HandLamp extends Block {
+        private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 11, 12);
+        public HandLamp(Properties p) { super(p); }
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return SHAPE; }
+    }
+
     /** 門牌：0–9；10 = 笑臉；11 = 飛機。 */
     public static class Digit extends Block {
         public static final IntegerProperty N = IntegerProperty.create("n", 0, 11);

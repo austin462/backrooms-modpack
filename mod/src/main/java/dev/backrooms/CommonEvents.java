@@ -24,7 +24,20 @@ public final class CommonEvents {
     @SubscribeEvent
     public static void onRightClickBlock(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
         dev.backrooms.item.ObjectItem.onRightClickBlock(e);
+        if (!e.isCanceled() && e.getEntity() instanceof ServerPlayer b) barrel(b, e.getPos());
         if (!e.isCanceled() && e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && e.getEntity() instanceof ServerPlayer p) SpecialExits.used(p, e.getPos());
+    }
+
+    /** 原本就在那裡的木桶：第一次打開才決定裡面有沒有東西（大約一半是空的）。 */
+    private static void barrel(ServerPlayer p, BlockPos pos) {
+        var level = p.serverLevel();
+        if (!Levels.isBackrooms(level.dimension()) || !level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.BARREL)
+                || !(level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity be)
+                || be.getPersistentData().getBoolean("backrooms_rolled") || be.getLootTable() != null) return;
+        be.getPersistentData().putBoolean("backrooms_rolled", true);
+        be.setChanged();
+        if (be.isEmpty() && Bounds.isOriginal(level, pos, level.getBlockState(pos)))
+            be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, BackroomsMod.id("chests/barrel")), pos.asLong() ^ level.getSeed());
     }
 
     @SubscribeEvent
@@ -52,12 +65,16 @@ public final class CommonEvents {
             Noclip.randomJump(player);
             return;
         }
-        if (here != null) { SpecialExits.tick(player); Hazards.tick(player); }
+        if (here != null) { SpecialExits.tick(player); Hazards.tick(player); ThinWalls.tick(player); }
         if (here != null && player.tickCount % 20 == 0) { ThinWalls.second(player); SpecialExits.second(player); Hazards.second(player); }
         if (here == Levels.LEVEL_0) Lobby.tick(player);
         else if (here != null) Dread.tick(player);
 
         if (player.tickCount % 20 != 0 || player.isCreative() || player.isSpectator()) return;
+        dev.backrooms.entity.Bosses.tidy(player);
+        if (here != null) { Stages.second(player); dev.backrooms.entity.Bosses.second(player); }
+        Stages.ail(player);
+        if (!player.isAlive()) return;
 
         float sanity = Sanity.get(player);
         if (here == null) {
@@ -79,7 +96,7 @@ public final class CommonEvents {
             player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0, false, false));
         }
         if (sanity <= 0 && player.tickCount % 100 == 0) {
-            player.hurt(player.damageSources().magic(), 1f);
+            Hurt.hit(player, "madness", 1f);
         }
     }
 
@@ -89,6 +106,11 @@ public final class CommonEvents {
     /** 後室沒有出口，死亡也不是：在後室死去的人會在 Level 0 的某處醒來。 */
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
+        // 家在哪裡、上一個做好的層：死了也記得
+        for (String k : new String[] {"backrooms_home", "backrooms_home_back", "backrooms_built"}) {
+            var tag = event.getOriginal().getPersistentData().get(k);
+            if (tag != null) event.getEntity().getPersistentData().put(k, tag.copy());
+        }
         if (event.isWasDeath() && event.getOriginal() instanceof ServerPlayer old && (Levels.isBackrooms(old.level().dimension()) || dev.backrooms.obj.Visits.isVisit(old))) {
             DIED_INSIDE.add(old.getUUID());
         }
@@ -98,6 +120,8 @@ public final class CommonEvents {
     public static void onRespawnInside(PlayerEvent.PlayerRespawnEvent event) {
         if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player)) return;
         if (!DIED_INSIDE.remove(player.getUUID())) return;
+        Stages.reset(player);
+        if (Home.wake(player)) return;
         Noclip.travel(player, Levels.LEVEL_0.key(), Noclip.Mode.NOCLIP);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("backrooms.woke_up"), false);
     }
@@ -154,6 +178,12 @@ public final class CommonEvents {
                 && Bounds.isOriginal(event.getLevel(), event.getPos(), event.getState())) event.setCanceled(true);
     }
 
+    /** 巨大的聲響（小小會昏頭）。 */
+    @SubscribeEvent
+    public static void onBang(net.neoforged.neoforge.event.level.ExplosionEvent.Start event) {
+        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel l) dev.backrooms.entity.Bosses.noise(l, event.getExplosion().center());
+    }
+
     /** 爆炸炸不開後室的結構。 */
     @SubscribeEvent
     public static void onExplode(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate event) {
@@ -189,7 +219,7 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) { Lobby.forget(p); Dread.forget(p); Matrix.forget(p); }
+        if (event.getEntity() instanceof ServerPlayer p) { Lobby.forget(p); Dread.forget(p); Matrix.forget(p); ThinWalls.forget(p); Stages.forgetPlayer(p); }
     }
 
     @SubscribeEvent

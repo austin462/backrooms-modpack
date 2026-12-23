@@ -48,12 +48,14 @@ public final class Nineties {
 
         L92() { super("level_92"); }
 
+        static boolean hot(long seed, int cx, int cz) { return u(seed, cx, cz, 1311) < 0.22; }
+
         @Override public BlockPos spawn(int x, int z, long seed) { return at(fd(x, P) * P + 56, F + 1, fd(z, P) * P + 60); }
 
         @Override
         public void column(Writer w, int x, int z, long seed) {
             int cx = fd(x, P), cz = fd(z, P), dx = fm(x, P) - 56, dz = fm(z, P) - 56, ax = Math.abs(dx), az = Math.abs(dz);
-            boolean hot = u(seed, cx, cz, 1311) < 0.22;                                  // 輻射區：塌了、沒有燈
+            boolean hot = hot(seed, cx, cz);                                  // 輻射區：塌了、沒有燈
             w.fill(x, F - 1, F, z, conc);
             if (ax <= 24 && az <= 24) { bunker(w, x, z, dx, dz, ax, az, cx, cz, hot, seed); return; }
             double lane = Math.min(1, (Math.max(ax, az) - 24) / 8.0) * Math.min(1, (56 - Math.max(ax, az)) / 8.0);

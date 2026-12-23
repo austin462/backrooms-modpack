@@ -38,12 +38,16 @@ import net.minecraft.world.phys.Vec3;
  * 全部只送給這個玩家看，世界本身沒有改變。間隔 1–4 分鐘，理智越低越密。
  */
 public final class Dread {
-    public enum Event { SOUND, STEPS, LIGHTS, WATCHER }
+    public enum Event { SOUND, STEPS, LIGHTS, WATCHER, KNOCK, BREATH, RUN }
+
+    /** 隨便一種。 */
+    public static Event any(net.minecraft.util.RandomSource r) { return Event.values()[r.nextInt(Event.values().length)]; }
 
     private static final class State {
         int wait = 1200, still, walked;
         final List<BlockPos> toDark = new ArrayList<>(), dark = new ArrayList<>();
-        int restoreAt, stepsLeft, stepAt;
+        int restoreAt, stepsLeft, stepAt, runLeft, knocks, knockAt;
+        Vec3 knockPos;
         Vec3 stepFrom;
         int watcher, watcherUntil;
         Vec3 watcherAt;
@@ -59,7 +63,7 @@ public final class Dread {
         State s = STATES.computeIfAbsent(p.getUUID(), k -> new State());
         if (s.level != level) {          // 換層：客戶端整個重載了，舊的假象跟著消失
             s.level = level;
-            s.toDark.clear(); s.dark.clear(); s.watcher = 0; s.stepsLeft = 0;
+            s.toDark.clear(); s.dark.clear(); s.watcher = 0; s.stepsLeft = 0; s.runLeft = 0; s.knocks = 0;
             s.wait = 900 + p.getRandom().nextInt(1200);
         }
         if (!(level.getChunkSource().getGenerator() instanceof BackroomsChunkGenerator)) return;
@@ -75,9 +79,10 @@ public final class Dread {
         }
         if (--s.wait > 0) return;
         float sanity = Sanity.get(p) / 100f;
-        s.wait = (int) ((1300 + p.getRandom().nextInt(3500)) * (0.35f + 0.65f * sanity));
+        // 理智越低、這一層惡化得越厲害、安靜得越久，來得越密
+        s.wait = (int) ((900 + p.getRandom().nextInt(2400)) * (0.35f + 0.65f * sanity) * (1 - 0.5f * Stages.intensity(p)) * (Stages.quiet(p) > 600 ? 0.7f : 1));
         float r = p.getRandom().nextFloat();
-        Event e = r < 0.5f ? Event.SOUND : r < 0.75f ? Event.LIGHTS : r < 0.88f ? Event.WATCHER : Event.STEPS;
+        Event e = r < 0.36f ? Event.SOUND : r < 0.54f ? Event.LIGHTS : r < 0.68f ? Event.WATCHER : r < 0.78f ? Event.STEPS : r < 0.88f ? Event.KNOCK : r < 0.96f ? Event.BREATH : Event.RUN;
         if (!fire(p, e)) fire(p, Event.SOUND);
     }
 
@@ -95,7 +100,32 @@ public final class Dread {
             }
             case LIGHTS -> lights(p, s);
             case WATCHER -> watcher(p, s);
+            case KNOCK -> knock(p, s);
+            case BREATH -> {                       // 就在耳朵後面
+                play(p, ModSounds.BREATH, p.getEyePosition().add(flatLook(p).scale(-1.2)), 0.8f, 0.75f + p.getRandom().nextFloat() * 0.15f);
+                yield true;
+            }
+            case RUN -> {                          // 從背後跑過來，到你身後停住
+                s.stepFrom = p.position().add(flatLook(p).yRot((p.getRandom().nextFloat() - 0.5f) * 0.8f).scale(-24));
+                s.runLeft = 16;
+                yield true;
+            }
         };
+    }
+
+    /** 最近的一面牆，從另一邊敲三下。 */
+    private static boolean knock(ServerPlayer p, State s) {
+        double a0 = p.getRandom().nextDouble() * Math.PI * 2;
+        for (int i = 0; i < 8; i++) {
+            Vec3 to = p.getEyePosition().add(Math.cos(a0 + i * Math.PI / 4) * 9, 0, Math.sin(a0 + i * Math.PI / 4) * 9);
+            var hit = p.level().clip(new ClipContext(p.getEyePosition(), to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+            if (hit.getType() != HitResult.Type.BLOCK) continue;
+            s.knockPos = hit.getLocation();
+            s.knocks = 3;
+            s.knockAt = p.tickCount + 5;
+            return true;
+        }
+        return false;
     }
 
     private static Vec3 flatLook(ServerPlayer p) {
@@ -191,6 +221,16 @@ public final class Dread {
     }
 
     private static void run(ServerPlayer p, State s) {
+        if (s.knocks > 0 && p.tickCount >= s.knockAt) {
+            play(p, Holder.direct(net.minecraft.sounds.SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR), s.knockPos, 0.35f, 0.55f);
+            s.knocks--;
+            s.knockAt = p.tickCount + 13;
+        }
+        if (s.runLeft > 0 && p.tickCount % 5 == 0) {
+            s.runLeft--;
+            Vec3 at = p.position().add(s.stepFrom.subtract(p.position()).scale((s.runLeft + 1) / 17.0));
+            play(p, Holder.direct(p.level().getBlockState(p.getOnPos()).getSoundType().getStepSound()), at, 0.9f, 0.8f);
+        }
         if (s.stepsLeft > 0 && p.tickCount >= s.stepAt) {
             BlockPos under = BlockPos.containing(p.getX(), p.getY() - 0.2, p.getZ());
             SoundEvent step = p.level().getBlockState(under).getSoundType().getStepSound();

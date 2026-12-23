@@ -52,7 +52,7 @@ E(13, "tall", 0xD8D8E0, 0xA0A0B0, "blank", "hunter", 30, 1, 0.28, fly=True, fx="
 E(14, "spider", 0x5A4030, 0x3A2A20, "eyes", "ambush", 35, 8, 0.32, glow=0xD03020, w=4, snd="spider", pat="shell")
 E(16, "spider", 0x2A2420, 0x504030, "many", "ambush", 60, 10, 0.15, s=1.8, glow=0xB0F040, w=2, snd="spider", fx="slow", pat="shell")
 E(17, "humanoid", 0x6A7A5A, 0xD8C8A0, "hollow", "hunter", 20, 4, 0.24, w=4, snd="husk", fx="poison", pat="spots")
-E(18, "tall", 0x2A1A1A, 0x8A1A1A, "eyes", "friendly", 200, 14, 0.25, s=1.2, glow=0xFF2020, talk=True, uniq=True, w=1, lv=[5], snd="none")
+E(18, "tall", 0x2A1A1A, 0x8A1A1A, "eyes", "friendly", 260, 13, 0.30, s=1.2, glow=0xFF2020, talk=True, uniq=True, w=1, lv=[5], snd="none")
 E(22, "kite", 0xE04040, 0xF0D040, "eyes", "passive", 6, 0, 0.25, w=3, snd="none", pat="stripes")
 E(23, "quad_tall", 0x4A3020, 0x2A1A10, "eyes", "flee", 30, 0, 0.30, w=2, snd="horse", pat="fur")
 E(25, "small", 0x2A2A2A, 0xD8D0B0, "eyes", "flee", 12, 0, 0.30, w=3, snd="fox")
@@ -180,7 +180,7 @@ E(232, "humanoid", 0x4A6A6A, 0x2A4A4A, "hollow", "hunter", 30, 7, 0.27, w=3, snd
 E(234, "humanoid", 0x5A5A5A, 0x3A3A3A, "eyes", "hunter", 30, 6, 0.27, w=2, snd="none")
 E(250, "car", 0x7A7A80, 0x2A2A2A, "none", "friendly", 15, 0, 0.25, s=0.35, w=2, snd="none", pat="metal")
 E(283, "fish", 0x7A8A9A, 0xE0E0E0, "eyes", "hunter", 25, 7, 0.32, w=3, snd="guardian")
-E(299, "fish", 0x6A2A3A, 0xC06070, "many", "neutral", 200, 14, 0.20, s=3.0, uniq=True, w=1, snd="guardian")
+E(299, "kraken", 0x6A2A3A, 0xC06070, "eyes", "static", 1000, 14, 0.0, s=5.5, uniq=True, w=1, snd="guardian", lv=[29])          # 克拉肯：一直在休眠
 E(315, "moth", 0x3A2A20, 0xFFB040, "none", "passive", 2, 0, 0.30, s=0.3, bright=True, grp=(2, 4), w=3, snd="none")
 E(326, "blob", 0x1A1A2A, 0x8A1A2A, "eyes", "ambush", 40, 8, 0.30, glow=0xFF2030, w=2, snd="none")
 E(332, "small", 0xE0A030, 0x5A5A6A, "eyes", "friendly", 20, 0, 0.25, talk=True, w=2, snd="none")
@@ -201,7 +201,7 @@ E(776, "car", 0x7A5A3A, 0x5A5A5A, "eyes", "hunter", 60, 10, 0.35, glow=0xFFD060,
 E(777, "car", 0x5A1A10, 0x1A1A1A, "eyes", "hunter", 80, 14, 0.40, glow=0xFFF0C0, uniq=True, w=1, snd="none", pat="metal")
 E(800, "humanoid", 0xF0F0F0, 0x8A1A1A, "hollow", "hunter", 70, 10, 0.28, s=1.2, uniq=True, w=1, snd="none")
 E(888, "quad_tall", 0x1A1A1A, 0x3A3A3A, "eyes", "angel", 60, 10, 0.32, glow=0xE0E0E0, uniq=True, w=1, snd="horse")
-E(900, "tall", 0x0A0A0A, 0x0A0A0A, "eyes", "smiler", 60, 10, 0.30, s=1.5, glow=0xFFFFFF, dark=True, uniq=True, w=1, snd="none")
+E(900, "rider", 0x140C0A, 0x0A0A0C, "eyes", "hunter", 260, 10, 0.30, s=1.15, glow=0xFF7020, uniq=True, w=1, snd="none", lv=[9])     # 九層之靈：無首的騎士（BossEntity）
 E(987, "tall", 0x4A4A4A, 0x8A1A1A, "eyes", "static", 300, 0, 0.0, s=2.2, glow=0xFF4020, aura=0.5, uniq=True, w=1, snd="none")
 
 # Wiki 上有、但這裡不做成生物的（概念、病毒、黑洞、軟體、建築、團體、已滅絕、故事）：
@@ -213,7 +213,11 @@ SKIPPED = [1, 19, 21, 52, 55, 64, 65, 69, 74, 80, 82, 85, 106, 123, 125, 128, 12
 E(9024, "spider", 0xD8D0B8, 0xA89878, "eyes", "passive", 16, 0, 0.22, s=1.3, w=5, grp=(3, 6), snd="none", lv=[24])               # 月蟎：無害，會避開人
 E(9030, "floater", 0x8A6AB0, 0xC8A8E0, "eyes", "hunter", 14, 3, 0.30, s=0.6, w=5, fx="hypnosis", aura=0.4, snd="none", lv=[30])     # 記憶潛伏者：小型魷魚
 E(9031, "humanoid", 0xE0B090, 0x30343C, "blank", "friendly", 30, 0, 0.23, w=6, talk=True, uniq=True, snd="none", lv=[31])        # 教練：條紋教練服、棕髮的無面人
-E(9032, "tall", 0xD8D0C0, 0x101014, "hollow", "stalker", 300, 0, 0.22, w=3, aura=0.3, uniq=True, snd="none", lv=[32])             # 骷髏女皇：高大、破舊的黑裙
+E(9032, "queen", 0xD8D0C0, 0x18181E, c3=0x6A5A30, face="hollow", ai="stalker", hp=320, dmg=0, spd=0.22, s=1.3, w=1, uniq=True, snd="none", lv=[32])             # 骷髏女皇：高大、破舊的黑裙
+E(9132, "gown", 0xE8DCD4, 0xC86A20, c3=0x14100E, face="eyes", ai="passive", hp=40, dmg=0, spd=0.22, w=1, uniq=True, snd="none", lv=[32])                       # 貝麗：橙色長裙、面色蒼白
+E(9007, "serpent", 0x10161C, 0x2A3A44, "many", "hunter", 420, 14, 0.4, s=7.0, uniq=True, fly=True, glow=0xB0E8E0, w=1, snd="guardian", lv=[7])   # 七層之物
+E(9107, "fish", 0x5A7A80, 0xB0C0B8, "hollow", "hunter", 300, 10, 0.4, s=5.0, uniq=True, w=1, snd="guardian", lv=[7])                # 小小
+E(9077, "spider", 0x4A3626, 0xA08050, "many", "hunter", 280, 11, 0.30, s=1.9, glow=0xD0F060, uniq=True, w=1, snd="spider", pat="shell", lv=[77])   # Nguithr'xurh 女王
 E(9040, "tall", 0xD8B090, 0x2868D8, "eyes", "friendly", 60, 0, 0.18, w=4, talk=True, uniq=True, snd="none", lv=[40])             # Pat：拉長的人形、亮藍襯衫
 E(9041, "serpent", 0x8A8478, 0x5A544A, "hollow", "ambush", 40, 7, 0.28, s=2.0, w=3, snd="silverfish", lv=[41])                    # 膠原利維坦：半石化的骨骼
 E(9046, "floater", 0xD8B870, 0xB08840, "hollow", "hunter", 24, 6, 0.32, s=1.4, w=5, snd="none", lv=[46])                          # 沙靈
@@ -231,6 +235,8 @@ E(9098, "humanoid", 0xB0A090, 0x707078, "blank", "static", 20, 0, 0.0, w=6, snd=
 E(9099, "humanoid", 0x8A6A50, 0x6A3A20, "hollow", "friendly", 30, 0, 0.20, w=8, talk=True, lv=[99])                              # 鎮上的食屍鬼
 
 NAMES = {
+    18: ("The Beast of Level 5", "第五層的野獸"), 9007: ("The Thing on Level 7", "七層之物"), 9107: ("Tiny", "小小"),
+    9132: ("Belle", "貝麗"), 9077: ("Nguithr'xurh Queen", "Nguithr'xurh 女王"),
     9057: ("The Painter", "畫家"), 9157: ("The Muralist", "壁畫師"), 9061: ("Caddy", "球童"), 9161: ("Greenskeeper", "果嶺維護員"),
     9064: ("Lurker", "潛伏者"), 9080: ("Resident", "模糊的居民"), 9085: ("Robot Pet", "機器寵物"), 9097: ("Ghoul", "食屍鬼"),
     9098: ("Unfocused Guest", "失焦的客人"), 9099: ("Ghoultown Local", "食屍鬼鎮民"),

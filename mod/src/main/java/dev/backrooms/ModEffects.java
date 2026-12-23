@@ -35,6 +35,20 @@ public final class ModEffects {
     /** 奧塔瓦靜謐燈：五米內沒有任何聲音。 */
     public static final DeferredHolder<MobEffect, MobEffect> HUSH = EFFECTS.register("hush", () -> new Plain(MobEffectCategory.BENEFICIAL, 0x7060A0));
 
+    // 待得越久、走得越遠越糟（見 Stages.java）
+    /** 依戀：很舒服，不想走。 */
+    public static final DeferredHolder<MobEffect, MobEffect> ATTACHMENT = EFFECTS.register("attachment", () -> new Plain(MobEffectCategory.NEUTRAL, 0xE8B070));
+    /** 腐化：這個地方開始進到你腦子裡。 */
+    public static final DeferredHolder<MobEffect, MobEffect> CORRUPTION = EFFECTS.register("corruption", () -> new Plain(MobEffectCategory.HARMFUL, 0x4A6A30));
+    /** 被注視。 */
+    public static final DeferredHolder<MobEffect, MobEffect> WATCHED = EFFECTS.register("watched", () -> new Plain(MobEffectCategory.HARMFUL, 0xB03030));
+    /** 失真：分不清楚哪個是真的。 */
+    public static final DeferredHolder<MobEffect, MobEffect> UNREALITY = EFFECTS.register("unreality", () -> new Plain(MobEffectCategory.HARMFUL, 0xC0C8E0));
+    /** 活體深淵的侵染。 */
+    public static final DeferredHolder<MobEffect, MobEffect> INFECTION = EFFECTS.register("infection", () -> new Plain(MobEffectCategory.HARMFUL, 0x18141C));
+    /** 輻射病。 */
+    public static final DeferredHolder<MobEffect, MobEffect> RADIATION = EFFECTS.register("radiation", () -> new Plain(MobEffectCategory.HARMFUL, 0x9AE040));
+
     static class Plain extends MobEffect {
         Plain(MobEffectCategory c, int color) { super(c, color); }
     }

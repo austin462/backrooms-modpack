@@ -31,10 +31,13 @@ public final class EntitySpawner {
     public static void tick(ServerPlayer p) {
         if (p.tickCount % 200 != 37 || p.isSpectator() || !(p.level() instanceof ServerLevel level)) return;
         List<EntityDef> pool = EntityDef.BY_LEVEL.get(level.dimension().location().getPath());
+        if (pool != null) pool = pool.stream().filter(d -> !Bosses.IDS.contains(d.n())).toList();
         if (pool == null || pool.isEmpty() || !level.dimension().location().getNamespace().equals("backrooms")) return;
         RandomSource r = p.getRandom();
         float chance = CHANCE.getOrDefault(level.dimension().location().getPath(), 0.04f);
-        if (r.nextFloat() > chance) return;
+        // 太久沒遇到東西，機率就慢慢往上爬；那一層惡化得越厲害也越高
+        float rate = chance <= 0.01f ? chance : chance * 1.6f * (1 + Math.min(4, dev.backrooms.Stages.quiet(p) / 240f)) * (1 + dev.backrooms.Stages.intensity(p));
+        if (r.nextFloat() > rate) return;
         List<BackroomsEntity> near = level.getEntitiesOfClass(BackroomsEntity.class, p.getBoundingBox().inflate(64));
         if (near.size() >= TOTAL_CAP) return;
         EntityDef d = pick(pool, r);
@@ -53,6 +56,7 @@ public final class EntitySpawner {
                     r.nextFloat() * 360, 0);
             e.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null);
             level.addFreshEntity(e);
+            if (d.hostile()) dev.backrooms.Stages.met(p);
         }
     }
 

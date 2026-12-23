@@ -25,6 +25,9 @@ public final class ModItems {
             dev.backrooms.item.FlashlightItem::new, new Item.Properties().stacksTo(1).durability(dev.backrooms.item.FlashlightItem.CAPACITY));
     public static final DeferredItem<Item> BATTERY = ITEMS.registerSimpleItem("battery", new Item.Properties().stacksTo(16));
 
+    /** 回家（見 Home.java）。 */
+    public static final DeferredItem<dev.backrooms.item.HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", dev.backrooms.item.HomeKeyItem::new, new Item.Properties().stacksTo(1));
+
     static {
         ModBlocks.BLOCKS.getEntries().forEach(b -> { if (b != ModBlocks.FLASHLIGHT_BEAM && b != ModBlocks.LOOSE_ITEM && b != ModBlocks.WARPBERRY_BUSH) ITEMS.registerSimpleBlockItem(b); });
     }

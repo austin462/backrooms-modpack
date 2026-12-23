@@ -73,12 +73,45 @@
 			rewards: [ ]
 		}
 		{
+			id: "37B03550F1D3705B"
+			icon: { id: "backrooms:home_anchor" }
+			shape: "square"
+			x: 7.5d
+			y: 0d
+			dependencies: ["77D3C2A9B04B925C"]
+			hide_until_deps_complete: true
+			tasks: [{ id: "57789AD8CF225684", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "02D2EB8F5F8CC8E3"
+			icon: { id: "minecraft:candle" }
+			shape: "square"
+			x: 7.5d
+			y: 1.5d
+			dependencies: ["37B03550F1D3705B"]
+			hide_until_deps_complete: true
+			tasks: [{ id: "62EDDF630C2D344A", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
+			id: "6267A1147CE66347"
+			icon: { id: "minecraft:wither_skeleton_skull" }
+			shape: "square"
+			x: 7.5d
+			y: 3d
+			dependencies: ["02D2EB8F5F8CC8E3"]
+			hide_until_deps_complete: true
+			tasks: [{ id: "3C913ECC8A190263", type: "checkmark" }]
+			rewards: [ ]
+		}
+		{
 			id: "6CE95DC64AB280E3"
 			icon: { id: "minecraft:compass" }
 			shape: "square"
 			x: 3d
 			y: 1.5d
-			dependencies: ["77D3C2A9B04B925C"]
+			dependencies: ["6267A1147CE66347"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "6567D0C5A0EB7289", type: "checkmark" }]
 			rewards: [ ]

@@ -37,12 +37,12 @@ HANDBOOK = [
     ("welcome", 0, 0, "backrooms:yellow_wallpaper", text(
         "這裡是後室", "沒有終點的地方。", [
             "這個模組包盡量照著&6後室 Wiki&r 還原：每一層的樣子、怎麼進去、怎麼離開。",
-            "這裡沒有王要打、沒有通關畫面，也&c沒有回到現實的門&r。",
+            "這裡沒有通關畫面，也&c沒有回到現實的門&r。有些層住著打不贏也沒關係的東西——見「它們的主人」。",
             "", "慢慢走、仔細看。你能做的，就是活下去，然後記下你看到的地方。",
             "", "這本手冊的每一條讀完後，按下勾勾即可。"],
         "This Is the Backrooms", "A place with no ending.", [
             "This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.",
-            "There is no boss, no credits screen, and &cno door back to reality&r.",
+            "There is no credits screen, and &cno door back to reality&r. Some levels have a master; you do not have to win. See 'Their Masters'.",
             "", "Walk slowly and look closely. All you can do is survive and record the places you see.",
             "", "Tick the checkmark once you have read each entry."])),
     ("entering", 1.5, 0, "minecraft:stone", text(
@@ -94,11 +94,52 @@ HANDBOOK = [
         "三種出口", "門、閾界、切出。", [
             "&e門&r：&e碰到&r就會進去，不用按任何鍵。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
             "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。",
-            "&e切出&r：薄弱的牆會&e掉碎屑、發出低沉的嗡鳴&r，循著聲音找到它，面對它&e按住 W 五秒&r就會穿過去。推三秒後畫面會告訴你：「實心」就換一面牆，「牆在往後退」就繼續推。也可以掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
+            "&e切出&r：薄弱的牆會&e閃一下黑、掉碎屑、發出低沉的嗡鳴&r（十二格內，每三秒一次），循著聲音找到它，面對它&e按住 W 五秒&r就會穿過去。推三秒後畫面會告訴你：「實心」就換一面牆，「牆在往後退」就繼續推。也可以掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
         "Three Kinds of Exits", "Doors, thresholds, noclips.", [
             "&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.",
             "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
-            "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
+            "&eNoclips&r: thin walls &eflicker black, shed crumbs and hum&r (within twelve blocks, every three seconds). Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
+    ("home", 7.5, 0, "backrooms:home_anchor", text(
+        "家", "一個你可以一直回去的地方。", [
+            "&e歸途錨&r：木板×4、鐵錠×4、電池×1。放在後室任何一層，對它&e按右鍵&r，那裡就是家。",
+            "&e家門鑰匙&r：鐵錠×2、電池×1、杏仁水×1。&e按住右鍵五秒&r回家；在家附近再用一次，回到剛才離開的地方。冷卻三分鐘，被拆錨、被追殺時不能用。",
+            "死在後室，也會在家裡醒來。沒有家的人醒在 Level 0。",
+            "", "回不了現實。家只能在這裡。"],
+        "Home", "Somewhere you can always go back to.", [
+            "&eHomeward Anchor&r: 4 planks, 4 iron ingots, 1 battery. Place it on any Backrooms level and &eright-click it&r: that is home.",
+            "&eHouse Key&r: 2 iron ingots, 1 battery, 1 almond water. &eHold right-click for five seconds&r to go home; use it again near home to return to where you were. Three-minute cooldown; useless while something is hunting you.",
+            "If you die in the Backrooms you wake up at home. Without one, you wake up on Level 0.",
+            "", "It does not lead back to reality. Home can only be here."])),
+    ("stages", 7.5, 1.5, "minecraft:candle", text(
+        "溫水煮青蛙", "它不會一開始就告訴你。", [
+            "有些層&e待得越久、或走得越遠，就越糟&r：",
+            "- &e依戀&r：很舒服，理智還會回升。然後你會打不開門（多試幾次）。",
+            "- &e腐化&r：越深入越嚴重，回頭走就會好。",
+            "- &e被注視&r、&e失真&r：離開那裡，或打開燈。杏仁水能治失真。",
+            "- &e深淵侵染&r、&e輻射病&r：離開之後也不會好，要喝杏仁水。輻射的症狀比劑量晚來。"],
+        "Boiled Frogs", "It will not tell you at the start.", [
+            "Some levels get worse &ethe longer you stay or the farther you go&r:",
+            "- &eAttachment&r: comfortable, even good for your sanity. Then you cannot make yourself open the door (keep trying).",
+            "- &eCorruption&r: worse the deeper you go. Turn back and it fades.",
+            "- &eWatched&r, &eUnreality&r: leave, or turn on a light. Almond water cures unreality.",
+            "- &eAbyssal Infection&r, &eRadiation Sickness&r: leaving does not cure them, almond water does. Radiation shows later than the dose."])),
+    ("masters", 7.5, 3, "minecraft:wither_skeleton_skull", text(
+        "它們的主人", "你不必贏。", [
+            "&eLevel 5&r 貝弗莉室：牠會先跟你談生意。別握手。",
+            "&eLevel 7&r：深處的怕光，淺處的怕吵。牠們不會離開自己的水域。",
+            "&eLevel 9&r：聽見馬蹄聲就找一面牆。",
+            "&eLevel 29&r：外海的漩渦下面睡著什麼。別靠近。",
+            "&eLevel 32&r：別跟著橙裙子的女人走。如果跟了，就跪下。",
+            "&eLevel 77&r 的林子：女王吐絲前會停一下。",
+            "", "走得夠遠，牠們就會放棄。"],
+        "Their Masters", "You do not have to win.", [
+            "&eLevel 5&r, the Beverly Room: it will offer you a deal. Do not shake on it.",
+            "&eLevel 7&r: the deep one fears light, the shallow one fears noise. Neither leaves its own water.",
+            "&eLevel 9&r: when you hear hooves, find a wall.",
+            "&eLevel 29&r: something sleeps under the whirlpool offshore. Stay away.",
+            "&eLevel 32&r: do not follow the woman in orange. If you did, kneel.",
+            "&eLevel 77&r's woods: the queen pauses before she spits.",
+            "", "Get far enough away and they give up."])),
     ("clipp", 3, 1.5, "minecraft:compass", text(
         "C.L.I.P.P. 協議", "進入陌生層級時。", [
             "Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：",

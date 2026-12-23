@@ -64,6 +64,12 @@ public class ExitDoorBlock extends Block {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (level.isClientSide || !(entity instanceof ServerPlayer sp) || sp.isSpectator() || sp.isOnPortalCooldown()) return;
+        if (style.equals("return")) {
+            level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.9f);
+            Noclip.travel(sp, Noclip.lastBuilt(sp), Noclip.Mode.DOOR);
+            return;
+        }
+        if (dev.backrooms.Stages.holdsBack(sp)) return;
         if (dev.backrooms.Matrix.door(sp, pos) || dev.backrooms.DoorNumber.flight(sp, pos)) return;
         // 留聲機還在響的時候，門打不開
         boolean jammed = dev.backrooms.obj.Props.doorsLocked(sp);

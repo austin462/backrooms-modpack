@@ -19,6 +19,7 @@ public class AlmondWaterItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (entity instanceof ServerPlayer player) {
             Sanity.add(player, 35f);
+            dev.backrooms.Stages.almond(player);
         }
         ItemStack remaining = super.finishUsingItem(stack, level, entity);
         if (entity instanceof net.minecraft.world.entity.player.Player p && !p.getAbilities().instabuild) {

@@ -70,7 +70,38 @@ public final class PlaceholderLayout {
         };
     }
 
-    public static Layout create(Levels.Placeholder p) {
+    public static Layout create(Levels.Placeholder p) { return new Return(p.kind(), base(p)); }
+
+    /** 每 48 格一定有一扇綠色的門：回到上一個做好的層。每一層樓都有。 */
+    record Return(Kind kind, Layout in) implements Layout {
+        static final int P = 48;
+
+        /** 這一格的門在哪（方塊座標 x, z）。 */
+        static int[] door(Kind kind, long seed, int x, int z) {
+            int cx = fd(x, P), cz = fd(z, P);
+            if (kind == Kind.OCEAN) return new int[] {cx * P + 12, cz * P + 12};                              // 小島中間
+            if (kind == Kind.CITY) return new int[] {fd(cx * P + 20, 32) * 32 + 7, cz * P + 24};             // 人行道上
+            int c = kind.indoor ? kind.cell : P, k = kind.indoor ? Math.max(1, P / c) : 1;                     // 房間正中央附近，不會卡在牆裡
+            return new int[] {fd(cx * P + ri(seed, cx, cz, 701, P / 2), c) * c + c / 2 + (k & 1), cz * P + 8 + ri(seed, cx, cz, 702, 32)};
+        }
+
+        @Override public net.minecraft.core.BlockPos spawn(int x, int z, long seed) { return in.spawn(x, z, seed); }
+
+        @Override
+        public void column(Writer w, int x, int z, long seed) {
+            in.column(w, x, z, seed);
+            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+                int[] d = door(kind, seed, x + i * P, z + j * P);
+                int ax = Math.abs(x - d[0]), az = Math.abs(z - d[1]);
+                if (ax > 2 || az > 2) continue;
+                w.fill(x, F + 1, F + 4, z, Blocks.AIR.defaultBlockState());
+                if (ax == 0 && az == 0) { w.fill(x, F + 1, F + 2, z, m(ModBlocks.RETURN_DOOR)); w.set(x, F + 3, z, m(ModBlocks.EXIT_SIGN)); }
+                return;
+            }
+        }
+    }
+
+    private static Layout base(Levels.Placeholder p) {
         Kind k = p.kind();
         if (k.indoor) {
             Palette pal = palette(k, p.variant());

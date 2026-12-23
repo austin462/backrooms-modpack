@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "tools",
+  "pattern": [
+    "I ",
+    "IB",
+    " A"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "backrooms:battery"
+    },
+    "A": {
+      "item": "backrooms:almond_water"
+    }
+  },
+  "result": {
+    "id": "backrooms:home_key",
+    "count": 1
+  }
+}
