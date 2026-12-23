@@ -272,6 +272,14 @@ final class Forties {
                 w.fill(x, y + 1, y + 6, z, AIR);
                 if (la && lb && fm(a, 20) == 10 && fm(b, 20) == 10) w.set(x, y + 7, z, orange);
             } else {
+                // 照片：昏暗的觀景廳，一整面一整面透著青光的大玻璃窗
+                int ga = fm(a, 20) - 10, gb = fm(b, 20) - 10;
+                if (d < 60 && Math.abs(b) > 4 && u(seed, fd(a - 10, 20), fd(b - 10, 20), 564) < 0.6) {
+                    boolean e = Math.abs(ga) == 2 || Math.abs(gb) == 2;
+                    if (e && fm(a + b, 6) != 0) { w.fill(x, y + 2, y + 6, z, glass); return; }
+                    if (!e) { w.fill(x, y + 2, y + 7, z, WATER); w.set(x, y + 1, z, u(seed, x, z, 565) < 0.12 ? v(Blocks.SEA_LANTERN) : v(Blocks.SAND)); if (u(seed, x, z, 566) < 0.05) w.fill(x, y + 2, y + 3, z, v(Blocks.TUBE_CORAL_BLOCK)); return; }
+                    if (e) return;
+                }
                 boolean near = Math.abs(fm(a, 20) - 10) == 2 && fm(b, 20) == 0;
                 double r = u(seed, x, z, 563);
                 if (near && r < 0.5) { BlockState k = door(r < 0.38 ? "metal" : "vent"); if (k != null) { putDoor(w, x, y + 1, z, k); w.set(x, y + 3, z, SIGN); } }
@@ -290,7 +298,7 @@ final class Forties {
     /** 44 腐蝕的零售店：無盡貨架、窗外一片灰、地上一灘灘黑色的酸；東西正慢慢被吃掉。 */
     static final class L44 extends Kit {
         static final int C = 64, H = 12;
-        final BlockState acid = m("black_acid"), tile = ModBlocks.st(ModBlocks.WAITING_TILE), wall = ModBlocks.st(ModBlocks.DRYWALL), roof = ModBlocks.st(ModBlocks.CEILING_TILE), ruin = m("moldy_wall");
+        final BlockState acid = m("black_acid"), tile = ModBlocks.st(ModBlocks.WAITING_TILE), wall = m("cream_wall"), roof = ModBlocks.st(ModBlocks.CEILING_TILE), ruin = m("moldy_wall");
 
         L44() { super("level_44"); }
 
@@ -304,7 +312,7 @@ final class Forties {
             w.fill(x, F - 2, F - 1, z, STONE);
             boolean pool = e > 0.68;
             w.set(x, F, z, pool ? acid : e > 0.6 && u(seed, x, z, 573) < 0.5 ? m("moldy_tile") : tile);
-            w.set(x, F + H, z, e > 0.72 && u(seed, x, z, 574) < 0.6 ? BLACK : fm(x, 8) == 4 && fm(z, 8) < 3 ? (u(seed, x, z, 575) < 0.5 ? DEAD : u(seed, x, z, 576) < 0.3 ? FLICKER : LAMP) : roof);
+            w.set(x, F + H, z, e > 0.72 && u(seed, x, z, 574) < 0.6 ? BLACK : fm(x, 8) == 4 && fm(z, 8) < 3 ? (n(seed, x, z, 46, 584) < 0.42 ? DEAD : u(seed, x, z, 576) < 0.1 ? FLICKER : LAMP) : roof);
             w.set(x, F + H + 1, z, BLACK);
             if (wall(x, z, C, 2, 13, 0.92, seed, 577)) {
                 if (e > 0.7 && u(seed, fd(x, 2), fd(z, 2), 578) < 0.5) { w.fill(x, F + 8, F + H - 1, z, ruin); return; }
@@ -315,7 +323,9 @@ final class Forties {
                 return;
             }
             if (ox < 2 || oz < 2) { w.fill(x, F + 8, F + H - 1, z, wall); return; }
+            if (fm(ox, 21) >= 10 && fm(ox, 21) <= 12 && fm(oz, 21) >= 10 && fm(oz, 21) <= 12 && !(fm(ox, 21) != 11 && fm(oz, 21) != 11)) { w.set(x, F + 1, z, BLACK); w.fill(x, F + 2, F + H - 1, z, e > 0.72 ? ruin : wall); return; }     // 圓柱，踢腳是黑的
             if (pool) return;
+            if (u(seed, cx, cz, 585) > 0.25) return;                            // Wiki：荒涼且空曠。大多數房間什麼都沒有
             if (fm(oz, 6) == 0 && ox > 8 && ox < 58 && fm(ox, 17) > 3) {        // 貨架
                 double r = u(seed, x, z, 580);
                 int top = e > 0.55 ? 1 + ri(seed, x, z, 581, 4) : 5;
@@ -451,10 +461,13 @@ final class Forties {
             int cx = fd(x, 120), cz = fd(z, 120), a = fm(x, 120) - 44, b = fm(z, 120) - 44;
             if (o[0] < o[1] + 30 || u(seed, cx, cz, 618) > 0.5 || a < 0 || b < 0 || a > 30 || b > 24) return;
             int base = dune(seed, cx * 120 + 59, cz * 120 + 56) - 3;
-            boolean wl = fm(a, 10) == 0 || fm(b, 8) == 0, col = fm(a, 10) == 0 && fm(b, 8) == 0;
-            int hh = base + (col ? 12 : 9) - (int) (n(seed, x, z, 6, 619) * 9);
-            if (wl) { if (hh > y && !(fm(a, 10) == 5 || fm(b, 8) == 4) || col) w.fill(x, y - 2, hh, z, u(seed, x, z, 620) < 0.7 ? cut : stone); }
-            if (a == 15 && b >= 7 && b <= 9) { w.fill(x, y - 1, y + 4, z, cut); if (b == 8) { BlockState d = door("wooden"); if (d != null) putDoor(w, x, y + 1, z, d); } }
+            boolean wl = fm(a, 10) == 0 || fm(b, 8) == 0 || fm(a, 30) == 1 || fm(b, 24) == 1, col = fm(a, 10) == 0 && fm(b, 8) == 0;
+            int hh = base + (col ? 24 : 21) - (int) (n(seed, x, z, 15, 619) * 18);
+            BlockState clay = v(u(seed, x, z, 620) < 0.75 ? Blocks.TERRACOTTA : Blocks.RED_SANDSTONE);
+            if (hh > y) w.set(x, y, z, v(Blocks.RED_SAND));
+            int da = Math.abs(fm(a, 10) - 5), db = Math.abs(fm(b, 8) - 4);
+            if (wl && hh > y) { int arch = fm(a, 30) == 1 ? (db <= 1 ? 7 - db : 0) : fm(b, 24) == 1 ? (da <= 1 ? 7 - da : 0) : fm(a, 10) == 0 ? (db <= 1 ? 7 - db : 0) : (da <= 1 ? 7 - da : 0); w.fill(x, y - 2, hh, z, clay); if (arch > 0 && !col) w.fill(x, y + 1, y + arch, z, AIR); }     // 蛋形的拱門
+            if (a == 15 && b >= 7 && b <= 9) { w.fill(x, y - 1, y + 4, z, clay); if (b == 8) { BlockState d = door("wooden"); if (d != null) putDoor(w, x, y + 1, z, d); } }
             if (a == 24 && b == 12) w.chest(x, y + 1, z, Direction.SOUTH, h(seed, x, z, 621));
         }
 
@@ -698,6 +711,18 @@ final class Forties {
 
         static int top(long seed, int x, int z) { int a = Math.abs(fm(x, P) - P / 2); double k = Math.min(1, Math.max(0, (a - 12) / 50.0)); return F + 1 + (int) (k * nn(seed, x, z, 80, 701) * 14); }
 
+        /** 遠處的平頂山與石柱（照片）。 */
+        static int mesa(long seed, int x, int z) {
+            int a = Math.abs(fm(x, P) - P / 2);
+            if (a < 60) return 0;
+            int cx = fd(x, 170), cz = fd(z, 170), dx = x - cx * 170 - 85, dz = z - cz * 170 - 85;
+            double k = u(seed, cx, cz, 711);
+            if (k > 0.55) return 0;
+            double r = 18 + 44 * u(seed, cx, cz, 712), d = Math.sqrt(dx * dx + dz * dz * 1.6) + n(seed, x, z, 14, 713) * 14;
+            int hgt = 36 + ri(seed, cx, cz, 714, 44);
+            return d < r ? hgt : d < r + 26 ? (int) ((r + 26 - d) * 0.7) : 0;
+        }
+
         @Override public BlockPos spawn(int x, int z, long seed) { return at(fd(x, P) * P + P / 2 + 1, F + 2, fd(z, 40) * 40 + 20); }
 
         @Override
@@ -716,6 +741,9 @@ final class Forties {
             }
             if (a == 11 && fm(z, 46) == 0) { w.fill(x, y + 1, y + 13, z, v(Blocks.SPRUCE_LOG)); return; }
             if (aa <= 14 && aa >= 8 && Math.abs(a - 11) <= 2 && a > 0) { if (fm(z, 46) == 0) w.set(x, y + 11, z, v(Blocks.SPRUCE_FENCE)); else if (a == 9 || a == 13) w.set(x, y + 12, z, m("barbed_wire").is(Blocks.AIR) ? AIR : v(Blocks.IRON_BARS)); return; }
+            int mesa = mesa(seed, x, z);
+            if (mesa > 0) { for (int k = y; k <= y + mesa; k++) w.set(x, k, z, v(fm(k, 9) < 5 ? Blocks.TERRACOTTA : fm(k, 9) < 7 ? Blocks.RED_SANDSTONE : Blocks.BROWN_TERRACOTTA)); return; }
+            if (n(seed, x, z, 24, 715) > 0.55 && u(seed, x, z, 716) < 0.5) { w.set(x, y, z, v(Blocks.COARSE_DIRT)); w.set(x, y + 1, z, v(u(seed, x, z, 717) < 0.5 ? Blocks.SHORT_GRASS : Blocks.DEAD_BUSH)); return; }
             double r = u(seed, x, z, 708);
             if (r < 0.006) w.set(x, y + 1, z, v(Blocks.DEAD_BUSH)); else if (r < 0.0075 && aa > 20) w.fill(x, y + 1, y + 2 + ri(seed, x, z, 709, 2), z, v(Blocks.CACTUS));
             // 路邊加油站：很久才有一座

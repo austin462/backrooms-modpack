@@ -291,6 +291,7 @@ final class Thirties {
                 if (!below) w.set(x, y, z, top ? slab : floor);
                 if (edge) {                                                     // 停車場的矮牆與通風的開口；四周是深淵
                     w.fill(x, y + 1, y + 2, z, slab);
+                    if (!top) { w.set(x, y + 1, z, v(Blocks.WHITE_CONCRETE)); w.set(x, y + 2, z, fm(ax >= HX - 1 ? dz : dx, 16) >= 4 && fm(ax >= HX - 1 ? dz : dx, 16) <= 7 ? m("chevron_sign") : v(Blocks.ORANGE_TERRACOTTA)); }
                     if (!top) { boolean post = fm(dx, 16) < 2 || fm(dz, 16) < 2; w.fill(x, post ? y + 3 : y + 7, y + S - 1, z, slab); }
                     if (!top && az == HZ - 1 && ax < HX - 1 && (fm(dx, 46) == 0)) { w.fill(x, y + 1, y + 6, z, slab); BlockState d = door("stairwell"); if (d != null) { putDoor(w, x, y + 1, z, d); w.set(x, y + 3, z, SIGN); } }
                     else if (!top && az == HZ - 1 && Math.abs(fm(dx + 23, 46) - 23) <= 1) w.fill(x, y + 3, y + 6, z, slab);
@@ -298,12 +299,14 @@ final class Thirties {
                 }
                 if (here && !top) { int t = dz + 20; w.fill(x, y + 1, y + t / 4, z, slab); if (t % 4 >= 2) w.set(x, y + t / 4 + 1, z, half(Blocks.SMOOTH_STONE_SLAB, false)); continue; }
                 if (top) { if (fm(dx, 30) == 0 && fm(dz, 30) == 0) { w.fill(x, y + 1, y + 6, z, v(Blocks.IRON_BARS)); w.set(x, y + 7, z, v(Blocks.OCHRE_FROGLIGHT)); } parked(w, x, y, z, dx, dz, s, rx, rz, seed); continue; }
-                if (fm(dx, 16) < 2 && fm(dz, 16) < 2) { w.fill(x, y + 1, y + S - 1, z, slab); w.set(x, y + 2, z, v(Blocks.YELLOW_CONCRETE)); continue; }
+                if (fm(dx, 16) < 2 && fm(dz, 16) < 2) { w.fill(x, y + 1, y + S - 1, z, slab); w.set(x, y + 2, z, u(seed, x >> 1, z + s, 366) < 0.3 ? m("chevron_sign") : v(Blocks.YELLOW_CONCRETE)); continue; }
                 if (fm(dx, 16) == 9 && fm(dz, 16) == 9) {
                     double l = u(seed, x, z * 7L + s, 362);
-                    w.set(x, y + S - 1, z, v(l < 0.7 ? Blocks.OCHRE_FROGLIGHT : l < 0.8 ? Blocks.VERDANT_FROGLIGHT : l < 0.9 ? Blocks.SEA_LANTERN : Blocks.SMOOTH_STONE));
+                    w.set(x, y + S - 1, z, v(l < 0.42 ? Blocks.OCHRE_FROGLIGHT : l < 0.74 ? Blocks.VERDANT_FROGLIGHT : l < 0.88 ? Blocks.SEA_LANTERN : Blocks.SMOOTH_STONE));
                 }
                 if (!below && fm(dz, 16) == 5 || !below && fm(dz, 16) == 12) { if (fm(dx, 6) == 0) w.set(x, y, z, v(Blocks.WHITE_CONCRETE)); }
+                if (!below && (fm(dz, 16) == 4 || fm(dz, 16) == 13) && fm(dx, 6) >= 2 && fm(dx, 6) <= 4) w.set(x, y + 1, z, half(Blocks.POLISHED_BLACKSTONE_SLAB, false));     // 擋輪桿
+                else if (!below && u(seed, x, z * 5L + s, 367) < 0.0018) w.set(x, y + 1, z, m("traffic_cone"));
                 parked(w, x, y, z, dx, dz, s, rx, rz, seed);
             }
         }
@@ -377,11 +380,11 @@ final class Thirties {
         void hall(Writer w, int x, int z, int b, long seed) {
             int slot = fd(x, G), a = fm(x, G) - G / 2, row = fd(z, PZ);
             boolean lounge = b < 14 || b >= HALL - 14;
-            w.set(x, F, z, lounge ? carpet : tile);
+            w.set(x, F, z, lounge ? carpet : fm(x, 8) == 0 || fm(b, 8) == 0 ? tile : v(Blocks.SMOOTH_QUARTZ));
             int arch = F + H - (int) (Math.pow((b - HALL / 2.0) / (HALL / 2.0), 2) * 7);
             w.set(x, arch, z, fm(x, 7) == 0 ? steel : fm(x, 7) == 3 && fm(b, 8) == 4 ? LAMP : roof);
             w.set(x, arch + 1, z, steel);
-            if (fm(x, 7) == 3 && fm(b, 8) == 4) w.set(x, F + 8, z, glow(11));
+            if (fm(x, 7) == 3 && fm(b, 8) == 4) { w.set(x, F + 8, z, glow(14)); w.set(x, F + 3, z, glow(11)); }
             boolean north = b == 0, south = b == HALL - 1;
             if (north || south) {
                 // 登機門：玻璃帷幕中間一扇門，上面是號碼（= 目的地層級）
@@ -403,6 +406,14 @@ final class Thirties {
             int e = Math.min(b, HALL - 1 - b);
             if (lounge && Math.abs(a) >= 5 && Math.abs(a) <= 12 && fm(e, 4) != 0 && fm(e, 4) != 3 && e >= 3 && e <= 12) { w.set(x, F + 1, z, seat("seat_black", fm(e, 4) == 1 ? (b < 24 ? Direction.NORTH : Direction.SOUTH) : (b < 24 ? Direction.SOUTH : Direction.NORTH))); return; }
             if (lounge && a == 3 && e == 3) { w.set(x, F + 1, z, white); w.set(x, F + 2, z, v(Blocks.IRON_TRAPDOOR)); return; }
+            // 每隔一段是報到櫃檯：一長排灰色櫃子，上面吊著紫色的螢幕
+            if (fm(fd(x, 168), 2) == 1) {
+                if (b == 24 && fm(x, 7) < 5) w.set(x, F + 1, z, steel);
+                if (b == 24 && fm(x, 7) == 2) { w.fill(x, F + 5, F + 6, z, v(Blocks.PURPLE_STAINED_GLASS)); w.set(x, F + 7, z, white); }
+                if (b == 24 && fm(x, 7) != 2) w.set(x, F + 7, z, white);
+                if (b == 26 && fm(x, 7) == 2) w.set(x, F + 1, z, seat("seat_black", Direction.NORTH));
+                return;
+            }
             // 中央：電動步道、航班資訊板、小店
             if ((b == 20 || b == 27) ) { w.set(x, F, z, ModBlocks.st(ModBlocks.METAL_GRATING)); }
             if ((b == 18 || b == 22 || b == 25 || b == 29) && fm(x, 56) > 8) w.set(x, F + 1, z, v(Blocks.GLASS_PANE));
@@ -463,7 +474,7 @@ final class Thirties {
 
         L39() { super("level_39"); }
 
-        static int top(long seed, int x, int z) { return F + 4 + (int) (nn(seed, x, z, 52, 391) * 15); }
+        static int top(long seed, int x, int z) { return F + 4 + (int) (nn(seed, x, z, 52, 391) * (Math.hypot(fm(x, R) - R / 2.0, fm(z, R) - R / 2.0) > 620 ? 4 : 15)); }
 
         static double path(long seed, int x, int z) { return Math.abs(n(seed, x + (int) (nn(seed, x, z, 20, 396) * 14), z, 64, 393) - 0.5) + 0.0; }
 
@@ -482,7 +493,7 @@ final class Thirties {
             w.fill(x, 1, y - 4, z, STONE);
             w.fill(x, y - 3, y - 1, z, DIRT);
             boolean way = p < 0.022;
-            w.set(x, y, z, way ? (u(seed, x, z, 397) < 0.4 ? v(Blocks.COARSE_DIRT) : v(Blocks.PACKED_MUD)) : border && nn(seed, x, z, 40, 398) > 0.6 ? v(Blocks.SNOW_BLOCK) : u(seed, x, z, 399) < 0.12 ? v(Blocks.PODZOL) : GRASS);
+            w.set(x, y, z, way ? (u(seed, x, z, 397) < 0.55 ? v(Blocks.GRAVEL) : v(Blocks.COARSE_DIRT)) : border && nn(seed, x, z, 40, 398) > 0.6 ? v(Blocks.SNOW_BLOCK) : u(seed, x, z, 399) < 0.12 ? v(Blocks.PODZOL) : GRASS);
             if (way) { int cx = fd(x, 40), cz = fd(z, 40); if (u(seed, cx, cz, 400) < 0.12 && fm(x, 40) >= 18 && fm(x, 40) <= 21 && fm(z, 40) >= 18 && fm(z, 40) <= 21) w.set(x, y, z, v(Blocks.OAK_PLANKS)); return; }
             // 小屋與水坑
             int hx = fd(x, 150), hz = fd(z, 150), a = fm(x, 150) - 70, b = fm(z, 150) - 70;
@@ -491,7 +502,7 @@ final class Thirties {
             double pd = Math.sqrt(Math.pow(fm(x, 60) - 30, 2) + Math.pow(fm(z, 60) - 14, 2));
             if (u(seed, px, pz, 402) < 0.3 && pd < 4) { int py = top(seed, px * 60 + 30, pz * 60 + 14) - 1; if (py < y) { w.fill(x, py + 1, y, z, pd < 3 ? AIR : v(Blocks.MOSS_BLOCK)); if (pd < 3) { w.set(x, py, z, WATER); w.set(x, py - 1, z, v(Blocks.GRAVEL)); } } else if (pd < 3) { w.set(x, y, z, WATER); w.set(x, y - 1, z, v(Blocks.GRAVEL)); } return; }
             Outdoor2.Ground g = (tx, tz) -> path(seed, tx, tz) < 0.04 ? -60 : top(seed, tx, tz);     // 路上不長樹
-            if (p > 0.03 && Outdoor2.tree(w, x, z, y, border ? 14 : 7, 13, border ? 0.4 : 0.85, Blocks.OAK_LOG, border ? AIR : leaf(Blocks.OAK_LEAVES), seed, 403, g)) return;
+            if (p > 0.03 && Outdoor2.tree(w, x, z, y, border ? 34 : 7, 13, border ? 0.4 : n(seed, x, z, 60, 408) < 0.36 ? 0.1 : 0.85, Blocks.OAK_LOG, border ? AIR : leaf(Blocks.OAK_LEAVES), seed, 403, g)) return;
             double r = u(seed, x, z, 407);
             if (r < 0.2) w.set(x, y + 1, z, v(r < 0.02 ? Blocks.BROWN_MUSHROOM : r < 0.06 ? Blocks.FERN : Blocks.SHORT_GRASS));
         }

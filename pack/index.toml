@@ -26,15 +26,15 @@ hash = "3dd7e7595a7e75428b8465f0118765f776f3d53557d61e06e8638902327336d7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "09303d9aea3fb00c43de27d999ff13cc6d48520751ac1027e5447d6437ef0519"
+hash = "8eac70fd7e064d8af29017e4cc26c0c42006e539a80e3492520f83f0612c99f9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "1bd6d4cb38fa4385b221670c82a02e087c119fe47d8a43ee01d7ad31676bc5f2"
+hash = "c39082dff3c20fba659c05941c5c0c02868190e14713dca5edf73247077b342e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "eed89a6e541d79b620742b9b690f80eff48a05a2806fc185a9195f662f48d4ec"
+hash = "2bf8edfa2800e28175100582407f42bbc64bede5503dd125dd588c78183123e5"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -55,7 +55,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "68a79ad2c8e0d79bc30fd679c5ff199d45cab2602742f22042054c0291ac53ce"
+hash = "0a2cd94468ce152a99f1fef683e721efbcb3eaf0c0615ab5188d2401287c6531"
 
 [[files]]
 file = "mods/entityculling.pw.toml"

@@ -24,15 +24,18 @@ public final class Entry {
         int streak = now - tag.getLong(KEY + "_t") > 40 ? 1 : tag.getInt(KEY) + 1;
         tag.putLong(KEY + "_t", now);
         tag.putInt(KEY, streak);
-        if (streak < 3) return;
+        if (streak < 3 || player.swinging) return;       // 正在挖東西的不算
 
         BlockPos eye = BlockPos.containing(player.getEyePosition());
         boolean wrongPlace = !player.level().canSeeSky(eye) && player.level().getBrightness(LightLayer.BLOCK, eye) < 8;
         var r = player.getRandom();
-        if (wrongPlace && streak % 4 == 0 && r.nextInt(3) == 0) {
+        if (streak % (wrongPlace ? 3 : 8) == 0) {
             player.playNotifySound(ModSounds.LIGHT_BUZZ.get(), SoundSource.AMBIENT, 0.25f + Math.min(streak, 40) / 80f, 1f);
         }
-        if (r.nextInt(wrongPlace ? 45 : 300) == 0) {
+        // 一直看得到自己推到哪了：牆是實的 → 開始變軟 → 快穿過去了。最久 60 秒（錯誤的地方 20 秒）一定會進去。
+        int limit = wrongPlace ? 20 : 60;
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable(streak * 3 < limit ? "backrooms.entry.1" : streak * 3 < limit * 2 ? "backrooms.entry.2" : "backrooms.entry.3"), true);
+        if (streak >= limit || r.nextInt(wrongPlace ? 12 : 60) == 0) {
             tag.putInt(KEY, 0);
             Noclip.randomJump(player);
         }

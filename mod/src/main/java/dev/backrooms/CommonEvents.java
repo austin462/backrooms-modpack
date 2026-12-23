@@ -41,6 +41,11 @@ public final class CommonEvents {
             Noclip.randomJump(player);
             return;
         }
+        // 在主世界掉進虛空 → 一樣掉進 Level 0
+        if (here == null && player.level().dimension() == Level.OVERWORLD && player.getY() < player.level().getMinBuildHeight() - 4 && !player.isSpectator()) {
+            Noclip.randomJump(player);
+            return;
+        }
         // 跑到結構外面（屋頂上、厚牆裡面）→ 一樣是切出
         if (here != null && player.tickCount % 5 == 0 && !player.isCreative() && !player.isSpectator() && !player.isOnPortalCooldown()
                 && Bounds.outside(player, here)) {

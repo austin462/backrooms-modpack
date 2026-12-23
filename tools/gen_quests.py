@@ -48,16 +48,19 @@ HANDBOOK = [
     ("entering", 1.5, 0, "minecraft:stone", text(
         "如果你不小心……", "……在錯誤的地方切出了現實。", [
             "沒有傳送門，也不能合成任何東西進去。進入後室永遠是&e意外&r：",
-            "- 一直推著牆走。每一秒都有很小的機率穿過去。",
-            "- 在&e錯誤的地方&r——看不到天空、又很暗——機率高得多。如果你聽見日光燈的&e嗡嗡聲&r，就是快了。",
+"- &e面對一面牆，按住前進鍵（W）不放&r。不用挖、不用按別的鍵。畫面下方會寫牆有沒有變軟；最久一分鐘就會穿過去。",
+            "- 在&e錯誤的地方&r——看不到天空、又很暗——最久二十秒。",
+            "- 掉進世界底下的虛空，也會掉進後室。",
+            "- 不管怎麼進去，都是到 &eLevel 0&r。",
             "- 卡在牆裡窒息時，也可能直接掉進去。",
-            "", "大多數人會醒在 &6Level 0&r，少數人直接掉到更深的地方。"],
+            ],
         "If You're Not Careful...", "...and noclip out of reality in the wrong areas.", [
             "There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:",
-            "- Keep walking into a wall. Every second there is a tiny chance you slip through.",
-            "- In the &ewrong areas&r (no sky, very dark) the chance is much higher. When you hear the &ebuzz&r of fluorescent lights, you are close.",
-            "- Suffocating inside a wall can also drop you straight in.",
-            "", "Most people wake up in &6Level 0&r. A few fall somewhere deeper."])),
+            "- &eFace a wall and hold W&r. No digging, no other key. The text at the bottom tells you whether the wall is getting soft; it takes a minute at most.",
+            "- In the &ewrong place&r (no sky, very dark) it takes twenty seconds at most.",
+            "- Suffocating inside a wall, or falling into the void under the world, also drops you in.",
+            "- However you get in, you wake up in &eLevel 0&r.",
+            ])),
     ("sanity", 3, 0, "minecraft:clock", text(
         "理智", "你確定你剛剛有聽到什麼嗎？", [
             "在後室裡，&e理智值&r（飢餓條上方）會慢慢下降。每一層下降的速度都不一樣，&eWiki 上安全穩定的層（如 Level 1、4、10、11）不會掉&r。",
@@ -91,11 +94,11 @@ HANDBOOK = [
         "三種出口", "門、閾界、切出。", [
             "&e門&r：&e碰到&r就會進去，不用按任何鍵。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
             "&e平滑閾界&r：走廊會越走越像另一個地方——材質、燈光一點一點換掉。走到底就無縫進入下一層。",
-            "&e切出&r：薄弱的牆會&e掉碎屑、發出低沉的嗡鳴&r，循著聲音找到它，貼著一直走約五秒就會穿過去。也可以掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
+            "&e切出&r：薄弱的牆會&e掉碎屑、發出低沉的嗡鳴&r，循著聲音找到它，面對它&e按住 W 五秒&r就會穿過去。推三秒後畫面會告訴你：「實心」就換一面牆，「牆在往後退」就繼續推。也可以掉出地板或跑到結構外面（Level 7 是潛到海底）。只會去這一層記錄過的地方；沒有記錄的話，你只會在同一層的別處醒來。"],
         "Three Kinds of Exits", "Doors, thresholds, noclips.", [
             "&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.",
             "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.",
-            "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then keep walking into that wall for about five seconds. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
+            "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."])),
     ("clipp", 3, 1.5, "minecraft:compass", text(
         "C.L.I.P.P. 協議", "進入陌生層級時。", [
             "Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：",

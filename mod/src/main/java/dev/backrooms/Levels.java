@@ -38,7 +38,7 @@ public final class Levels {
     public static final Info LEVEL_13 = make("level_13", 0.0f, 190, 0x0c0a08, true);
     public static final Info LEVEL_14 = make("level_14", 0.0f, 130, 0x120a18, false);
     public static final Info LEVEL_15 = make("level_15", 0.0f, 180, 0x747a80, true);
-    public static final Info LEVEL_16 = make("level_16", 0.05f, 72, 0xb4b8b4, false);
+    public static final Info LEVEL_16 = make("level_16", 0.05f, 105, 0x4a78b0, false);
     public static final Info LEVEL_17 = make("level_17", 0.12f, 130, 0x0c0d0e, true);
     public static final Info LEVEL_18 = make("level_18", 0.03f, 110, 0x6a5a48, true);
     public static final Info LEVEL_19 = make("level_19", 0.14f, 90, 0x120a04, true);

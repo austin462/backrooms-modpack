@@ -41,14 +41,29 @@ public final class ThinWalls {
     /** 玩家（往牆走）又持續推了一秒。 */
     public static void onPush(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
-        if (player.isSpectator() || player.isOnPortalCooldown() || !canLeave(level)) return;
+        if (player.isSpectator() || player.isOnPortalCooldown()) return;
+        if (!canLeave(level)) { solid(player, "backrooms.push.none"); return; }
         BlockPos at = null;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             BlockPos b = BlockPos.containing(player.getX() + d.getStepX() * 0.45, player.getY() + 0.5, player.getZ() + d.getStepZ() * 0.45);
             BlockState s = level.getBlockState(b);
             if (!b.equals(player.blockPosition()) && s.isCollisionShapeFullBlock(level, b) && thin(level, b, s)) { at = b; break; }
         }
+        if (at == null) solid(player, "backrooms.push.solid"); else player.getPersistentData().putInt(KEY + "_s", 0);
         lean(player, at);
+    }
+
+    /** 推了三秒還是實心的 → 說一聲，不要讓人對著牆推到天荒地老。 */
+    private static void solid(ServerPlayer p, String key) {
+        CompoundTag tag = p.getPersistentData();
+        long now = p.level().getGameTime();
+        int n = now - tag.getLong(KEY + "_st") > 40 ? 1 : tag.getInt(KEY + "_s") + 1;
+        tag.putLong(KEY + "_st", now);
+        tag.putInt(KEY + "_s", n);
+        if (n == 3) {
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable(key), true);
+            p.playNotifySound(net.minecraft.sounds.SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.7f, 0.5f);
+        }
     }
 
     private static void lean(ServerPlayer player, BlockPos at) {
@@ -57,8 +72,13 @@ public final class ThinWalls {
         int streak = at == null ? 0 : now - tag.getLong(KEY + "_t") > 40 ? 1 : tag.getInt(KEY) + 1;
         tag.putLong(KEY + "_t", now);
         tag.putInt(KEY, streak);
-        if (streak >= 2) hint(player, at);
-        if (streak >= 3 && (streak >= 6 || player.getRandom().nextInt(3) == 0)) {
+        if (streak >= 1) {        // 推對了：聲音一秒比一秒大，視線開始搖晃
+            hint(player, at);
+            player.playNotifySound(ModSounds.LIGHT_BUZZ.get(), SoundSource.AMBIENT, 0.3f + streak * 0.2f, 0.7f + streak * 0.12f);
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("backrooms.push.thin"), true);
+            if (streak >= 2) player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION, 80, 0, false, false));
+        }
+        if (streak >= 3 && (streak >= 5 || player.getRandom().nextInt(3) == 0)) {
             tag.putInt(KEY, 0);
             Noclip.randomJump(player);
         }
@@ -67,7 +87,7 @@ public final class ThinWalls {
     private static void hint(ServerPlayer p, BlockPos at) {
         BlockState s = p.level().getBlockState(at);
         p.serverLevel().sendParticles(p, new BlockParticleOption(ParticleTypes.BLOCK, s), false,
-                at.getX() + 0.5, p.getY() + 1.2, at.getZ() + 0.5, 10, 0.5, 0.7, 0.5, 0);
+                at.getX() + 0.5, p.getY() + 1.2, at.getZ() + 0.5, 22, 0.5, 0.9, 0.5, 0);
         // 聲音從那面牆傳出來，聽聲辨位
         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.LIGHT_BUZZ.get()),
                 SoundSource.AMBIENT, at.getX() + 0.5, p.getEyeY(), at.getZ() + 0.5, 0.7f, 0.55f + p.getRandom().nextFloat() * 0.2f, p.getRandom().nextLong()));

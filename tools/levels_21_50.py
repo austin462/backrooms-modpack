@@ -24,7 +24,7 @@ def build(E, S):
         E("door", "level_21", "高樓層的樓梯間：通往 Level 21 地板上的洞", "Stairwells on the upper floors, up to the hole in Level 21's floor", style="stairwell"),
         S("fall", "level_23", "跳進貫穿整棟的深坑，掉進 Level 23 天花板的洞", "Jump into a pit that runs through every floor, into the hole above Level 23"),
         E("noclip", "level_817", "從汽車或瓦礫切出", "Noclip through a car or the rubble")])
-    L[23] = dict(kind="FOREST", dtype="outdoor_day", fog=0x3E4A30, far=110, grass=0x4E7A3A, water=0x2FA08A, exits=[
+    L[23] = dict(kind="FOREST", dtype="outdoor_day", fog=0x0E150C, far=90, grass=0x4E7A3A, water=0x2FA08A, exits=[
         S("swim:0-42", "level_7", "沿著深綠巨人的藤梯爬到最深處，潛進水之心", "Climb down a deep-green giant to the core and dive into the Heart of Water"),
         S("swim:0-42", "level_121", "沿著深綠巨人的藤梯爬到最深處，潛進水之心", "Climb down a deep-green giant to the core and dive into the Heart of Water"),
         S("swim:0-42", "level_43", "潛進水之心（有機會切入 Level 43 的展品裡）", "Dive into the Heart of Water (sometimes into an exhibit in Level 43)")])
@@ -35,9 +35,9 @@ def build(E, S):
     L[26] = dict(kind="OCEAN", dtype="outdoor_day", fog=0x6E9A7E, far=90, sky=0x7CA88C, water=0x3E6A54, exits=[
         S("touch:party_poster_reversed", "anywhere", "觸摸一張反轉、模糊失焦的派對海報", "Touch a reversed, out-of-focus party poster"),
         S("swim:31-60", "anywhere", "直接跳船", "Jump ship")])
-    L[27] = dict(kind="CAVE", fog=0x5A5040, far=80, drain=0, water=0x6FC8C0, exits=[
+    L[27] = dict(kind="CAVE", fog=0x6A6850, far=80, drain=0, water=0x6FC8C0, exits=[
         S("touch:minecraft.black_concrete", "back", "走上瀑布旁的樓梯，沿著溪流穿過隧道", "Take the stairs by the waterfall and follow the stream through the tunnel")])
-    L[28] = dict(kind="FIELD", dtype="gloom", fog=0x20264E, far=170, sky=0x2A2660, grass=0x4A6A86, exits=[
+    L[28] = dict(kind="FIELD", dtype="gloom", fog=0x26246A, far=170, sky=0x38309A, grass=0x4A6A86, exits=[
         S("in:tar", "level_10_1", "墜入深淵池", "Fall into an abyss pool"),
         S("in:tar", "level_41", "墜入深淵池", "Fall into an abyss pool"),
         S("in:tar", "level_88", "墜入深淵池", "Fall into an abyss pool"),
@@ -73,11 +73,11 @@ def build(E, S):
         E("door", "anywhere", "眾多出口的其中之一（去哪裡沒有明確紀錄，建議遠離）", "One of the many exits (destination not documented; keep away)", style="stairwell"),
         S("touch:siren", "level_14", "爬進救護車", "Climb into the ambulance"),
         S("on:minecraft.green_terracotta", "level_49", "坐進軍用悍馬：瞬間昏迷", "Get into the military Humvee: you pass out at once")])
-    L[36] = dict(kind="MALL", fog=0xC4CCD4, far=190, drain=0, exits=[
+    L[36] = dict(kind="MALL", fog=0xD6CCB0, far=190, drain=0, exits=[
         S("label:*", "anywhere", "登機門：號碼就是目的地層級，等航班廣播後登機", "Boarding gates: the gate number is the destination level; wait for your flight")])
     L[38] = dict(kind="DARK", fog=0x0A0908, far=100, exits=[
         S("far:220", "below_38", "繼續走，直到周圍穩定成 Level 0～37 的其中一層", "Keep going until the surroundings settle into one of Levels 0-37")])
-    L[39] = dict(kind="FOREST", dtype="dusk", fog=0x6A4A44, far=120, grass=0x6A7A3E, drain=0, exits=[
+    L[39] = dict(kind="FOREST", dtype="dusk", fog=0x2C3C78, far=130, sky=0x3448A0, grass=0x55684A, drain=0, exits=[
         E("noclip", "level_63", "切出山丘", "Noclip out of a hill"),
         E("noclip", "level_170", "切出樹木", "Noclip out of a tree"),
         E("noclip", "level_192", "切出地面", "Noclip out of the ground"),
@@ -119,12 +119,12 @@ def build(E, S):
         E("door", "level_4", "穿過員工大廳", "Through the staff halls", style="metal"),
         E("door", "level_34", "艙門", "A hatch", style="vent"),
         S("touch:ship_hull", "level_85", "找到開闊水邊的那艘船", "Find the ship by the open water")])
-    L[44] = dict(kind="MALL", fog=0x4A4C4C, far=100, exits=[
+    L[44] = dict(kind="MALL", fog=0x8A8058, far=100, exits=[
         E("door", "level_11", "和入口相似的金屬門", "A metal door like the one you came through", style="metal"),
         E("door", "level_9", "和入口相似的金屬門", "A metal door like the one you came through", style="metal")])
     L[45] = dict(kind="CITY", dtype="outdoor_stars", fog=0x020204, far=230, sky=0x000002, drain=0, exits=[
         E("door", "anywhere", "從「帝國大廈」的正門離開，回到樞紐（樞紐還沒做，先通往任意一層）", "Leave by the front door of the \"Empire State Building\" to the Hub (not built yet: leads anywhere)", style="glass")])
-    L[46] = dict(kind="DESERT", dtype="cycle", fog=0xDCC08A, far=170, sky=0xC8B48A, exits=[
+    L[46] = dict(kind="DESERT", dtype="cycle", fog=0xC2CEDC, far=190, sky=0x4C86D0, exits=[
         E("door", "level_4", "廢墟裡的一道辦公室門", "An office door in the ruins", style="wooden"),
         S("touch:minecraft.jungle_log", "level_48", "切入一棵隨機出現的棕櫚樹", "Noclip into a palm tree"),
         S("far:900", "level_149", "走到重力明顯變低的地方", "Reach the places where gravity is lower"),
@@ -143,7 +143,7 @@ def build(E, S):
         S("storm", "level_3", "在暴雨中被閃電擊中", "Get struck by lightning in the storm"),
         S("swim", "level_6", "沿著淹滿水的隧洞游", "Swim along a flooded tunnel"),
         E("other", "level_666", "殺死另一名流浪者", "Kill another wanderer")])
-    L[50] = dict(kind="DESERT", dtype="outdoor_day", fog=0xD8C8B0, far=190, sky=0xC8BCA8, exits=[
+    L[50] = dict(kind="DESERT", dtype="outdoor_day", fog=0x9CA0CC, far=300, sky=0x6E78BE, grass=0x7E8A4A, exits=[
         E("other", "unknown", "那條路是否有盡頭？", "Does the road end?"),
         S("far:1200", "level_51", "（Wiki 沒寫）沿著筆直的路一直走", "(Not on the wiki) Follow the perfectly straight road")])
     return L

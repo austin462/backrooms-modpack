@@ -195,6 +195,8 @@ final class Twenties {
             if (u(seed, x, z, 60) < 0.02) w.fill(x, coreCeil - 3 - ri(seed, x, z, 61, 22), coreCeil - 1, z, u(seed, x, z, 62) < 0.3 ? v(Blocks.PEARLESCENT_FROGLIGHT) : v(Blocks.MANGROVE_ROOTS));
             if (u(seed, x, z, 63) < 0.004) w.set(x, coreFloor + 1, z, v(Blocks.SEA_LANTERN));
             if (cave) caves(w, x, z, caveFloor, caveCeil, seed);
+            // 樹冠穹頂：密到幾乎沒有光線穿得過來
+            if (nn(seed, x, z, 20, 75) < 0.8) w.fill(x, top + 34 - (int) (nn(seed, x, z, 11, 76) * 6), top + 37 + (int) (n(seed, x, z, 7, 77) * 3), z, u(seed, fd(x, 9), fd(z, 9), 78) < 0.5 ? leaves : leaves2);
             forest(w, x, z, top, seed);
         }
 
@@ -204,6 +206,7 @@ final class Twenties {
             if (r < 0.012) w.set(x, lo + 3 + ri(seed, x, z, 65, Math.max(1, hi - lo - 4)), z, v(r < 0.004 ? Blocks.OCHRE_FROGLIGHT : r < 0.008 ? Blocks.VERDANT_FROGLIGHT : Blocks.PEARLESCENT_FROGLIGHT));
             else if (r < 0.05) w.set(x, lo + 1, z, v(r < 0.03 ? Blocks.FERN : Blocks.BROWN_MUSHROOM));
             else if (r < 0.055) w.set(x, lo, z, v(Blocks.SHROOMLIGHT));
+            if (lit(w, x, z, lo, hi, seed)) return;
             // 遺跡：古怪的金字塔，長滿苔
             int px = fd(x, 144) * 144 + 60, pz = fd(z, 144) * 144 + 100, m = Math.max(Math.abs(x - px), Math.abs(z - pz)), base = 100;
             if (m <= 15) {
@@ -211,12 +214,33 @@ final class Twenties {
                 w.fill(x, lo, base, z, ruin);
                 if (m >= 13 || m <= 1 && false) w.fill(x, base + 1, Math.min(peak, hi), z, ruin); else { w.fill(x, base + 1, Math.min(peak - 4, hi), z, AIR); w.fill(x, Math.min(peak - 3, hi), Math.min(peak, hi), z, ruin); }
                 if (z < pz && Math.abs(x - px) <= 1 && m >= 13) w.fill(x, base + 1, base + 4, z, AIR);
+                else if (m >= 13 && u(seed, x, z, 79) < 0.35) w.fill(x, Math.max(lo + 1, base - 1), Math.min(peak + 2, hi), z, v(u(seed, x, z, 80) < 0.7 ? Blocks.MANGROVE_ROOTS : Blocks.MUDDY_MANGROVE_ROOTS));     // 樹根纏著的門面
                 if (m == 12 && u(seed, x, z, 66) < 0.4) w.fill(x, base + 1, base + 3, z, m("glyph_stone"));
                 if (x == px && z == pz + 6) w.chest(x, base + 1, z, Direction.NORTH, h(seed, x, z, 67));
                 if (m == 6 && Math.abs(x - px) == 6 && Math.abs(z - pz) == 6) w.set(x, base + 1, z, v(Blocks.VERDANT_FROGLIGHT));
                 return;
             }
             tree(w, x, z, lo, 11, 12, 0.45, seed, 68, hi - 1);
+        }
+
+        /** 光穴裡自己發光的大樹與蘑菇（照片）。回傳 true = 這一柱被樹幹、菌柄佔了。 */
+        boolean lit(Writer w, int x, int z, int lo, int hi, long seed) {
+            int cx = fd(x, 40), cz = fd(z, 40), tx = cx * 40 + 12 + ri(seed, cx, cz, 91, 16), tz = cz * 40 + 12 + ri(seed, cx, cz, 92, 16), dx = x - tx, dz = z - tz;
+            double d = Math.sqrt(dx * dx + dz * dz), k = u(seed, cx, cz, 93);
+            if (k < 0.4) {
+                int tip = Math.min(hi - 9, 98 + 26);
+                if (tip < lo + 12) return false;
+                if (d <= 1.5) { w.fill(x, lo + 1, tip + 2, z, v(Blocks.STRIPPED_BIRCH_WOOD)); if (d == 0) for (int y = lo + 4; y < tip; y += 5) w.set(x + 0, y, z, v(Blocks.OCHRE_FROGLIGHT)); return true; }
+                double a = Math.atan2(dz, dx) * 5 / Math.PI;
+                if (d < 9 && Math.abs(a - Math.round(a)) * d < 1.1) w.set(x, tip - 7 + (int) d, z, v(Blocks.STRIPPED_BIRCH_WOOD));
+                if (d > 2.5 && d < 11) { double q = n(seed, x, z, 4, 94); int y = tip + 1 + (int) (3 - Math.abs(d - 6) * 0.6); if (q > 0.42) w.fill(x, y, y + 2, z, u(seed, x, z, 95) < 0.16 ? v(Blocks.OCHRE_FROGLIGHT) : leaf(Blocks.OAK_LEAVES)); }
+            } else if (k < 0.85) {
+                int t = 5 + ri(seed, cx, cz, 96, 9), r = 3 + t / 4;
+                if (lo + t + 3 >= hi) return false;
+                if (d < 0.5 || d < 1.5 && t > 9) { w.fill(x, lo + 1, lo + t, z, v(Blocks.MUSHROOM_STEM)); return true; }
+                if (d <= r + 0.4) { int y = lo + t + 1 + (int) ((r - d) * 0.55); w.fill(x, y - 1, y, z, u(seed, x, z, 97) < 0.22 ? v(Blocks.VERDANT_FROGLIGHT) : v(Blocks.BROWN_MUSHROOM_BLOCK)); }
+            }
+            return false;
         }
 
         void forest(Writer w, int x, int z, int top, long seed) {
@@ -232,7 +256,7 @@ final class Twenties {
                 if (u(seed, cx, cz, salt) > p) continue;
                 int tx = cx * cell + 1 + ri(seed, cx, cz, salt + 1, cell - 2), tz = cz * cell + 1 + ri(seed, cx, cz, salt + 2, cell - 2), dx = x - tx, dz = z - tz, d = dx * dx + dz * dz;
                 int hh = height * 2 / 3 + ri(seed, tx, tz, salt, height / 2), kind = ri(seed, tx, tz, salt + 1, 4);
-                if (d == 0) { w.fill(x, base + 1, Math.min(cap, base + hh), z, v(kind == 0 ? Blocks.BIRCH_LOG : kind == 1 ? Blocks.SPRUCE_LOG : kind == 2 ? Blocks.MANGROVE_LOG : Blocks.OAK_LOG)); trunk = true; }
+                if (d == 0) { w.fill(x, base + 1, Math.min(cap, base + hh), z, v(kind == 0 && ri(seed, tx, tz, salt + 9, 3) == 0 ? Blocks.BIRCH_LOG : kind == 0 ? Blocks.DARK_OAK_LOG : kind == 1 ? Blocks.SPRUCE_LOG : kind == 2 ? Blocks.MANGROVE_LOG : Blocks.OAK_LOG)); trunk = true; }
                 else if (d <= 14) { int k = d / 5; if (base + hh - 3 < cap) w.fill(x, base + hh - 3 + k, Math.min(cap, base + hh + 2 - k), z, kind == 1 ? leaf(Blocks.SPRUCE_LEAVES) : kind == 3 ? leaf(Blocks.OAK_LEAVES) : leaves2); }
             }
             return trunk;
@@ -456,7 +480,16 @@ final class Twenties {
                 w.fill(x, F + 1, roof, z, AIR);
                 double stal = u(seed, x, z, 152);
                 if (stal < 0.05) w.fill(x, roof - (int) (stal * 60), roof, z, rock);
-                if (d < 14) { int deep = d < 8 ? 3 : 1; w.fill(x, F - deep + 1, F, z, WATER); if (u(seed, x, z, 153) < 0.05) w.set(x, F - deep, z, v(Blocks.SEA_LANTERN)); }
+                if (d < 14) { int deep = d < 8 ? 3 : 1; w.fill(x, F - deep + 1, F, z, WATER); if (u(seed, x, z, 153) < 0.09) w.set(x, F - deep, z, v(Blocks.SEA_LANTERN)); }
+                // 照片：石壁一半被打成藍色、一半是溫暖的黃光，全映在水裡
+                double hue = n(seed, x, z, 13, 154);
+                if (d > 21.5 && u(seed, x, z, 155) < 0.09) { int hy = F + 2 + ri(seed, x, z, 156, 4); w.set(x, hy, z, hue > 0.5 ? v(Blocks.SEA_LANTERN) : v(Blocks.OCHRE_FROGLIGHT)); w.fill(x, F + 1, hy - 1, z, rock); }
+                if (d > 14 && d < 21 && fm(x, 5) == 2 && fm(z, 5) == 2) w.set(x, F + 4, z, glow(11));
+                // 流石：從洞頂披掛下來的方解石
+                if (d > 15 && n(seed, x, z, 5, 157) > 0.68) w.fill(x, F + 4 + (int) ((n(seed, x, z, 3, 158)) * 5), roof, z, v(hue > 0.5 ? Blocks.CALCITE : Blocks.DRIPSTONE_BLOCK));
+                // 兩道微型瀑布
+                int az = Math.abs(dz);
+                if (dx <= -10 && dx >= -15 && az >= 6 && az <= 10) { if (dx == -10) { if (az == 8) w.fill(x, F + 1, F + 8, z, WATER.setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 8)); } else if (dx < -11 || az != 8) w.fill(x, F + 1, F + 9 - Math.abs(az - 8), z, rock); else { w.fill(x, F + 1, F + 7, z, rock); w.set(x, F + 8, z, WATER); w.set(x, F + 9, z, rock); } }
                 if (fm(x, 7) == 3 && fm(z, 7) == 3 && d < 22) { w.set(x, roof + 1, z, v(Blocks.SHROOMLIGHT)); if (d > 15) w.set(x, F + 5, z, glow(9)); }
             }
             if (tunnel) {

@@ -9,7 +9,7 @@
 	task.26F3C1501776B953.title: "Read it"
 	quest.7C87D82E325C2A2D.title: "If You're Not Careful..."
 	quest.7C87D82E325C2A2D.quest_subtitle: "...and noclip out of reality in the wrong areas."
-	quest.7C87D82E325C2A2D.quest_desc: ["There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:", "- Keep walking into a wall. Every second there is a tiny chance you slip through.", "- In the &ewrong areas&r (no sky, very dark) the chance is much higher. When you hear the &ebuzz&r of fluorescent lights, you are close.", "- Suffocating inside a wall can also drop you straight in.", "", "Most people wake up in &6Level 0&r. A few fall somewhere deeper."]
+	quest.7C87D82E325C2A2D.quest_desc: ["There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:", "- &eFace a wall and hold W&r. No digging, no other key. The text at the bottom tells you whether the wall is getting soft; it takes a minute at most.", "- In the &ewrong place&r (no sky, very dark) it takes twenty seconds at most.", "- Suffocating inside a wall, or falling into the void under the world, also drops you in.", "- However you get in, you wake up in &eLevel 0&r."]
 	task.28F1544856831B07.title: "Read it"
 	quest.366D8C14F9BCE5AC.title: "Sanity"
 	quest.366D8C14F9BCE5AC.quest_subtitle: "Are you sure you heard something?"
@@ -25,7 +25,7 @@
 	task.09DEC92E409D12BF.title: "Read it"
 	quest.77D3C2A9B04B925C.title: "Three Kinds of Exits"
 	quest.77D3C2A9B04B925C.quest_subtitle: "Doors, thresholds, noclips."
-	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then keep walking into that wall for about five seconds. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
+	quest.77D3C2A9B04B925C.quest_desc: ["&eDoors&r: &etouch a door&r and you go through, no button needed. Its &elooks&r decide where it leads. Doors this level has no record of are locked.", "&eSmooth thresholds&r: a hallway slowly turns into somewhere else, its materials and lights changing bit by bit. Walk to the end and you are in the next level.", "&eNoclips&r: thin walls &eshed crumbs and hum&r. Follow the sound, then &ehold W into it for five seconds&r. After three seconds the screen tells you: if it is solid, try another wall; if it is giving way, keep pushing. You can also fall through the floor, or get outside the structure (in Level 7, diving to the bottom). They only lead where this level's records say; if there are none, you just wake up elsewhere in the same level."]
 	task.5DEF1776941FAF0C.title: "Read it"
 	quest.6CE95DC64AB280E3.title: "The C.L.I.P.P. Protocol"
 	quest.6CE95DC64AB280E3.quest_subtitle: "When you arrive somewhere unfamiliar."

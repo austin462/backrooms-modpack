@@ -9,9 +9,16 @@
       "trigger": "on:minecraft.suspicious_sand"
     },
     {
-      "how": "noclip",
+      "how": "special",
+      "to": "backrooms:level_46",
+      "desc": "冰河期時：站上一片覆蓋著沙子的冰層",
+      "trigger": "on:minecraft.suspicious_sand"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_20",
-      "desc": "天氣寒冷時看向天空（有機率）"
+      "desc": "在寒冷的地方抬頭看著天空（有機率）",
+      "trigger": "sky"
     }
   ]
 }

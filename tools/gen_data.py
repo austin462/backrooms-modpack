@@ -39,7 +39,7 @@ LEVELS = {
     "level_13": ("liminal", 0x0C0A08),
     "level_14": ("outdoor_stars", 0x120A18),
     "level_15": ("liminal", 0x747A80),
-    "level_16": ("outdoor_day", 0xB4B8B4),
+    "level_16": ("dawn", 0x4A78B0),
     "level_17": ("liminal", 0x0C0D0E),
     "level_18": ("liminal", 0x6A5A48),
     "level_19": ("liminal", 0x120A04),
@@ -85,6 +85,10 @@ w(f"data/{NS}/dimension_type/outdoor_day.json", outdoor_type(6000))
 stars = outdoor_type(18000)          # Level 14：無垠閃耀的星空
 stars["effects"] = "minecraft:overworld"
 w(f"data/{NS}/dimension_type/outdoor_stars.json", stars)
+dawn = outdoor_type(23100)          # Level 16：一直處於黎明
+dawn.update({"effects": "minecraft:overworld", "ambient_light": 0.06})
+w(f"data/{NS}/dimension_type/dawn.json", dawn)
+w(f"data/{NS}/damage_type/acid.json", {"message_id": "backrooms.acid", "scaling": "never", "exhaustion": 0.1})
 
 for lid, (dtype, fog) in LEVELS.items():
     w(f"data/{NS}/dimension/{lid}.json", {
@@ -96,7 +100,7 @@ for lid, (dtype, fog) in LEVELS.items():
         },
     })
     effects = {
-        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "meadow": 0x78B0E8}.get(lid, fog),
+        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "level_16": 0x6E9CDC, "meadow": 0x78B0E8}.get(lid, fog),
         "water_color": WATER.get(lid, (0x3F5A4A, 0))[0],
         "water_fog_color": WATER.get(lid, (0, 0x1A2A22))[1],
         "grass_color": 0x4A5A3A if lid == "level_9" else 0x8AA860,
@@ -428,9 +432,8 @@ def node(name, dim, note, *exits):
 
 GRAPH = {
     "overworld": node("overworld", "minecraft:overworld",
-        "前廳。Wiki：意外切出是進入 Level 0 最普遍的方式；Level 2 頁面：也有流浪者直接從前廳切入 Level 2。",
-        E("noclip", "level_0", "在現實中卡進牆裡、切出現實（最常見）", "Glitch into a wall and noclip out of reality (most common)", weight=9),
-        E("noclip", "level_2", "不少流浪者直接切入更深的地方", "Many wanderers noclip straight into somewhere deeper")),
+        "前廳。Wiki：意外切出是進入 Level 0 最普遍的方式。從主世界掉進來一律是 Level 0。",
+        E("noclip", "level_0", "在現實中卡進牆裡、切出現實", "Glitch into a wall and noclip out of reality")),
     "level_0": node("level_0", "backrooms:level_0",
         "Wiki：離開 Level 0 的唯一方式是切出，一般會進入 Level 1。",
         E("noclip", "level_1", "切出 Level 0（牆壁薄弱處、掉出地板、離開結構）", "Noclip out of Level 0 (thin spots in the walls, falling through the floor, leaving the structure)"),
@@ -579,7 +582,8 @@ GRAPH = {
     "level_16": node("level_16", "backrooms:level_16",
         "Wiki：找到並爬上一棵覆蓋著沙子的樹會通往 Level 46；Level 20 頁面：在 Level 16 寒冷的時候看向天空，有機率被傳送到 Level 20。",
         S("on:minecraft.suspicious_sand", "level_46", "找到並爬上一棵覆蓋著沙子的樹", "Find and climb a tree covered in sand"),
-        E("noclip", "level_20", "天氣寒冷時看向天空（有機率）", "Look at the sky while it is cold (sometimes)")),
+        S("on:minecraft.suspicious_sand", "level_46", "冰河期時：站上一片覆蓋著沙子的冰層", "In the ice age: stand on a sheet of ice covered in sand"),
+        S("sky", "level_20", "在寒冷的地方抬頭看著天空（有機率）", "Look up at the sky while it is cold (sometimes)")),
     "level_17": node("level_17", "backrooms:level_17",
         "Wiki：唯一已知的出入口是穿過一間不起眼的儲存室；Level 18 頁面：Level 17 有一個通往 Level 18 的入口，但很罕見。",
         E("door", "level_18", "（罕見）一扇加固的艙壁門", "(Rare) A reinforced bulkhead door", style="metal"),
@@ -648,7 +652,7 @@ INDOOR_SKY, REAL_SKY = f"{NS}:indoor", "minecraft:overworld"
 for k, d in {"moon": dim(False, 0.55, 18000, INDOOR_SKY),        # 24：黑色天空、被照亮的模型
              "gloom": dim(True, 0.14, 13800, INDOOR_SKY),        # 28、42：沒有太陽的微光
              "sky_day": dim(True, 0.0, 5000, REAL_SKY),
-             "dusk": dim(True, 0.04, 12900, REAL_SKY),           # 39：永恆的黃昏
+             "dusk": dim(True, 0.08, 13150, REAL_SKY),           # 39：永恆的黃昏
              "sunset": dim(True, 0.05, 12300, REAL_SKY),         # 48：晴朗的日落
              "cycle": dim(True, 0.0, None, REAL_SKY),            # 46：白天、夜晚、黎明
              "cycle_fog": dim(True, 0.0, None, REAL_SKY)}.items():
@@ -715,6 +719,12 @@ with open(os.path.join(RES, "backrooms_placeholders.json"), "w", encoding="utf-8
 
 MSG = {
     "arcade.dead": ("The machine is dead.", "這台早就壞了。"),
+    "entry.1": ("You lean into the wall. Keep walking…", "你把身體壓在牆上。繼續往前走……", "你把身体压在墙上。继续往前走……"),
+    "entry.2": ("The wall feels a little soft…", "牆摸起來有點軟……", "墙摸起来有点软……"),
+    "entry.3": ("You can hear fluorescent lights buzzing.", "你聽見日光燈的嗡嗡聲。", "你听见日光灯的嗡嗡声。"),
+    "push.solid": ("This wall is solid. Try somewhere else.", "這面牆是實心的，換個地方試試。", "这面墙是实心的，换个地方试试。"),
+    "push.none": ("Nothing gives way. This level has other ways out.", "牆紋絲不動。這一層得找別的出路。", "墙纹丝不动。这一层得找别的出路。"),
+    "push.thin": ("The wall is giving way…", "牆在往後退……", "墙在往后退……"),
     "hazard.trench": ("Rifles in no man's land have found you. GET BACK IN THE TRENCH.", "無人區的步槍已經瞄準你了。快回戰壕裡！", "无人区的步枪已经瞄准你了。快回战壕里！"),
     "flight.wait": ("Flight to Level %s is not boarding yet. Please wait %s s.", "前往 Level %s 的航班尚未開始登機，請再等候 %s 秒。"),
     "matrix.sit": ("You sit down. It is very quiet.", "你坐了下來。非常安靜。"),
@@ -889,6 +899,8 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"{NS}.level.below_38"] = ("one of Levels 0-37", "Level 0～37 的其中一層", "Level 0～37 的其中一层")[idx]
     L[f"{NS}.level.back"] = ("the level you came from", "你來的那一層", "你来的那一层")[idx]
     L[f"{NS}.hud.sanity"] = ("Sanity %s", "理智 %s", "理智 %s")[idx]
+    L[f"death.attack.{NS}.acid"] = ("%1$s dissolved in the black liquid", "%1$s 溶進了黑色的液體裡", "%1$s 溶进了黑色的液体里")[idx]
+    L[f"death.attack.{NS}.acid.player"] = L[f"death.attack.{NS}.acid"]
     L[f"subtitles.{NS}.noclip"] = ("Reality tears", "現實撕裂", "现实撕裂")[idx]
     L[f"subtitles.{NS}.level0.voices"] = ("Someone speaks", "有人在說話？", "有人在说话？")[idx]
     L[f"subtitles.{NS}.dread"] = ("Something, far away", "很遠的地方，有什麼", "很远的地方，有什么")[idx]

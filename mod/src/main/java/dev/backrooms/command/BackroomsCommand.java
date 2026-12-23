@@ -122,6 +122,9 @@ public final class BackroomsCommand {
                             var gen = (dev.backrooms.gen.BackroomsChunkGenerator) lvl.getChunkSource().getGenerator();
                             long seed = gen.seed(lvl.getChunkSource().randomState());
                             int r = IntegerArgumentType.getInteger(c, "radius");
+                            // 站在那一層裡 → 以自己為中心
+                            boolean here = c.getSource().getEntity() != null && c.getSource().getLevel() == lvl;
+                            int ox = here ? (int) c.getSource().getPosition().x : 0, oz = here ? (int) c.getSource().getPosition().z : 0;
                             var want = new java.util.TreeMap<String, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState>>();
                             for (var e : dev.backrooms.graph.LevelGraph.get(id).doors()) {
                                 var b = dev.backrooms.ModBlocks.DOORS_BY_STYLE.getOrDefault(e.style(), dev.backrooms.ModBlocks.EXIT_DOOR).get();
@@ -137,9 +140,9 @@ public final class BackroomsCommand {
                             for (String k : want.keySet()) count.put(k, new long[] {0, Long.MAX_VALUE, 0, 0, 0});
                             var w = new dev.backrooms.gen.Writer((x, y, z, s) -> {
                                 if (s.isAir()) return;
-                                want.forEach((k, t) -> { if (t.test(s)) { long[] n = count.get(k); n[0]++; long dd = (long) x * x + (long) z * z; if (dd < n[1]) { n[1] = dd; n[2] = x; n[3] = y; n[4] = z; } } });
+                                want.forEach((k, t) -> { if (t.test(s)) { long[] n = count.get(k); n[0]++; long dd = (long) (x - ox) * (x - ox) + (long) (z - oz) * (z - oz); if (dd < n[1]) { n[1] = dd; n[2] = x; n[3] = y; n[4] = z; } } });
                             }, 0, 320);
-                            for (int x = -r; x < r; x++) for (int z = -r; z < r; z++) gen.layoutFor().column(w, x, z, seed);
+                            for (int x = ox - r; x < ox + r; x++) for (int z = oz - r; z < oz + r; z++) gen.layoutFor().column(w, x, z, seed);
                             StringBuilder sb = new StringBuilder(id);
                             count.forEach((k, n) -> sb.append(" | ").append(k).append(" x").append(n[0]).append(n[0] == 0 ? "" : " @" + n[2] + "," + n[3] + "," + n[4]));
                             c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);

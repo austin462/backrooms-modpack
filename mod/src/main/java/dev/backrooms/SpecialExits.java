@@ -25,6 +25,7 @@ import net.minecraft.world.phys.AABB;
  * use:方塊               對它按右鍵（街機要亮著的才行）
  * kneel:方塊            蹲在它前面 10 秒
  * far:格數               從抵達的地方走了這麼遠之後，每秒有小機率
+ * sky                   在冰河期的地方抬頭看著天空（每秒有機率）
  * storm                 露天時被閃電打中
  * fall                  掉出這一層
  * follow / matrix / label:號碼   由各自的程式處理
@@ -112,6 +113,10 @@ public final class SpecialExits {
                     need = 1;
                     ok = t.getInt("w_" + e.trigger()) >= Integer.parseInt(arg.substring(i + 1));
                     if (ok) t.remove("w_" + e.trigger());
+                }
+                case "sky" -> {
+                    ok = p.getXRot() < -50 && p.level().canSeeSky(p.blockPosition().above()) && Hazards.iceAge(p) && p.getRandom().nextInt(6) != 0;
+                    need = 5;
                 }
                 case "storm" -> { if (storm(p)) return; }
                 default -> { }

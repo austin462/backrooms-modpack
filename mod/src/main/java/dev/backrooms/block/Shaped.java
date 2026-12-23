@@ -50,7 +50,7 @@ public final class Shaped {
         @Override protected void entityInside(BlockState s, Level l, BlockPos pos, Entity e) {
             if (!(e instanceof LivingEntity)) return;
             e.makeStuckInBlock(s, new Vec3(0.4, 0.25, 0.4));
-            if (!l.isClientSide && e.tickCount % 20 == 0) e.hurt(l.damageSources().hotFloor(), 2f);
+            if (!l.isClientSide && e.tickCount % 30 == 0) e.hurt(l.damageSources().source(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, dev.backrooms.BackroomsMod.id("acid"))), 1f);
         }
     }
 

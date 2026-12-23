@@ -812,6 +812,19 @@ def third():
             put(a, [(y + int(q[0]), x + int(q[1])) for q in r.integers(0, 3, (4, 2))], (120, 92, 56))
     T("glyph_stone", a)
     a = base((62, 58, 54), 3, 45); a[:, 2:4] = a[:, 12:14] = (214, 208, 190); a[3:5] = a[11:13] = (200, 194, 176); put(a, [(7, 6), (7, 9)], (170, 30, 30)); a[8:10, 7:9] = (30, 28, 26); T("bone_throne", a)
+    a = base((38, 150, 138), 3, 61)
+    for y in range(3, 13):
+        for x0 in (2, 9): a[y, x0 + abs(y - 7) // 1 if False else min(15, x0 + (y - 3 if y < 8 else 12 - y)):min(16, x0 + 3 + (y - 3 if y < 8 else 12 - y))] = (16, 22, 24)
+    T("chevron_sign", a)
+    a = base((226, 206, 140), 3, 62); stains(a, 63, 2, 3, 0.95); T("cream_wall", a)
+    a = base((168, 118, 66), 5, 64)
+    for y in range(0, 16, 4):
+        a[y] = (74, 54, 36); a[y:y + 4, (0 if y % 8 else 8)] = (74, 54, 36); a[y + 1, 1:7] *= 1.18; a[y + 1, 9:15] *= 1.18
+    T("glazed_brick", a)
+    a = np.zeros((16, 16, 4))
+    for y in range(3, 14):
+        k = (y - 3) // 3 + 1; a[y, 8 - k:8 + k] = (236, 234, 226, 255) if y in (7, 8) else (226, 92, 30, 255)
+    a[14:16, 2:14] = (60, 58, 56, 255); T("traffic_cone", a)
     # 街機：側面、正面上下、亮／暗
     for name, col in (("arcade_red", (180, 36, 36)), ("arcade_blue", (36, 70, 180)), ("arcade_yellow", (226, 180, 40)), ("arcade_vine", (92, 84, 70)), ("arcade_zoo", (60, 150, 70))):
         seed = len(name) * 7

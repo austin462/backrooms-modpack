@@ -57,7 +57,7 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
             Map.entry("level_13", Level13Layout::new),
             Map.entry("level_14", () -> new WildLayout(WildLayout.Kind.FOREST)),
             Map.entry("level_15", Level15Layout::new),
-            Map.entry("level_16", () -> new WildLayout(WildLayout.Kind.DUNES)),
+            Map.entry("level_16", Level16Layout::new),
             Map.entry("level_17", Level17Layout::new),
             Map.entry("level_18", Level18Layout::new),
             Map.entry("level_19", Level19Layout::new),

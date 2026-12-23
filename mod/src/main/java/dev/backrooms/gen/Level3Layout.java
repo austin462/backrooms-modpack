@@ -9,15 +9,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
 
 /**
- * Level 3「發電站」（依 Wiki 文字；圖片所在的主機連不上，沒有對照到）：
+ * Level 3「發電站」（依 Wiki 文字與四張照片）：
  * - 長而黑暗的曲折走廊，結構像 Level 0：又窄又封閉。這裡是三格寬、兩側磚牆直上 18 格的「磚谷」，頭頂只看得到金屬天花板的反光
  * - 布滿灰塵的棕磚牆、灰色地磚、金屬天花板，牆角走著銅管；有鏽蝕的監獄鐵欄、漆黑的電力房
+ * - 照片裡的長走廊：釉面磚牆、一段亮一段暗，白漆剝落的監獄柵門有的敞開、有的封死；電力房只有發電機的橘光
  * - 巨構：發電機大廳，144 格見方、70 格高，一台台六十格高的發電機；兩層高架走道
  */
 public class Level3Layout implements Layout {
     static final int F = FLOOR, CEIL = F + 19, CELL = 6, REGION = 192, HALL_CEIL = F + 70, H0 = 24, HN = 144;
     static final String ID = "level_3";
-    enum Kind { MAZE, ROOMS, PRISON, HALL }
+    enum Kind { MAZE, ROOMS, PRISON, HALL, CORRIDOR }
+    final BlockState glazed = ModBlocks.more("glazed_brick"), lamp = ModBlocks.st(ModBlocks.FLUORESCENT_LIGHT), green = Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState();
 
     final BlockState brick = ModBlocks.st(ModBlocks.GRIMY_BRICK);
     final BlockState brick2 = Blocks.PACKED_MUD.defaultBlockState();
@@ -36,9 +38,19 @@ public class Level3Layout implements Layout {
     boolean hallRegion(long seed, int rx, int rz) { return u(seed, rx, rz, 1) < 0.4; }
 
     /** 大廳以外的分區：每 96 格換一種。 */
+    /** 醒在有燈的長走廊裡（照片一），不要一來就是全黑。 */
+    @Override public net.minecraft.core.BlockPos spawn(int x, int z, long seed) {
+        for (int i = 0; i < 400; i++) {
+            int a = fd(x + (i % 20) * 32, 32) * 32 + 12, b = fd(z + (i / 20) * 16, 16) * 16 + 12;
+            if (fm(a, 48) <= 5 || kind(seed, a, b) != Kind.CORRIDOR || inHall(seed, a, b) || u(seed, fd(a, 32), fd(b, 16), 60) >= 0.6) continue;
+            return new net.minecraft.core.BlockPos(a, F + 1, b);
+        }
+        return null;
+    }
+
     Kind kind(long seed, int x, int z) {
         double r = u(seed, fd(x, 96), fd(z, 96), 2);
-        return r < 0.2 ? Kind.PRISON : r < 0.6 ? Kind.MAZE : Kind.ROOMS;
+        return r < 0.3 ? Kind.CORRIDOR : r < 0.42 ? Kind.PRISON : r < 0.7 ? Kind.MAZE : Kind.ROOMS;
     }
 
     boolean inHall(long seed, int x, int z) {
@@ -60,6 +72,7 @@ public class Level3Layout implements Layout {
         w.fill(x, CEIL, CEIL + 1, z, metal);
         if (hallEdge) w.fill(x, CEIL + 1, HALL_CEIL, z, brick);
 
+        if (!hallEdge && kind(seed, x, z) == Kind.CORRIDOR) { corridor(w, x, z, seed); return; }
         int cx = fd(x, CELL), cz = fd(z, CELL), ox = fm(x, CELL), oz = fm(z, CELL);
         if (ox == 0 && oz == 0) {
             w.fill(x, F + 1, CEIL - 1, z, brick);
@@ -93,6 +106,50 @@ public class Level3Layout implements Layout {
             } else if (u(seed, cx, cz, 44) < 0.16 && u(seed, fd(x, 96), fd(z, 96), 45) > 0.3) {
                 w.fill(x, F + 9, CEIL - 1, z, chain); w.set(x, F + 8, z, bulb); w.set(x, F + 5, z, glow(10));
             } else if (u(seed, cx, cz, 46) < 0.02) w.chest(x, F + 1, z, Direction.NORTH, h(seed, x, z, 47));
+        }
+    }
+
+    /** 筆直的長走廊，每 16 格一條；每 48 格有一條橫的。走廊之間的磚牆裡藏著電力房。 */
+    void corridor(Writer w, int x, int z, long seed) {
+        int H = 11, lane = fd(z, 16), oz = fm(z, 16), lx = fm(x, 48), seg = fd(x, 48);
+        boolean cross = lx >= 0 && lx <= 4, main = oz >= 9 && oz <= 14;
+        if (main || cross) {
+            w.fill(x, F + H, CEIL - 1, z, brick);
+            w.set(x, F + H, z, metal);
+            boolean lit = u(seed, fd(x, 32), lane, 60) < 0.6;                    // 一段亮、一段全黑
+            if (main && (oz == 11 || oz == 12) && fm(x, 8) == 4) { w.set(x, F + H, z, lit ? lamp : ModBlocks.st(ModBlocks.DEAD_LIGHT)); if (lit && oz == 11) w.set(x, F + 4, z, glow(12)); }
+            if (main && !cross && (oz == 9 || oz == 14)) w.set(x, F + 8, z, rod);     // 管線
+            // 監獄柵門：三分之一封死，其餘敞開一扇
+            if (main && !cross && lx == 26 && u(seed, seg, lane, 61) < 0.55) {
+                boolean shut = u(seed, seg, lane, 62) < 0.35;
+                if (shut || oz <= 10 || oz == 14) w.fill(x, F + 1, F + H - 1, z, bars); else w.fill(x, F + 6, F + H - 1, z, bars);
+            }
+            if (main && !cross && lx >= 23 && lx <= 25 && oz == 10 && u(seed, seg, lane, 61) < 0.55 && u(seed, seg, lane, 62) >= 0.35) w.fill(x, F + 1, F + 5, z, bars);
+            return;
+        }
+        BlockState face = u(seed, seg, lane, 63) < 0.6 ? glazed : brick;
+        w.fill(x, F + 1, CEIL - 1, z, brick);
+        if (oz == 8 || oz == 15 || lx == 5 || lx == 47) w.fill(x, F + 1, F + H, z, face);
+        // 電力房：只有發電機的光，從門口漏進走廊
+        if (oz >= 1 && oz <= 8 && lx >= 14 && lx <= 34 && u(seed, seg, lane, 64) < 0.5) {
+            if (oz == 8) {
+                if (lx >= 22 && lx <= 24) w.fill(x, F + 1, F + 5, z, Blocks.AIR.defaultBlockState());
+                if (lx == 21 || lx == 25) w.fill(x, F + 1, F + 6, z, Blocks.RED_TERRACOTTA.defaultBlockState());
+                if (lx >= 21 && lx <= 25) w.set(x, F + 6, z, Blocks.RED_TERRACOTTA.defaultBlockState());
+                return;
+            }
+            if (oz == 1 || lx == 14 || lx == 34) { w.fill(x, F + 1, F + 9, z, fm(x + z, 4) == 0 ? green : dark); if (fm(x, 5) == 2 && oz == 1) w.set(x, F + 3, z, Blocks.REDSTONE_LAMP.defaultBlockState().setValue(RedstoneLampBlock.LIT, false)); return; }
+            w.fill(x, F + 1, F + 10, z, Blocks.AIR.defaultBlockState());
+            if (oz == 2 && lx == 23) { w.set(x, F + 1, z, furnace.setValue(FurnaceBlock.FACING, Direction.SOUTH)); w.set(x, F + 2, z, Blocks.SHROOMLIGHT.defaultBlockState()); w.fill(x, F + 3, F + 8, z, copper); }
+            else if (oz == 2 && (lx == 22 || lx == 24)) w.fill(x, F + 1, F + 6, z, metal);
+            else if (oz == 2 || oz == 3 && fm(lx, 6) == 0) w.fill(x, F + 1, F + 4, z, green);
+            if (fm(oz, 3) == 0) w.set(x, F + 9, z, fm(lx, 4) == 0 ? rod : bars);
+            if (oz == 5 && lx == 32 && u(seed, seg, lane, 65) < 0.4) w.chest(x, F + 1, z, Direction.WEST, h(seed, x, z, 66));
+            return;
+        }
+        if (oz == 8 && lx == 40 && u(seed, seg, lane, 67) < 0.08) {
+            BlockState door = Exits.door(ID, h(seed, seg, lane, 68));
+            if (door != null) { w.fill(x, F + 1, F + 2, z, door); w.set(x, F + 3, z, sign); }
         }
     }
 
