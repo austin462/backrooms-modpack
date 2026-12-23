@@ -1189,43 +1189,43 @@
 	task.6E7E70199F378914.title: "抵达 Level 275"
 	quest.2DBD9ECCD66E35A5.title: "Level 276「蜂巢」"
 	quest.2DBD9ECCD66E35A5.quest_subtitle: "M.E.G. 层级档案"
-	quest.2DBD9ECCD66E35A5.quest_desc: ["{image:backrooms:textures/card/7b54d4c0d650.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l环境危害&r", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l潜在异常实体&r", "", "蓝色通道遭腐化后的地下巢穴，与蜂巢女王缠结在一起。主要入口已被封闭，只有三个人留下过离开的记录。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2DBD9ECCD66E35A5.quest_desc: ["{image:backrooms:textures/card/7b54d4c0d650.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l环境危害&r", "&#CC3733◆&r &l极度不宜居&r", "&#CC3733◆&r &l潜在异常实体&r", "", "蓝色通道遭腐化后的地下巢穴，与蜂巢女王缠结在一起。主要入口已被封闭，只有三个人留下过离开的记录。", "", "蜂巢：血流成河，白骨成山。1980 年封闭的洞口，封的是里面的东西。", "", "&a&l纪录过的走法&r", "・主要入口自 1980 年起封闭；那三个出来的人是守卫救出去的", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.765215902540D732.title: "抵达 Level 276"
 	quest.269D7F2B8F1F31DC.title: "Level 277「安保站点」"
 	quest.269D7F2B8F1F31DC.quest_subtitle: "M.E.G. 层级档案"
-	quest.269D7F2B8F1F31DC.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "Level 277是一个巨大的工业设施复合体，主要部分与汽车生产设备相似。值得注意的区域有收发室，存储室，仓储库房，车辆装配线，框架焊接线，上色设施及员工休息室，还存在着没有具体用途的其余房间。所有上述区域都相互连通且时常会在正常情况下完全无法交汇处混为一体。该建筑整体呈年久失修的遗弃状态。尽管处于上述不良状态，该设施仍维持着某种程度上的运转状态。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.269D7F2B8F1F31DC.quest_desc: ["{image:backrooms:textures/card/c02c2e3ecd94.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性质未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明实体&r", "", "Level 277是一个巨大的工业设施复合体，主要部分与汽车生产设备相似。值得注意的区域有收发室，存储室，仓储库房，车辆装配线，框架焊接线，上色设施及员工休息室，还存在着没有具体用途的其余房间。所有上述区域都相互连通且时常会在正常情况下完全无法交汇处混为一体。该建筑整体呈年久失修的遗弃状态。尽管处于上述不良状态，该设施仍维持着某种程度上的运转状态。", "", "安保站点：不存在的保安公司，替你排好了明天的班。汽车还在组装，只是没有人。", "", "&a&l纪录过的走法&r", "・刻意去找的出口全部失效", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6A994BBBC90EC829.title: "抵达 Level 277"
 	quest.1E5C1624C27358E0.title: "Level 278「赫尔墨斯主义：千屋之墟」"
 	quest.1E5C1624C27358E0.quest_subtitle: "M.E.G. 层级档案"
-	quest.1E5C1624C27358E0.quest_desc: ["{image:backrooms:textures/card/7a02e8ba019c.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l隐藏的档案&r", "&#CCA036◆&r &l机密性质&r", "&#CCA036◆&r &l受保护的实体&r", "", "Level 278是一个无法为人类群策思考之模式所能理解的形上学空间；任何及所有有关此层级的描述都被认定为是人脑于不可名状之物中寻求可辨识特征的尝试。这意味着，已被收集的此层级的环境及结构组成之信息在所有受访对象间看来是一致的。此场景内含有数件物品，但除颜色外都不具有其他可供辨识的特征。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.1E5C1624C27358E0.quest_desc: ["{image:backrooms:textures/card/7a02e8ba019c.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l隐藏的档案&r", "&#CCA036◆&r &l机密性质&r", "&#CCA036◆&r &l受保护的实体&r", "", "Level 278是一个无法为人类群策思考之模式所能理解的形上学空间；任何及所有有关此层级的描述都被认定为是人脑于不可名状之物中寻求可辨识特征的尝试。这意味着，已被收集的此层级的环境及结构组成之信息在所有受访对象间看来是一致的。此场景内含有数件物品，但除颜色外都不具有其他可供辨识的特征。", "", "千屋之墟：你在这里没有身体。镜子、椅子、竖琴，都在等一个不是人的房客。", "", "&a&l纪录过的走法&r", "・经受过这里的效应之后，你会回到出事前的地方", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.67C670A1B9EB5025.title: "抵达 Level 278"
 	quest.00BA34B45DD5D8BB.title: "Level 279「骇人梦魇」"
 	quest.00BA34B45DD5D8BB.quest_subtitle: "M.E.G. 层级档案"
-	quest.00BA34B45DD5D8BB.quest_desc: ["{image:backrooms:textures/card/54881109061d.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l虚幻悖论&r", "&#CCA036◆&r &l现实扭曲构造&r", "&#CCA036◆&r &l欺骗性影响&r", "", "骇人梦魇最初被认为是Level 57的子层级，后来M.E.G.发现了新的信息，这使其被重新归类为普通层级。骇人梦魇似乎是Level 57中艺术展的延伸。然而，骇人梦魇中似乎展示了有关超自然起源的抽象雕塑，而不是“画家”创作的画作。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.00BA34B45DD5D8BB.quest_desc: ["{image:backrooms:textures/card/54881109061d.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l虚幻悖论&r", "&#CCA036◆&r &l现实扭曲构造&r", "&#CCA036◆&r &l欺骗性影响&r", "", "骇人梦魇最初被认为是Level 57的子层级，后来M.E.G.发现了新的信息，这使其被重新归类为普通层级。骇人梦魇似乎是Level 57中艺术展的延伸。然而，骇人梦魇中似乎展示了有关超自然起源的抽象雕塑，而不是“画家”创作的画作。", "", "骇人梦魇：镜子做成的雕塑在叫你靠近。看久了，美术馆就不见了。", "", "&a&l纪录过的走法&r", "・绿色「出口」标志下面的门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.3245126ECA4B62A2.title: "抵达 Level 279"
 	quest.2119E2D2DE3879BA.title: "Level 280「雾梯」"
 	quest.2119E2D2DE3879BA.quest_subtitle: "M.E.G. 层级档案"
-	quest.2119E2D2DE3879BA.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l坠落危险&r", "&#F5B23D◆&r &l视力受阻&r", "&#F5B23D◆&r &l少量实体&r", "", "Level 280 是一片充满浓密雾气的巨大的虚空，这使得流浪者们很难看清远处。此外，虚空中还有由未知种类的岩石制成的楼梯；虽然所述岩石的质地各不相同，但各个楼梯的形状和大小总是差不多的。它们一起组成了不同长度的较大的楼梯，并由小的平坦平台连接起来。连接到一个平台的楼梯通常不止一个，流浪者便可以选择前进的方向。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2119E2D2DE3879BA.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l坠落危险&r", "&#F5B23D◆&r &l视力受阻&r", "&#F5B23D◆&r &l少量实体&r", "", "Level 280 是一片充满浓密雾气的巨大的虚空，这使得流浪者们很难看清远处。此外，虚空中还有由未知种类的岩石制成的楼梯；虽然所述岩石的质地各不相同，但各个楼梯的形状和大小总是差不多的。它们一起组成了不同长度的较大的楼梯，并由小的平坦平台连接起来。连接到一个平台的楼梯通常不止一个，流浪者便可以选择前进的方向。", "", "雾梯：一道没有尽头的楼梯，穿过灰雾往上。后面有东西在数你的脚步。", "", "&a&l纪录过的走法&r", "・底部平台前哨旁边的小山洞", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.08588A7DA66883AD.title: "抵达 Level 280"
 	quest.39DE85191DD1A7DE.title: "Level 281「远离孤独」"
 	quest.39DE85191DD1A7DE.quest_subtitle: "M.E.G. 层级档案"
-	quest.39DE85191DD1A7DE.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l极少量实体&r", "", "本层级起初被认为是Level 10的子区集，但M.E.G.所开展的研究表明事实并非如此。第一次观测指出其中的稳定气候，类似于前厅中大陆性气候的变更，但一天仅持续12小时，并且每个季节最长仅持续20天。降水量是可变的——但不知出于何种原因，不论冬季有多么冰冷刺骨，雪还是会融化。研究报告也表明，流浪者花相当长的时间驻留于本层级的同时，不论春夏秋冬，雾天都会变得更加强烈。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.39DE85191DD1A7DE.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l极少量实体&r", "", "本层级起初被认为是Level 10的子区集，但M.E.G.所开展的研究表明事实并非如此。第一次观测指出其中的稳定气候，类似于前厅中大陆性气候的变更，但一天仅持续12小时，并且每个季节最长仅持续20天。降水量是可变的——但不知出于何种原因，不论冬季有多么冰冷刺骨，雪还是会融化。研究报告也表明，流浪者花相当长的时间驻留于本层级的同时，不论春夏秋冬，雾天都会变得更加强烈。", "", "远离孤独：麦斯威尔说外面很危险，留下来吧。围栏外面他没有提。", "", "&a&l纪录过的走法&r", "・翻过包围麦田的钢丝网栅栏", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.2BFB1207C8BF5C17.title: "抵达 Level 281"
 	quest.644A8F5A9075FFB9.title: "Level 282「艇穴」"
 	quest.644A8F5A9075FFB9.quest_subtitle: "M.E.G. 层级档案"
-	quest.644A8F5A9075FFB9.quest_desc: ["{image:backrooms:textures/card/98c3361681df.png width:210 height:28 align:center}", "", "&#3380CC◆&r &l层级界限扩张&r", "&#3380CC◆&r &l逐渐增强的稳定性&r", "&#3380CC◆&r &l渐增的实体数量&r", "", "Level 282，通常称为“艇穴”，是由一处幽暗深邃的洞窟和一处位于洞外的露天地带所结合形成的区域，构成洞窟的主要材质为混凝土。Level 282内存在着一种“自我扩张”的异常现象，对于这种现象的研究目前还在进行当中。由于缺乏光照，洞窟内部的特点大多都被黑暗遮挡。但该洞窟与前厅内的潜艇洞窟有些相似，两者除了外表形态上的微小差异外，几乎没有任何差别。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.644A8F5A9075FFB9.quest_desc: ["{image:backrooms:textures/card/98c3361681df.png width:210 height:28 align:center}", "", "&#3380CC◆&r &l层级界限扩张&r", "&#3380CC◆&r &l逐渐增强的稳定性&r", "&#3380CC◆&r &l渐增的实体数量&r", "", "Level 282，通常称为“艇穴”，是由一处幽暗深邃的洞窟和一处位于洞外的露天地带所结合形成的区域，构成洞窟的主要材质为混凝土。Level 282内存在着一种“自我扩张”的异常现象，对于这种现象的研究目前还在进行当中。由于缺乏光照，洞窟内部的特点大多都被黑暗遮挡。但该洞窟与前厅内的潜艇洞窟有些相似，两者除了外表形态上的微小差异外，几乎没有任何差别。", "", "艇穴：十公里长的混凝土隧道，而且每年都在变长。潜艇的舱门从里面锁著。", "", "&a&l纪录过的走法&r", "・在水流深处切出", "・在水流深处切出，掉进一条河里", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.10F707BCD4ACB05F.title: "抵达 Level 282"
 	quest.77A21215AFFBD013.title: "Level 283「游乐天地」"
 	quest.77A21215AFFBD013.quest_subtitle: "M.E.G. 层级档案"
-	quest.77A21215AFFBD013.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 283的巨大结构由大量不同种类的室内游乐场结合而成。Level 283中有幽闭的小型螺旋管道、铺有橡胶垫的金属网格平台所组成的迷宫、向上延伸整整50英尺（约15.24米）高的巨大堡垒，以及深度难以测量、看似没有尽头的海洋球池。在Level 283中找到的主要资源为休息区内的食物与饮料。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.77A21215AFFBD013.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "Level 283的巨大结构由大量不同种类的室内游乐场结合而成。Level 283中有幽闭的小型螺旋管道、铺有橡胶垫的金属网格平台所组成的迷宫、向上延伸整整50英尺（约15.24米）高的巨大堡垒，以及深度难以测量、看似没有尽头的海洋球池。在Level 283中找到的主要资源为休息区内的食物与饮料。", "", "游乐天地：十五公尺高的堡垒、看不到底的球池，和一间写著 FUN! 的休息室。=)", "", "&a&l纪录过的走法&r", "・休息区那扇写著 FUN! 的门 =)", "・堡垒里一扇散发霉味的木门", "・挪动那幅忧虑小丑的画", "・在管道里一直爬，直到四周变成岩洞", "・沉到海洋球池底下", "・从休息区的地板直接切出", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.55DC6F4A78A89790.title: "抵达 Level 283"
 	quest.39B455A0880A94E5.title: "Level 284「需汝之地」"
 	quest.39B455A0880A94E5.quest_subtitle: "M.E.G. 层级档案"
-	quest.39B455A0880A94E5.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 284 呈现为一个处于河畔的观景处，其外貌通常取决于进入者的经历——层级会尽可能再现家乡的记忆，并尽力去引起流浪者的想象力。关于 Level 284 具有什么特性让其似乎能够挖掘进入者的记忆，理论界众说纷纭，然而由于该层级的幻觉天衣无缝，至今我们仍然未能得出确凿的结论。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.39B455A0880A94E5.quest_desc: ["{image:backrooms:textures/card/d5736fb0d100.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性未知&r", "&#CCCCCC◆&r &l不稳定&r", "&#CCCCCC◆&r &l未探明实体存在&r", "", "Level 284 呈现为一个处于河畔的观景处，其外貌通常取决于进入者的经历——层级会尽可能再现家乡的记忆，并尽力去引起流浪者的想象力。关于 Level 284 具有什么特性让其似乎能够挖掘进入者的记忆，理论界众说纷纭，然而由于该层级的幻觉天衣无缝，至今我们仍然未能得出确凿的结论。", "", "需汝之地：把脚悬在水上，身旁有音响和炸食。你差一点就觉得有人在。", "", "&a&l纪录过的走法&r", "・在这里安睡一夜，醒来就回到之前的层级", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.64BFDA76D649E23F.title: "抵达 Level 284"
 	quest.1FDAC1B4CF00CD50.title: "Level 285「角骸裂谷」"
 	quest.1FDAC1B4CF00CD50.quest_subtitle: "M.E.G. 层级档案"
-	quest.1FDAC1B4CF00CD50.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "角骸裂谷是天顶之上的点。它是时间之后的时间，空间之外的空间，是我们父母的过去，以及我们孩子的未来。它是所有分叉成股的现实线条碰撞并飞入梦境的收敛点。它不仅仅是结束——它是超越了终结的边界。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.1FDAC1B4CF00CD50.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "角骸裂谷是天顶之上的点。它是时间之后的时间，空间之外的空间，是我们父母的过去，以及我们孩子的未来。它是所有分叉成股的现实线条碰撞并飞入梦境的收敛点。它不仅仅是结束——它是超越了终结的边界。", "", "角骸裂谷：故事演完之后的布景。巨石是墓碑，骨头是道具，掌声还没有散。", "", "&a&l纪录过的走法&r", "・「现在，窗帘被拉上了。让我们从裂谷中离去。」", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6D6EB23E5D5803E7.title: "抵达 Level 285"
 	quest.65C1F43C639D41DA.title: "Level 286（尚无记录）"
 	quest.65C1F43C639D41DA.quest_subtitle: "M.E.G. 层级档案"
@@ -1233,23 +1233,23 @@
 	task.3A9AF0289E66C099.title: "抵达 Level 286"
 	quest.53424ED4A14BB032.title: "Level 287「故障大厅」"
 	quest.53424ED4A14BB032.quest_subtitle: "M.E.G. 层级档案"
-	quest.53424ED4A14BB032.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l少量实体&r", "", "Level 287 是一条两侧都有门的走廊，长度疑似无限。这一层级由白色的墙壁和总量不可数的黑色门组成。每一扇门都通往 Level 289，Level 0，Level 484 或 Level 2。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.53424ED4A14BB032.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l少量实体&r", "", "Level 287 是一条两侧都有门的走廊，长度疑似无限。这一层级由白色的墙壁和总量不可数的黑色门组成。每一扇门都通往 Level 289，Level 0，Level 484 或 Level 2。", "", "故障大厅：一条走廊，数不清的黑门。钢琴声越来越大，你却没有越来越近。", "", "&a&l纪录过的走法&r", "・任选一扇黑色的门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.190E700F8F1E4CA0.title: "抵达 Level 287"
 	quest.39EC1D8BDF5E1F6C.title: "Level 288「永夜遗光」"
 	quest.39EC1D8BDF5E1F6C.quest_subtitle: "M.E.G. 层级档案"
-	quest.39EC1D8BDF5E1F6C.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "Level 288是位于现实边界的一处小型异常空间。该层级是另一个已遭受黑暗侵袭现象影响的层级。一座中等规模的岛屿孤立地位于永夜之中，俯瞰着一片面积与深度均难以测量的广阔海洋。岛屿一侧为宽阔的沙滩地带，栖息着各类小型野生动物并分布着海岸树木的残余群落。其余区域自沙滩起逐渐隆起，形成一座高度达200米的山丘，最终在远端以悬崖地形终结。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.39EC1D8BDF5E1F6C.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "Level 288是位于现实边界的一处小型异常空间。该层级是另一个已遭受黑暗侵袭现象影响的层级。一座中等规模的岛屿孤立地位于永夜之中，俯瞰着一片面积与深度均难以测量的广阔海洋。岛屿一侧为宽阔的沙滩地带，栖息着各类小型野生动物并分布着海岸树木的残余群落。其余区域自沙滩起逐渐隆起，形成一座高度达200米的山丘，最终在远端以悬崖地形终结。", "", "永夜遗光：星星一颗一颗熄了。岛上的人还在，钟每天敲一次，让你知道方向。", "", "&a&l纪录过的走法&r", "・没有任何出口的纪录", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.70D60B8D031909ED.title: "抵达 Level 288"
 	quest.630BF6FF584FEADF.title: "Level 289「过载」"
 	quest.630BF6FF584FEADF.quest_subtitle: "M.E.G. 层级档案"
-	quest.630BF6FF584FEADF.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "该条目已被清除。残存的备份里只剩积水的地下室与一片蓝光。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.630BF6FF584FEADF.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "该条目已被清除。残存的备份里只剩积水的地下室与一片蓝光。", "", "过载：这个条目被清除了。只剩一张照片，拍的是淹水的地下室。", "", "&a&l纪录过的走法&r", "・该条目已被清除", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.04E1B4358747D26B.title: "抵达 Level 289"
 	quest.5030020D752F336C.title: "Level 290「多维影院」"
 	quest.5030020D752F336C.quest_subtitle: "M.E.G. 层级档案"
-	quest.5030020D752F336C.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "Level 290外观似是一个无限的电影院。Level 290的不同部分拥有多种建筑风格，并专门包含了普通电影院中常见的房间和走廊。本层级的布局比普通的前厅影院要复杂得多，包括走廊突然中断，两扇紧挨着的门却通向本层级完全不同的部分。投影仪和售票处似乎总是处于工作状态，尽管实际上本层级没有任何实体来维护它们。爆米花和其他零食经常被观测到散落于地板，在观影厅里尤为频繁。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5030020D752F336C.quest_desc: ["{image:backrooms:textures/card/0cd5ff1d696b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l稳定&r", "&#F7E375◆&r &l实体绝迹&r", "", "Level 290外观似是一个无限的电影院。Level 290的不同部分拥有多种建筑风格，并专门包含了普通电影院中常见的房间和走廊。本层级的布局比普通的前厅影院要复杂得多，包括走廊突然中断，两扇紧挨着的门却通向本层级完全不同的部分。投影仪和售票处似乎总是处于工作状态，尽管实际上本层级没有任何实体来维护它们。爆米花和其他零食经常被观测到散落于地板，在观影厅里尤为频繁。", "", "多维影院：放映机一直转，票亭一直开著。片名你都看过，结局都不一样。", "", "&a&l纪录过的走法&r", "・红色的门", "・银幕正在播放跟 Level 104 有关的电影时，穿过银幕", "・放映厅里的一扇门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.43984933F8AE5B2A.title: "抵达 Level 290"
 	quest.64CA9F13BB3E978C.title: "Level 291「海上迷途」"
 	quest.64CA9F13BB3E978C.quest_subtitle: "M.E.G. 层级档案"
-	quest.64CA9F13BB3E978C.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l无已知实体&r", "", "Level 291 的大多数区域不存在实体。但这并不意味着层级内不存在危险。若流浪者在层级内停留一个小时，就算无法看见海域，其仍会出现晕船的症状，例如恶心，呕吐，头痛，发烧。此症状出现的原因不明，但大多数情况下这些症状都可以使用药物以缓解。由于该层级的外观特征，将导致这种症状的疾病称为“晕船”。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.64CA9F13BB3E978C.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l无已知实体&r", "", "Level 291 的大多数区域不存在实体。但这并不意味着层级内不存在危险。若流浪者在层级内停留一个小时，就算无法看见海域，其仍会出现晕船的症状，例如恶心，呕吐，头痛，发烧。此症状出现的原因不明，但大多数情况下这些症状都可以使用药物以缓解。由于该层级的外观特征，将导致这种症状的疾病称为“晕船”。", "", "海上迷途：走不到尽头的货柜船。船在动，山也在动，岸永远一样远。", "", "&a&l纪录过的走法&r", "・甲板地上的舱门", "・切入一个打不开的货柜", "・切入贴满彩纸屑的货柜 =)", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.6755D11737454C03.title: "抵达 Level 291"
 	quest.7A8F29D542BD11B5.title: "Level 292（尚无记录）"
 	quest.7A8F29D542BD11B5.quest_subtitle: "M.E.G. 层级档案"
@@ -1261,15 +1261,15 @@
 	task.1EAFE1C5AC57BE45.title: "抵达 Level 293"
 	quest.70D46D4AB5ADECCC.title: "Level 294「阈限剧院」"
 	quest.70D46D4AB5ADECCC.quest_subtitle: "M.E.G. 层级档案"
-	quest.70D46D4AB5ADECCC.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "剧院本身的状况崭新且完好，其规模令人联想到大都会歌剧院。这座剧院似乎基于60年代常见的建筑技术，从外观上看，剧院的几何结构是欧几里得的。剧院外的墙上排列着许多镶着有色玻璃的窗户与高大的石柱，并有一些石柱以随机的角度捅出墙面；入口附近有一大排不通往任何地方的楼梯。剧院的后部，一眼看去，似乎有着多扇后门。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.70D46D4AB5ADECCC.quest_desc: ["{image:backrooms:textures/card/f32934b54a21.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不稳定&r", "&#F9823E◆&r &l中量实体&r", "", "剧院本身的状况崭新且完好，其规模令人联想到大都会歌剧院。这座剧院似乎基于60年代常见的建筑技术，从外观上看，剧院的几何结构是欧几里得的。剧院外的墙上排列着许多镶着有色玻璃的窗户与高大的石柱，并有一些石柱以随机的角度捅出墙面；入口附近有一大排不通往任何地方的楼梯。剧院的后部，一眼看去，似乎有着多扇后门。", "", "阈限歌剧院：七千两百个座位，全都有人刚离开的温度。外面的城市只剩地上的轮廓。", "", "&a&l纪录过的走法&r", "・拿一张传单，从正门离开剧院", "・穿过画著大型城市的油画", "・切出观众席最下层的地板", "・切出主厅的墙面", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.732CE426E23C563D.title: "抵达 Level 294"
 	quest.46169021972A22B4.title: "Level 295「瘟疫」"
 	quest.46169021972A22B4.quest_subtitle: "M.E.G. 层级档案"
-	quest.46169021972A22B4.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l不稳定&r", "&#F5B23D◆&r &l实体绝迹&r", "", "Level 295为一片荒无人烟的沃土，直径约为300km。Level 295由于其中不毛的植被而被认定处于一种永冬的状态。层级内烟雾重重，遮天蔽日，而其最为明显的特征则是其所带的亮蓝色。层级地表矗立有数座造型奇特的山丘。山丘上覆盖着颜色阴沉的灌木丛、大量树木和其他淡入了Level 295环境的密集植被。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.46169021972A22B4.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l不稳定&r", "&#F5B23D◆&r &l实体绝迹&r", "", "Level 295为一片荒无人烟的沃土，直径约为300km。Level 295由于其中不毛的植被而被认定处于一种永冬的状态。层级内烟雾重重，遮天蔽日，而其最为明显的特征则是其所带的亮蓝色。层级地表矗立有数座造型奇特的山丘。山丘上覆盖着颜色阴沉的灌木丛、大量树木和其他淡入了Level 295环境的密集植被。", "", "永冬的瘟疫：亮蓝色的雾、不毛的山丘。它会传染——下一层也会变蓝。", "", "&a&l纪录过的走法&r", "・嵌在树干里的门", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.514F71850D47C6E9.title: "抵达 Level 295"
 	quest.3C66F0EF2558D130.title: "Level 296「太空景观」"
 	quest.3C66F0EF2558D130.quest_subtitle: "M.E.G. 层级档案"
-	quest.3C66F0EF2558D130.quest_desc: ["{image:backrooms:textures/card/4b5ba66b472b.png width:210 height:28 align:center}", "", "&#B987D4◆&r &l不安全且不稳定&r", "&#B987D4◆&r &l未知实体数量&r", "&#B987D4◆&r &l文件被篡改&r", "", "太空景观是一颗红青相间的行星，其名为“Kryok”。唯一一种出入该层级的方法是在后室中陷入昏迷，随后醒来。该层级内的重力系数较低，与月球相近。由于抵达过太空景观/Kryok星的流浪者为数不多，我们目前依旧对其所知甚少。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3C66F0EF2558D130.quest_desc: ["{image:backrooms:textures/card/4b5ba66b472b.png width:210 height:28 align:center}", "", "&#B987D4◆&r &l不安全且不稳定&r", "&#B987D4◆&r &l未知实体数量&r", "&#B987D4◆&r &l文件被篡改&r", "", "太空景观是一颗红青相间的行星，其名为“Kryok”。唯一一种出入该层级的方法是在后室中陷入昏迷，随后醒来。该层级内的重力系数较低，与月球相近。由于抵达过太空景观/Kryok星的流浪者为数不多，我们目前依旧对其所知甚少。", "", "太空景观：科莱欧克星，红青相间。你在这里死不了，这不是好消息。", "", "&a&l纪录过的走法&r", "・陷入昏迷，然后醒来", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.4B314F4812464476.title: "抵达 Level 296"
 	quest.794F2CADFF73287E.title: "Level 297（尚无记录）"
 	quest.794F2CADFF73287E.quest_subtitle: "M.E.G. 层级档案"
@@ -1277,15 +1277,15 @@
 	task.3DE253A22E9D0CC0.title: "抵达 Level 297"
 	quest.2436FD7228EE80F5.title: "Level 298「冬日游乐场」"
 	quest.2436FD7228EE80F5.quest_subtitle: "M.E.G. 层级档案"
-	quest.2436FD7228EE80F5.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l实体主导&r", "&#F5B23D◆&r &l咫尺争端&r", "", "Level 298是一片孩子们的游乐园，屹立于仲冬时分。它包含基础的构造，例如秋千，一座滑梯，一间游乐屋，弧梯以及攀爬架等等。浓密而轻柔的雪覆盖了平地的每一寸。其皆为新降之雪，易于压实，也没有太过细散——对于制造雪球而言十全十美。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2436FD7228EE80F5.quest_desc: ["{image:backrooms:textures/card/a23803379fab.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l实体主导&r", "&#F5B23D◆&r &l咫尺争端&r", "", "Level 298是一片孩子们的游乐园，屹立于仲冬时分。它包含基础的构造，例如秋千，一座滑梯，一间游乐屋，弧梯以及攀爬架等等。浓密而轻柔的雪覆盖了平地的每一寸。其皆为新降之雪，易于压实，也没有太过细散——对于制造雪球而言十全十美。", "", "冬日游乐场：橘色的夜、空的秋千、雪天使。雪球仗输了的人都还躺在这里。", "", "&a&l纪录过的走法&r", "・跑回家去。祈愿壁炉仍旧温暖", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.422C063E3A77D210.title: "抵达 Level 298"
 	quest.6019EED855689738.title: "Level 299「威斯敏斯特巷」"
 	quest.6019EED855689738.quest_subtitle: "M.E.G. 层级档案"
-	quest.6019EED855689738.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l极少量实体&r", "", "Level 299 又称“威斯敏斯特巷”，对其如此命名是因为其中的 43201 座钟楼中有 43200 座每隔一刻钟都会敲响“威斯敏斯特钟声”。钟声音量或高或低，但平均每组钟声都可在约 8 公里（5 英里）的范围内被听到。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6019EED855689738.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l极少量实体&r", "", "Level 299 又称“威斯敏斯特巷”，对其如此命名是因为其中的 43201 座钟楼中有 43200 座每隔一刻钟都会敲响“威斯敏斯特钟声”。钟声音量或高或低，但平均每组钟声都可在约 8 公里（5 英里）的范围内被听到。", "", "威斯敏斯特巷：四万三千座钟楼排在路的两边，每一座都比隔壁快一秒。", "", "&a&l纪录过的走法&r", "・钟楼底部的活板门；大约两百扇已经打开", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.3B56046FEEE14375.title: "抵达 Level 299"
 	quest.6EFC56EB113CE570.title: "Level 300「生命之树」"
 	quest.6EFC56EB113CE570.quest_subtitle: "M.E.G. 层级档案"
-	quest.6EFC56EB113CE570.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "Level 300，即众所周知的生命之树，这是一棵参天巨树，树身向上延伸数千公里，直入高空，无数枝干上栖息着形形色色的生物。该树的生物学分类名为 sequoiadendron gargantuem，切勿与地球上的最大树种——巨杉（sequoiadendron giganteum）混淆。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6EFC56EB113CE570.quest_desc: ["{image:backrooms:textures/card/4b035527777b.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l页面没有写等级&r", "&#CCB994◆&r &l安全、稳定、实体都要自己判断&r", "", "Level 300，即众所周知的生命之树，这是一棵参天巨树，树身向上延伸数千公里，直入高空，无数枝干上栖息着形形色色的生物。该树的生物学分类名为 sequoiadendron gargantuem，切勿与地球上的最大树种——巨杉（sequoiadendron giganteum）混淆。", "", "生命之树：树干比一座城市还宽。后室每一片叶子，都是从这里长出去的。", "", "&a&l纪录过的走法&r", "・踏进茂密的灌木丛，从另一个层级的灌木丛走出来", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.5C6F1C1C3ACE0C61.title: "抵达 Level 300"
 	quest.4B4845C45B6478E2.title: "Level 301「希望之窗」"
 	quest.4B4845C45B6478E2.quest_subtitle: "M.E.G. 层级档案"

@@ -1,26 +1,24 @@
 {
   "dimension": "backrooms:level_290",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_74",
-      "desc": "于本层级找到的红色的门将会通往Level 74",
-      "style": "metal",
-      "weight": 3
+      "desc": "紅色的門",
+      "style": "rusty"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_104",
-      "desc": "当电影屏幕正在播放与Level 104相关的影剧时，穿过电影屏幕则会到达该层级",
-      "weight": 3
+      "desc": "銀幕正在播放跟 Level 104 有關的電影時，穿過銀幕",
+      "trigger": "touch:cinema_screen"
     },
     {
       "how": "door",
       "to": "backrooms:level_142",
-      "desc": "偶尔，本层级的放映厅中的门会通向Level 142",
-      "style": "metal",
-      "weight": 3
+      "desc": "放映廳裡的一扇門",
+      "style": "dark_wood"
     }
   ]
 }

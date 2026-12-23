@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_278",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "經受過這裡的效應之後，你會回到出事前的地方",
+      "trigger": "time:180-120"
+    }
+  ]
 }

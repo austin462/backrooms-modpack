@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_284",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "在這裡安睡一夜，醒來就回到之前的層級",
+      "trigger": "time:300-180"
+    }
+  ]
 }

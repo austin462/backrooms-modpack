@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_280",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_8",
-      "desc": "进入洞穴将通向 Level 8",
-      "weight": 3
+      "desc": "底部平台前哨旁邊的小山洞",
+      "trigger": "in:cave_mouth"
     }
   ]
 }

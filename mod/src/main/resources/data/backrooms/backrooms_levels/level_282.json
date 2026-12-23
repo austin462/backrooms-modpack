@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_282",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_711",
-      "desc": "一种离开的方法是在水流中切出，这最后会带你来到Level 711或者是leve…",
-      "weight": 3
+      "desc": "在水流深處切出",
+      "trigger": "swim:0-28"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_182",
+      "desc": "在水流深處切出，掉進一條河裡",
+      "trigger": "swim:0-28"
     }
   ]
 }

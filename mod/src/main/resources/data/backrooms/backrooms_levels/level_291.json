@@ -1,19 +1,24 @@
 {
   "dimension": "backrooms:level_291",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "door",
+      "how": "special",
       "to": "backrooms:level_17",
-      "desc": "进入这些舱门即可来到 Level 17",
-      "style": "metal",
-      "weight": 3
+      "desc": "甲板地上的艙門",
+      "trigger": "touch:ship_hatch"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_37",
-      "desc": "尝试切入无法打开的集装箱可以传送至 Level 37",
-      "weight": 3
+      "desc": "切入一個打不開的貨櫃",
+      "trigger": "touch:corrugated_rust"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_26",
+      "desc": "切入貼滿彩紙屑的貨櫃 =)",
+      "trigger": "touch:confetti_container"
     }
   ]
 }

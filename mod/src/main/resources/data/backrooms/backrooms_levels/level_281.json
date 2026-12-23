@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_281",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_205",
-      "desc": "翻越包围本层级的钢丝网栅栏将会把流浪者传送至Level 205",
-      "weight": 3
+      "desc": "翻過包圍麥田的鋼絲網柵欄",
+      "trigger": "touch:mesh_fence"
     }
   ]
 }

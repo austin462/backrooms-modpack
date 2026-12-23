@@ -1,36 +1,41 @@
 {
   "dimension": "backrooms:level_283",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_26",
+      "desc": "休息區那扇寫著 FUN! 的門 =)",
+      "trigger": "in:fun_door"
+    },
     {
       "how": "door",
       "to": "backrooms:level_0",
-      "desc": "在堡垒内找到一面散发霉味儿、未作装饰的木门，切入Level 0",
-      "style": "wooden",
-      "weight": 3
+      "desc": "堡壘裡一扇散發霉味的木門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_57",
-      "desc": "在休息区内找到一副描绘忧虑小丑的画作，尝试移动它会将你送入Level 57",
-      "weight": 3
+      "desc": "挪動那幅憂慮小丑的畫",
+      "trigger": "touch:worried_clown"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_8",
-      "desc": "在管道中爬行，直到管道内的地形变成锯齿状岩石洞穴，就抵达了Level 8",
-      "weight": 3
+      "desc": "在管道裡一直爬，直到四周變成岩洞",
+      "trigger": "in:cave_mouth"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_4",
-      "desc": "掉入海洋球池后，有很小概率从Level 4的天花板中掉出"
+      "desc": "沉到海洋球池底下",
+      "trigger": "low:15"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_1",
-      "desc": "在休息区的地板直接切出，到达Level 1",
-      "weight": 3
+      "desc": "從休息區的地板直接切出"
     }
   ]
 }

@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_300",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "踏進茂密的灌木叢，從另一個層級的灌木叢走出來",
+      "trigger": "in:thick_bush"
+    }
+  ]
 }

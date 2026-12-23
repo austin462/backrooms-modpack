@@ -10,7 +10,7 @@
 	quests: [
 		{
 			id: "6EFC56EB113CE570"
-			icon: { id: "minecraft:light_gray_concrete" }
+			icon: { id: "backrooms:life_bark" }
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d

@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_295",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "嵌在樹幹裡的門",
+      "style": "wooden"
+    }
+  ]
 }

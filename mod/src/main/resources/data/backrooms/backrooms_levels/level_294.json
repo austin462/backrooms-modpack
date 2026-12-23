@@ -1,30 +1,33 @@
 {
   "dimension": "backrooms:level_294",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "door",
+      "to": "backrooms:level_68",
+      "desc": "拿一張傳單，從正門離開劇院",
+      "style": "glass"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_11",
-      "desc": "穿过一幅画着一座大型城市的油画会通往Level 11",
-      "weight": 3
+      "desc": "穿過畫著大型城市的油畫",
+      "trigger": "touch:art_city"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_74",
-      "desc": "有意地切出观众席最下层的地板会通往Level 74",
-      "weight": 3
+      "desc": "切出觀眾席最下層的地板"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_1",
-      "desc": "有意地从主厅的墙面切出会将人带往Level 1或Level 4",
-      "weight": 3
+      "desc": "切出主廳的牆面"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_4",
-      "desc": "有意地从主厅的墙面切出会将人带往Level 1或Level 4",
-      "weight": 3
+      "desc": "切出主廳的牆面"
     }
   ]
 }

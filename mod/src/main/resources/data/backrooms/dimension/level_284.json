@@ -1,5 +1,5 @@
 {
-  "type": "backrooms:liminal",
+  "type": "backrooms:outdoor_night",
   "generator": {
     "type": "backrooms:backrooms",
     "biome_source": {

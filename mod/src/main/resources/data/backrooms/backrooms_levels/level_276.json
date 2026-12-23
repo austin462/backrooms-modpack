@@ -1,5 +1,11 @@
 {
   "dimension": "backrooms:level_276",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "主要入口自 1980 年起封閉；那三個出來的人是守衛救出去的"
+    }
+  ]
 }
