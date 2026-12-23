@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_56",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_57",
-      "desc": "Level 56中唯一已知的出口由一个加宽的洞穴组成，其中有白雪覆盖的地形，这…",
-      "weight": 3
+      "desc": "變寬的洞穴，地上覆蓋白雪",
+      "trigger": "on:minecraft.powder_snow,minecraft.snow_block"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_78",
+      "desc": "像氣閘一樣的門",
+      "style": "metal"
     }
   ]
 }

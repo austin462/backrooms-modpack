@@ -218,7 +218,22 @@ E(9040, "tall", 0xD8B090, 0x2868D8, "eyes", "friendly", 60, 0, 0.18, w=4, talk=T
 E(9041, "serpent", 0x8A8478, 0x5A544A, "hollow", "ambush", 40, 7, 0.28, s=2.0, w=3, snd="silverfish", lv=[41])                    # 膠原利維坦：半石化的骨骼
 E(9046, "floater", 0xD8B870, 0xB08840, "hollow", "hunter", 24, 6, 0.32, s=1.4, w=5, snd="none", lv=[46])                          # 沙靈
 
+# ---- Level 51–100 ----
+E(9057, "humanoid", 0xE8C8B0, 0x88A8D0, "eyes", "friendly", 30, 0, 0.23, w=6, talk=True, uniq=True, snd="none", lv=[57])         # 畫家：穿褪色藍睡衣
+E(9157, "tall", 0xF0F0EC, 0x3060A0, "blank", "friendly", 60, 0, 0.18, w=4, talk=True, uniq=True, snd="none", lv=[57])            # 壁畫師：白紗、藍色陶面具
+E(9061, "tall", 0xC8B090, 0xF0F0F0, "hollow", "flee", 20, 0, 0.30, w=5, snd="none", lv=[61])                                     # 球童：骨瘦如柴
+E(9161, "humanoid", 0x4A8A3A, 0x2A5A2A, "blank", "passive", 30, 0, 0.22, w=5, snd="none", lv=[61])                               # 果嶺維護員
+E(9064, "crawler", 0x4A4038, 0x2A2420, "eyes", "hunter", 40, 8, 0.33, s=1.5, w=6, dark=True, snd="silverfish", lv=[64])          # 潛伏者：蟲狀身體，怕光
+E(9080, "humanoid", 0x8A8A90, 0x5A5A62, "blank", "passive", 20, 0, 0.18, w=6, talk=True, snd="none", lv=[80])                    # 模糊的居民
+E(9085, "quad", 0xC8C8D0, 0x4060A0, "eyes", "hunter", 35, 7, 0.32, glow=0xFF3020, w=5, snd="golem", pat="metal", lv=[85])        # 機器寵物
+E(9097, "humanoid", 0x6A705A, 0x3A3A30, "hollow", "hunter", 24, 4, 0.16, w=8, grp=(2, 4), fx="slow", lv=[97])                    # 食屍鬼：走得慢，抓住人就不放
+E(9098, "humanoid", 0xB0A090, 0x707078, "blank", "static", 20, 0, 0.0, w=6, snd="none", lv=[98])                                 # 失焦的客人
+E(9099, "humanoid", 0x8A6A50, 0x6A3A20, "hollow", "friendly", 30, 0, 0.20, w=8, talk=True, lv=[99])                              # 鎮上的食屍鬼
+
 NAMES = {
+    9057: ("The Painter", "畫家"), 9157: ("The Muralist", "壁畫師"), 9061: ("Caddy", "球童"), 9161: ("Greenskeeper", "果嶺維護員"),
+    9064: ("Lurker", "潛伏者"), 9080: ("Resident", "模糊的居民"), 9085: ("Robot Pet", "機器寵物"), 9097: ("Ghoul", "食屍鬼"),
+    9098: ("Unfocused Guest", "失焦的客人"), 9099: ("Ghoultown Local", "食屍鬼鎮民"),
     9024: ("Moon Mite", "月蟎"), 9030: ("Memory Lurker", "記憶潛伏者"), 9031: ("The Coach", "教練"), 9032: ("The Skeleton Queen", "骷髏女皇"),
     9040: ("Pat", "Pat"), 9041: ("Collagen Leviathan", "膠原利維坦"), 9046: ("Sand Spirit", "沙靈"),
     5: ("Clump", "肢團"), 11: ("Burster", "爆酸者"), 12: ("Dunk", "灌籃崽"), 14: ("Reviook", "地棲怪"),

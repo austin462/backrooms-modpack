@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_75",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "所在房間地上沒有沙子的門：通往你原本要去的地方",
+      "style": "white"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "翻過一扇窗戶",
+      "trigger": "touch:false_window"
+    }
+  ]
 }

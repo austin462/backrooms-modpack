@@ -654,12 +654,15 @@ for k, d in {"moon": dim(False, 0.55, 18000, INDOOR_SKY),        # 24：黑色�
              "sky_day": dim(True, 0.0, 5000, REAL_SKY),
              "dusk": dim(True, 0.08, 13150, REAL_SKY),           # 39：永恆的黃昏
              "sunset": dim(True, 0.05, 12300, REAL_SKY),         # 48：晴朗的日落
+             "moonsea": dim(True, 0.22, 18000, REAL_SKY),        # 59、73：永恆的滿月
+             "crescent": dim(True, 0.18, 90000, REAL_SKY),      # 97：永恆的彎月
              "cycle": dim(True, 0.0, None, REAL_SKY),            # 46：白天、夜晚、黎明
              "cycle_fog": dim(True, 0.0, None, REAL_SKY)}.items():
     w(f"data/{NS}/dimension_type/{k}.json", d)
 
 import levels_21_50  # noqa: E402
-OWN = levels_21_50.build(E, S)
+import levels_51_100  # noqa: E402
+OWN = levels_21_50.build(E, S) | levels_51_100.build(E, S)
 
 for lid, r in WIKI.items():
     n = r["n"]
@@ -718,6 +721,13 @@ with open(os.path.join(RES, "backrooms_placeholders.json"), "w", encoding="utf-8
     json.dump(PLACEHOLDERS, f, separators=(",", ":"))
 
 MSG = {
+    "exit.not_yet": ("It won't budge yet.", "它現在還打不開。", "它现在还打不开。"),
+    "exit.sleepy": ("Your eyelids grow heavy…", "眼皮越來越重……", "眼皮越来越重……"),
+    "hazard.absolute_zero": ("The cold here is absolute.", "這裡的寒冷是絕對的。", "这里的寒冷是绝对的。"),
+    "hazard.digest": ("The seat is warm. And wet. It is digesting you.", "椅子是溫的，還濕濕的。它正在消化你。", "椅子是温的，还湿湿的。它正在消化你。"),
+    "hazard.sewage": ("The black water burns.", "黑色的水在灼燒你。", "黑色的水在灼烧你。"),
+    "hazard.rust": ("You are breathing rust. Cover your head.", "你正在吸進鐵鏽。找個東西罩住頭。", "你正在吸进铁锈。找个东西罩住头。"),
+    "hazard.beam": ("THE LIGHT. Get out of its sight!", "那道光。躲開它的視線！", "那道光。躲开它的视线！"),
     "arcade.dead": ("The machine is dead.", "這台早就壞了。"),
     "entry.1": ("You lean into the wall. Keep walking…", "你把身體壓在牆上。繼續往前走……", "你把身体压在墙上。继续往前走……"),
     "entry.2": ("The wall feels a little soft…", "牆摸起來有點軟……", "墙摸起来有点软……"),

@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_89",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "小隊進來的地方",
+      "style": "metal"
+    }
+  ]
 }

@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_61",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "這裡沒有出口，一個真正的出口也沒有"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "成為會員？「是」。你從地面切了出去，沒有人知道會去哪",
+      "trigger": "use:member_kiosk"
+    }
+  ]
 }

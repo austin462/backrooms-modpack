@@ -143,7 +143,8 @@ public final class BackroomsCommand {
                                 want.forEach((k, t) -> { if (t.test(s)) { long[] n = count.get(k); n[0]++; long dd = (long) (x - ox) * (x - ox) + (long) (z - oz) * (z - oz); if (dd < n[1]) { n[1] = dd; n[2] = x; n[3] = y; n[4] = z; } } });
                             }, 0, 320);
                             for (int x = ox - r; x < ox + r; x++) for (int z = oz - r; z < oz + r; z++) gen.layoutFor().column(w, x, z, seed);
-                            StringBuilder sb = new StringBuilder(id);
+                            String leak = r <= 200 && dev.backrooms.Levels.of(lvl.dimension()).indoor() ? leaks(gen, seed, ox, oz, r) : "";
+                            StringBuilder sb = new StringBuilder(id).append(leak);
                             count.forEach((k, n) -> sb.append(" | ").append(k).append(" x").append(n[0]).append(n[0] == 0 ? "" : " @" + n[2] + "," + n[3] + "," + n[4]));
                             c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
                             return 1;
@@ -417,5 +418,24 @@ public final class BackroomsCommand {
         }
         src.sendSuccess(() -> Component.literal(sb.toString()), false);
         return tall * 100 / Math.max(1, floors);
+    }
+
+    /** 室內層沒有屋頂的走道：走過去會被當成「結構外面」而直接切出，應該是 0。 */
+    private static String leaks(dev.backrooms.gen.BackroomsChunkGenerator gen, long seed, int ox, int oz, int r) {
+        int n = 2 * r; var cols = new java.util.BitSet[n][n]; int[][] top = new int[n][n];
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            var b = new java.util.BitSet(256); cols[i][j] = b;
+            gen.layoutFor().column(new dev.backrooms.gen.Writer((x, y, z, s) -> b.set(y, !s.isAir()), 0, 256), ox - r + i, oz - r + j, seed);
+            top[i][j] = b.length() - 1;
+        }
+        int bad = 0; String at = "";
+        for (int i = 2; i < n - 2; i++) for (int j = 2; j < n - 2; j++) {
+            int t = -1; for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) t = Math.max(t, top[i + a][j + b]);
+            for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int a = i + 2 * d[0], b = j + 2 * d[1]; var c = cols[a][b];
+                if (t >= 0 && top[a][b] > t + 3 && c.get(t) && !c.get(t + 1) && !c.get(t + 2)) { if (bad++ == 0) at = " @" + (ox - r + i) + "," + (t + 1) + "," + (oz - r + j); break; }
+            }
+        }
+        return bad == 0 ? "" : " !! 沒有屋頂 x" + bad + at;
     }
 }

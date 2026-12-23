@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_79",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "主廊道開端的那扇門",
+      "style": "wooden"
+    }
+  ]
 }

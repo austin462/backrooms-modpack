@@ -1,27 +1,36 @@
 {
   "dimension": "backrooms:level_99",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "進來時的同一扇門",
+      "style": "rusty"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "進來時的同一扇門",
+      "style": "rusty"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_7",
-      "desc": "在食尸鬼镇的西北方向，大约两公里处有一扇标着“游泳池”的门，它将通往Level…",
-      "style": "metal",
-      "weight": 3
+      "desc": "鎮子西北方標著「游泳池」的門：直接把你丟進水裡",
+      "style": "blue"
     },
     {
       "how": "door",
       "to": "backrooms:level_85",
-      "desc": "食尸鬼镇以南约三公里处有一扇标着“尘土”的门，它通向Level 85",
-      "style": "metal",
-      "weight": 3
+      "desc": "鎮子南方標著「塵土」的門",
+      "style": "wooden"
     },
     {
       "how": "door",
       "to": "backrooms:level_389",
-      "desc": "\"的门，它通向Level 389",
-      "style": "metal",
-      "weight": 3
+      "desc": "鎮子東方標著「遊戲廳！！！」的門",
+      "style": "metal"
     }
   ]
 }

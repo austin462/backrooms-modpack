@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_72",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_51",
+      "desc": "「擠壓」盡頭懸崖上方的平台：通往奉祀寺院（還沒做，先通往 Level 51 的神殿）",
+      "trigger": "touch:temple_stone"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_7",
+      "desc": "泥沼中的隧道：通往深淵水境（還沒做，先通往 Level 7）",
+      "trigger": "swim:0-20"
+    }
+  ]
 }

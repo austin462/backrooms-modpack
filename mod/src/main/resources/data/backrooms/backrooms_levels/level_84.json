@@ -1,56 +1,52 @@
 {
   "dimension": "backrooms:level_84",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "noclip",
       "to": "backrooms:level_10",
-      "desc": "试图穿过树篱迷宫墙壁会使你切入Level 10或Level 118",
-      "weight": 3
+      "desc": "試圖穿過樹籬的牆壁"
     },
     {
       "how": "noclip",
       "to": "backrooms:level_118",
-      "desc": "试图穿过树篱迷宫墙壁会使你切入Level 10或Level 118",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_90",
-      "desc": "在迷宫移动时被困在墙壁内会把你送往Level 90",
-      "weight": 3
+      "desc": "試圖穿過樹籬的牆壁"
     },
     {
       "how": "door",
       "to": "backrooms:level_85",
-      "desc": "在迷宫中发现的一扇破旧的蓝色金属门可以将你带入Level 85",
-      "style": "metal",
-      "weight": 3
+      "desc": "破舊的藍色金屬門",
+      "style": "blue"
     },
     {
       "how": "door",
       "to": "backrooms:level_46",
-      "desc": "通往迷宫外沙漠的门会通向Level 46",
-      "style": "metal",
-      "weight": 3
+      "desc": "通往迷宮外沙漠的門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "special",
+      "to": "backrooms:level_26",
+      "desc": "房間區域裡的派對帽 =)",
+      "trigger": "touch:party_poster"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_0",
-      "desc": "在VP3（参见第三个tab）中触碰或裁剪大部分物体或墙壁将把浏览者传送至Lev…",
-      "weight": 3
+      "desc": "特殊公園裡震動的物體",
+      "trigger": "touch:minecraft.purple_glazed_terracotta"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "在VP3（参见第三个tab）中触碰或裁剪大部分物体或墙壁将把浏览者传送至Lev…",
-      "weight": 3
+      "desc": "特殊公園裡震動的物體",
+      "trigger": "touch:minecraft.purple_glazed_terracotta"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_2",
-      "desc": "在VP3（参见第三个tab）中触碰或裁剪大部分物体或墙壁将把浏览者传送至Lev…",
-      "weight": 3
+      "desc": "特殊公園裡震動的物體",
+      "trigger": "touch:minecraft.purple_glazed_terracotta"
     }
   ]
 }

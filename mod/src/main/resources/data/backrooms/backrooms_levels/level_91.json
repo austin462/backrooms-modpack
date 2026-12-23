@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_91",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "在客廳的沙發上坐下，然後睡著",
+      "trigger": "sit:seat_blue:25"
+    }
+  ]
 }

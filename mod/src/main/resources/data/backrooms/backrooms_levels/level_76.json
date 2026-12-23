@@ -1,19 +1,48 @@
 {
   "dimension": "backrooms:level_76",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_10",
-      "desc": "在查伍德丘陵深处找到一条砾石小径并沿其前行一段时间，将会把流浪者传送至Leve…",
-      "weight": 3
+      "desc": "丘陵深處的礫石小徑，沿著走一段時間",
+      "trigger": "walk:minecraft.gravel:40"
     },
     {
-      "how": "door",
+      "how": "special",
       "to": "backrooms:level_607",
-      "desc": "穿过一道生锈的金属拱门会将流浪者传送至Level 607，尽管极不建议使用此出口",
-      "style": "metal",
-      "weight": 3
+      "desc": "生鏽的金屬拱門（極不建議）",
+      "trigger": "touch:minecraft.weathered_copper"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_4",
+      "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
+      "trigger": "touch:saola_horn"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_27",
+      "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
+      "trigger": "touch:saola_horn"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_39",
+      "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
+      "trigger": "touch:saola_horn"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_63",
+      "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
+      "trigger": "touch:saola_horn"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_48",
+      "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
+      "trigger": "touch:saola_horn"
     }
   ]
 }

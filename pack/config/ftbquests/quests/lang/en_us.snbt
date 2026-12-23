@@ -255,6 +255,206 @@
 	quest.00734DE95AA6E2D9.quest_subtitle: "M.E.G. level record"
 	quest.00734DE95AA6E2D9.quest_desc: ["A perfectly straight desert road lined with ownerless cars."]
 	task.7230ADF3F21C8913.title: "Reach Level 50"
+	quest.1AB8932AE5A82DCD.title: "Level 51"
+	quest.1AB8932AE5A82DCD.quest_subtitle: "M.E.G. level record"
+	quest.1AB8932AE5A82DCD.quest_desc: ["An underground maze banded in gold, and a lost city beyond it. &cMind the black ooze.&r"]
+	task.48BC9671DB7EFA85.title: "Reach Level 51"
+	quest.79178BDE217AC608.title: "Level 52"
+	quest.79178BDE217AC608.quest_subtitle: "M.E.G. level record"
+	quest.79178BDE217AC608.quest_desc: ["Black caves, now vast, now barely passable. Someone painted on the walls."]
+	task.64BAF8EA13945D98.title: "Reach Level 52"
+	quest.446D083B07496F03.title: "Level 53"
+	quest.446D083B07496F03.quest_subtitle: "M.E.G. level record"
+	quest.446D083B07496F03.quest_desc: ["An ordinary house. Walk out the front door and you are back in it."]
+	task.015D08FF5A579A5B.title: "Reach Level 53"
+	quest.203C26AB9DE9461C.title: "Level 54"
+	quest.203C26AB9DE9461C.quest_subtitle: "M.E.G. level record"
+	quest.203C26AB9DE9461C.quest_desc: ["Peeling blue wallpaper, rotting boards and a staircase that never stops going down."]
+	task.70FAA41FC1774DF0.title: "Reach Level 54"
+	quest.499AC6E3F479FF6F.title: "Level 55"
+	quest.499AC6E3F479FF6F.quest_subtitle: "M.E.G. level record"
+	quest.499AC6E3F479FF6F.quest_desc: ["A supermarket and gas station. &cThe red freezer and the gold freezer are not the same thing.&r"]
+	task.36409D095F758155.title: "Reach Level 55"
+	quest.4680AC06EB021A3E.title: "Level 56"
+	quest.4680AC06EB021A3E.quest_subtitle: "M.E.G. level record"
+	quest.4680AC06EB021A3E.quest_desc: ["Ice caves that grow colder toward the middle. &cThe core is at absolute zero.&r"]
+	task.7C1EE628A89EFB2E.title: "Reach Level 56"
+	quest.5396298071627969.title: "Level 57"
+	quest.5396298071627969.quest_subtitle: "M.E.G. level record"
+	quest.5396298071627969.quest_desc: ["A sunlit gallery. Step up to a painting and concentrate."]
+	task.6BF37427240489A8.title: "Reach Level 57"
+	quest.38B90430C421F5F1.title: "Level 58"
+	quest.38B90430C421F5F1.quest_subtitle: "M.E.G. level record"
+	quest.38B90430C421F5F1.quest_desc: ["A colossal indoor water park of slides."]
+	task.1D23AE92BBFFA567.title: "Reach Level 58"
+	quest.55A46F9A92E582D4.title: "Level 59"
+	quest.55A46F9A92E582D4.quest_subtitle: "M.E.G. level record"
+	quest.55A46F9A92E582D4.quest_desc: ["An endless sea at night, with singing underneath."]
+	task.7DD4AE1EF814F537.title: "Reach Level 59"
+	quest.091CEC573D88127B.title: "Level 60"
+	quest.091CEC573D88127B.quest_subtitle: "M.E.G. level record"
+	quest.091CEC573D88127B.quest_desc: ["Boardwalks over a black bay. Smilers are common; stay on the upper walk."]
+	task.210286580D33B192.title: "Reach Level 60"
+	quest.7DF1E89ABEAE803D.title: "Level 61"
+	quest.7DF1E89ABEAE803D.quest_subtitle: "M.E.G. level record"
+	quest.7DF1E89ABEAE803D.quest_desc: ["A golf country club. The caddies steal."]
+	task.549C627190D098AD.title: "Reach Level 61"
+	quest.7874750BCA265361.title: "Level 62"
+	quest.7874750BCA265361.quest_subtitle: "M.E.G. level record"
+	quest.7874750BCA265361.quest_desc: ["A forest, a cabin, and claw marks on the trees."]
+	task.4B04D1D25343CC74.title: "Reach Level 62"
+	quest.6C7EB6765C7B8BB0.title: "Level 63"
+	quest.6C7EB6765C7B8BB0.quest_subtitle: "M.E.G. level record"
+	quest.6C7EB6765C7B8BB0.quest_desc: ["Quiet high meadows. There is nothing here, which is the point."]
+	task.36D00891F794DCAA.title: "Reach Level 63"
+	quest.76B192E35F0ECD14.title: "Level 64"
+	quest.76B192E35F0ECD14.quest_subtitle: "M.E.G. level record"
+	quest.76B192E35F0ECD14.quest_desc: ["A dark mansion gone wrong. Lurkers hate light and cannot hear."]
+	task.1201419A6088BD22.title: "Reach Level 64"
+	quest.5AB88263CBF1F0C4.title: "Level 65"
+	quest.5AB88263CBF1F0C4.quest_subtitle: "M.E.G. level record"
+	quest.5AB88263CBF1F0C4.quest_desc: ["A blood-red forest."]
+	task.519FC3F0584BEE13.title: "Reach Level 65"
+	quest.0481EC1E678F2D76.title: "Level 66"
+	quest.0481EC1E678F2D76.quest_subtitle: "M.E.G. level record"
+	quest.0481EC1E678F2D76.quest_desc: ["A place where nothing stays hidden."]
+	task.4A146C74D4C9ABF8.title: "Reach Level 66"
+	quest.517DE06410EBFDB3.title: "Level 67"
+	quest.517DE06410EBFDB3.quest_subtitle: "M.E.G. level record"
+	quest.517DE06410EBFDB3.quest_desc: ["The Bakery of Desires. There is a queue."]
+	task.4A672675A77F5536.title: "Reach Level 67"
+	quest.02AD59BF33054391.title: "Level 68"
+	quest.02AD59BF33054391.quest_subtitle: "M.E.G. level record"
+	quest.02AD59BF33054391.quest_desc: ["A cinema. &cDo not sit down.&r"]
+	task.5903CF49BCA7F41E.title: "Reach Level 68"
+	quest.633FD09D17A2F1D5.title: "Level 69"
+	quest.633FD09D17A2F1D5.quest_subtitle: "M.E.G. level record"
+	quest.633FD09D17A2F1D5.quest_desc: ["A road through the fog. Stay close to a car."]
+	task.18F5D184F8F7A937.title: "Reach Level 69"
+	quest.77590608A6554188.title: "Level 70"
+	quest.77590608A6554188.quest_subtitle: "M.E.G. level record"
+	quest.77590608A6554188.quest_desc: ["A town under frost. Avoid empty houses at night."]
+	task.2A8F909D189398B4.title: "Reach Level 70"
+	quest.11951FFCC3F7FEA2.title: "Level 71"
+	quest.11951FFCC3F7FEA2.quest_subtitle: "M.E.G. level record"
+	quest.11951FFCC3F7FEA2.quest_desc: ["The void beneath."]
+	task.4CFF9CF58E59654F.title: "Reach Level 71"
+	quest.1677B8ED3E0037AC.title: "Level 72"
+	quest.1677B8ED3E0037AC.quest_subtitle: "M.E.G. level record"
+	quest.1677B8ED3E0037AC.quest_desc: ["Squeezes, brine pools and glowing mushrooms."]
+	task.477EB1858AFD8AD9.title: "Reach Level 72"
+	quest.5D1BE36903273734.title: "Level 73"
+	quest.5D1BE36903273734.quest_subtitle: "M.E.G. level record"
+	quest.5D1BE36903273734.quest_desc: ["Red soil. Nearly every kind of entity lives here."]
+	task.01E23E062339E09D.title: "Reach Level 73"
+	quest.29EA4C774FBF8377.title: "Level 74"
+	quest.29EA4C774FBF8377.quest_subtitle: "M.E.G. level record"
+	quest.29EA4C774FBF8377.quest_desc: ["An empty theatre. The show is not over."]
+	task.355CE7924E3905AF.title: "Reach Level 74"
+	quest.1A2D3F03E1EA297F.title: "Level 75"
+	quest.1A2D3F03E1EA297F.quest_subtitle: "M.E.G. level record"
+	quest.1A2D3F03E1EA297F.quest_desc: ["Liminal space. No entities; all is calm."]
+	task.0822351B2A35DD5F.title: "Reach Level 75"
+	quest.46CCF0C773885820.title: "Level 76"
+	quest.46CCF0C773885820.quest_subtitle: "M.E.G. level record"
+	quest.46CCF0C773885820.quest_desc: ["Misty mountain forest and long-horned animals."]
+	task.77047F294EC8DE93.title: "Reach Level 76"
+	quest.3B25A1BE8145A4CE.title: "Level 77"
+	quest.3B25A1BE8145A4CE.quest_subtitle: "M.E.G. level record"
+	quest.3B25A1BE8145A4CE.quest_desc: ["Shenandoah. The woods are a Nguithr'xurh nest."]
+	task.4FF557D5794C5EF4.title: "Reach Level 77"
+	quest.42F99A042E4B2AAB.title: "Level 78"
+	quest.42F99A042E4B2AAB.quest_subtitle: "M.E.G. level record"
+	quest.42F99A042E4B2AAB.quest_desc: ["A space station with almost no gravity."]
+	task.183B4ABECD5E8F0A.title: "Reach Level 78"
+	quest.6D8DC247F31ECB08.title: "Level 79"
+	quest.6D8DC247F31ECB08.quest_subtitle: "M.E.G. level record"
+	quest.6D8DC247F31ECB08.quest_desc: ["The ghost in the machine."]
+	task.466338CFB58C83E5.title: "Reach Level 79"
+	quest.109728AD404B2094.title: "Level 80"
+	quest.109728AD404B2094.quest_subtitle: "M.E.G. level record"
+	quest.109728AD404B2094.quest_desc: ["A city heaped up from forgotten thoughts."]
+	task.1CD40BED35A613B6.title: "Reach Level 80"
+	quest.12899A8AE9CF2F49.title: "Level 81"
+	quest.12899A8AE9CF2F49.quest_subtitle: "M.E.G. level record"
+	quest.12899A8AE9CF2F49.quest_desc: ["A living room on a rainy day. Sit for a while."]
+	task.5DC56C5C24A53542.title: "Reach Level 81"
+	quest.6504425FEDF39A2B.title: "Level 82"
+	quest.6504425FEDF39A2B.quest_subtitle: "M.E.G. level record"
+	quest.6504425FEDF39A2B.quest_desc: ["A Victorian market without end."]
+	task.0C945BBC72D285EE.title: "Reach Level 82"
+	quest.6C4A03E6E4344FF1.title: "Level 83"
+	quest.6C4A03E6E4344FF1.quest_subtitle: "M.E.G. level record"
+	quest.6C4A03E6E4344FF1.quest_desc: ["A submarine resting on a trench. Something is looking in."]
+	task.67393D82A2EC9805.title: "Reach Level 83"
+	quest.51C8E065B3436A44.title: "Level 84"
+	quest.51C8E065B3436A44.quest_subtitle: "M.E.G. level record"
+	quest.51C8E065B3436A44.quest_desc: ["A shifting hedge maze. The parks are safe."]
+	task.54F8316FFDBCA79E.title: "Reach Level 84"
+	quest.482BF74B948986E9.title: "Level 85"
+	quest.482BF74B948986E9.quest_subtitle: "M.E.G. level record"
+	quest.482BF74B948986E9.quest_desc: ["Plastic grass, bare hills and black sewage. Nothing here is alive."]
+	task.073D6DFB4285710B.title: "Reach Level 85"
+	quest.7FB2BA76DF53F892.title: "Level 86"
+	quest.7FB2BA76DF53F892.quest_subtitle: "M.E.G. level record"
+	quest.7FB2BA76DF53F892.quest_desc: ["The thirty-one floors of Watergate Tower. It gets roomier as you climb."]
+	task.427D035E3CC7E7C7.title: "Reach Level 86"
+	quest.6D392DCC26AC4792.title: "Level 87"
+	quest.6D392DCC26AC4792.quest_subtitle: "M.E.G. level record"
+	quest.6D392DCC26AC4792.quest_desc: ["Miles of hallway. If you meet yourself, keep away."]
+	task.6F1E5AEC4ACD3093.title: "Reach Level 87"
+	quest.59890CC067EB912D.title: "Level 88"
+	quest.59890CC067EB912D.quest_subtitle: "M.E.G. level record"
+	quest.59890CC067EB912D.quest_desc: ["A lake with no sound."]
+	task.1C615056AC597FAB.title: "Reach Level 88"
+	quest.2A0E62ECC24935C6.title: "Level 89"
+	quest.2A0E62ECC24935C6.quest_subtitle: "M.E.G. level record"
+	quest.2A0E62ECC24935C6.quest_desc: ["Dread Park. &cDo not drink the brown almond water.&r"]
+	task.625BFA2314C3A871.title: "Reach Level 89"
+	quest.7DE07447CC464143.title: "Level 90"
+	quest.7DE07447CC464143.quest_subtitle: "M.E.G. level record"
+	quest.7DE07447CC464143.quest_desc: ["A new house."]
+	task.33AED89CA3757F5F.title: "Reach Level 90"
+	quest.2D30DA6FC59914E0.title: "Level 91"
+	quest.2D30DA6FC59914E0.quest_subtitle: "M.E.G. level record"
+	quest.2D30DA6FC59914E0.quest_desc: ["A sunlit island and a cottage. It is only a memory."]
+	task.3AA7F92095120DC0.title: "Reach Level 91"
+	quest.6621D1E8879922FF.title: "Level 92"
+	quest.6621D1E8879922FF.quest_subtitle: "M.E.G. level record"
+	quest.6621D1E8879922FF.quest_desc: ["Cold War bunkers joined by twisting tunnels. The collapsed ones are hot."]
+	task.25A46590828743AE.title: "Reach Level 92"
+	quest.0B3939DC3717AFDA.title: "Level 93"
+	quest.0B3939DC3717AFDA.quest_subtitle: "M.E.G. level record"
+	quest.0B3939DC3717AFDA.quest_desc: ["A peak without a foot. &cEvery entity that came here died.&r"]
+	task.4F24DAFBD8A0CC54.title: "Reach Level 93"
+	quest.2C2EABECEC9D6C88.title: "Level 94"
+	quest.2C2EABECEC9D6C88.quest_subtitle: "M.E.G. level record"
+	quest.2C2EABECEC9D6C88.quest_desc: ["A claymation town. &cStay in after dark.&r"]
+	task.5DD7BE9C3A8D67AC.title: "Reach Level 94"
+	quest.65DF7F209DE7FB3B.title: "Level 95"
+	quest.65DF7F209DE7FB3B.quest_subtitle: "M.E.G. level record"
+	quest.65DF7F209DE7FB3B.quest_desc: ["The cathedral of the Machine God, forever under construction."]
+	task.1824B95ABF7C7D43.title: "Reach Level 95"
+	quest.0B5EA1B1FAB3B8D5.title: "Level 96"
+	quest.0B5EA1B1FAB3B8D5.quest_subtitle: "M.E.G. level record"
+	quest.0B5EA1B1FAB3B8D5.quest_desc: ["A house of golden stone, strewn with old photographs."]
+	task.48AB2879416B818E.title: "Reach Level 96"
+	quest.1F62B101B1FD5205.title: "Level 97"
+	quest.1F62B101B1FD5205.quest_subtitle: "M.E.G. level record"
+	quest.1F62B101B1FD5205.quest_desc: ["A lighthouse in endless night. &cKeep out of the beam.&r The ship is safe."]
+	task.3B0B6946BBCD1669.title: "Reach Level 97"
+	quest.26427DEEF9044801.title: "Level 98"
+	quest.26427DEEF9044801.quest_subtitle: "M.E.G. level record"
+	quest.26427DEEF9044801.quest_desc: ["The only diner with its lights on."]
+	task.0B2B7243D2CCAE00.title: "Reach Level 98"
+	quest.7E90735850395985.title: "Level 99"
+	quest.7E90735850395985.quest_subtitle: "M.E.G. level record"
+	quest.7E90735850395985.quest_desc: ["Ghoultown, in a desert of rust. Wear a helmet outdoors; the locals are kind."]
+	task.0E413E2ABA6C8D87.title: "Reach Level 99"
+	quest.0CD5ECA3C279DF85.title: "Level 100"
+	quest.0CD5ECA3C279DF85.quest_subtitle: "M.E.G. level record"
+	quest.0CD5ECA3C279DF85.quest_desc: ["A seaside town, and a moment of peace."]
+	task.12EB58C8F1F41B38.title: "Reach Level 100"
 	quest.4C33C711558B5DF7.title: "Object 1: Almond Water"
 	quest.4C33C711558B5DF7.quest_desc: ["&6&lWhat it does&r", "Restores sanity and food; one bottle is about a meal. It is also the currency of the Backrooms. Variants: grey fills you up, green has caffeine, red cures illness but tires you. On some levels it is tainted, so boil it first.", "", "&a&lWhere it comes from&r", "Loose bottles on most levels."]
 	quest.4C33C711558B5DF7.quest_subtitle: "A fixture; it cannot be taken."

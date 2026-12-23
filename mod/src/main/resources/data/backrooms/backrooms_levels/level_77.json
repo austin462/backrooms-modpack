@@ -1,5 +1,30 @@
 {
   "dimension": "backrooms:level_77",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_32",
+      "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
+      "trigger": "far:600"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_48",
+      "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
+      "trigger": "far:600"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_249",
+      "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
+      "trigger": "far:600"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_415",
+      "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
+      "trigger": "far:600"
+    }
+  ]
 }

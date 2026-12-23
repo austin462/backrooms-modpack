@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_53",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_53",
+      "desc": "前門：走出去，你還是在這間屋子裡",
+      "style": "white"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）待得夠久，某天醒來就不在這裡了",
+      "trigger": "time:2400-1200"
+    }
+  ]
 }

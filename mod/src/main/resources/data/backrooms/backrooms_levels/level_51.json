@@ -1,18 +1,42 @@
 {
   "dimension": "backrooms:level_51",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_10",
-      "desc": "进入迷宫中天花板的一个洞，这样会把你带到Level 10或Level 20",
-      "weight": 3
+      "desc": "爬進迷宮天花板上滲著黑色黏液的洞",
+      "trigger": "touch:black_ooze"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_20",
-      "desc": "进入迷宫中天花板的一个洞，这样会把你带到Level 10或Level 20",
-      "weight": 3
+      "desc": "爬進迷宮天花板上滲著黑色黏液的洞",
+      "trigger": "touch:black_ooze"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_197",
+      "desc": "神殿圓桌大廳裡沒上鎖的門",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_906",
+      "desc": "神殿圓桌大廳裡沒上鎖的門",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_555",
+      "desc": "神殿圓桌大廳裡沒上鎖的門",
+      "style": "dark_wood"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_404",
+      "desc": "神殿圓桌大廳裡沒上鎖的門",
+      "style": "dark_wood"
     }
   ]
 }

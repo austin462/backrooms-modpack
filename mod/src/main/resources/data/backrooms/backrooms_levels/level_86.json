@@ -1,13 +1,18 @@
 {
   "dimension": "backrooms:level_86",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "從進來的路出去",
+      "style": "glass"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_4",
-      "desc": "少数的门可以带你去Level 4",
-      "style": "metal",
-      "weight": 3
+      "desc": "少數的門",
+      "style": "wooden"
     }
   ]
 }

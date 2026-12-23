@@ -36,7 +36,7 @@ public final class ModEntities {
         for (dev.backrooms.entity.EntityDef d : dev.backrooms.entity.EntityDef.ALL) {
             event.put(MOBS.get(d.n()).get(), net.minecraft.world.entity.monster.Monster.createMonsterAttributes()
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, d.hp())
-                    .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, Math.max(1, d.dmg()))
+                    .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, Math.max(1, d.dmg() * 0.75))
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, d.spd())
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.FLYING_SPEED, d.spd() * 1.6)
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 32)

@@ -1,18 +1,12 @@
 {
   "dimension": "backrooms:level_78",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_11",
-      "desc": "有极低概率，一扇气闸上的舷窗中会显示出 Level 11 中街道的景象，而不是…"
-    },
-    {
-      "how": "door",
-      "to": "backrooms:level_11",
-      "desc": "通过此气闸的探索者会在 Level 11 中一扇随机的门里走出",
-      "style": "metal",
-      "weight": 3
+      "desc": "舷窗裡看得到 Level 11 街道的氣閘",
+      "trigger": "touch:airlock_street"
     }
   ]
 }

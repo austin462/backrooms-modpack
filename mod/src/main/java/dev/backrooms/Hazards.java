@@ -23,14 +23,42 @@ final class Hazards {
 
     /** Level 16 的雨林重力很弱；變成冰河期的地方就恢復正常。 */
     private static void gravity(ServerPlayer p) {
-        boolean weak = p.level().dimension().location().getPath().equals("level_16") && !iceAge(p);
+        String lv = p.level().dimension().location().getPath();
+        boolean weak = lv.equals("level_78") || lv.equals("level_16") && !iceAge(p);     // 78：太空站，幾乎沒有重力
         var g = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY);
         var fall = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE);
         if (g == null || fall == null || weak == g.hasModifier(WEAK)) return;
         if (weak) {
-            g.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(WEAK, -0.7, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            g.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(WEAK, lv.equals("level_78") ? -0.9 : -0.7, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             fall.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(WEAK, 9, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
         } else { g.removeModifier(WEAK); fall.removeModifier(WEAK); }
+    }
+
+    private static void cold(ServerPlayer p, boolean deadly) { if (deadly || p.getTicksFrozen() < 100) p.setTicksFrozen(deadly ? 260 : 130); }
+
+    private static void warn(ServerPlayer p, String key) { p.displayClientMessage(Component.translatable("backrooms.hazard." + key), true); }
+
+    /** 每 tick：螺旋樓梯接回頂端；燈塔的光束。 */
+    static void tick(ServerPlayer p) {
+        String lv = p.level().dimension().location().getPath();
+        if (lv.equals("level_54") && p.isAlive() && p.getY() < 15 && p.fallDistance < 12) {      // 無限往下的樓梯：每 32 格的走廊都一樣，直接接回上面（用摔的會摔死）
+            var v = p.getDeltaMovement();
+            p.connection.teleport(p.getX(), p.getY() + 192, p.getZ(), p.getYRot(), p.getXRot());
+            p.setDeltaMovement(v);
+        }
+        if (!lv.equals("level_97")) return;
+        int P = dev.backrooms.gen.Nineties.L97.P;
+        double cx = Math.floorDiv(p.getBlockX(), P) * P + P / 2.0, cz = Math.floorDiv(p.getBlockZ(), P) * P + P / 2.0, cy = dev.backrooms.gen.Nineties.L97.LIGHT + 6;
+        double an = dev.backrooms.gen.Nineties.L97.beam(p.level().getGameTime()), dx = p.getX() - cx, dz = p.getZ() - cz, d = Math.hypot(dx, dz);
+        if (p.isCreative() || p.isSpectator() || d < 16 || d > 230 || p.isInWater()) return;
+        double diff = Math.abs(net.minecraft.util.Mth.wrapDegrees(Math.toDegrees(Math.atan2(dz, dx) - an)));
+        if (diff < 1.6 && p.level().canSeeSky(p.blockPosition().above()) && p.tickCount - p.getPersistentData().getInt("backrooms_beam") > 60) {
+            p.getPersistentData().putInt("backrooms_beam", p.tickCount);
+            warn(p, "beam");
+            p.hurt(p.damageSources().magic(), 7);
+            p.setRemainingFireTicks(40);
+        }
+        if (p.getPersistentData().getInt("backrooms_beam") > p.tickCount) p.getPersistentData().putInt("backrooms_beam", 0);
     }
 
     static void second(ServerPlayer p) {
@@ -51,6 +79,27 @@ final class Hazards {
                 if (p.tickCount % 200 >= 20 || !p.level().canSeeSky(at.above()) || p.isInWater()) return;
                 boolean day = p.level().getDayTime() % 24000 < 12500;
                 p.addEffect(new MobEffectInstance(day ? MobEffects.HUNGER : MobEffects.MOVEMENT_SLOWDOWN, 120, 0, true, false));
+            }
+            case "level_56" -> {      // 越靠近「奇點」越冷，核心是絕對零度
+                double d = Math.hypot(Math.floorMod(at.getX(), 576) - 288, Math.floorMod(at.getZ(), 576) - 288);
+                if (d < 90) cold(p, d < 34);
+                if (d < 34) warn(p, "absolute_zero");
+            }
+            case "level_70", "level_93" -> {
+                if (p.level().canSeeSky(at.above())) cold(p, false);
+                if (p.level().dimension().location().getPath().equals("level_93") && p.isSprinting()) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, true, false));     // 缺氧
+            }
+            case "level_88", "level_72" -> { if (p.isInWater()) cold(p, false); }
+            case "level_68" -> {      // 坐在影廳的椅子上 = 被消化
+                if (!p.isPassenger()) return;
+                warn(p, "digest");
+                if (p.tickCount % 40 < 20) p.hurt(p.damageSources().magic(), 2);
+            }
+            case "level_85" -> { if (p.isInWater() && p.tickCount % 40 < 20) { warn(p, "sewage"); p.hurt(p.damageSources().magic(), 1); } }
+            case "level_99" -> {      // 空氣裡三成是鏽；屋子裡或戴著東西就沒事
+                if (p.tickCount % 240 >= 20 || !p.level().canSeeSky(at.above()) || !p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) return;
+                warn(p, "rust");
+                if (p.getHealth() > 6) p.hurt(p.damageSources().magic(), 1); else p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 260, 0, true, false));
             }
             default -> { }
         }

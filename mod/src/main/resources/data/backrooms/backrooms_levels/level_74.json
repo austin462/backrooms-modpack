@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_74",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "舞台上的活板門，進來兩小時後才會開",
+      "trigger": "late:stage_trap:100"
+    }
+  ]
 }

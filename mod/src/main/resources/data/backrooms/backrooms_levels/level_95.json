@@ -1,5 +1,17 @@
 {
   "dimension": "backrooms:level_95",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "沒有任何出口的紀錄"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "（Wiki 沒寫）在祂的王座前跪下",
+      "trigger": "kneel:sapphire_throne"
+    }
+  ]
 }

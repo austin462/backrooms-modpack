@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_80",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "然后，我就到了这里，回到了Level 11的某个随机后巷",
-      "weight": 3
+      "desc": "從泥地裡拔起的樓梯，頂端那扇生鏽、寫著「救」的金屬門",
+      "style": "rusty"
     }
   ]
 }

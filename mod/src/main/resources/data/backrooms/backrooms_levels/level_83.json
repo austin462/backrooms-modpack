@@ -1,24 +1,12 @@
 {
   "dimension": "backrooms:level_83",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_7",
-      "desc": "这会将流浪者带往 Level 7 的水中",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_8",
-      "desc": "不建议无合适装备或一定准备时这样做，因为流浪者需要准备去寻找 Level 8 …",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_7",
-      "desc": "不建议无合适装备或一定准备时这样做，因为流浪者需要准备去寻找 Level 8 …",
-      "weight": 3
+      "desc": "打開頂部的逃生艙門，游進海裡",
+      "trigger": "swim:0-120"
     }
   ]
 }

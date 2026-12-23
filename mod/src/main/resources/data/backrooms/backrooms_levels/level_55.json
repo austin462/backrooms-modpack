@@ -1,5 +1,36 @@
 {
   "dimension": "backrooms:level_55",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "隨機一段時間後，你會被切回原本的層級（最短約 53 分鐘，平均 3 日 7 小時，遊戲時間）",
+      "trigger": "time:45-3900"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_11",
+      "desc": "走出正門",
+      "style": "glass"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_666",
+      "desc": "爬進紅色冰櫃",
+      "trigger": "touch:red_freezer"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "爬進金色冰櫃，到達樞紐（樞紐還沒做，先通往任意一層）",
+      "trigger": "touch:gold_freezer"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_56",
+      "desc": "冷凍庫深處的冰洞入口",
+      "trigger": "touch:minecraft.blue_ice"
+    }
+  ]
 }

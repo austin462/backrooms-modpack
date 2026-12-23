@@ -114,7 +114,7 @@ final class Twenties {
                 int y = F + s * S;
                 boolean broken = !ramp && nn(seed ^ s * 7919L, x, z, 26, 36) > 0.68;
                 boolean top = s == N;
-                if (!pit && !(broken && s > 0)) { w.set(x, y, z, ramp && s > 0 && !top ? AIR : top ? slab : floor); if (top) w.set(x, y + 1, z, slab); }
+                if (top || !pit && !(broken && s > 0)) { w.set(x, y, z, ramp && s > 0 && !top ? AIR : top ? slab : floor); if (top) w.set(x, y + 1, z, slab); }
                 if (top) break;
                 if (pit) { if (u(seed, x, y, z) < 0.02) w.fill(x, y + 2, y + 7, z, grate); continue; }
                 if (pillar) {

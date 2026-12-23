@@ -1,48 +1,54 @@
 {
   "dimension": "backrooms:level_67",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_11",
-      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
-      "weight": 3
+      "desc": "吃下一份你最討厭的麵點",
+      "trigger": "use:pastry_odd"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_31",
-      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
-      "weight": 3
+      "desc": "吃下一份你最討厭的麵點",
+      "trigger": "use:pastry_odd"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_57",
-      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
-      "weight": 3
+      "desc": "吃下一份你最討厭的麵點",
+      "trigger": "use:pastry_odd"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_98",
-      "desc": "食用一份最不喜欢或讨厌的面点可能会将人领至Level 11、Level 31、…",
-      "weight": 3
+      "desc": "吃下一份你最討厭的麵點",
+      "trigger": "use:pastry_odd"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "直接离开店面会把人领回要么Level 11或Level 122",
-      "weight": 3
+      "desc": "直接離開店面",
+      "style": "glass"
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_122",
-      "desc": "直接离开店面会把人领回要么Level 11或Level 122",
-      "weight": 3
+      "desc": "直接離開店面",
+      "style": "glass"
     },
     {
-      "how": "threshold",
+      "how": "door",
+      "to": "backrooms:level_98",
+      "desc": "向傑里問路，他會帶你到員工後台",
+      "style": "white"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_153",
-      "desc": "找到一本标题是《起源》的书并携带之走出入口会引向Level 153的外部",
-      "weight": 3
+      "desc": "帶著《起源》走出去",
+      "trigger": "use:origin_book"
     }
   ]
 }

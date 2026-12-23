@@ -1,24 +1,30 @@
 {
   "dimension": "backrooms:level_94",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "通過「王」的考驗：到城堡的王座前跪下",
+      "trigger": "kneel:clay_throne"
+    },
+    {
+      "how": "door",
       "to": "backrooms:level_7",
-      "desc": "要退出，你必须通过“王”的考验，并被传送到随机主要层级，或者层级里有些房子也通…",
-      "weight": 3
+      "desc": "鎮上某些房子的門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_9",
-      "desc": "要退出，你必须通过“王”的考验，并被传送到随机主要层级，或者层级里有些房子也通…",
-      "weight": 3
+      "desc": "鎮上某些房子的門",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_53",
-      "desc": "要退出，你必须通过“王”的考验，并被传送到随机主要层级，或者层级里有些房子也通…",
-      "weight": 3
+      "desc": "鎮上某些房子的門",
+      "style": "wooden"
     }
   ]
 }

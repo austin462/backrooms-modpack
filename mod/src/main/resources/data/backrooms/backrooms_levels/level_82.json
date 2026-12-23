@@ -1,5 +1,30 @@
 {
   "dimension": "backrooms:level_82",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_159",
+      "desc": "牆邊的大型旋轉門",
+      "style": "glass"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_241",
+      "desc": "領養中心的門",
+      "style": "wooden"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_532",
+      "desc": "刻著圓形的石門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_84",
+      "desc": "一扇爬著葉子的門",
+      "style": "blue"
+    }
+  ]
 }

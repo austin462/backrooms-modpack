@@ -1,30 +1,30 @@
 {
   "dimension": "backrooms:level_62",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_445",
-      "desc": "若于这片森林中持续停留一周，你将会被传送至Level 445",
-      "weight": 3
+      "desc": "在這片森林裡待滿一週",
+      "trigger": "time:8400-1"
     },
     {
-      "how": "threshold",
-      "to": "backrooms:level_37",
-      "desc": "走进棚屋内，采用从Level 37进入本层级的相同方式，便会将你送至Level…",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_4",
-      "desc": "走进棚屋内，采用从Level 37进入本层级的相同方式，便会将你送至Level…",
-      "weight": 3
+      "desc": "走進棚屋，面對牆壁，再轉過身",
+      "trigger": "near:shed_wall:15"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_10",
-      "desc": "走进棚屋内，采用从Level 37进入本层级的相同方式，便会将你送至Level…",
-      "weight": 3
+      "desc": "走進棚屋，面對牆壁，再轉過身",
+      "trigger": "near:shed_wall:15"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_84",
+      "desc": "灌木叢裡一個人形大小的洞",
+      "trigger": "touch:bush_hole"
     }
   ]
 }

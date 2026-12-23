@@ -255,6 +255,206 @@
 	quest.00734DE95AA6E2D9.quest_subtitle: "M.E.G. 層級紀錄"
 	quest.00734DE95AA6E2D9.quest_desc: ["一條筆直的沙漠公路，停著一輛輛沒有主人的車。", "", "&a&l紀錄過的走法&r", "・那條路是否有盡頭？", "・（Wiki 沒寫）沿著筆直的路一直走"]
 	task.7230ADF3F21C8913.title: "抵達 Level 50"
+	quest.1AB8932AE5A82DCD.title: "Level 51「遺忘之城」"
+	quest.1AB8932AE5A82DCD.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.1AB8932AE5A82DCD.quest_desc: ["刻著金色鋸齒紋的地下迷宮，深處是一座失落的城。&c留意黑色的黏液。&r", "", "&a&l紀錄過的走法&r", "・爬進迷宮天花板上滲著黑色黏液的洞", "・神殿圓桌大廳裡沒上鎖的門"]
+	task.48BC9671DB7EFA85.title: "抵達 Level 51"
+	quest.79178BDE217AC608.title: "Level 52「已抵達目的地」"
+	quest.79178BDE217AC608.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.79178BDE217AC608.quest_desc: ["時寬時窄的漆黑洞穴，壁上有人畫過畫。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）遺骸是在 Level 445 的入口外被找到的……"]
+	task.64BAF8EA13945D98.title: "抵達 Level 52"
+	quest.446D083B07496F03.title: "Level 53「孤獨」"
+	quest.446D083B07496F03.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.446D083B07496F03.quest_desc: ["一間普通的屋子。走出前門，還是這間屋子。", "", "&a&l紀錄過的走法&r", "・前門：走出去，你還是在這間屋子裡", "・（Wiki 沒寫）待得夠久，某天醒來就不在這裡了"]
+	task.015D08FF5A579A5B.title: "抵達 Level 53"
+	quest.203C26AB9DE9461C.title: "Level 54「螺旋樓梯間」"
+	quest.203C26AB9DE9461C.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.203C26AB9DE9461C.quest_desc: ["剝落的藍色壁紙、腐爛的木板，還有永遠往下的樓梯。", "", "&a&l紀錄過的走法&r", "・走廊裡上鎖的門", "・觸碰灰塵覆蓋的舊商店招牌", "・走進撞穿牆壁的火車"]
+	task.70FAA41FC1774DF0.title: "抵達 Level 54"
+	quest.499AC6E3F479FF6F.title: "Level 55「休憩驛站」"
+	quest.499AC6E3F479FF6F.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.499AC6E3F479FF6F.quest_desc: ["超市與加油站。&c紅色和金色的冰櫃是兩回事。&r", "", "&a&l紀錄過的走法&r", "・隨機一段時間後，你會被切回原本的層級（最短約 53 分鐘，平均 3 日 7 小時，遊戲時間）", "・走出正門", "・爬進紅色冰櫃", "・爬進金色冰櫃，到達樞紐（樞紐還沒做，先通往任意一層）", "・冷凍庫深處的冰洞入口"]
+	task.36409D095F758155.title: "抵達 Level 55"
+	quest.4680AC06EB021A3E.title: "Level 56「冷凍致傷」"
+	quest.4680AC06EB021A3E.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.4680AC06EB021A3E.quest_desc: ["越靠近中心越冷的冰洞。&c核心是絕對零度。&r", "", "&a&l紀錄過的走法&r", "・變寬的洞穴，地上覆蓋白雪", "・像氣閘一樣的門"]
+	task.7C1EE628A89EFB2E.title: "抵達 Level 56"
+	quest.5396298071627969.title: "Level 57「白日美術館」"
+	quest.5396298071627969.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.5396298071627969.quest_desc: ["明亮的美術館。靠近一幅畫，聚精會神地看。", "", "&a&l紀錄過的走法&r", "・靠近畫作，聚精會神，就會被吸進它描繪的層級", "・向畫家問路，她會帶你到一扇門前"]
+	task.6BF37427240489A8.title: "抵達 Level 57"
+	quest.38B90430C421F5F1.title: "Level 58「水上奇觀」"
+	quest.38B90430C421F5F1.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.38B90430C421F5F1.quest_desc: ["巨大的室內水上樂園與滑水道。", "", "&a&l紀錄過的走法&r", "・切入黑色的水滑梯", "・打開塗著紅色「1」的物資箱", "・廊道裡外露的管道：通往辦公區 EL3A"]
+	task.1D23AE92BBFFA567.title: "抵達 Level 58"
+	quest.55A46F9A92E582D4.title: "Level 59「溺之歌」"
+	quest.55A46F9A92E582D4.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.55A46F9A92E582D4.quest_desc: ["沒有盡頭的夜海，水底有歌聲。", "", "&a&l紀錄過的走法&r", "・沉下去", "・（Wiki 沒寫）沿著沙灘一直走"]
+	task.7DD4AE1EF814F537.title: "抵達 Level 59"
+	quest.091CEC573D88127B.title: "Level 60「海灣步道」"
+	quest.091CEC573D88127B.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.091CEC573D88127B.quest_desc: ["黑色海灣上的木棧道。笑魘很多，待在上層。", "", "&a&l紀錄過的走法&r", "・跳入「海」，有機會到達 Level 7", "・在上層步道的長椅上睡著（未證實）"]
+	task.210286580D33B192.title: "抵達 Level 60"
+	quest.7DF1E89ABEAE803D.title: "Level 61「後室鄉村俱樂部」"
+	quest.7DF1E89ABEAE803D.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7DF1E89ABEAE803D.quest_desc: ["高爾夫鄉村俱樂部。球童會偷你的東西。", "", "&a&l紀錄過的走法&r", "・這裡沒有出口，一個真正的出口也沒有", "・成為會員？「是」。你從地面切了出去，沒有人知道會去哪"]
+	task.549C627190D098AD.title: "抵達 Level 61"
+	quest.7874750BCA265361.title: "Level 62「Level 62」"
+	quest.7874750BCA265361.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7874750BCA265361.quest_desc: ["森林、小屋，樹上有抓痕。", "", "&a&l紀錄過的走法&r", "・在這片森林裡待滿一週", "・走進棚屋，面對牆壁，再轉過身", "・灌木叢裡一個人形大小的洞"]
+	task.4B04D1D25343CC74.title: "抵達 Level 62"
+	quest.6C7EB6765C7B8BB0.title: "Level 63「寧靜」"
+	quest.6C7EB6765C7B8BB0.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6C7EB6765C7B8BB0.quest_desc: ["寧靜的高原草地。這裡什麼都沒有，這就是它的好處。", "", "&a&l紀錄過的走法&r", "・掉進虛空：醒來時會在另一個安全的層級"]
+	task.36D00891F794DCAA.title: "抵達 Level 63"
+	quest.76B192E35F0ECD14.title: "Level 64「潛伏的黑暗」"
+	quest.76B192E35F0ECD14.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.76B192E35F0ECD14.quest_desc: ["漆黑而錯亂的豪宅。潛伏者怕光，也聽不見聲音。", "", "&a&l紀錄過的走法&r", "・安全階段的玻璃門：通往一間房屋的院子", "・走出前門就能回家（前廳還沒做）", "・充滿光亮的房間", "・切入油畫", "・牆上的一個洞"]
+	task.1201419A6088BD22.title: "抵達 Level 64"
+	quest.5AB88263CBF1F0C4.title: "Level 65「血跡花園」"
+	quest.5AB88263CBF1F0C4.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.5AB88263CBF1F0C4.quest_desc: ["血紅色的森林。", "", "&a&l紀錄過的走法&r", "・森林裡的木門"]
+	task.519FC3F0584BEE13.title: "抵達 Level 65"
+	quest.0481EC1E678F2D76.title: "Level 66「展露無遺」"
+	quest.0481EC1E678F2D76.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0481EC1E678F2D76.quest_desc: ["什麼都藏不住的地方。", "", "&a&l紀錄過的走法&r", "・唯一可用的應急出口（很多都被磚牆堵死或上了鎖）"]
+	task.4A146C74D4C9ABF8.title: "抵達 Level 66"
+	quest.517DE06410EBFDB3.title: "Level 67「慾望烘焙坊」"
+	quest.517DE06410EBFDB3.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.517DE06410EBFDB3.quest_desc: ["欲望烘焙坊。要排隊。", "", "&a&l紀錄過的走法&r", "・吃下一份你最討厭的麵點", "・直接離開店面", "・向傑里問路，他會帶你到員工後台", "・帶著《起源》走出去"]
+	task.4A672675A77F5536.title: "抵達 Level 67"
+	quest.02AD59BF33054391.title: "Level 68「電影院- 啖你院」"
+	quest.02AD59BF33054391.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.02AD59BF33054391.quest_desc: ["電影院。&c不要坐下。&r", "", "&a&l紀錄過的走法&r", "・切入銀幕", "・走廊拐角的紅色門"]
+	task.5903CF49BCA7F41E.title: "抵達 Level 68"
+	quest.633FD09D17A2F1D5.title: "Level 69「苦難之路」"
+	quest.633FD09D17A2F1D5.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.633FD09D17A2F1D5.quest_desc: ["霧裡的公路。待在車子旁邊。", "", "&a&l紀錄過的走法&r", "・垂直於公路的單線道隧道：燈會慢慢亮起來", "・切入高大的水泥牆", "・切入高大的水泥牆（傳聞）"]
+	task.18F5D184F8F7A937.title: "抵達 Level 69"
+	quest.77590608A6554188.title: "Level 70「霜凍城鎮」"
+	quest.77590608A6554188.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.77590608A6554188.quest_desc: ["結霜的小鎮。夜裡別待在空屋。", "", "&a&l紀錄過的走法&r", "・白色的門", "・建築物裡的某些門", "・在鋪滿草的辦公室裡睡著", "・金屬門", "・餐館的門", "・切入結冰的樹"]
+	task.2A8F909D189398B4.title: "抵達 Level 70"
+	quest.11951FFCC3F7FEA2.title: "Level 71「地下虛空」"
+	quest.11951FFCC3F7FEA2.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.11951FFCC3F7FEA2.quest_desc: ["地下的虛空。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）一直走，直到連自己都忘記"]
+	task.4CFF9CF58E59654F.title: "抵達 Level 71"
+	quest.1677B8ED3E0037AC.title: "Level 72「落阱」"
+	quest.1677B8ED3E0037AC.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.1677B8ED3E0037AC.quest_desc: ["岩縫、鹹水池與發光的蘑菇。", "", "&a&l紀錄過的走法&r", "・「擠壓」盡頭懸崖上方的平台：通往奉祀寺院（還沒做，先通往 Level 51 的神殿）", "・泥沼中的隧道：通往深淵水境（還沒做，先通往 Level 7）"]
+	task.477EB1858AFD8AD9.title: "抵達 Level 72"
+	quest.5D1BE36903273734.title: "Level 73「紅壤」"
+	quest.5D1BE36903273734.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.5D1BE36903273734.quest_desc: ["紅色的土地。幾乎所有實體這裡都有。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）划船離開這座島"]
+	task.01E23E062339E09D.title: "抵達 Level 73"
+	quest.29EA4C774FBF8377.title: "Level 74「舞臺驚魂」"
+	quest.29EA4C774FBF8377.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.29EA4C774FBF8377.quest_desc: ["空的劇院。表演還沒結束。", "", "&a&l紀錄過的走法&r", "・舞台上的活板門，進來兩小時後才會開"]
+	task.355CE7924E3905AF.title: "抵達 Level 74"
+	quest.1A2D3F03E1EA297F.title: "Level 75「閾限」"
+	quest.1A2D3F03E1EA297F.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.1A2D3F03E1EA297F.quest_desc: ["閾限空間。實體絕跡，此處安寧。", "", "&a&l紀錄過的走法&r", "・所在房間地上沒有沙子的門：通往你原本要去的地方", "・翻過一扇窗戶"]
+	task.0822351B2A35DD5F.title: "抵達 Level 75"
+	quest.46CCF0C773885820.title: "Level 76「從查伍德邊緣歸來」"
+	quest.46CCF0C773885820.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.46CCF0C773885820.quest_desc: ["雲霧山林與大角的動物。", "", "&a&l紀錄過的走法&r", "・丘陵深處的礫石小徑，沿著走一段時間", "・生鏽的金屬拱門（極不建議）", "・觸摸中南大羚雕像的角：前往一個安全的層級"]
+	task.77047F294EC8DE93.title: "抵達 Level 76"
+	quest.3B25A1BE8145A4CE.title: "Level 77「哦，謝南多厄」"
+	quest.3B25A1BE8145A4CE.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.3B25A1BE8145A4CE.quest_desc: ["仙納度河谷。森林裡是 Nguithr'xurh 的巢。", "", "&a&l紀錄過的走法&r", "・在永夜的密林裡走上六公里（縮小為 600 格）"]
+	task.4FF557D5794C5EF4.title: "抵達 Level 77"
+	quest.42F99A042E4B2AAB.title: "Level 78「空間站」"
+	quest.42F99A042E4B2AAB.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.42F99A042E4B2AAB.quest_desc: ["幾乎沒有重力的太空站。", "", "&a&l紀錄過的走法&r", "・舷窗裡看得到 Level 11 街道的氣閘"]
+	task.183B4ABECD5E8F0A.title: "抵達 Level 78"
+	quest.6D8DC247F31ECB08.title: "Level 79「機中幽冥」"
+	quest.6D8DC247F31ECB08.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6D8DC247F31ECB08.quest_desc: ["機器裡的鬼魂。", "", "&a&l紀錄過的走法&r", "・主廊道開端的那扇門"]
+	task.466338CFB58C83E5.title: "抵達 Level 79"
+	quest.109728AD404B2094.title: "Level 80「遺思」"
+	quest.109728AD404B2094.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.109728AD404B2094.quest_desc: ["被遺忘的念頭堆成的城市。", "", "&a&l紀錄過的走法&r", "・從泥地裡拔起的樓梯，頂端那扇生鏽、寫著「救」的金屬門"]
+	task.1CD40BED35A613B6.title: "抵達 Level 80"
+	quest.12899A8AE9CF2F49.title: "Level 81「賦閒結局」"
+	quest.12899A8AE9CF2F49.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.12899A8AE9CF2F49.quest_desc: ["下著雨的客廳。坐一會兒吧。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）在毯子裡睡著"]
+	task.5DC56C5C24A53542.title: "抵達 Level 81"
+	quest.6504425FEDF39A2B.title: "Level 82「自選交易集市」"
+	quest.6504425FEDF39A2B.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6504425FEDF39A2B.quest_desc: ["沒有盡頭的維多利亞式市集。", "", "&a&l紀錄過的走法&r", "・牆邊的大型旋轉門", "・領養中心的門", "・刻著圓形的石門", "・一扇爬著葉子的門"]
+	task.0C945BBC72D285EE.title: "抵達 Level 82"
+	quest.6C4A03E6E4344FF1.title: "Level 83「沉沒的潛艇」"
+	quest.6C4A03E6E4344FF1.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6C4A03E6E4344FF1.quest_desc: ["擱在海溝上的潛艇。窗外有東西在看你。", "", "&a&l紀錄過的走法&r", "・打開頂部的逃生艙門，游進海裡"]
+	task.67393D82A2EC9805.title: "抵達 Level 83"
+	quest.51C8E065B3436A44.title: "Level 84「移動迷宮」"
+	quest.51C8E065B3436A44.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.51C8E065B3436A44.quest_desc: ["會移動的樹籬迷宮。公園是安全的。", "", "&a&l紀錄過的走法&r", "・試圖穿過樹籬的牆壁", "・破舊的藍色金屬門", "・通往迷宮外沙漠的門", "・房間區域裡的派對帽 =)", "・特殊公園裡震動的物體"]
+	task.54F8316FFDBCA79E.title: "抵達 Level 84"
+	quest.482BF74B948986E9.title: "Level 85「光芒永存」"
+	quest.482BF74B948986E9.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.482BF74B948986E9.quest_desc: ["塑膠草、禿山與黑色的污水。沒有任何活物。", "", "&a&l紀錄過的走法&r", "・只有無意之間的切出才會成功"]
+	task.073D6DFB4285710B.title: "抵達 Level 85"
+	quest.7FB2BA76DF53F892.title: "Level 86「水門塔」"
+	quest.7FB2BA76DF53F892.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7FB2BA76DF53F892.quest_desc: ["三十一層的水門塔。越往上越寬敞。", "", "&a&l紀錄過的走法&r", "・從進來的路出去", "・少數的門"]
+	task.427D035E3CC7E7C7.title: "抵達 Level 86"
+	quest.6D392DCC26AC4792.title: "Level 87「時間長廊」"
+	quest.6D392DCC26AC4792.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6D392DCC26AC4792.quest_desc: ["綿延數哩的走廊。如果遇見自己，別碰。", "", "&a&l紀錄過的走法&r", "・少見的情況下，一些門會通往其他層級", "・切過一扇門（有人這麼聲稱）"]
+	task.6F1E5AEC4ACD3093.title: "抵達 Level 87"
+	quest.59890CC067EB912D.title: "Level 88「默湖」"
+	quest.59890CC067EB912D.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.59890CC067EB912D.quest_desc: ["沒有聲音的湖。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）它是 Level 445 的一部分：離開湖邊"]
+	task.1C615056AC597FAB.title: "抵達 Level 88"
+	quest.2A0E62ECC24935C6.title: "Level 89「驚懼公園」"
+	quest.2A0E62ECC24935C6.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.2A0E62ECC24935C6.quest_desc: ["驚懼公園。&c別喝棕色的杏仁水。&r", "", "&a&l紀錄過的走法&r", "・小隊進來的地方"]
+	task.625BFA2314C3A871.title: "抵達 Level 89"
+	quest.7DE07447CC464143.title: "Level 90「新房」"
+	quest.7DE07447CC464143.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7DE07447CC464143.quest_desc: ["一棟新房。", "", "&a&l紀錄過的走法&r", "・後院的老橡樹旁"]
+	task.33AED89CA3757F5F.title: "抵達 Level 90"
+	quest.2D30DA6FC59914E0.title: "Level 91「只是一段回憶」"
+	quest.2D30DA6FC59914E0.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.2D30DA6FC59914E0.quest_desc: ["陽光下的小島與小屋。只是一段回憶。", "", "&a&l紀錄過的走法&r", "・在客廳的沙發上坐下，然後睡著"]
+	task.3AA7F92095120DC0.title: "抵達 Level 91"
+	quest.6621D1E8879922FF.title: "Level 92「輻射避難所」"
+	quest.6621D1E8879922FF.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.6621D1E8879922FF.quest_desc: ["扭曲相連的冷戰掩體。塌掉的那些有輻射。", "", "&a&l紀錄過的走法&r", "・長長的隧道", "・隧道牆上透著光的開口"]
+	task.25A46590828743AE.title: "抵達 Level 92"
+	quest.0B3939DC3717AFDA.title: "Level 93「頂峯」"
+	quest.0B3939DC3717AFDA.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0B3939DC3717AFDA.quest_desc: ["沒有山腳的雪山。&c所有實體都死在了這裡。&r", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・一直往下走（只成功過一次）"]
+	task.4F24DAFBD8A0CC54.title: "抵達 Level 93"
+	quest.2C2EABECEC9D6C88.title: "Level 94「動畫」"
+	quest.2C2EABECEC9D6C88.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.2C2EABECEC9D6C88.quest_desc: ["黏土動畫小鎮。&c天黑以後不要外出。&r", "", "&a&l紀錄過的走法&r", "・通過「王」的考驗：到城堡的王座前跪下", "・鎮上某些房子的門"]
+	task.5DD7BE9C3A8D67AC.title: "抵達 Level 94"
+	quest.65DF7F209DE7FB3B.title: "Level 95「敬仰的聖愛，蒞臨」"
+	quest.65DF7F209DE7FB3B.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.65DF7F209DE7FB3B.quest_desc: ["機械之神的教堂，永遠還在建。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）在祂的王座前跪下"]
+	task.1824B95ABF7C7D43.title: "抵達 Level 95"
+	quest.0B5EA1B1FAB3B8D5.title: "Level 96「慰藉」"
+	quest.0B5EA1B1FAB3B8D5.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0B5EA1B1FAB3B8D5.quest_desc: ["金色石屋與散落的舊照片。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）坐在家裡，閉上眼睛"]
+	task.48AB2879416B818E.title: "抵達 Level 96"
+	quest.1F62B101B1FD5205.title: "Level 97「燈塔」"
+	quest.1F62B101B1FD5205.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.1F62B101B1FD5205.quest_desc: ["永夜裡的燈塔。&c別被那道光照到。&r船上是安全的。", "", "&a&l紀錄過的走法&r", "・沉船上的某些牆壁", "・沉船上的門", "・撥開島上的藤葉"]
+	task.3B0B6946BBCD1669.title: "抵達 Level 97"
+	quest.26427DEEF9044801.title: "Level 98「城中小館」"
+	quest.26427DEEF9044801.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.26427DEEF9044801.quest_desc: ["深夜裡唯一亮著燈的餐館。", "", "&a&l紀錄過的走法&r", "・街道盡頭的巷子", "・你來時的那扇門", "・小餐館的洗手間"]
+	task.0B2B7243D2CCAE00.title: "抵達 Level 98"
+	quest.7E90735850395985.title: "Level 99「食屍鬼鎮」"
+	quest.7E90735850395985.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.7E90735850395985.quest_desc: ["鐵鏽沙漠裡的食屍鬼鎮。戴個頭盔再出門，居民很和善。", "", "&a&l紀錄過的走法&r", "・進來時的同一扇門", "・鎮子西北方標著「游泳池」的門：直接把你丟進水裡", "・鎮子南方標著「塵土」的門", "・鎮子東方標著「遊戲廳！！！」的門"]
+	task.0E413E2ABA6C8D87.title: "抵達 Level 99"
+	quest.0CD5ECA3C279DF85.title: "Level 100「片刻平靜」"
+	quest.0CD5ECA3C279DF85.quest_subtitle: "M.E.G. 層級紀錄"
+	quest.0CD5ECA3C279DF85.quest_desc: ["海邊的小鎮，片刻平靜。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "・（Wiki 沒寫）打開路邊畫滿塗鴉的信箱"]
+	task.12EB58C8F1F41B38.title: "抵達 Level 100"
 	quest.4C33C711558B5DF7.title: "Object 1「杏仁水」"
 	quest.4C33C711558B5DF7.quest_desc: ["&6&l功能&r", "・喝下去恢復理智與體力，一瓶大約等於一餐（600 大卡）。", "・它也是後室的貨幣：攤販都收杏仁水。", "・顏色變體：&7灰色&r最有飽足感；&a綠色&r含咖啡因，提神；&c紅色&r能治病，但會讓人疲倦。", "", "&c&l副作用與限制&r", "・有些層級的杏仁水不乾淨（喝了會中毒）：先煮沸再喝。營火、熔爐，或丟一撮火鹽都行。", "・紅色的八小時內最多喝一瓶。", "", "&a&l獲取方式&r", "・大多數層級都能找到散落的單瓶。Level 4 的噴泉與飲水機也有。"]
 	quest.4C33C711558B5DF7.quest_subtitle: "不能帶走的設施。"

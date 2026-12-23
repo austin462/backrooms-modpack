@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_66",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "唯一可用的應急出口（很多都被磚牆堵死或上了鎖）",
+      "style": "metal"
+    }
+  ]
 }

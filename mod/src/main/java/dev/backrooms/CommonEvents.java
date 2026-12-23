@@ -52,7 +52,7 @@ public final class CommonEvents {
             Noclip.randomJump(player);
             return;
         }
-        if (here != null) SpecialExits.tick(player);
+        if (here != null) { SpecialExits.tick(player); Hazards.tick(player); }
         if (here != null && player.tickCount % 20 == 0) { ThinWalls.second(player); SpecialExits.second(player); Hazards.second(player); }
         if (here == Levels.LEVEL_0) Lobby.tick(player);
         else if (here != null) Dread.tick(player);

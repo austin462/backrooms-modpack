@@ -1,5 +1,18 @@
 {
   "dimension": "backrooms:level_59",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_60",
+      "desc": "沉下去",
+      "trigger": "drown:0-60"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_60",
+      "desc": "（Wiki 沒寫）沿著沙灘一直走",
+      "trigger": "far:700"
+    }
+  ]
 }

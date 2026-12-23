@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_90",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "後院的老橡樹旁",
+      "trigger": "near:minecraft.stripped_oak_log:4"
+    }
+  ]
 }

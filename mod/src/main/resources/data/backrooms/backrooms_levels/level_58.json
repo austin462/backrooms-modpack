@@ -1,24 +1,23 @@
 {
   "dimension": "backrooms:level_58",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_58_1",
-      "desc": "切入一条黑色水滑梯会将流浪者带到Level 58.1",
-      "weight": 3
+      "desc": "切入黑色的水滑梯",
+      "trigger": "touch:minecraft.black_glazed_terracotta"
     },
     {
-      "how": "threshold",
-      "to": "backrooms:level_58_1",
-      "desc": "由于Level 58.1的生存难度为等级5，因此不推荐通过此出口离开层级",
-      "weight": 3
-    },
-    {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "打开一个涂着红色“1”的物资箱会将流浪者带到Level 1",
-      "weight": 3
+      "desc": "打開塗著紅色「1」的物資箱",
+      "trigger": "use:red_one_box"
+    },
+    {
+      "how": "noclip",
+      "to": "backrooms:level_4",
+      "desc": "廊道裡外露的管道：通往辦公區 EL3A"
     }
   ]
 }

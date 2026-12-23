@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms:block/seat_orange"
+    },
+    "facing=east": {
+      "model": "backrooms:block/seat_orange",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms:block/seat_orange",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms:block/seat_orange",
+      "y": 270
+    }
+  }
+}

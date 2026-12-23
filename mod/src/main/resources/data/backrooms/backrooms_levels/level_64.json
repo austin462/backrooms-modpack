@@ -1,31 +1,35 @@
 {
   "dimension": "backrooms:level_64",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_9",
-      "desc": "随后，找到一扇玻璃门，通过它你可以进入Level 9的一间房屋的院子中",
-      "style": "glass",
-      "weight": 3
+      "desc": "安全階段的玻璃門：通往一間房屋的院子",
+      "style": "glass"
     },
     {
       "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "走出前門就能回家（前廳還沒做）"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_0",
-      "desc": "在前期就可以通过寻找一个充满光亮的房间去往Level 0",
-      "weight": 3
+      "desc": "充滿光亮的房間",
+      "trigger": "on:void_white"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_57",
-      "desc": "切入油画可以去往Level 57",
-      "weight": 3
+      "desc": "切入油畫",
+      "trigger": "near:art_field:5"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_8",
-      "desc": "在墙或天花板上发现的一个洞能通向Level 8",
-      "weight": 3
+      "desc": "牆上的一個洞",
+      "trigger": "touch:wall_hole"
     }
   ]
 }

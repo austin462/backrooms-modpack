@@ -66,6 +66,8 @@ public final class SpecialExits {
         var special = LevelGraph.get(p.level().dimension()).special();
         if (special.isEmpty()) return;
         CompoundTag t = p.getPersistentData().getCompound(KEY);
+        int secs = t.getInt("secs") + 1;
+        t.putInt("secs", secs);
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (Exit e : special) {
             if (!seen.add(e.trigger())) continue;
@@ -98,6 +100,24 @@ public final class SpecialExits {
                     need = 1;
                     ok = p.isUnderWater() && p.getAirSupply() <= 20 && p.getY() >= Integer.parseInt(r[0]) && p.getY() <= Integer.parseInt(r[1]);
                 }
+                case "time" -> {      // time:至少幾秒-之後平均再等幾秒
+                    String[] r = arg.split("-");
+                    need = 1;
+                    ok = secs >= Integer.parseInt(r[0]) && p.getRandom().nextInt(Integer.parseInt(r[1])) == 0;
+                }
+                case "late" -> {      // 進來夠久之後，站在某種方塊上
+                    int i = arg.lastIndexOf(':');
+                    hit = p.getBlockPosBelowThatAffectsMyMovement();
+                    ok = hit != null && is(p.level().getBlockState(hit), arg.substring(0, i));
+                    if (ok && secs < Integer.parseInt(arg.substring(i + 1))) { ok = false; p.displayClientMessage(net.minecraft.network.chat.Component.translatable("backrooms.exit.not_yet"), true); }
+                }
+                case "sit" -> {       // 坐在某種椅子上睡著
+                    int i = arg.lastIndexOf(':');
+                    need = Integer.parseInt(arg.substring(i + 1));
+                    ok = p.isPassenger() && (hit = find(p, arg.substring(0, i), 0.6)) != null;
+                    if (ok && t.getInt("n_" + e.trigger()) == need / 2) p.displayClientMessage(net.minecraft.network.chat.Component.translatable("backrooms.exit.sleepy"), true);
+                }
+                case "low" -> ok = p.getY() < Integer.parseInt(arg);
                 case "west" -> { need = 1; ok = t.contains("x") && t.getInt("x") - p.getX() > Integer.parseInt(arg); }
                 case "walk", "follow" -> {     // 累計秒數，中途離開不會歸零
                     int i = arg.lastIndexOf(':');

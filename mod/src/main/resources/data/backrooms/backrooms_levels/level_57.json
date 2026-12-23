@@ -1,5 +1,60 @@
 {
   "dimension": "backrooms:level_57",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_0",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_yellow:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_1",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_garage:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_37",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_pool:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_10",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_field:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_7",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_ocean:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_51",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_temple:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_city:8"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_91",
+      "desc": "靠近畫作，聚精會神，就會被吸進它描繪的層級",
+      "trigger": "near:art_island:8"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_21",
+      "desc": "向畫家問路，她會帶你到一扇門前",
+      "style": "white"
+    }
+  ]
 }

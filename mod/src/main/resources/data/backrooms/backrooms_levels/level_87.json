@@ -1,20 +1,17 @@
 {
   "dimension": "backrooms:level_87",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
-      "to": "backrooms:level_119",
-      "desc": "这是唯一已确认的离开方式，不过有些人声称切过一扇门最终会来到Level 119",
-      "style": "metal",
-      "weight": 3
+      "to": "backrooms:anywhere",
+      "desc": "少見的情況下，一些門會通往其他層級",
+      "style": "white"
     },
     {
-      "how": "door",
-      "to": "backrooms:level_21",
-      "desc": "这个层级看上去很像Level 21，不过这些门似乎没有办法打开",
-      "style": "metal",
-      "weight": 3
+      "how": "noclip",
+      "to": "backrooms:level_119",
+      "desc": "切過一扇門（有人這麼聲稱）"
     }
   ]
 }
