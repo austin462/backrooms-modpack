@@ -418,7 +418,7 @@ final class Hundreds1 {
         static final int P = 720, C = 360, Y = 128, R = 250;
         final BlockState hull = m("station_wall"), glass = v(Blocks.LIGHT_BLUE_STAINED_GLASS), con = m("station_console");
         L110() { super("level_110"); }
-        @Override public BlockPos spawn(int x, int z, long seed) { return at(fd(x, P) * P + C + R, Y - 5, fd(z, P) * P + C); }
+        @Override public BlockPos spawn(int x, int z, long seed) { return at(fd(x, P) * P + C + R - 1, Y - 5, fd(z, P) * P + C + 22); }
 
         @Override public void column(Writer w, int x, int z, long seed) {
             int dx = fm(x, P) - C, dz = fm(z, P) - C; double d = Math.hypot(dx, dz), ang = Math.atan2(dz, dx) * R; int s = (int) Math.floor(ang);
@@ -500,7 +500,7 @@ final class Hundreds1 {
                 if (Math.abs(dx) == 5 && dz == 0) w.fill(x, F + 1, F + 7, z, v(Blocks.DARK_OAK_FENCE)); if (Math.abs(dx) <= 6 && Math.abs(dz) <= 3) w.set(x, F + 9 - Math.abs(dz) / 2, z, half(Blocks.DARK_OAK_SLAB, Math.abs(dz) % 2 == 0)); if (dx == 0 && dz == 0) hang(w, x, z, F + 8, 3, v(Blocks.OAK_FENCE)); return;
             }
             double q = u(seed, x, z, 1551), lump = nn(seed, x, z, 7, 1552);
-            if (lump > 0.74) w.fill(x, F + 1, F + 1 + (int) ((lump - 0.74) * 14), z, m("flytrap")); else if (q < 0.05) w.set(x, F + 1, z, v(Blocks.SWEET_BERRY_BUSH).setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 1)); else if (q < 0.09) w.set(x, F + 1, z, v(Blocks.BIG_DRIPLEAF)); 
+            if (lump > 0.74) w.fill(x, F + 1, F + 1 + (int) ((lump - 0.74) * 14), z, m("flytrap")); else if (q < 0.05) w.set(x, F + 1, z, v(Blocks.SWEET_BERRY_BUSH).setValue(net.minecraft.world.level.block.SweetBerryBushBlock.AGE, 0)); else if (q < 0.09) w.set(x, F + 1, z, v(Blocks.BIG_DRIPLEAF)); 
             if (u(seed, x, z, 1553) < 0.0016) { w.fill(x, F + 1, F + 3, z, v(Blocks.OAK_FENCE)); w.set(x, F + 3, z, v(Blocks.HAY_BLOCK)); w.set(x, F + 4, z, v(Blocks.CARVED_PUMPKIN)); }     // 稻草人
             if (fm(a, 12) == 6 && fm(b, 12) == 6) w.set(x, F + 7, z, glow(9));
         }
