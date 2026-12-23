@@ -196,7 +196,7 @@ final class Hundreds7 {
 
         @Override public void column(Writer w, int x, int z, long seed) {
             int g = ground(seed, x, z), a = fm(x, C), b = fm(z, C), cx = fd(x, C), cz = fd(z, C), k = ri(seed, cx, cz, 2692, 4); terr(w, x, z, g, GRASS, DIRT);
-            if (a < 7) { w.set(x, g, z, a == 0 || a == 6 ? GRASS : a == 3 ? v(Blocks.COARSE_DIRT) : v(Blocks.DIRT_PATH)); if (a == 0 && b == 75) { w.fill(x, g + 1, g + 5, z, v(Blocks.OAK_FENCE)); w.set(x, g + 6, z, m("field_signpost")); } return; }
+            if (a < 7) { w.set(x, g, z, a == 0 || a == 6 ? GRASS : a == 3 ? v(Blocks.COARSE_DIRT) : v(Blocks.DIRT_PATH)); if (a == 0 && b == 75) { w.fill(x, g + 1, g + 2, z, v(Blocks.OAK_FENCE)); w.set(x, g + 3, z, m("field_signpost")); } return; }
             int p = a - 50, q = b - 50, gy = ground(seed, x - p + 9, z - q + 7); boolean yard = p > -8 && p < 60 && q > -8 && q < 34;
             if (yard) {                                                                                            // 倒塌中的木屋：往一邊歪
                 ruin(w, x, z, p, q, gy, 18, 14, 13, seed, cx, cz, 0); ruin(w, x, z, p - 28, q - 6, gy, 26, 17, 17, seed, cx, cz, 1); if (p >= 6 && p < 9 && q >= 22 && q < 28) car(w, x, g + 1, z, p - 6, q - 22, v(Blocks.EXPOSED_CUT_COPPER), false, true, seed); if (u(seed, x, z, 2693) < 0.4) w.set(x, g + 1, z, v(Blocks.SHORT_GRASS)); return;

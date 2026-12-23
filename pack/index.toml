@@ -131,7 +131,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "80ffe61296377528bea4fb4ab3108d3f6f412e952ef96146f52a5e90f11c4025"
+hash = "0c157f07eb7c53128094df2345263c4148405284520072fbd421c9dbb4ada999"
 
 [[files]]
 file = "mods/entityculling.pw.toml"
