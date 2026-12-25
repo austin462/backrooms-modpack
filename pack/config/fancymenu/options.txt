@@ -1,0 +1,22 @@
+##[customization]
+
+B:show_customization_overlay = 'false';
+
+
+##[window]
+
+B:show_custom_window_icon = 'true';
+S:custom_window_icon_16 = '/config/fancymenu/assets/icon16.png';
+S:custom_window_icon_32 = '/config/fancymenu/assets/icon32.png';
+S:custom_window_title = 'Liminal Descent';
+
+
+##[global_customizations]
+
+S:global_button_label_base_color = '#F4E8C4';
+S:global_button_label_hover_color = '#FFFFFF';
+
+
+##[tutorial]
+
+B:show_welcome_screen = 'false';

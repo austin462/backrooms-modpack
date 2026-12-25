@@ -1,4 +1,4 @@
-# 後室：閾限下沉（Backrooms: Liminal Descent）
+# Liminal Descent
 
 ![封面](docs/cover/cover.jpg)
 
@@ -183,8 +183,8 @@ Sodium 固定在 0.8.13，因為 Iris 只支援這版；Sodium Extra 與 Reese's
 - `mod/`：模組原始碼（Java，NeoForge 21.1）
 - `pack/`：模組包（packwiz 格式）
 - `tools/`：貼圖、音效、JSON 產生器（全部程式生成，沒有外部素材）
-- `Backrooms-Liminal-Descent-0.1.0.zip`：匯出的模組包（CurseForge 格式），可直接匯入 CurseForge App / Prism / HMCL / PCL2
-- `Backrooms-Liminal-Descent-0.1.0.mrpack`：同一個模組包的 Modrinth 格式，可匯入 Modrinth App / Prism
+- `Liminal-Descent-0.1.0.zip`：匯出的模組包（CurseForge 格式），可直接匯入 CurseForge App / Prism / HMCL / PCL2
+- `Liminal-Descent-0.1.0.mrpack`：同一個模組包的 Modrinth 格式，可匯入 Modrinth App / Prism
 
 ## 建置
 

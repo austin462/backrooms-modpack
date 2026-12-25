@@ -1,6 +1,42 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/fancymenu/assets/background.jpg"
+hash = "b193db18bab396efeb191e0a3be01def33ee742db4ccaad1e57c0f445ceba169"
+
+[[files]]
+file = "config/fancymenu/assets/icon16.png"
+hash = "3493282442625be37414c1c99ff279a751c9c7069c346d5b7f03759fc9d4e4fa"
+
+[[files]]
+file = "config/fancymenu/assets/icon32.png"
+hash = "e43604f27216b90893f57dfa78359d971413dfb648b6f0050e2c86a07e187272"
+
+[[files]]
+file = "config/fancymenu/assets/loading.png"
+hash = "92a2daae1f226844da2d657dcb98269226aedc0d6374956680077933a9252fd1"
+
+[[files]]
+file = "config/fancymenu/assets/title.png"
+hash = "3d1226a66b2dd93876a006642533c7642991866d78380122a9d478326c043e5f"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "8e15b8fdd11e054e25d49c37ce6a448807a7e6e34f9c3b46dc4d222aa0aca44b"
+
+[[files]]
+file = "config/fancymenu/customization/backrooms_loading.txt"
+hash = "ac34190d4d7c55a806d9e5d1c593b4ca6670cec92fe37fe5cb5b491557b27e33"
+
+[[files]]
+file = "config/fancymenu/customization/backrooms_title.txt"
+hash = "e522496dae3d5d799a91af481ac233f9a29c7b45c3244766d3460a4ce3754dd7"
+
+[[files]]
+file = "config/fancymenu/options.txt"
+hash = "7a4531582b831709f389c2c5cc338dcfae686d8e57068fe348a2f99971958ed9"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "68738e517ef002ebe70a90f18e5aa5ee1119e01c2d2bac220e47b6f6ecd6cb79"
 
@@ -135,11 +171,21 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "f0858c747b693b865633195c4eee0f7c0b2a3c81d52adf9770b6ed94de64811a"
+hash = "a3376e2080383af1edb0a7c053ddfa19a7ab4105539eab877b7bbaa591925053"
+
+[[files]]
+file = "mods/drippy-loading-screen.pw.toml"
+hash = "76f82bb22092b057b9049667cdf228d7fd3522fd16f1ec9b3feec585f0d1e498"
+metafile = true
 
 [[files]]
 file = "mods/entityculling.pw.toml"
 hash = "d1e078300372d05e18f8e3e08b1a6cfa89f6b318a0001b2ac0025964688844c2"
+metafile = true
+
+[[files]]
+file = "mods/fancymenu.pw.toml"
+hash = "0929b88ed1790af210488e7dbc7858434e4b516bb4b2769664aff2d7905910f3"
 metafile = true
 
 [[files]]
@@ -188,8 +234,18 @@ hash = "da80b93fd39a2c54c64360e4966e0029854356f29d85052f128db0496e1c31fa"
 metafile = true
 
 [[files]]
+file = "mods/konkrete.pw.toml"
+hash = "98b94d17c26f60294d15e9e2da314d2d808695ec2087ae31a3afaa2335a2a7cf"
+metafile = true
+
+[[files]]
 file = "mods/lithium.pw.toml"
 hash = "51e129832b04acd57da470fc41725bad5e101b6a6b1d4901fd8ea7a92b14e13d"
+metafile = true
+
+[[files]]
+file = "mods/melody.pw.toml"
+hash = "1264a267ecbf85f7822b977cda170f64fcc0b3e9f30b593b20d2ebb4a3e8973c"
 metafile = true
 
 [[files]]

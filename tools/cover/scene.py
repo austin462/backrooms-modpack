@@ -1,7 +1,7 @@
 """封面場景：Level 0 的地板開了一個方形的洞，往下每一層都是另一個層級。scene.py out.png W H spp [square]"""
 import numpy as np, cv2, os, subprocess, sys, struct
 HERE = os.path.dirname(os.path.abspath(__file__)); TX = HERE + "/../../mod/src/main/resources/assets/backrooms/textures/block/"; TMP = os.environ.get("COVER_TMP", "/tmp")
-out, W, H, spp = sys.argv[1], *map(int, sys.argv[2:5]); SQ = "square" in sys.argv
+out, W, H, spp = sys.argv[1], *map(int, sys.argv[2:5]); SQ = "square" in sys.argv; PANO = [int(a[4:]) for a in sys.argv if a[:4] == "pano"]
 SH, NS, R = 10, 6 if SQ else 9, 15; C = R + 1; N = 2 * C + 1; HOLE = 5            # 層高、層數、房間半徑、洞的半徑
 LIT = [(-7, -4), (7, -11), (0, -11), (7, 4)]                          # Level 0 只剩幾盞燈亮著
 tex, mats, names = [], [dict(tex=[0, 0, 0], em=[0, 0, 0], mir=0)], {}
@@ -62,7 +62,7 @@ def person(px, pz):                                                           # 
     u = 1 / 16 * 1.05; suit, dark, skin, hair, lamp = mat((.3, .42, .52)), mat((.2, .2, .25)), mat((.92, .74, .6)), mat((.13, .08, .05)), mat((1, 1, 1), em=(5, 5, 4.4))
     for s in (-1, 1): box(px + s * 2 * u, Y0, pz, 3.7 * u, 12 * u, 4 * u, dark); box(px + s * 6 * u, Y0 + 12 * u, pz + (.12 if s > 0 else 0), 3.7 * u, 12 * u, 4 * u, suit)
     box(px, Y0 + 12 * u, pz, 8 * u, 12 * u, 4 * u, suit); box(px, Y0 + 13 * u, pz - 4 * u, 7 * u, 10 * u, 4 * u, mat((.32, .12, .07))); box(px, Y0 + 24 * u, pz + 1.5 * u, 8 * u, 8 * u, 8 * u, skin); box(px, Y0 + 29 * u, pz + .9 * u, 8.6 * u, 3.6 * u, 8.6 * u, hair)
-if not SQ: person(-3.4, -HOLE - 1.45)
+if not SQ and not PANO: person(-3.4, -HOLE - 1.45)
 # 最底下的笑魘：只有眼睛和牙齒是亮的
 g = mat((1, 1, 1), em=(15, 15, 13)); yb = SH * (2 if SQ else 1) + (1.2 if SQ else .2)
 q = 1.5 if SQ else 1
@@ -71,6 +71,9 @@ for sx in (-1, 1):
     for k in range(6): box(sx * (.24 + k * .46) * q, yb, (1.5 - k * k * .062) * q, .36 * q, .05, (.62 - k * .06) * q, g)
 cam = [C + .5, Y0 + 11.6, C + 3.6, C + .5, Y0 - 6, C - 1.5, 69, .82]                  # 最後一個是鏡頭平移：橫幅把洞放右邊
 if SQ: cam = [C + .5, Y0 + 11.4, C + 2.4, C + .5, Y0 - 9, C - .5, 59, 0]
+if PANO:                                                                      # 選單全景：六面，照原版 CubeMap 的方向
+    d = [(0, 0, -1), (1, 0, 0), (0, 0, 1), (-1, 0, 0), (0, 1, -1e-4), (0, -1, -1e-4)][PANO[0]]
+    p = (C + .5, Y0 + 5, C + .5); cam = [*p, *(a + b for a, b in zip(p, d)), 90, 0]
 with open(TMP + "/scene%d.bin" % SQ, "wb") as f:
     f.write(struct.pack("8i", N, A.shape[0], N, len(mats), len(tex), len(boxes), SH, 0)); f.write(A.tobytes())
     for m in mats: f.write(struct.pack("3i4f", *m["tex"], *m["em"], m["mir"]))

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.client.event.SelectMusicEvent;
  */
 @EventBusSubscriber(modid = BackroomsMod.MODID, value = Dist.CLIENT)
 public final class PackDefaults {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static boolean done;
 
     @SubscribeEvent
@@ -31,8 +31,13 @@ public final class PackDefaults {
         done = true;
         Path marker = FMLPaths.CONFIGDIR.get().resolve("backrooms-defaults.txt");
         try {
-            if (Files.exists(marker) && Files.readString(marker).strip().equals(VERSION)) return;
-            apply(Minecraft.getInstance());
+            String old = Files.exists(marker) ? Files.readString(marker).strip() : "";
+            if (old.equals(VERSION)) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (old.isEmpty()) apply(mc);
+            // 第 2 版：最前面的載入畫面用黑底，不要紅底
+            mc.options.darkMojangStudiosBackground().set(true);
+            mc.options.save();
             Files.writeString(marker, VERSION);
         } catch (IOException e) {
             BackroomsMod.LOGGER.warn("Could not store the pack defaults marker", e);

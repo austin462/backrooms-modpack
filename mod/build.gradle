@@ -22,6 +22,11 @@ neoForge {
             gameDirectory = project.file('run/client')
             programArguments.addAll('--quickPlayMultiplayer', 'localhost:25565', '--width', '1280', '--height', '720')
         }
+        clientMenu {   // 停在主選單，看選單畫面用
+            client()
+            gameDirectory = project.file('run/client')
+            programArguments.addAll('--width', '1280', '--height', '720')
+        }
         server {
             server()
             programArgument '--nogui'
