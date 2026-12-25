@@ -1,0 +1,119 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "start"
+	group: ""
+	icon: { id: "backrooms:field_log" }
+	id: "1CE4EAE5C8575E5D"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7129B4DE8FBF57F9"
+			icon: { id: "backrooms:field_log" }
+			shape: "hexagon"
+			x: 0d
+			y: 0d
+			size: 2.5d
+			min_width: 260
+			tasks: [{ id: "5CD2A1206C338CA9", type: "dimension", dimension: "minecraft:overworld" }]
+			rewards: [{ id: "40DD23F7C53233D4", type: "xp", xp: 5 }]
+		}
+		{
+			id: "6451674CC39C43E8"
+			icon: { id: "minecraft:bread" }
+			shape: "rsquare"
+			x: 3d
+			y: 0d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["7129B4DE8FBF57F9"]
+			tasks: [{ id: "24022F7982F62831", type: "dimension", dimension: "backrooms:level_0" }]
+			rewards: [{ id: "799BD5E6F31E76F2", type: "xp", xp: 10 }]
+		}
+		{
+			id: "741F2CFA2F04ED5A"
+			icon: { id: "backrooms:fluorescent_light" }
+			shape: "rsquare"
+			x: 5d
+			y: 0d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["6451674CC39C43E8"]
+			tasks: [{ id: "2A802930C0C51A0E", type: "dimension", dimension: "backrooms:level_1" }]
+			rewards: [{ id: "168673DB702A155A", type: "xp", xp: 20 }]
+		}
+		{
+			id: "7E2349729519573F"
+			icon: { id: "backrooms:almond_water" }
+			shape: "circle"
+			x: 7d
+			y: -1.5d
+			size: 1d
+			min_width: 260
+			dependencies: ["741F2CFA2F04ED5A"]
+			tasks: [{ id: "3534733327A93A81", type: "item", item: { count: 1, id: "backrooms:almond_water" } }]
+			rewards: [{ id: "44E4F158BF3F9C8F", type: "xp", xp: 20 }]
+		}
+		{
+			id: "7A947AA041D193AB"
+			icon: { id: "backrooms:flashlight" }
+			shape: "circle"
+			x: 7d
+			y: 1.5d
+			size: 1d
+			min_width: 260
+			dependencies: ["741F2CFA2F04ED5A"]
+			tasks: [{ id: "3D2B1D7891CAA087", type: "item", item: { count: 1, id: "backrooms:flashlight" } }]
+			rewards: [{ id: "58FBB34FD31C5C9A", type: "xp", xp: 20 }]
+		}
+		{
+			id: "011C084AD89542C3"
+			icon: { id: "backrooms:rusty_pipes" }
+			shape: "rsquare"
+			x: 7d
+			y: 0d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["741F2CFA2F04ED5A"]
+			tasks: [{ id: "2BCB5FE5ADA171EC", type: "dimension", dimension: "backrooms:level_2" }]
+			rewards: [{ id: "70BDC34B079D5965", type: "xp", xp: 30 }]
+		}
+		{
+			id: "38FEE1F7EDC167F7"
+			icon: { id: "backrooms:office_carpet" }
+			shape: "rsquare"
+			x: 9d
+			y: 0d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["011C084AD89542C3"]
+			tasks: [{ id: "07ECDB095BD103A0", type: "dimension", dimension: "backrooms:level_4" }]
+			rewards: [{ id: "504CCEDC4C6CA623", type: "xp", xp: 40 }]
+		}
+		{
+			id: "1C8173197815B01E"
+			icon: { id: "backrooms:home_key" }
+			shape: "rsquare"
+			x: 11d
+			y: 0d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["38FEE1F7EDC167F7"]
+			tasks: [{ id: "61F04308DCA96A5D", type: "item", item: { count: 1, id: "backrooms:home_key" } }]
+			rewards: [{ id: "211051B8C5C80EBA", type: "xp", xp: 80 }]
+		}
+		{
+			id: "26416ECD31192142"
+			icon: { id: "minecraft:red_bed" }
+			shape: "hexagon"
+			x: 13d
+			y: 0d
+			size: 2d
+			min_width: 260
+			dependencies: ["1C8173197815B01E"]
+			tasks: [{ id: "227FFF9E8E0131F8", type: "dimension", dimension: "backrooms:home" }]
+			rewards: [{ id: "55A5C8BB1DD1757C", type: "xp", xp: 100 }]
+		}
+	]
+}

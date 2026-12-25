@@ -5,7 +5,7 @@
 	group: ""
 	icon: { id: "minecraft:writable_book" }
 	id: "551A90B77D68A751"
-	order_index: 0
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -14,6 +14,8 @@
 			shape: "square"
 			x: 0d
 			y: 0d
+			dependencies: ["6451674CC39C43E8"]
+			hide_until_deps_complete: true
 			tasks: [{ id: "26F3C1501776B953", type: "checkmark" }]
 			rewards: [ ]
 		}
@@ -23,7 +25,7 @@
 			shape: "square"
 			x: 1.5d
 			y: 0d
-			dependencies: ["39A84A42C383DD67"]
+			dependencies: ["6451674CC39C43E8"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "28F1544856831B07", type: "checkmark" }]
 			rewards: [ ]
@@ -34,7 +36,7 @@
 			shape: "square"
 			x: 3d
 			y: 0d
-			dependencies: ["7C87D82E325C2A2D"]
+			dependencies: ["6451674CC39C43E8"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "1043BE93619A2B0B", type: "checkmark" }]
 			rewards: [ ]
@@ -45,7 +47,7 @@
 			shape: "square"
 			x: 4.5d
 			y: 0d
-			dependencies: ["366D8C14F9BCE5AC"]
+			dependencies: ["7E2349729519573F"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "3A8026731554B4A6", type: "checkmark" }]
 			rewards: [ ]
@@ -56,7 +58,7 @@
 			shape: "square"
 			x: 0d
 			y: 1.5d
-			dependencies: ["74ED8B125E5D3DD6"]
+			dependencies: ["6451674CC39C43E8"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "09DEC92E409D12BF", type: "checkmark" }]
 			rewards: [ ]
@@ -67,7 +69,7 @@
 			shape: "square"
 			x: 1.5d
 			y: 1.5d
-			dependencies: ["2EDF1179A3BD8A61"]
+			dependencies: ["6451674CC39C43E8"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "5DEF1776941FAF0C", type: "checkmark" }]
 			rewards: [ ]
@@ -78,7 +80,7 @@
 			shape: "square"
 			x: 7.5d
 			y: 0d
-			dependencies: ["77D3C2A9B04B925C"]
+			dependencies: ["1C8173197815B01E"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "57789AD8CF225684", type: "checkmark" }]
 			rewards: [ ]
@@ -89,7 +91,7 @@
 			shape: "square"
 			x: 7.5d
 			y: 1.5d
-			dependencies: ["37B03550F1D3705B"]
+			dependencies: ["011C084AD89542C3"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "62EDDF630C2D344A", type: "checkmark" }]
 			rewards: [ ]
@@ -100,7 +102,7 @@
 			shape: "square"
 			x: 7.5d
 			y: 3d
-			dependencies: ["02D2EB8F5F8CC8E3"]
+			dependencies: ["38FEE1F7EDC167F7"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "3C913ECC8A190263", type: "checkmark" }]
 			rewards: [ ]
@@ -111,7 +113,7 @@
 			shape: "square"
 			x: 3d
 			y: 1.5d
-			dependencies: ["6267A1147CE66347"]
+			dependencies: ["741F2CFA2F04ED5A"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "6567D0C5A0EB7289", type: "checkmark" }]
 			rewards: [ ]
@@ -122,7 +124,7 @@
 			shape: "square"
 			x: 4.5d
 			y: 1.5d
-			dependencies: ["6CE95DC64AB280E3"]
+			dependencies: ["6451674CC39C43E8"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "485DFC569B858088", type: "checkmark" }]
 			rewards: [ ]
@@ -133,7 +135,7 @@
 			shape: "square"
 			x: 6d
 			y: 0d
-			dependencies: ["190366C2A544734E"]
+			dependencies: ["6451674CC39C43E8"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "5560EACC4E474A5F", type: "checkmark" }]
 			rewards: [ ]
@@ -144,7 +146,7 @@
 			shape: "square"
 			x: 6d
 			y: 1.5d
-			dependencies: ["74D208B8CBFC95DD"]
+			dependencies: ["38FEE1F7EDC167F7"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "596758D0953ABD9D", type: "checkmark" }]
 			rewards: [ ]
@@ -155,7 +157,7 @@
 			shape: "square"
 			x: 0d
 			y: 3d
-			dependencies: ["04295E4DB3E0EB68"]
+			dependencies: ["741F2CFA2F04ED5A"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "5590774EC9C14C37", type: "checkmark" }]
 			rewards: [ ]
@@ -166,7 +168,7 @@
 			shape: "square"
 			x: 1.5d
 			y: 3d
-			dependencies: ["699D422498ED3C8A"]
+			dependencies: ["38FEE1F7EDC167F7"]
 			hide_until_deps_complete: true
 			tasks: [{ id: "437D70A446C3B42B", type: "checkmark" }]
 			rewards: [ ]

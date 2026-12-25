@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """產生模組所有 JSON：維度、生態域、方塊模型、戰利品、配方、進度、語言。"""
+from handbook_text import HANDBOOK_TEXT
 import json
 import os
 
@@ -221,6 +222,7 @@ w(f"assets/{NS}/models/block/work_lamp.json", {"parent": "minecraft:block/block"
 for b in OF("handlamp"):
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
+w(f"assets/{NS}/models/item/field_log.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/field_log"}})
 w(f"assets/{NS}/models/item/home_key.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/home_key"}})
 for b in OF("table"):
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/{b}", "leg": "minecraft:block/iron_block", "particle": f"{NS}:block/{b}"},
@@ -374,6 +376,11 @@ w(f"data/{NS}/recipe/battery.json", {
     "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
     "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
     "result": {"id": f"{NS}:battery", "count": 2}})
+# 流浪者手冊：一開始就有；真的弄丟了用一本書、一張地圖紙重做
+w(f"data/{NS}/recipe/field_log.json", {
+    "type": "minecraft:crafting_shapeless", "category": "misc",
+    "ingredients": [{"item": "minecraft:book"}, {"item": "minecraft:paper"}],
+    "result": {"id": f"{NS}:field_log", "count": 1}})
 # 家門鑰匙：走過 15 層會拿到第一把，丟了可以再做
 w(f"data/{NS}/recipe/home_key.json", {
     "type": "minecraft:crafting_shaped", "category": "tools", "pattern": ["I ", "IB", " A"],
@@ -789,7 +796,7 @@ MSG = {
     "hazard.rust": ("You are breathing rust. Cover your head.", "你正在吸進鐵鏽。找個東西罩住頭。", "你正在吸进铁锈。找个东西罩住头。"),
     "hazard.beam": ("THE LIGHT. Get out of its sight!", "那道光。躲開它的視線！", "那道光。躲开它的视线！"),
     "arcade.dead": ("The machine is dead.", "這台早就壞了。"),
-    "entry.1": ("You lean into the wall. Keep walking…", "你把身體壓在牆上。繼續往前走……", "你把身体压在墙上。继续往前走……"),
+    "entry.1": ("You lean into the wall. Keep walking…", "牆比你想的還要冷。", "墙比你想的还要冷。"),
     "entry.2": ("The wall feels a little soft…", "牆摸起來有點軟……", "墙摸起来有点软……"),
     "entry.3": ("You can hear fluorescent lights buzzing.", "你聽見日光燈的嗡嗡聲。", "你听见日光灯的嗡嗡声。"),
     "push.solid": ("This wall is solid. Look for one that flickers black and buzzes.", "這面牆是實心的。找那種會閃黑、會嗡嗡響的牆。"),
@@ -1037,6 +1044,10 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"key.{NS}.zoom"] = ("Zoom (hold; scroll to adjust)", "放大鏡（按住，滾輪調整倍率）", "放大镜（按住，滚轮调整倍率）")[idx]
     L[f"key.categories.{NS}"] = ("Backrooms", "後室", "后室")[idx]
     L[f"{NS}.door.locked"] = ("It's locked.", "門鎖住了。", "门锁住了。")[idx]
+    for k, v in HANDBOOK_TEXT.items():
+        L[f"{NS}.log.{k}"] = (v[1], v[0], T2S(v[0]))[idx]
+    L[f"item.{NS}.field_log"] = ("Wanderer's Handbook", "流浪者手冊", "流浪者手册")[idx]
+    L[f"item.{NS}.field_log.tip"] = ("Use to open. Someone else's name is scratched off the cover.", "右鍵翻開。封面上別人的名字被刮掉了。", "右键翻开。封面上别人的名字被刮掉了。")[idx]
     L[f"{NS}.exits.header"] = ("Known exits (M.E.G. records):", "已知出口（M.E.G. 紀錄）：", "已知出口（M.E.G. 记录）：")[idx]
     L[f"{NS}.exits.none"] = ("No known exits. Noclipping here wakes you in Level 0, 1 or 2.", "沒有已知的出口。在這裡切出會回到 Level 0、1 或 2。", "没有已知的出口。在这里切出会回到 Level 0、1 或 2。")[idx]
     L[f"{NS}.exits.chance"] = (" (~%s%%)", "（約 %s%%）", "（约 %s%%）")[idx]

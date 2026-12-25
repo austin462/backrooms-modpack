@@ -1,6 +1,7 @@
 {
 	chapter.6AE053D1C17CDAE0.title: "Object Archive"
 	chapter.42B91E5BDCC4CC4C.title: "Materials"
+	chapter.1CE4EAE5C8575E5D.title: "Start Here"
 	chapter.551A90B77D68A751.title: "M.E.G. Wanderer Handbook"
 	chapter_group.31B8FB487B196A25.title: "Level Archive"
 	chapter.20B9BC2CA6DF5FB1.title: "Level 0–49"
@@ -23,13 +24,49 @@
 	chapter.44FD061AE719A886.title: "Level 850–899"
 	chapter.629AAC5C225EC5B8.title: "Level 900–949"
 	chapter.39C70D2762670147.title: "Level 950–999"
+	quest.7129B4DE8FBF57F9.title: "You Are Holding a Handbook"
+	quest.7129B4DE8FBF57F9.quest_subtitle: "The name on the cover is scratched off."
+	quest.7129B4DE8FBF57F9.quest_desc: ["You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "", "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go."]
+	task.5CD2A1206C338CA9.title: "The name on the cover is scratched off."
+	quest.6451674CC39C43E8.title: "An Ordinary Day"
+	quest.6451674CC39C43E8.quest_subtitle: "Go about your day."
+	quest.6451674CC39C43E8.quest_desc: ["Find some food, make a few torches, keep them on you.", "", "&8There is nothing you need to look for.&r"]
+	task.24022F7982F62831.title: "Go about your day."
+	quest.741F2CFA2F04ED5A.title: "The Wall That Hums"
+	quest.741F2CFA2F04ED5A.quest_subtitle: "Leave the lobby and reach Level 1."
+	quest.741F2CFA2F04ED5A.quest_desc: ["No door leads out of the lobby. Some walls &eflicker black, shed crumbs and hum&r.", "Follow the sound and hold forward. After three seconds the screen tells you:", "- Solid: try another.", "- It gives way: keep pushing, about five seconds."]
+	task.2A802930C0C51A0E.title: "Leave the lobby and reach Level 1."
+	quest.7E2349729519573F.title: "The Only Thing You Can Trust"
+	quest.7E2349729519573F.quest_subtitle: "Find almond water."
+	quest.7E2349729519573F.quest_desc: ["Search the supply crates on Level 1. One bottle restores 35 sanity."]
+	task.3534733327A93A81.title: "Find almond water."
+	quest.7A947AA041D193AB.title: "A Straight Line of Light"
+	quest.7A947AA041D193AB.quest_subtitle: "Make a flashlight."
+	quest.7A947AA041D193AB.quest_desc: ["It gets darker from here, and &edarkness drains sanity faster&r.", "Hover over the flashlight and press R for the recipe. Batteries take copper and redstone."]
+	task.3D2B1D7891CAA087.title: "Make a flashlight."
+	quest.011C084AD89542C3.title: "Pipes on the Walls"
+	quest.011C084AD89542C3.quest_subtitle: "Reach Level 2."
+	quest.011C084AD89542C3.quest_desc: ["Not every exit is a door.", "If a hallway &eslowly turns into somewhere else&r, walk to the end and you are there."]
+	task.2BCB5FE5ADA171EC.title: "Reach Level 2."
+	quest.38FEE1F7EDC167F7.title: "Catch Your Breath"
+	quest.38FEE1F7EDC167F7.quest_subtitle: "Reach Level 4."
+	quest.38FEE1F7EDC167F7.quest_desc: ["A door's &elooks&r decide where it leads, and &etouching it is enough&r.", "Almost nothing lives in the abandoned office. A good place to sort your bag.", "&cStay away from windows that are not blacked out.&r"]
+	task.07ECDB095BD103A0.title: "Reach Level 4."
+	quest.1C8173197815B01E.title: "A Key in Your Pocket"
+	quest.1C8173197815B01E.quest_subtitle: "See 15 different levels."
+	quest.1C8173197815B01E.quest_desc: ["You will notice it on the fifteenth.", "&eHold right-click for five seconds&r to use it. Don't ask whose it is."]
+	task.61F04308DCA96A5D.title: "See 15 different levels."
+	quest.26416ECD31192142.title: "Home"
+	quest.26416ECD31192142.quest_subtitle: "Somewhere you can always return to."
+	quest.26416ECD31192142.quest_desc: ["From here on, nobody can tell you what comes next.", "Every new level is a page. &6Keep writing.&r"]
+	task.227FFF9E8E0131F8.title: "Somewhere you can always return to."
 	quest.39A84A42C383DD67.title: "This Is the Backrooms"
 	quest.39A84A42C383DD67.quest_subtitle: "A place with no ending."
-	quest.39A84A42C383DD67.quest_desc: ["This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.", "There is no credits screen, and &cno door back to reality&r. Some levels have a master; you do not have to win. See 'Their Masters'.", "", "Walk slowly and look closely. All you can do is survive and record the places you see.", "", "Tick the checkmark once you have read each entry."]
+	quest.39A84A42C383DD67.quest_desc: ["This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.", "There is no credits screen, and &cno door back to reality&r. Some levels have a master; you do not have to win. See 'Their Masters'.", "", "Walk slowly and look closely. All you can do is survive and record the places you see.", "", "These entries are reference only. More appear the farther you go."]
 	task.26F3C1501776B953.title: "Read it"
 	quest.7C87D82E325C2A2D.title: "If You're Not Careful..."
 	quest.7C87D82E325C2A2D.quest_subtitle: "...and noclip out of reality in the wrong areas."
-	quest.7C87D82E325C2A2D.quest_desc: ["There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:", "- &eFace a wall and hold W&r. No digging, no other key. The text at the bottom tells you whether the wall is getting soft; it takes a minute at most.", "- In the &ewrong place&r (no sky, very dark) it takes twenty seconds at most.", "- Suffocating inside a wall, or falling into the void under the world, also drops you in.", "- However you get in, you wake up in &eLevel 0&r."]
+	quest.7C87D82E325C2A2D.quest_desc: ["Nobody comes here by choice. There is no portal and no ritual. It is always an &eaccident&r.", "You land from a step, brush a wall, break a stone or wake up, and the floor is not there.", "In the &ewrong places&r, dark and without sky, it happens sooner.", "", "However you fall in, you wake up in &eLevel 0&r."]
 	task.28F1544856831B07.title: "Read it"
 	quest.366D8C14F9BCE5AC.title: "Sanity"
 	quest.366D8C14F9BCE5AC.quest_subtitle: "Are you sure you heard something?"
@@ -41,7 +78,7 @@
 	task.3A8026731554B4A6.title: "Read it"
 	quest.2EDF1179A3BD8A61.title: "M.E.G. Records"
 	quest.2EDF1179A3BD8A61.quest_subtitle: "Read the records in every new level."
-	quest.2EDF1179A3BD8A61.quest_desc: ["Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.", "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").", "- &8Grey&r: the destination has not been recorded yet (not yet open).", "", "Type &e/backrooms info&r to see it again.", "Every level you reach is added to the &6Level Archive&r."]
+	quest.2EDF1179A3BD8A61.quest_desc: ["Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.", "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").", "- &8Grey&r: the destination has not been recorded yet (not yet open).", "", "Open the first page of your handbook, or type &e/backrooms info&r, to see it again.", "Every level you reach is added to the &6Level Archive&r."]
 	task.09DEC92E409D12BF.title: "Read it"
 	quest.77D3C2A9B04B925C.title: "Three Kinds of Exits"
 	quest.77D3C2A9B04B925C.quest_subtitle: "Doors, thresholds, noclips."

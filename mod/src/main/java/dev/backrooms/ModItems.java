@@ -26,6 +26,7 @@ public final class ModItems {
     public static final DeferredItem<Item> BATTERY = ITEMS.registerSimpleItem("battery", new Item.Properties().stacksTo(16));
 
     /** 回家（見 Home.java）。 */
+    public static final DeferredItem<dev.backrooms.item.FieldLogItem> FIELD_LOG = ITEMS.registerItem("field_log", dev.backrooms.item.FieldLogItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<dev.backrooms.item.HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", dev.backrooms.item.HomeKeyItem::new, new Item.Properties().stacksTo(1));
 
     static {

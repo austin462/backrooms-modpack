@@ -2,8 +2,8 @@ import json
 #!/usr/bin/env python3
 """產生 FTB Quests 任務書（SNBT）。輸出到 pack/config/ftbquests/quests/。
 
-設計：這不是「通關清單」。沒有獎勵；手冊讀完一條才出現下一條（物資只能照原版方式取得）。
-- 第一章「M.E.G. 流浪者手冊」：講解機制。每一條讀完勾選即可。
+設計：第一章「從這裡開始」是真的要去做的事（START），只給經驗值，物資照原版方式取得。
+- 第二章「M.E.G. 流浪者手冊」：講解機制的參考資料，做到對應的事才出現（HB_AFTER）。
 - 「層級檔案」群組：0～999 每層一張檔案卡（生存難度、三個特徵、介紹；cards.py），每 50 層一頁。抵達過才會出現。
 - 第三章「物品檔案」：每件 Object 一條，拿到（設施是看到）之後才出現，寫明功能、副作用與獲取方式（objects_def.py）。
 - 第四章「材料與其他」：做東西會用到的材料。
@@ -32,7 +32,50 @@ def text(zh_title, zh_sub, zh_lines, en_title, en_sub, en_lines):
             "en_us": (en_title, en_sub, en_lines)}
 
 
-# ---------- 第一章：手冊 ----------
+# ---------- 第一章：從這裡開始 ----------
+# (key, x, y, size, icon, 任務, 前置, 經驗, text)
+DIM = lambda d: f'type: "dimension", dimension: "{d}"'
+ITEM = lambda i: f'type: "item", item: {{ count: 1, id: "{i}" }}'
+START = [
+    ("welcome", 0, 0, 2.5, "backrooms:field_log", DIM("minecraft:overworld"), [], 5, text(
+        "你手上有一本手冊", "封面上的名字被刮掉了。", [
+            "你不記得是在哪裡撿到的。前面寫的都是普通的日子，最後一頁停在一半。", "",
+            "- &e右鍵翻開它&r：現在在哪、接下來做什麼。", "- 這一頁會跟著你走過的地方，慢慢多出內容。"],
+        "You Are Holding a Handbook", "The name on the cover is scratched off.", [
+            "You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "",
+            "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go."])),
+    ("enter", 3, 0, 1.5, "minecraft:bread", DIM("backrooms:level_0"), ["welcome"], 10, text(
+        "普通的一天", "過你的日子。", ["找點吃的，做幾支火把，隨身帶著。", "", "&8你不需要去找什麼。&r"],
+        "An Ordinary Day", "Go about your day.", ["Find some food, make a few torches, keep them on you.", "", "&8There is nothing you need to look for.&r"])),
+    ("leave", 5, 0, 1.5, "backrooms:fluorescent_light", DIM("backrooms:level_1"), ["enter"], 20, text(
+        "會嗡嗡響的牆", "離開大廳，抵達 Level 1。", [
+            "大廳沒有門可以走。有些牆會&e閃一下黑、掉碎屑、發出嗡鳴&r。", "循著聲音走過去，按住前進鍵。推三秒後畫面會說：", "- 「實心」：換一面。", "- 「牆在往後退」：繼續推，約五秒就過去了。"],
+        "The Wall That Hums", "Leave the lobby and reach Level 1.", [
+            "No door leads out of the lobby. Some walls &eflicker black, shed crumbs and hum&r.", "Follow the sound and hold forward. After three seconds the screen tells you:", "- Solid: try another.", "- It gives way: keep pushing, about five seconds."])),
+    ("water", 7, -1.5, 1, "backrooms:almond_water", ITEM("backrooms:almond_water"), ["leave"], 20, text(
+        "後室裡唯一可靠的東西", "找到杏仁水。", ["打開 Level 1 的補給箱找找。喝一瓶回復 35 點理智。"],
+        "The Only Thing You Can Trust", "Find almond water.", ["Search the supply crates on Level 1. One bottle restores 35 sanity."])),
+    ("light", 7, 1.5, 1, "backrooms:flashlight", ITEM("backrooms:flashlight"), ["leave"], 20, text(
+        "直線的光", "做一支手電筒。", ["下面會越來越暗，&e待在黑暗裡理智掉得更快&r。", "滑鼠停在手電筒上按 R，可以看到配方。電池用銅錠和紅石做。"],
+        "A Straight Line of Light", "Make a flashlight.", ["It gets darker from here, and &edarkness drains sanity faster&r.", "Hover over the flashlight and press R for the recipe. Batteries take copper and redstone."])),
+    ("pipes", 7, 0, 1.5, "backrooms:rusty_pipes", DIM("backrooms:level_2"), ["leave"], 30, text(
+        "牆上開始有管子", "抵達 Level 2。", ["不是每個出口都是門。", "走廊如果&e越走越像另一個地方&r，一直走到底，你就在那裡了。"],
+        "Pipes on the Walls", "Reach Level 2.", ["Not every exit is a door.", "If a hallway &eslowly turns into somewhere else&r, walk to the end and you are there."])),
+    ("office", 9, 0, 1.5, "backrooms:office_carpet", DIM("backrooms:level_4"), ["pipes"], 40, text(
+        "喘口氣", "抵達 Level 4。", ["門的&e樣子&r決定它通往哪裡，&e碰到就會進去&r。", "廢棄辦公室幾乎沒有東西住在裡面，是整理背包的好地方。", "&c沒塗黑的窗戶別靠近。&r"],
+        "Catch Your Breath", "Reach Level 4.", ["A door's &elooks&r decide where it leads, and &etouching it is enough&r.", "Almost nothing lives in the abandoned office. A good place to sort your bag.", "&cStay away from windows that are not blacked out.&r"])),
+    ("key", 11, 0, 1.5, "backrooms:home_key", ITEM("backrooms:home_key"), ["office"], 80, text(
+        "口袋裡多了一把鑰匙", "走過 15 個不同的層。", ["第十五層的時候，你會發現它。", "&e按住右鍵五秒&r就能用。先別問它是誰的。"],
+        "A Key in Your Pocket", "See 15 different levels.", ["You will notice it on the fifteenth.", "&eHold right-click for five seconds&r to use it. Don't ask whose it is."])),
+    ("home", 13, 0, 2, "minecraft:red_bed", DIM("backrooms:home"), ["key"], 100, text(
+        "家", "你一直可以回來的地方。", ["從這裡開始，沒有人能告訴你下一步了。", "每一個新的層都是手冊的一頁。&6寫下去。&r"],
+        "Home", "Somewhere you can always return to.", ["From here on, nobody can tell you what comes next.", "Every new level is a page. &6Keep writing.&r"])),
+]
+# 參考資料什麼時候出現：做完第一章的哪一件事
+HB_AFTER = {"welcome": "enter", "entering": "enter", "controls": "enter", "sanity": "enter", "exits": "enter", "records": "enter", "supplies": "enter",
+            "almond_water": "water", "clipp": "leave", "rules": "leave", "stages": "pipes", "masters": "office", "dead_ends": "office", "bags": "office", "home": "key"}
+
+# ---------- 第二章：手冊 ----------
 # (key, x, y, icon, text)
 HANDBOOK = [
     ("welcome", 0, 0, "backrooms:yellow_wallpaper", text(
@@ -40,27 +83,22 @@ HANDBOOK = [
             "這個模組包盡量照著&6後室 Wiki&r 還原：每一層的樣子、怎麼進去、怎麼離開。",
             "這裡沒有通關畫面，也&c沒有回到現實的門&r。有些層住著打不贏也沒關係的東西——見「它們的主人」。",
             "", "慢慢走、仔細看。你能做的，就是活下去，然後記下你看到的地方。",
-            "", "這本手冊的每一條讀完後，按下勾勾即可。"],
+            "", "這裡是參考資料，讀不讀都可以。走得越遠，出現的條目越多。"],
         "This Is the Backrooms", "A place with no ending.", [
             "This modpack tries to stay true to the &6Backrooms Wiki&r: what each level looks like, how you get in and how you leave.",
             "There is no credits screen, and &cno door back to reality&r. Some levels have a master; you do not have to win. See 'Their Masters'.",
             "", "Walk slowly and look closely. All you can do is survive and record the places you see.",
-            "", "Tick the checkmark once you have read each entry."])),
+            "", "These entries are reference only. More appear the farther you go."])),
     ("entering", 1.5, 0, "minecraft:stone", text(
         "如果你不小心……", "……在錯誤的地方切出了現實。", [
-            "沒有傳送門，也不能合成任何東西進去。進入後室永遠是&e意外&r：",
-"- &e面對一面牆，按住前進鍵（W）不放&r。不用挖、不用按別的鍵。畫面下方會寫牆有沒有變軟；最久一分鐘就會穿過去。",
-            "- 在&e錯誤的地方&r——看不到天空、又很暗——最久二十秒。",
-            "- 掉進世界底下的虛空，也會掉進後室。",
-            "- 不管怎麼進去，都是到 &eLevel 0&r。",
-            "- 卡在牆裡窒息時，也可能直接掉進去。",
+            "沒有人是自願進來的。沒有傳送門，也沒有儀式，永遠是&e意外&r。",
+            "你只是落地、碰到一面牆、挖開一塊石頭，或是睡醒。然後地板不在那裡了。",
+            "在&e錯誤的地方&r，看不見天空又很暗，會更早發生。", "", "不管怎麼掉進來，都會醒在 &eLevel 0&r。",
             ],
         "If You're Not Careful...", "...and noclip out of reality in the wrong areas.", [
-            "There is no portal and nothing to craft. Entering the Backrooms is always an &eaccident&r:",
-            "- &eFace a wall and hold W&r. No digging, no other key. The text at the bottom tells you whether the wall is getting soft; it takes a minute at most.",
-            "- In the &ewrong place&r (no sky, very dark) it takes twenty seconds at most.",
-            "- Suffocating inside a wall, or falling into the void under the world, also drops you in.",
-            "- However you get in, you wake up in &eLevel 0&r.",
+            "Nobody comes here by choice. There is no portal and no ritual. It is always an &eaccident&r.",
+            "You land from a step, brush a wall, break a stone or wake up, and the floor is not there.",
+            "In the &ewrong places&r, dark and without sky, it happens sooner.", "", "However you fall in, you wake up in &eLevel 0&r.",
             ])),
     ("sanity", 3, 0, "minecraft:clock", text(
         "理智", "你確定你剛剛有聽到什麼嗎？", [
@@ -85,12 +123,12 @@ HANDBOOK = [
             "每次進入一個層級，聊天欄會列出 M.E.G. 已知的&e出口&r，寫法就像 Wiki 的「出口」段落：怎麼走 → 到哪裡。",
             "- &a綠色&r：可以走。後面的百分比是同一種方式通往各處的機率（Wiki 沒有寫數字，是照「通常」「有時」「極少」估的）。",
             "- &8灰色&r：目的地還沒被記錄（尚未開放）。",
-            "", "想再看一次，輸入 &e/backrooms info&r。", "去過的層級會自動記進「&6層級檔案&r」。"],
+            "", "想再看一次，翻開手冊的第一頁，或輸入 &e/backrooms info&r。", "去過的層級會自動記進「&6層級檔案&r」。"],
         "M.E.G. Records", "Read the records in every new level.", [
             "Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.",
             "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").",
             "- &8Grey&r: the destination has not been recorded yet (not yet open).",
-            "", "Type &e/backrooms info&r to see it again.", "Every level you reach is added to the &6Level Archive&r."])),
+            "", "Open the first page of your handbook, or type &e/backrooms info&r, to see it again.", "Every level you reach is added to the &6Level Archive&r."])),
     ("exits", 1.5, 1.5, "backrooms:exit_door", text(
         "三種出口", "門、閾界、切出。", [
             "&e門&r：&e碰到&r就會進去，不用按任何鍵。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
@@ -444,9 +482,10 @@ def chapter_file(fname, cid, icon, order, quests, group=""):
 """)
 
 
-def quest_snbt(key, x, y, icon, task, shape, extra=()):
+def quest_snbt(key, x, y, icon, task, shape, extra=(), xp=0):
+    reward = f'\t\t\trewards: [{{ id: "{qid("reward:" + key)}", type: "xp", xp: {xp} }}]' if xp else "\t\t\trewards: [ ]"
     lines = [f'\t\t\tid: "{qid("quest:" + key)}"', f'\t\t\ticon: {{ id: "{icon}" }}', f'\t\t\tshape: "{shape}"',
-             f"\t\t\tx: {x}d", f"\t\t\ty: {y}d", *extra, f"\t\t\ttasks: [{task}]", "\t\t\trewards: [ ]"]
+             f"\t\t\tx: {x}d", f"\t\t\ty: {y}d", *extra, f"\t\t\ttasks: [{task}]", reward]
     return "\t\t{\n" + "\n".join(lines) + "\n\t\t}"
 
 
@@ -547,9 +586,14 @@ def main():
     kinds = {v["n"]: v["kind"] for v in wiki.values() if v["lang"] != "none"}
     res = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod", "src", "main", "resources", "assets", "backrooms", "lang")
     hb = [quest_snbt("hb:" + k, x, y, icon, f'{{ id: "{qid("task:hb:" + k)}", type: "checkmark" }}', "square",
-                     [] if i == 0 else [f'\t\t\tdependencies: ["{qid("quest:hb:" + HANDBOOK[i - 1][0])}"]', "\t\t\thide_until_deps_complete: true"])
+                     [f'\t\t\tdependencies: ["{qid("quest:st:" + HB_AFTER[k])}"]', "\t\t\thide_until_deps_complete: true"])
           for i, (k, x, y, icon, _) in enumerate(HANDBOOK)]
-    chapter_file("handbook", hb_id, "minecraft:writable_book", 0, hb)
+    chapter_file("handbook", hb_id, "minecraft:writable_book", 1, hb)
+    st_id = qid("chapter:start")
+    st = [quest_snbt("st:" + k, x, y, icon, f'{{ id: "{qid("task:st:" + k)}", {task} }}', "hexagon" if size > 1.5 else "rsquare" if size > 1 else "circle",
+                     [f"\t\t\tsize: {size}d", "\t\t\tmin_width: 260"] + ([f"\t\t\tdependencies: [{', '.join(chr(34) + qid('quest:st:' + d) + chr(34) for d in deps)}]"] if deps else []), xp)
+          for k, x, y, size, icon, task, deps, xp, _ in START]
+    chapter_file("start", st_id, "backrooms:field_log", 0, st)
 
     cards.reset()
     known = {q[0]: q for q in ARCHIVE}
@@ -565,15 +609,21 @@ def main():
 
     objs, mats = object_quests()
     ob_id, mt_id = qid("chapter:objects"), qid("chapter:materials")
-    for fname, cid, icon, order, qs, cols in (("objects", ob_id, "backrooms:object_99", 2, objs, 12), ("materials", mt_id, "backrooms:object_82", 3, mats, 7)):
+    for fname, cid, icon, order, qs, cols in (("objects", ob_id, "backrooms:object_99", 3, objs, 12), ("materials", mt_id, "backrooms:object_82", 4, mats, 7)):
         chapter_file(fname, cid, icon, order, [quest_snbt(k, (i % cols) * 1.5, (i // cols) * 1.5, ic, task, "square" if blk else "circle", ["\t\t\tinvisible: true"]) for i, (k, ic, task, blk, _) in enumerate(qs)])
 
     for lang in ("zh_tw", "zh_cn", "en_us"):
         out = [f"\tchapter.{ob_id}.title: {snbt_str({'zh_tw': '物品檔案（Object）', 'zh_cn': '物品档案（Object）', 'en_us': 'Object Archive'}[lang])}",
                f"\tchapter.{mt_id}.title: {snbt_str({'zh_tw': '材料與其他', 'zh_cn': '材料与其他', 'en_us': 'Materials'}[lang])}",
+               f"\tchapter.{st_id}.title: {snbt_str({'zh_tw': '從這裡開始', 'zh_cn': '从这里开始', 'en_us': 'Start Here'}[lang])}",
                f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
                f"\tchapter_group.{GROUP}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
         out += [f'\tchapter.{page_id(s)}.title: "Level {s}–{s + PER_PAGE - 1}"' for s in range(0, 1000, PER_PAGE)]
+        for k, *_, t in START:
+            title, sub, desc = t[lang]
+            q = qid("quest:st:" + k)
+            out += [f"\tquest.{q}.title: {snbt_str(title)}", f"\tquest.{q}.quest_subtitle: {snbt_str(sub)}",
+                    f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]", f"\ttask.{qid('task:st:' + k)}.title: {snbt_str(sub)}"]
         for k, *_, t in HANDBOOK:
             title, sub, desc = t[lang]
             q = qid("quest:hb:" + k)

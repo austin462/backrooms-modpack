@@ -241,6 +241,8 @@ public final class CommonEvents {
             var reg = event.registrar("1");
             reg.playToClient(SanityPayload.TYPE, SanityPayload.STREAM_CODEC,
                     (payload, ctx) -> ClientSanity.value = payload.value());
+            reg.playToClient(dev.backrooms.net.LogPayload.TYPE, dev.backrooms.net.LogPayload.STREAM_CODEC,
+                    (payload, ctx) -> dev.backrooms.client.LogScreen.show(payload));
             reg.playToServer(dev.backrooms.net.WallPushPayload.TYPE, dev.backrooms.net.WallPushPayload.STREAM_CODEC,
                     (payload, ctx) -> ctx.enqueueWork(() -> {
                         if (ctx.player() instanceof ServerPlayer sp) Entry.onWallPush(sp);

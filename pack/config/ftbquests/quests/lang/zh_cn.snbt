@@ -1,6 +1,7 @@
 {
 	chapter.6AE053D1C17CDAE0.title: "物品档案（Object）"
 	chapter.42B91E5BDCC4CC4C.title: "材料与其他"
+	chapter.1CE4EAE5C8575E5D.title: "从这里开始"
 	chapter.551A90B77D68A751.title: "M.E.G. 流浪者手册"
 	chapter_group.31B8FB487B196A25.title: "层级档案"
 	chapter.20B9BC2CA6DF5FB1.title: "Level 0–49"
@@ -23,13 +24,49 @@
 	chapter.44FD061AE719A886.title: "Level 850–899"
 	chapter.629AAC5C225EC5B8.title: "Level 900–949"
 	chapter.39C70D2762670147.title: "Level 950–999"
+	quest.7129B4DE8FBF57F9.title: "你手上有一本手册"
+	quest.7129B4DE8FBF57F9.quest_subtitle: "封面上的名字被刮掉了。"
+	quest.7129B4DE8FBF57F9.quest_desc: ["你不记得是在哪里捡到的。前面写的都是普通的日子，最后一页停在一半。", "", "- &e右键翻开它&r：现在在哪、接下来做什么。", "- 这一页会跟著你走过的地方，慢慢多出内容。"]
+	task.5CD2A1206C338CA9.title: "封面上的名字被刮掉了。"
+	quest.6451674CC39C43E8.title: "普通的一天"
+	quest.6451674CC39C43E8.quest_subtitle: "过你的日子。"
+	quest.6451674CC39C43E8.quest_desc: ["找点吃的，做几支火把，随身带著。", "", "&8你不需要去找什么。&r"]
+	task.24022F7982F62831.title: "过你的日子。"
+	quest.741F2CFA2F04ED5A.title: "会嗡嗡响的墙"
+	quest.741F2CFA2F04ED5A.quest_subtitle: "离开大厅，抵达 Level 1。"
+	quest.741F2CFA2F04ED5A.quest_desc: ["大厅没有门可以走。有些墙会&e闪一下黑、掉碎屑、发出嗡鸣&r。", "循著声音走过去，按住前进键。推三秒后画面会说：", "- 「实心」：换一面。", "- 「墙在往后退」：继续推，约五秒就过去了。"]
+	task.2A802930C0C51A0E.title: "离开大厅，抵达 Level 1。"
+	quest.7E2349729519573F.title: "后室里唯一可靠的东西"
+	quest.7E2349729519573F.quest_subtitle: "找到杏仁水。"
+	quest.7E2349729519573F.quest_desc: ["打开 Level 1 的补给箱找找。喝一瓶回复 35 点理智。"]
+	task.3534733327A93A81.title: "找到杏仁水。"
+	quest.7A947AA041D193AB.title: "直线的光"
+	quest.7A947AA041D193AB.quest_subtitle: "做一支手电筒。"
+	quest.7A947AA041D193AB.quest_desc: ["下面会越来越暗，&e待在黑暗里理智掉得更快&r。", "滑鼠停在手电筒上按 R，可以看到配方。电池用铜锭和红石做。"]
+	task.3D2B1D7891CAA087.title: "做一支手电筒。"
+	quest.011C084AD89542C3.title: "墙上开始有管子"
+	quest.011C084AD89542C3.quest_subtitle: "抵达 Level 2。"
+	quest.011C084AD89542C3.quest_desc: ["不是每个出口都是门。", "走廊如果&e越走越像另一个地方&r，一直走到底，你就在那里了。"]
+	task.2BCB5FE5ADA171EC.title: "抵达 Level 2。"
+	quest.38FEE1F7EDC167F7.title: "喘口气"
+	quest.38FEE1F7EDC167F7.quest_subtitle: "抵达 Level 4。"
+	quest.38FEE1F7EDC167F7.quest_desc: ["门的&e样子&r决定它通往哪里，&e碰到就会进去&r。", "废弃办公室几乎没有东西住在里面，是整理背包的好地方。", "&c没涂黑的窗户别靠近。&r"]
+	task.07ECDB095BD103A0.title: "抵达 Level 4。"
+	quest.1C8173197815B01E.title: "口袋里多了一把钥匙"
+	quest.1C8173197815B01E.quest_subtitle: "走过 15 个不同的层。"
+	quest.1C8173197815B01E.quest_desc: ["第十五层的时候，你会发现它。", "&e按住右键五秒&r就能用。先别问它是谁的。"]
+	task.61F04308DCA96A5D.title: "走过 15 个不同的层。"
+	quest.26416ECD31192142.title: "家"
+	quest.26416ECD31192142.quest_subtitle: "你一直可以回来的地方。"
+	quest.26416ECD31192142.quest_desc: ["从这里开始，没有人能告诉你下一步了。", "每一个新的层都是手册的一页。&6写下去。&r"]
+	task.227FFF9E8E0131F8.title: "你一直可以回来的地方。"
 	quest.39A84A42C383DD67.title: "这里是后室"
 	quest.39A84A42C383DD67.quest_subtitle: "没有终点的地方。"
-	quest.39A84A42C383DD67.quest_desc: ["这个模组包尽量照著&6后室 Wiki&r 还原：每一层的样子、怎么进去、怎么离开。", "这里没有通关画面，也&c没有回到现实的门&r。有些层住著打不赢也没关系的东西——见「它们的主人」。", "", "慢慢走、仔细看。你能做的，就是活下去，然后记下你看到的地方。", "", "这本手册的每一条读完后，按下勾勾即可。"]
+	quest.39A84A42C383DD67.quest_desc: ["这个模组包尽量照著&6后室 Wiki&r 还原：每一层的样子、怎么进去、怎么离开。", "这里没有通关画面，也&c没有回到现实的门&r。有些层住著打不赢也没关系的东西——见「它们的主人」。", "", "慢慢走、仔细看。你能做的，就是活下去，然后记下你看到的地方。", "", "这里是参考资料，读不读都可以。走得越远，出现的条目越多。"]
 	task.26F3C1501776B953.title: "读完了"
 	quest.7C87D82E325C2A2D.title: "如果你不小心……"
 	quest.7C87D82E325C2A2D.quest_subtitle: "……在错误的地方切出了现实。"
-	quest.7C87D82E325C2A2D.quest_desc: ["没有传送门，也不能合成任何东西进去。进入后室永远是&e意外&r：", "- &e面对一面墙，按住前进键（W）不放&r。不用挖、不用按别的键。画面下方会写墙有没有变软；最久一分钟就会穿过去。", "- 在&e错误的地方&r——看不到天空、又很暗——最久二十秒。", "- 掉进世界底下的虚空，也会掉进后室。", "- 不管怎么进去，都是到 &eLevel 0&r。", "- 卡在墙里窒息时，也可能直接掉进去。"]
+	quest.7C87D82E325C2A2D.quest_desc: ["没有人是自愿进来的。没有传送门，也没有仪式，永远是&e意外&r。", "你只是落地、碰到一面墙、挖开一块石头，或是睡醒。然后地板不在那里了。", "在&e错误的地方&r，看不见天空又很暗，会更早发生。", "", "不管怎么掉进来，都会醒在 &eLevel 0&r。"]
 	task.28F1544856831B07.title: "读完了"
 	quest.366D8C14F9BCE5AC.title: "理智"
 	quest.366D8C14F9BCE5AC.quest_subtitle: "你确定你刚刚有听到什么吗？"
@@ -41,7 +78,7 @@
 	task.3A8026731554B4A6.title: "读完了"
 	quest.2EDF1179A3BD8A61.title: "M.E.G. 纪录"
 	quest.2EDF1179A3BD8A61.quest_subtitle: "每到一层，先看纪录。"
-	quest.2EDF1179A3BD8A61.quest_desc: ["每次进入一个层级，聊天栏会列出 M.E.G. 已知的&e出口&r，写法就像 Wiki 的「出口」段落：怎么走 → 到哪里。", "- &a绿色&r：可以走。后面的百分比是同一种方式通往各处的机率（Wiki 没有写数字，是照「通常」「有时」「极少」估的）。", "- &8灰色&r：目的地还没被记录（尚未开放）。", "", "想再看一次，输入 &e/backrooms info&r。", "去过的层级会自动记进「&6层级档案&r」。"]
+	quest.2EDF1179A3BD8A61.quest_desc: ["每次进入一个层级，聊天栏会列出 M.E.G. 已知的&e出口&r，写法就像 Wiki 的「出口」段落：怎么走 → 到哪里。", "- &a绿色&r：可以走。后面的百分比是同一种方式通往各处的机率（Wiki 没有写数字，是照「通常」「有时」「极少」估的）。", "- &8灰色&r：目的地还没被记录（尚未开放）。", "", "想再看一次，翻开手册的第一页，或输入 &e/backrooms info&r。", "去过的层级会自动记进「&6层级档案&r」。"]
 	task.09DEC92E409D12BF.title: "读完了"
 	quest.77D3C2A9B04B925C.title: "三种出口"
 	quest.77D3C2A9B04B925C.quest_subtitle: "门、阈界、切出。"

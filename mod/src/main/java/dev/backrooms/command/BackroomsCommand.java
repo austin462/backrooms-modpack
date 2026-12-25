@@ -29,6 +29,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /backrooms info                列出這一層的出口（所有人都能用）
  * /backrooms go <層|home>        傳送（測試用）
  * /backrooms noclip              立刻隨機切出
+ * /backrooms slip <秒>          現實裡已經過了幾秒（300 起可能掉進後室，900 一定）
+ * /backrooms intro              重播開場、重新提醒翻手冊（測試用）
  * /backrooms sanity <0-100>      設定理智值
  * /backrooms map <層> <半徑區塊> <y>   把真正生成的地形畫成俯視圖 PNG
  * /backrooms slice <層> <長度> <z>     側面剖面圖 PNG
@@ -158,6 +160,11 @@ public final class BackroomsCommand {
                     dev.backrooms.Stages.skip(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"));
                     return 1;
                 })))
+                .then(Commands.literal("slip").requires(s -> s.hasPermission(2)).then(Commands.argument("seconds", IntegerArgumentType.integer(0)).executes(c -> {
+                    dev.backrooms.Slip.set(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "seconds"));
+                    return 1;
+                })))
+                .then(Commands.literal("intro").requires(s -> s.hasPermission(2)).executes(c -> { dev.backrooms.Handbook.replay(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("home").requires(s -> s.hasPermission(2)).executes(c -> { dev.backrooms.Home.visit(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("boss").requires(s -> s.hasPermission(2)).then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer()).executes(c -> {
                     var p = c.getSource().getPlayerOrException();

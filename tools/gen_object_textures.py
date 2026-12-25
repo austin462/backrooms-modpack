@@ -1230,7 +1230,24 @@ h11.11s.........
 ........s11s2...
 .........s112...
 ..........ss...."""
-EXTRA = (("home_key", "home_key", 0xC8963C, 0xF0C870), ("flashlight", "flashlight", 0x3A3A40, 0x8A9098), ("flashlight_on", "flashlight_on", 0x3A3A40, 0xFFE070),
+T["field_log"] = """
+................
+..ssssssssss....
+.s1h11111111sw..
+.s1h1k11k111sw..
+.s1h11kk1111sw..
+.s1h1k11k111sw..
+.s1h11111111sw..
+.s1hwwwwww11sw..
+.s1hwkkkkw11sw..
+.s1hwwwwww11sw..
+.s1hwkkkww1ssw..
+.s1hwwwwww11sw..
+.s1h11111111sw..
+.s1h11111111sw..
+..ssssssssssww..
+...wwwwwwwwww..."""
+EXTRA = (("field_log", "field_log", 0xB8A050, 0xE6DAB4), ("home_key", "home_key", 0xC8963C, 0xF0C870), ("flashlight", "flashlight", 0x3A3A40, 0x8A9098), ("flashlight_on", "flashlight_on", 0x3A3A40, 0xFFE070),
          ("battery", "battery", 0x2A2A2E, 0xD8A030))
 
 
