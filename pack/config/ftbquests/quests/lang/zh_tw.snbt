@@ -76,9 +76,9 @@
 	quest.74ED8B125E5D3DD6.quest_subtitle: "後室裡唯一可靠的東西。"
 	quest.74ED8B125E5D3DD6.quest_desc: ["喝一瓶恢復 35 點理智。", "在補給箱裡找得到，也可以用&e玻璃瓶＋可可豆＋糖&r自己調。"]
 	task.3A8026731554B4A6.title: "讀完了"
-	quest.2EDF1179A3BD8A61.title: "M.E.G. 紀錄"
-	quest.2EDF1179A3BD8A61.quest_subtitle: "每到一層，先看紀錄。"
-	quest.2EDF1179A3BD8A61.quest_desc: ["每次進入一個層級，聊天欄會列出 M.E.G. 已知的&e出口&r，寫法就像 Wiki 的「出口」段落：怎麼走 → 到哪裡。", "- &a綠色&r：可以走。後面的百分比是同一種方式通往各處的機率（Wiki 沒有寫數字，是照「通常」「有時」「極少」估的）。", "- &8灰色&r：目的地還沒被記錄（尚未開放）。", "", "想再看一次，翻開手冊的第一頁，或輸入 &e/backrooms info&r。", "去過的層級會自動記進「&6層級檔案&r」。"]
+	quest.2EDF1179A3BD8A61.title: "前人的紀錄"
+	quest.2EDF1179A3BD8A61.quest_subtitle: "每到一層，先翻手冊。"
+	quest.2EDF1179A3BD8A61.quest_desc: ["到了新的地方，沒有人會告訴你出口在哪。&e翻開手冊的第一頁&r，前一個主人把他知道的都記在那裡：怎麼走 → 到哪裡。", "他沒寫的，就是他也不知道。", "", "後室裡有些物品和終端機查得到更細的紀錄，連機率都有。", "去過的層級會自動記進「&6層級檔案&r」。"]
 	task.09DEC92E409D12BF.title: "讀完了"
 	quest.77D3C2A9B04B925C.title: "三種出口"
 	quest.77D3C2A9B04B925C.quest_subtitle: "門、閾界、切出。"
@@ -98,7 +98,7 @@
 	task.3C913ECC8A190263.title: "讀完了"
 	quest.6CE95DC64AB280E3.title: "C.L.I.P.P. 協議"
 	quest.6CE95DC64AB280E3.quest_subtitle: "進入陌生層級時。"
-	quest.6CE95DC64AB280E3.quest_desc: ["Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：", "&eC&r 評估環境：有沒有危險？周圍是什麼結構？", "&eL&r 找尋出口：門、窗、閾界，或反向切出。", "&eI&r 查資料：看 M.E.G. 紀錄，確認這是哪一層、哪個出口安全。", "&eP&r 準備裝備：照明、食物、杏仁水。", "&eP&r 觀察四周：建立一個臨時的安全區。"]
+	quest.6CE95DC64AB280E3.quest_desc: ["Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：", "&eC&r 評估環境：有沒有危險？周圍是什麼結構？", "&eL&r 找尋出口：門、窗、閾界，或反向切出。", "&eI&r 查資料：翻手冊，確認這是哪一層、哪個出口安全。", "&eP&r 準備裝備：照明、食物、杏仁水。", "&eP&r 觀察四周：建立一個臨時的安全區。"]
 	task.6567D0C5A0EB7289.title: "讀完了"
 	quest.190366C2A544734E.title: "補給"
 	quest.190366C2A544734E.quest_subtitle: "前人留下的東西。"
@@ -118,7 +118,7 @@
 	task.5590774EC9C14C37.title: "讀完了"
 	quest.528B7921FA29ADC4.title: "死路"
 	quest.528B7921FA29ADC4.quest_subtitle: "有些地方進得去，出不來。"
-	quest.528B7921FA29ADC4.quest_desc: ["照 Wiki 的記錄，有些層級&c沒有已知的出口&r（例如 Level 14、15），或出口通往還沒被記錄的地方（例如 Level 37）。", "進去之前，先看清楚 M.E.G. 紀錄。", "", "死亡也不是出口：在後室裡死去的人，會在 &6Level 0&r 潮濕的地毯上醒來。"]
+	quest.528B7921FA29ADC4.quest_desc: ["照 Wiki 的記錄，有些層級&c沒有已知的出口&r（例如 Level 14、15），或出口通往還沒被記錄的地方（例如 Level 37）。", "進去之前，先看清楚手冊。", "", "死亡也不是出口：在後室裡死去的人，會在 &6Level 0&r 潮濕的地毯上醒來。"]
 	task.437D70A446C3B42B.title: "讀完了"
 	quest.14735C7B6E6805AA.title: "Level 0「大廳」"
 	quest.14735C7B6E6805AA.quest_subtitle: "M.E.G. 層級檔案"

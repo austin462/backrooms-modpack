@@ -455,7 +455,7 @@ for n, v in (("clang", 0.8), ("door", 0.8), ("drag", 0.7), ("drip", 0.8), ("swit
 w(f"assets/{NS}/sounds.json", sounds)
 
 # ---------- 層級連結圖（依後室 Wiki 中文分部，2026-12 查閱） ----------
-# 每一層列出 Wiki 上主要的出口。目的地模組包裡還沒有的，只會出現在「出口說明」裡，標成尚未開放。
+# 每一層列出 Wiki 上主要的出口。目的地模組包裡還沒有的，不會生成，也不會寫進手冊。
 # how: door（門，style 決定外觀）/ threshold（平滑閾界）/ noclip（切出）/ other（只有說明，還沒實作）
 # "_note" 只是給人看的說明，模組不會讀它。
 EN_DESC = {}
@@ -1054,7 +1054,6 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
     L[f"{NS}.exits.no_noclip"] = ("[Noclip] No known noclip destinations here: you only wake up elsewhere in this level.",
                                  "[切出] 這一層沒有已知的切出去處，只會在同一層的別處醒來。",
                                  "[切出] 这一层没有已知的切出去处，只会在同一层的别处醒来。")[idx]
-    L[f"{NS}.exits.closed"] = (" (not yet open)", "（尚未開放）", "（尚未开放）")[idx]
     for how, names in {"door": ("[Door]", "[門]", "[门]"), "threshold": ("[Threshold]", "[閾界]", "[阈界]"),
                        "noclip": ("[Noclip]", "[切出]", "[切出]"), "other": ("[Other]", "[其他]", "[其他]"), "special": ("[Special]", "[特殊]", "[特殊]")}.items():
         L[f"{NS}.exits.how.{how}"] = names[idx]

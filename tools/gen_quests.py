@@ -119,16 +119,14 @@ HANDBOOK = [
             "One bottle restores 35 sanity.",
             "Find it in supply crates, or mix a &eglass bottle, cocoa beans and sugar&r."])),
     ("records", 0, 1.5, "minecraft:writable_book", text(
-        "M.E.G. 紀錄", "每到一層，先看紀錄。", [
-            "每次進入一個層級，聊天欄會列出 M.E.G. 已知的&e出口&r，寫法就像 Wiki 的「出口」段落：怎麼走 → 到哪裡。",
-            "- &a綠色&r：可以走。後面的百分比是同一種方式通往各處的機率（Wiki 沒有寫數字，是照「通常」「有時」「極少」估的）。",
-            "- &8灰色&r：目的地還沒被記錄（尚未開放）。",
-            "", "想再看一次，翻開手冊的第一頁，或輸入 &e/backrooms info&r。", "去過的層級會自動記進「&6層級檔案&r」。"],
-        "M.E.G. Records", "Read the records in every new level.", [
-            "Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.",
-            "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").",
-            "- &8Grey&r: the destination has not been recorded yet (not yet open).",
-            "", "Open the first page of your handbook, or type &e/backrooms info&r, to see it again.", "Every level you reach is added to the &6Level Archive&r."])),
+        "前人的紀錄", "每到一層，先翻手冊。", [
+            "到了新的地方，沒有人會告訴你出口在哪。&e翻開手冊的第一頁&r，前一個主人把他知道的都記在那裡：怎麼走 → 到哪裡。",
+            "他沒寫的，就是他也不知道。",
+            "", "後室裡有些物品和終端機查得到更細的紀錄，連機率都有。", "去過的層級會自動記進「&6層級檔案&r」。"],
+        "What Others Wrote", "Open the handbook in every new level.", [
+            "Nobody will tell you where the exits are. &eOpen the first page of your handbook&r; its last owner wrote down what they knew: how to go, and where it leads.",
+            "What is not there, they did not know either.",
+            "", "Some objects and terminals in the Backrooms hold finer records, chances included.", "Every level you reach is added to the &6Level Archive&r."])),
     ("exits", 1.5, 1.5, "backrooms:exit_door", text(
         "三種出口", "門、閾界、切出。", [
             "&e門&r：&e碰到&r就會進去，不用按任何鍵。門的&e外觀&r決定它通往哪裡；這一層沒有記錄的門是鎖著的。",
@@ -186,14 +184,14 @@ HANDBOOK = [
             "Wiki 上 Level 1 的流浪者們建議，到了陌生的地方要照這五步做：",
             "&eC&r 評估環境：有沒有危險？周圍是什麼結構？",
             "&eL&r 找尋出口：門、窗、閾界，或反向切出。",
-            "&eI&r 查資料：看 M.E.G. 紀錄，確認這是哪一層、哪個出口安全。",
+            "&eI&r 查資料：翻手冊，確認這是哪一層、哪個出口安全。",
             "&eP&r 準備裝備：照明、食物、杏仁水。",
             "&eP&r 觀察四周：建立一個臨時的安全區。"],
         "The C.L.I.P.P. Protocol", "When you arrive somewhere unfamiliar.", [
             "Wanderers on the wiki's Level 1 page recommend these five steps in a new place:",
             "&eC&rheck your environment: any threats? What kind of structure is around you?",
             "&eL&rocate an exit: doors, windows, thresholds, or noclipping back.",
-            "&eI&rnspect the database: read the M.E.G. records to confirm the level and which exit is safe.",
+            "&eI&rnspect the database: read your handbook to confirm the level and which exit is safe.",
             "&eP&rrepare your equipment: light, food, almond water.",
             "&eP&rerimeter your environment: set up a temporary safe zone."])),
     ("supplies", 4.5, 1.5, "minecraft:chest", text(
@@ -243,11 +241,11 @@ HANDBOOK = [
     ("dead_ends", 1.5, 3, "minecraft:barrier", text(
         "死路", "有些地方進得去，出不來。", [
             "照 Wiki 的記錄，有些層級&c沒有已知的出口&r（例如 Level 14、15），或出口通往還沒被記錄的地方（例如 Level 37）。",
-            "進去之前，先看清楚 M.E.G. 紀錄。",
+            "進去之前，先看清楚手冊。",
             "", "死亡也不是出口：在後室裡死去的人，會在 &6Level 0&r 潮濕的地毯上醒來。"],
         "Dead Ends", "Some places let you in and never out.", [
             "According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).",
-            "Read the M.E.G. records carefully before you go in.",
+            "Read your handbook carefully before you go in.",
             "", "Death is not an exit either: those who die in the Backrooms wake up on the damp carpet of &6Level 0&r."])),
 ]
 

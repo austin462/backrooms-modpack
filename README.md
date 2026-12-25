@@ -47,7 +47,7 @@ Level 0 以外的層會偶爾發生只有你自己看得到的怪事（遠處的
 
 **後室沒有出口**：沒有任何門通往現實。連死亡也不是——在後室裡死掉，會在家裡醒來，沒有家就在 Level 0 的某處醒來（床和重生錨在後室裡不能用）。只有在現實裡死掉才會照原版重生。
 
-每次進入一個層級，聊天欄會列出這一層的**出口說明**（像 Wiki 的「出口」段落）：綠色是能走的，灰色是目的地還沒做、標成「尚未開放」。同一種方式通往不同地方時會標出機率（例如 Level 2 的出口門各約 33%）。Wiki 沒有寫數字，機率是依照「一般／通常」「有時」「極少」這類用詞換算成權重的。隨時可以用 `/backrooms info` 再看一次。
+進入新的層級時畫面上只有層級名稱，**出口只寫在手冊的第一頁**（還沒做好的出口不列）。同一種方式通往不同地方時會標出機率（例如 Level 2 的出口門各約 33%）。Wiki 沒有寫數字，機率是依照「一般／通常」「有時」「極少」這類用詞換算成權重的。隨時可以用 `/backrooms info` 再看一次。
 
 | 層級 | 地形 | 能走的出口（依後室 Wiki 中文分部） |
 |---|---|---|
@@ -178,7 +178,7 @@ Sodium 固定在 0.8.13，因為 Iris 只支援這版；Sodium Extra 與 Reese's
 - **threshold 平滑閾界**：一條越走越「故障」、慢慢變成目標層樣貌的走廊，走到底無縫進入。
 - **noclip 切出**：穿過薄牆、離開結構、掉出地板（Level 7 是潛到海底）時只會去這些地方。
 - **other**：只寫在出口說明裡、還沒有實作的方式。
-- `desc` 是出口說明的文字；`weight` 是權重（預設 1）。目的地不存在的出口不會生成，只會顯示「尚未開放」。
+- `desc` 是出口說明的文字；`weight` 是權重（預設 1）。目的地不存在的出口不會生成，也不會寫進手冊。
 
 ## 專案結構
 
@@ -201,7 +201,7 @@ python3 tools/gen_quests.py          # 重新產生任務
 cd pack && packwiz refresh && packwiz curseforge export && packwiz modrinth export
 ```
 
-所有人都能用：`/backrooms info`（再看一次這層的出口說明）。測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`、`/backrooms objects <層> <區塊數>`（列出附近放了哪些物品與座標）、`/backrooms objects use <物品|all>`。
+所有人都能用：`/backrooms info`（翻開手冊）。測試用指令（需 OP）：`/backrooms go <層>`、`/backrooms noclip`、`/backrooms sanity <0-100>`、`/backrooms map <層> <半徑> <y>`、`/backrooms objects <層> <區塊數>`（列出附近放了哪些物品與座標）、`/backrooms objects use <物品|all>`。
 
 層級設定、名稱與出口說明來自 [Backrooms Wiki 中文分部](https://backrooms-wiki-cn.wikidot.com/) 與 [Backrooms Wiki](https://backrooms-wiki.wikidot.com/)（CC BY-SA 3.0）。
 

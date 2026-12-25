@@ -9,8 +9,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
 /**
- * 「出口說明」：進入一個層級時，在聊天欄列出這一層已知的出口（像 Wiki 的「出口」段落）。
- * 綠色 = 可以走；灰色 = 目的地還沒做（尚未開放）。也可以用 /backrooms info 再看一次。
+ * 「出口說明」：在聊天欄列出這一層走得通的出口和機率。進入層級時不會自動顯示（那一層的事寫在手冊裡，見 Handbook），
+ * 只有查資料的物品、終端機會用到。
  */
 public final class ExitInfo {
     public static void send(ServerPlayer player, ResourceKey<Level> dim) {
@@ -27,22 +27,18 @@ public final class ExitInfo {
             player.sendSystemMessage(Component.translatable("backrooms.exits.none").withStyle(ChatFormatting.GRAY));
             return;
         }
+        java.util.List<LevelGraph.Exit> known = node.all().stream().filter(LevelGraph.Exit::open).toList();
+        if (known.isEmpty()) { player.sendSystemMessage(Component.translatable("backrooms.log.no_exits").withStyle(ChatFormatting.GRAY)); return; }
         player.sendSystemMessage(Component.translatable("backrooms.exits.header").withStyle(ChatFormatting.YELLOW));
-        for (LevelGraph.Exit e : node.all()) {
-            boolean open = e.open();
-            MutableComponent line = Component.literal(" • ").withStyle(open ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY)
-                    .append(Component.translatable("backrooms.exits.how." + e.how().name().toLowerCase(java.util.Locale.ROOT))
-                            .withStyle(open ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_GRAY))
+        for (LevelGraph.Exit e : known) {
+            MutableComponent line = Component.literal(" • ").withStyle(ChatFormatting.GREEN)
+                    .append(Component.translatable("backrooms.exits.how." + e.how().name().toLowerCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.DARK_GREEN))
                     .append(Component.literal(" "))
-                    .append(Component.translatableWithFallback("backrooms.exit." + path + "." + e.index(), e.desc())
-                            .withStyle(open ? ChatFormatting.WHITE : ChatFormatting.GRAY))
+                    .append(Component.translatableWithFallback("backrooms.exit." + path + "." + e.index(), e.desc()).withStyle(ChatFormatting.WHITE))
                     .append(Component.literal(" → ").withStyle(ChatFormatting.DARK_GRAY))
-                    .append(levelName(e.to()).withStyle(open ? ChatFormatting.AQUA : ChatFormatting.GRAY));
-            if (!open) line.append(Component.translatable("backrooms.exits.closed").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-            else {
-                int pct = percent(node, e);
-                if (pct < 100) line.append(Component.translatable("backrooms.exits.chance", pct).withStyle(ChatFormatting.GOLD));
-            }
+                    .append(levelName(e.to()).withStyle(ChatFormatting.AQUA));
+            int pct = percent(node, e);
+            if (pct < 100) line.append(Component.translatable("backrooms.exits.chance", pct).withStyle(ChatFormatting.GOLD));
             player.sendSystemMessage(line);
         }
         if (node.noclip().isEmpty())
@@ -72,8 +68,6 @@ public final class ExitInfo {
         String fallback = p.startsWith("level_") ? "Level " + p.substring(6).replace('_', '.').replace("m", "-") : p;
         return Component.translatableWithFallback("backrooms.level." + p, fallback);
     }
-
-    public static boolean shouldShow(ResourceKey<Level> dim) { return Levels.isBackrooms(dim); }
 
     private ExitInfo() {}
 }

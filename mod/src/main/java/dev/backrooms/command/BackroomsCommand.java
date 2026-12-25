@@ -26,7 +26,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * /backrooms info                列出這一層的出口（所有人都能用）
+ * /backrooms info                翻開手冊（所有人都能用）
  * /backrooms go <層|home>        傳送（測試用）
  * /backrooms noclip              立刻隨機切出
  * /backrooms slip <秒>          現實裡已經過了幾秒（300 起可能掉進後室，900 一定）
@@ -45,10 +45,10 @@ public final class BackroomsCommand {
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         d.register(Commands.literal("backrooms")
-                // 所有人都能用：再看一次這一層的出口說明
+                // 所有人都能用：翻開手冊
                 .then(Commands.literal("info").executes(c -> {
                     var p = c.getSource().getPlayerOrException();
-                    dev.backrooms.graph.ExitInfo.send(p, p.level().dimension());
+                    dev.backrooms.Handbook.open(p);
                     return 1;
                 }))
                 .then(Commands.literal("go").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())

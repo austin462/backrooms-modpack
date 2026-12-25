@@ -95,9 +95,7 @@ public final class Noclip {
             data.putString(BUILT, player.level().dimension().location().toString());
         SpecialExits.arrived(player, spot);
         arrive(player, target, spot, mode);
-        if (unrecorded(to)) player.sendSystemMessage(Component.translatable("backrooms.unrecorded", dev.backrooms.graph.ExitInfo.levelName(lastBuilt(player))).withStyle(net.minecraft.ChatFormatting.GREEN));
         player.displayClientMessage(dev.backrooms.graph.ExitInfo.levelName(to), true);
-        dev.backrooms.graph.ExitInfo.send(player, to);
     }
 
     /** 舊的呼叫方式（指令用） */

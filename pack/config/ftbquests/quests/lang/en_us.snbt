@@ -76,9 +76,9 @@
 	quest.74ED8B125E5D3DD6.quest_subtitle: "The only thing you can trust."
 	quest.74ED8B125E5D3DD6.quest_desc: ["One bottle restores 35 sanity.", "Find it in supply crates, or mix a &eglass bottle, cocoa beans and sugar&r."]
 	task.3A8026731554B4A6.title: "Read it"
-	quest.2EDF1179A3BD8A61.title: "M.E.G. Records"
-	quest.2EDF1179A3BD8A61.quest_subtitle: "Read the records in every new level."
-	quest.2EDF1179A3BD8A61.quest_desc: ["Each time you enter a level, chat lists the &eexits&r the M.E.G. knows about, written like the wiki's Exits section: method → destination.", "- &aGreen&r: usable. The percentage is the chance of each destination for the same method (the wiki gives no numbers, so they are estimated from words like \"usually\", \"sometimes\" and \"rarely\").", "- &8Grey&r: the destination has not been recorded yet (not yet open).", "", "Open the first page of your handbook, or type &e/backrooms info&r, to see it again.", "Every level you reach is added to the &6Level Archive&r."]
+	quest.2EDF1179A3BD8A61.title: "What Others Wrote"
+	quest.2EDF1179A3BD8A61.quest_subtitle: "Open the handbook in every new level."
+	quest.2EDF1179A3BD8A61.quest_desc: ["Nobody will tell you where the exits are. &eOpen the first page of your handbook&r; its last owner wrote down what they knew: how to go, and where it leads.", "What is not there, they did not know either.", "", "Some objects and terminals in the Backrooms hold finer records, chances included.", "Every level you reach is added to the &6Level Archive&r."]
 	task.09DEC92E409D12BF.title: "Read it"
 	quest.77D3C2A9B04B925C.title: "Three Kinds of Exits"
 	quest.77D3C2A9B04B925C.quest_subtitle: "Doors, thresholds, noclips."
@@ -98,7 +98,7 @@
 	task.3C913ECC8A190263.title: "Read it"
 	quest.6CE95DC64AB280E3.title: "The C.L.I.P.P. Protocol"
 	quest.6CE95DC64AB280E3.quest_subtitle: "When you arrive somewhere unfamiliar."
-	quest.6CE95DC64AB280E3.quest_desc: ["Wanderers on the wiki's Level 1 page recommend these five steps in a new place:", "&eC&rheck your environment: any threats? What kind of structure is around you?", "&eL&rocate an exit: doors, windows, thresholds, or noclipping back.", "&eI&rnspect the database: read the M.E.G. records to confirm the level and which exit is safe.", "&eP&rrepare your equipment: light, food, almond water.", "&eP&rerimeter your environment: set up a temporary safe zone."]
+	quest.6CE95DC64AB280E3.quest_desc: ["Wanderers on the wiki's Level 1 page recommend these five steps in a new place:", "&eC&rheck your environment: any threats? What kind of structure is around you?", "&eL&rocate an exit: doors, windows, thresholds, or noclipping back.", "&eI&rnspect the database: read your handbook to confirm the level and which exit is safe.", "&eP&rrepare your equipment: light, food, almond water.", "&eP&rerimeter your environment: set up a temporary safe zone."]
 	task.6567D0C5A0EB7289.title: "Read it"
 	quest.190366C2A544734E.title: "Supplies"
 	quest.190366C2A544734E.quest_subtitle: "Left behind by those before you."
@@ -118,7 +118,7 @@
 	task.5590774EC9C14C37.title: "Read it"
 	quest.528B7921FA29ADC4.title: "Dead Ends"
 	quest.528B7921FA29ADC4.quest_subtitle: "Some places let you in and never out."
-	quest.528B7921FA29ADC4.quest_desc: ["According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).", "Read the M.E.G. records carefully before you go in.", "", "Death is not an exit either: those who die in the Backrooms wake up on the damp carpet of &6Level 0&r."]
+	quest.528B7921FA29ADC4.quest_desc: ["According to the wiki, some levels have &cno known exits&r (such as Levels 14 and 15), or their exits lead somewhere not yet recorded (such as Level 37).", "Read your handbook carefully before you go in.", "", "Death is not an exit either: those who die in the Backrooms wake up on the damp carpet of &6Level 0&r."]
 	task.437D70A446C3B42B.title: "Read it"
 	quest.14735C7B6E6805AA.title: "Level 0 — The Lobby"
 	quest.14735C7B6E6805AA.quest_subtitle: "M.E.G. level file"

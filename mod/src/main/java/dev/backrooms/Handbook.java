@@ -31,7 +31,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 @EventBusSubscriber(modid = BackroomsMod.MODID)
 public final class Handbook {
-    private static final String INTRO = "intro", READ = "log_read", DONE = "log_done";
+    private static final String INTRO = "intro", READ = "log_read", DONE = "log_done", PAGES = "log_pages";
 
     // ---------- 目標 ----------
 
@@ -81,9 +81,11 @@ public final class Handbook {
             String card = "backrooms.card." + dim.location().getPath();
             if (net.minecraft.locale.Language.getInstance().has(card)) out.add(Component.translatable(card).withStyle(ChatFormatting.DARK_RED));
             out.add(Component.empty());
+            boolean blank = Noclip.unrecorded(dim);
+            if (blank) { out.add(Component.translatable("backrooms.unrecorded", ExitInfo.levelName(Noclip.lastBuilt(p)))); out.add(Component.empty()); }
             LevelGraph.Node node = LevelGraph.get(dim);
             var open = node.all().stream().filter(LevelGraph.Exit::open).toList();
-            out.add(t(open.isEmpty() ? "no_exits" : "exits").copy().withStyle(ChatFormatting.UNDERLINE));
+            if (!open.isEmpty() || !blank) out.add(t(open.isEmpty() ? "no_exits" : "exits").copy().withStyle(ChatFormatting.UNDERLINE));
             for (LevelGraph.Exit e : open)
                 out.add(Component.literal("• ").append(Component.translatable("backrooms.exits.how." + e.how().name().toLowerCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.DARK_GREEN))
                         .append(" ").append(Component.translatableWithFallback("backrooms.exit." + dim.location().getPath() + "." + e.index(), e.desc()))
@@ -160,6 +162,17 @@ public final class Handbook {
         }
         if (p.tickCount % 40 == 0) {
             if (!d.getBoolean(READ) && has(p)) p.displayClientMessage(t("remind").copy().withStyle(ChatFormatting.YELLOW), true);
+            // 到了新的層：提醒一聲，內容自己翻
+            int n2 = Home.explored(p);
+            if (n2 != d.getInt(PAGES)) {
+                if (n2 > d.getInt(PAGES) && has(p)) {
+                    p.displayClientMessage(t("page").copy().withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+                    p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.7f, 0.7f);
+                }
+                d.putInt(PAGES, n2);
+                update(p);
+                return;
+            }
             int before = d.getInt(DONE), now = update(p);
             if (now != before && d.getBoolean(READ) && has(p)) {
                 p.displayClientMessage(t("written").copy().withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
