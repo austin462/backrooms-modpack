@@ -1,5 +1,7 @@
 # 後室：閾限下沉（Backrooms: Liminal Descent）
 
+![封面](docs/cover/cover.jpg)
+
 Minecraft 1.21.1 NeoForge 模組包。核心是自製模組 **Backrooms Core**：無限程式生成的巨構層級，加上照後室 Wiki 寫法設計的層級連結圖。
 
 ## 內容

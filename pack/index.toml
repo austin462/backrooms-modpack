@@ -125,13 +125,17 @@ file = "config/the_sound_of_walking/userconfig.json"
 hash = "f38627d39544d9a87edc0465cc3d63f20f8334c3a1214b50eba505bde62f6ebf"
 
 [[files]]
+file = "icon.png"
+hash = "62a243725196caf8fea71075adefb1dc8becf4a66ae29777e225925158b070b8"
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
 metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "04cdb63587c79bccb8006de6811aca768ff712ff753b71fe33ed89dac4673741"
+hash = "f0858c747b693b865633195c4eee0f7c0b2a3c81d52adf9770b6ed94de64811a"
 
 [[files]]
 file = "mods/entityculling.pw.toml"
