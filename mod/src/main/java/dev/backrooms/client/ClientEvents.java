@@ -89,8 +89,23 @@ public final class ClientEvents {
         }
     }
 
+    /** 注視：警告時上下眼皮微微合起；真的在看時畫面四周是紅的；被看見閃一下。 */
+    private static void drawGaze(GuiGraphics g, Minecraft mc) {
+        if (mc.level == null || ClientSanity.gaze == 0) return;
+        int w = g.guiWidth(), h = g.guiHeight();
+        long t = net.minecraft.Util.getMillis() - ClientSanity.gazeAt;
+        float beat = 0.6f + 0.4f * Mth.sin(t * 0.0125f), in = Math.min(1, t / 500f);
+        if (ClientSanity.gaze == 3 && t > 700 || t > 20000) { ClientSanity.gaze = 0; return; }
+        if (ClientSanity.gaze == 3) { g.fill(0, 0, w, h, (int) (150 * (1 - t / 700f)) << 24 | 0x700000); return; }
+        int rgb = ClientSanity.gaze == 2 ? 0x6A0000 : 0x000000, a = (int) ((ClientSanity.gaze == 2 ? 190 : 150) * in * beat), band = h / (ClientSanity.gaze == 2 ? 3 : 4);
+        g.fillGradient(0, 0, w, band, a << 24 | rgb, rgb);
+        g.fillGradient(0, h - band, w, h, rgb, a << 24 | rgb);
+        for (int i = 0; i < 12; i++) { int c = a * (12 - i) / 16 << 24 | rgb, s = w / 60 + 1; g.fill(i * s, 0, i * s + s, h, c); g.fill(w - i * s - s, 0, w - i * s, h, c); }
+    }
+
     private static void drawSanity(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
+        drawGaze(g, mc);
         if (mc.options.hideGui || mc.player == null || mc.player.isCreative() || mc.player.isSpectator()) return;
         float s = ClientSanity.value;
         if (current() == null && s >= 100f) return;

@@ -83,6 +83,7 @@ public class LooseItemBlock extends BaseEntityBlock {
         l.removeBlock(pos, false);
         l.playSound(null, pos, be.locked ? SoundEvents.CHAIN_BREAK : SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.5f, 1f);
         dev.backrooms.obj.Props.picked((net.minecraft.server.level.ServerPlayer) p, s);
+        if (s.is(dev.backrooms.ModItems.TORN_PAGE.get())) return;      // 夾進手冊了
         Obj.give(p, s);
     }
 

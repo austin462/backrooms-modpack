@@ -53,11 +53,13 @@ LEVELS = {
     "book_loop": ("liminal", 0x2A1E14),
     "sack": ("liminal", 0x3A2A1A),
     "home": ("home", 0xBFDCF0),        # 家（Home.java）
+    "the_will": ("liminal", 0x0A0806),   # 主線（story/）
+    "frontrooms": ("outdoor_day", 0xBFDCF0),
 }
 # 環境音：沒有自己的就借用相近的，None = 只有洞穴氛圍音
 AMBIENT = {"level_1": "level_1", "level_2": "level_2", "level_37": "level_37",
            "level_3": "level_2", "level_4": "level_1", "level_5": "level_5", "level_7": "level_37",
-           "level_12": "level_2", "level_13": "level_1", "level_15": "level_1", "level_17": "level_2", "level_20": "level_20"}
+           "level_12": "level_2", "level_13": "level_1", "level_15": "level_1", "level_17": "level_2", "level_20": "level_20", "the_will": "level_20"}
 WATER = {"level_37": (0x7FD8E8, 0x9FE8F0), "level_7": (0x1E4A6A, 0x0A1E2E), "level_10": (0x4A7AA8, 0x30506A)}
 
 
@@ -107,7 +109,7 @@ for lid, (dtype, fog) in LEVELS.items():
         },
     })
     effects = {
-        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "level_16": 0x6E9CDC, "meadow": 0x78B0E8, "home": 0x78B0E8}.get(lid, fog),
+        "fog_color": fog, "sky_color": {"level_10": 0xC8CCD0, "level_11": 0x9CB8D8, "level_16": 0x6E9CDC, "meadow": 0x78B0E8, "home": 0x78B0E8, "frontrooms": 0x78B0E8}.get(lid, fog),
         "water_color": WATER.get(lid, (0x3F5A4A, 0))[0],
         "water_fog_color": WATER.get(lid, (0, 0x1A2A22))[1],
         "grass_color": 0x4A5A3A if lid == "level_9" else 0x8AA860,
@@ -298,6 +300,8 @@ w(f"assets/{NS}/blockstates/stagnant_fluid.json", {"variants": {"": {"model": f"
 # 只有燈具挖得下來；牆、地板、天花板比照強化深板岩，不掉東西（ModBlocks.solid）
 import shutil  # noqa: E402
 shutil.rmtree(os.path.join(RES, "data", NS, "loot_table", "blocks"), ignore_errors=True)
+import story_def  # noqa: E402
+story_def.write(w, NS)
 LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("low") + OF("arcade") + OF("handlamp")
 for b in LAMPS:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
@@ -1101,6 +1105,7 @@ for idx, lang in enumerate(["en_us", "zh_tw", "zh_cn"]):
             L[f"{NS}.exit.{lvl}.{i}"] = e["desc"] if idx == 1 else (EN_DESC[lvl][i] if idx == 0 else T2S(e["desc"]))
     for k, v in MSG.items():
         L[f"{NS}.{k}"] = (v[0], v[1], T2S(v[1]))[idx]
+    story_def.lang(L, idx, NS, T2S)
     for n in range(1000):
         L[f"{NS}.card.level_{n}"] = cards.chat(n)[idx]
     L[f"{NS}.level.anywhere"] = ("anywhere", "任何地方", "任何地方")[idx]

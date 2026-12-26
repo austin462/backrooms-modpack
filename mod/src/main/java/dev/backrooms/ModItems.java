@@ -29,6 +29,17 @@ public final class ModItems {
     public static final DeferredItem<dev.backrooms.item.FieldLogItem> FIELD_LOG = ITEMS.registerItem("field_log", dev.backrooms.item.FieldLogItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<dev.backrooms.item.HomeKeyItem> HOME_KEY = ITEMS.registerItem("home_key", dev.backrooms.item.HomeKeyItem::new, new Item.Properties().stacksTo(1));
 
+    /** 主線的裝置與紙頁（story/DeviceItem.java）。耐久＝電量。 */
+    public static final DeferredItem<dev.backrooms.story.DeviceItem> LOCATOR = device("locator", dev.backrooms.story.DeviceItem.Kind.LOCATOR, 40);
+    public static final DeferredItem<dev.backrooms.story.DeviceItem> FLASH_UNIT = device("flash_unit", dev.backrooms.story.DeviceItem.Kind.FLASH, 8);
+    public static final DeferredItem<dev.backrooms.story.DeviceItem> REALITY_ANCHOR = device("reality_anchor", dev.backrooms.story.DeviceItem.Kind.ANCHOR, 3);
+    public static final DeferredItem<dev.backrooms.story.DeviceItem> DOOR_FRAME = device("door_frame", dev.backrooms.story.DeviceItem.Kind.FRAME, 0);
+    public static final DeferredItem<Item> TORN_PAGE = ITEMS.registerItem("torn_page", dev.backrooms.story.DeviceItem.Page::new, new Item.Properties().stacksTo(1));
+
+    private static DeferredItem<dev.backrooms.story.DeviceItem> device(String id, dev.backrooms.story.DeviceItem.Kind k, int charges) {
+        return ITEMS.registerItem(id, p -> new dev.backrooms.story.DeviceItem(k, charges > 0 ? p.durability(charges) : p.stacksTo(1)));
+    }
+
     static {
         ModBlocks.BLOCKS.getEntries().forEach(b -> { if (b != ModBlocks.FLASHLIGHT_BEAM && b != ModBlocks.LOOSE_ITEM && b != ModBlocks.WARPBERRY_BUSH) ITEMS.registerSimpleBlockItem(b); });
     }

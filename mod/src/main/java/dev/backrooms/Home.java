@@ -194,7 +194,7 @@ public final class Home {
         int lost = 0;
         for (ItemEntity it : List.copyOf(e.getDrops())) {
             ItemStack s = it.getItem();
-            if (s.is(ModItems.HOME_KEY.get())) { kept.add(s.save(p.registryAccess())); e.getDrops().remove(it); continue; }   // 鑰匙永遠不會掉
+            if (s.is(ModItems.HOME_KEY.get()) || dev.backrooms.story.Story.isStory(s)) { kept.add(s.save(p.registryAccess())); e.getDrops().remove(it); continue; }   // 鑰匙和主線的東西永遠不會掉
             if (s.getMaxStackSize() == 1) { single.add(it); continue; }
             int n = part(s.getCount() * keep, r);
             if (n > 0) kept.add(s.split(n).save(p.registryAccess()));

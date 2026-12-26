@@ -25,9 +25,58 @@
 	chapter.44FD061AE719A886.title: "Level 850–899"
 	chapter.629AAC5C225EC5B8.title: "Level 900–949"
 	chapter.39C70D2762670147.title: "Level 950–999"
-	quest.3860033F24A0FFC7.title: "空白的一頁"
-	quest.3860033F24A0FFC7.quest_subtitle: "還沒有人寫到這裡。"
-	task.49993F3540B36ABD.title: "……"
+	quest.234BF76DC230C876.title: "有人在你前面"
+	quest.234BF76DC230C876.quest_subtitle: "撿起第一張紙。"
+	quest.234BF76DC230C876.quest_desc: ["走過&e兩個不同的層&r之後，附近會有紙落地的聲音。找地上微微發亮的地方。", "", "不撿也沒關係。不撿的話，這條主線不會打擾你。", "", "&8手冊第二頁隨時寫著下一步。&r"]
+	task.5B7FF3F9ADAF48D9.title: "撿起第一張紙。"
+	quest.533A609E55F7E572.title: "一張桌子就夠了"
+	quest.533A609E55F7E572.quest_subtitle: "放下研究桌，用用看。"
+	quest.533A609E55F7E572.quest_desc: ["研究桌：&e五片木板、一張紙&r。木板可以拆木桶或箱子。", "拿著後室的東西對它按右鍵就是研究，&a東西不會消失&r。什麼都能研究，不必找特定的。"]
+	task.3E4E02531355FCBF.title: "放下研究桌，用用看。"
+	quest.1538DF671EB608EC.title: "它指的不是北方"
+	quest.1538DF671EB608EC.quest_subtitle: "做出出口定位器。"
+	quest.1538DF671EB608EC.quest_desc: ["研究 &e3&r 種東西。手電筒、電池、杏仁水都算。", "做好之後，它會指出最近的出口。以後每一層都用得到。"]
+	task.34D175BF6786DA4A.title: "做出出口定位器。"
+	quest.1A87A8EC9646A593.title: "藏起來的紙"
+	quest.1A87A8EC9646A593.quest_subtitle: "用定位器找到第二張。"
+	quest.1A87A8EC9646A593.quest_desc: ["走過 &e4&r 層之後，定位器會喀喀作響。使用它，跟著箭頭走。"]
+	task.31102A6661604CAC.title: "用定位器找到第二張。"
+	quest.62036D443E6BBE9B.title: "牠們討厭被看見"
+	quest.62036D443E6BBE9B.quest_subtitle: "做出閃光器。"
+	quest.62036D443E6BBE9B.quest_desc: ["研究 &e5&r 種東西。", "它不會傷害任何東西，只會讓牠們停住五秒。五秒夠你走掉了。"]
+	task.2E92A63CB7F50A2D.title: "做出閃光器。"
+	quest.7E30AFB9811D6C00.title: "它知道我知道了"
+	quest.7E30AFB9811D6C00.quest_subtitle: "找到第三張。"
+	quest.7E30AFB9811D6C00.quest_desc: ["走過 &e6&r 層。", "&c讀完這一張，它就會開始注意你。&r"]
+	task.06FA3C4784E161D3.title: "找到第三張。"
+	quest.2B8CF58EBE5AF71D.title: "數到五"
+	quest.2B8CF58EBE5AF71D.quest_subtitle: "撐過一次注視。"
+	quest.2B8CF58EBE5AF71D.quest_desc: ["聽見心跳就&e停下來&r。可以轉頭，不能走。", "動了會掉理智，還會引來東西，但不會要你的命。它過幾分鐘會再來一次。", "有東西正在追你的時候，它不會看過來。"]
+	task.6BF718170F7C3A29.title: "撐過一次注視。"
+	quest.2B1E4085C16DCC4A.title: "像布被拎起來"
+	quest.2B1E4085C16DCC4A.quest_subtitle: "找到第四張。"
+	quest.2B1E4085C16DCC4A.quest_desc: ["走過 &e8&r 層。"]
+	task.19085E8428A1AF07.title: "找到第四張。"
+	quest.5843F800EE02A568.title: "釘住一小塊地方"
+	quest.5843F800EE02A568.quest_subtitle: "做出現實錨。"
+	quest.5843F800EE02A568.quest_desc: ["研究 &e7&r 種東西。", "開著的五分鐘裡，理智不會下降，它也看不見你。"]
+	task.479A38A060D53F1D.title: "做出現實錨。"
+	quest.62AAD307E648588E.title: "有點眼熟的字跡"
+	quest.62AAD307E648588E.quest_subtitle: "找到第五張。"
+	quest.62AAD307E648588E.quest_desc: ["走過 &e10&r 層。"]
+	task.6C416E0BC3DE2F98.title: "找到第五張。"
+	quest.040788625A95E1C7.title: "一個空的框"
+	quest.040788625A95E1C7.quest_subtitle: "做出折疊門框。"
+	quest.040788625A95E1C7.quest_desc: ["研究 &e9&r 種東西。這是最後一件。"]
+	task.4D10E36EA26C5215.title: "做出折疊門框。"
+	quest.443AA692FCC7D3CA.title: "後室意志"
+	quest.443AA692FCC7D3CA.quest_subtitle: "讓它閉上眼睛。"
+	quest.443AA692FCC7D3CA.quest_desc: ["準備好：食物、滿電的&e閃光器&r和&e現實錨&r、&e出口定位器&r。", "", "- 站在根旁邊三秒，拔掉四條根。", "- 眼睛張開時停下來，或躲到柱子後面。", "- 地板變紅就離開。", "", "&a倒下不會死，也不會掉東西。&r隨時可以再來。"]
+	task.0ABD9133232A386C.title: "讓它閉上眼睛。"
+	quest.6932E7A89A351BCE.title: "第 1 天"
+	quest.6932E7A89A351BCE.quest_subtitle: "看看桌上的紙。"
+	quest.6932E7A89A351BCE.quest_desc: ["你回家了。", "", "&8從現在起，理智下降的速度減半。它不再看你了。&r"]
+	task.08095E3E04CE7353.title: "看看桌上的紙。"
 	quest.7129B4DE8FBF57F9.title: "你手上有一本手冊"
 	quest.7129B4DE8FBF57F9.quest_subtitle: "封面上的名字被刮掉了。"
 	quest.7129B4DE8FBF57F9.quest_desc: ["你不記得是在哪裡撿到的。前面寫的都是普通的日子，最後一頁停在一半。", "", "- &e右鍵翻開它&r：現在在哪、接下來做什麼。", "- 這一頁會跟著你走過的地方，慢慢多出內容。", "", "封底的夾層裡塞著一些東西：麵包、火把、一支手電筒、兩顆電池。&e點右上角的獎勵領走&r。"]

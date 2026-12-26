@@ -14,7 +14,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.fml.ModList;
 
-/** 翻開的手冊：右邊三張頁籤，下面兩張便條通往 FTB 任務。不會暫停遊戲。 */
+/** 翻開的手冊：右邊四張頁籤，下面兩張便條通往 FTB 任務。不會暫停遊戲。 */
 public final class LogScreen extends Screen {
     private static final int W = 268, H = 196, INK = 0xFF2B2118, PAPER = 0xFFE6DAB4;
     private static final ResourceLocation WALL = ResourceLocation.fromNamespaceAndPath("backrooms", "textures/block/yellow_wallpaper.png");
@@ -46,11 +46,14 @@ public final class LogScreen extends Screen {
     private static final String NO_START = "，。、；：？！）」』】%,.;:?!)";
 
     /** 中文沒有空格，原版的換行會把整句推到下一行；這裡逐字換行，標點不放在行首。 */
-    private List<FormattedCharSequence> wrap(Component c, int width) {
+    private List<FormattedCharSequence> wrap(Component c, int width) { return wrap(font, c, width); }
+
+    static List<FormattedCharSequence> wrap(net.minecraft.client.gui.Font font, Component c, int width) {
         List<FormattedCharSequence> out = new ArrayList<>(), row = new ArrayList<>();
         int[] w = {0}, space = {-1};
         c.visit((style, text) -> {
             text.codePoints().forEach(ch -> {
+                if (ch == '\n') { out.add(FormattedCharSequence.composite(List.copyOf(row))); row.clear(); w[0] = 0; space[0] = -1; return; }
                 FormattedCharSequence one = FormattedCharSequence.codepoint(ch, style);
                 int cw = font.width(one);
                 if (w[0] + cw > width && NO_START.indexOf(ch) < 0) {
@@ -88,13 +91,13 @@ public final class LogScreen extends Screen {
         for (int i = 0; i < 14; i++) g.fill(x0 + i, y0, x0 + i + 1, y0 + H, (0x48 - i * 5) << 24 | 0x3A2A10);        // 書溝
         for (int y = y0 + 24; y < y0 + H - 8; y += 11) g.fill(x0 + 16, y, x0 + W - 10, y + 1, 0x18503C14);          // 橫線
         g.fill(x0 + 26, y0, x0 + 27, y0 + H, 0x30B03020);
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < log.pages().size(); i++) {
             boolean on = i == page, over = tab(mx, my) == i;
-            int ty = y0 + 14 + i * 30, tw = on ? 46 : over ? 43 : 40;
-            g.fill(x0 + W, ty, x0 + W + tw, ty + 24, 0xFF15110A);
-            g.fill(x0 + W, ty + 1, x0 + W + tw - 1, ty + 23, on ? PAPER : over ? 0xFFD8C888 : 0xFFB8A565);
+            int ty = y0 + 12 + i * 25, tw = on ? 46 : over ? 43 : 40;
+            g.fill(x0 + W, ty, x0 + W + tw, ty + 22, 0xFF15110A);
+            g.fill(x0 + W, ty + 1, x0 + W + tw - 1, ty + 21, on ? PAPER : over ? 0xFFD8C888 : 0xFFB8A565);
             Component t = Component.translatable("backrooms.log.tab." + i);
-            g.drawString(font, t, x0 + W + (tw - font.width(t)) / 2, ty + 8, INK, false);
+            g.drawString(font, t, x0 + W + (tw - font.width(t)) / 2, ty + 7, INK, false);
         }
         if (ftb()) for (int i = 0; i < 2; i++) if (i == 0 || log.level() >= 0) {
             int ty = y0 + 118 + i * 34; boolean over = note(mx, my) == i;
@@ -115,7 +118,7 @@ public final class LogScreen extends Screen {
     }
 
     private int tab(double mx, double my) {
-        for (int i = 0; i < 3; i++) if (mx >= x0 + W && mx < x0 + W + 46 && my >= y0 + 14 + i * 30 && my < y0 + 38 + i * 30) return i;
+        for (int i = 0; i < log.pages().size(); i++) if (mx >= x0 + W && mx < x0 + W + 46 && my >= y0 + 12 + i * 25 && my < y0 + 34 + i * 25) return i;
         return -1;
     }
 

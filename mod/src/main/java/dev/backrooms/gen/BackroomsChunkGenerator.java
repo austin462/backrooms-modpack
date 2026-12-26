@@ -386,6 +386,8 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
             Map.entry("level_395", ThreeHundreds6.L395::new),
             Map.entry("level_398", ThreeHundreds6.L398::new),
             Map.entry("level_400", ThreeHundreds6.L400::new),
+            Map.entry("the_will", WillLayout::new),
+            Map.entry("frontrooms", FrontLayout::new),
             Map.entry("level_37", Level37Layout::new));
 
     /** 100 以後、沒有專屬地形的層。 */

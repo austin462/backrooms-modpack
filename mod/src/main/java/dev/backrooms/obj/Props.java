@@ -304,6 +304,7 @@ public final class Props {
 
     /** 撿起躺在地上的東西時。 */
     public static void picked(ServerPlayer p, ItemStack s) {
+        dev.backrooms.story.Story.picked(p, s);
         if (is(s, "object_74") && !pd(p).getCompound("berry_home").contains("dim")) { savePos(pd(p), "berry_home", p); say(p, "berry.first"); }
         if (is(s, "object_51")) { say(p, "pocket.found"); watch(p); }
         if (is(s, "object_77")) pd(p).remove("radio_at");

@@ -64,6 +64,7 @@ public class ExitDoorBlock extends Block {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (level.isClientSide || !(entity instanceof ServerPlayer sp) || sp.isSpectator() || sp.isOnPortalCooldown()) return;
+        if (dev.backrooms.story.Will.door(sp) || dev.backrooms.story.Frontrooms.door(sp)) return;
         if (style.equals("return")) {
             level.playSound(null, pos, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.9f);
             if (dev.backrooms.Home.inside(level)) { dev.backrooms.Home.leave(sp); return; }

@@ -3,21 +3,177 @@
 	default_quest_shape: ""
 	filename: "main"
 	group: ""
-	icon: { id: "backrooms:exit_sign" }
+	icon: { id: "backrooms:torn_page" }
 	id: "609884E26D277373"
 	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
-			id: "3860033F24A0FFC7"
-			icon: { id: "minecraft:paper" }
-			shape: "rsquare"
+			id: "234BF76DC230C876"
+			icon: { id: "backrooms:torn_page" }
+			shape: "hexagon"
 			x: 0d
 			y: 0d
+			size: 2d
+			min_width: 260
+			tasks: [{ id: "5B7FF3F9ADAF48D9", type: "advancement", advancement: "backrooms:story/page_1", criterion: "" }]
+			rewards: [{ id: "15E40696DACBDB97", type: "xp", xp: 20 }]
+		}
+		{
+			id: "533A609E55F7E572"
+			icon: { id: "backrooms:research_desk" }
+			shape: "rsquare"
+			x: 2d
+			y: -1.5d
 			size: 1.5d
-			disable_toast: true
-			tasks: [{ id: "49993F3540B36ABD", type: "custom" }]
-			rewards: [ ]
+			min_width: 260
+			dependencies: ["234BF76DC230C876"]
+			hide_details_until_startable: true
+			tasks: [{ id: "3E4E02531355FCBF", type: "advancement", advancement: "backrooms:story/desk", criterion: "" }]
+			rewards: [{ id: "471F860187BDC3D0", type: "xp", xp: 20 }]
+		}
+		{
+			id: "1538DF671EB608EC"
+			icon: { id: "backrooms:locator" }
+			shape: "rsquare"
+			x: 4d
+			y: -1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["533A609E55F7E572"]
+			hide_details_until_startable: true
+			tasks: [{ id: "34D175BF6786DA4A", type: "advancement", advancement: "backrooms:story/locator", criterion: "" }]
+			rewards: [{ id: "5C8D9790A5FCC036", type: "xp", xp: 40 }]
+		}
+		{
+			id: "1A87A8EC9646A593"
+			icon: { id: "backrooms:torn_page" }
+			shape: "rsquare"
+			x: 6d
+			y: 1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["1538DF671EB608EC"]
+			hide_details_until_startable: true
+			tasks: [{ id: "31102A6661604CAC", type: "advancement", advancement: "backrooms:story/page_2", criterion: "" }]
+			rewards: [{ id: "4A8D33A3C4E31249", type: "xp", xp: 40 }]
+		}
+		{
+			id: "62036D443E6BBE9B"
+			icon: { id: "backrooms:flash_unit" }
+			shape: "rsquare"
+			x: 8d
+			y: -1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["1A87A8EC9646A593"]
+			hide_details_until_startable: true
+			tasks: [{ id: "2E92A63CB7F50A2D", type: "advancement", advancement: "backrooms:story/flash_unit", criterion: "" }]
+			rewards: [{ id: "4EDF2EEB234D0FC1", type: "xp", xp: 60 }]
+		}
+		{
+			id: "7E30AFB9811D6C00"
+			icon: { id: "backrooms:torn_page" }
+			shape: "rsquare"
+			x: 10d
+			y: 1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["62036D443E6BBE9B"]
+			hide_details_until_startable: true
+			tasks: [{ id: "06FA3C4784E161D3", type: "advancement", advancement: "backrooms:story/page_3", criterion: "" }]
+			rewards: [{ id: "71B8C166BF462D96", type: "xp", xp: 60 }]
+		}
+		{
+			id: "2B8CF58EBE5AF71D"
+			icon: { id: "minecraft:ender_eye" }
+			shape: "rsquare"
+			x: 12d
+			y: 1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["7E30AFB9811D6C00"]
+			hide_details_until_startable: true
+			tasks: [{ id: "6BF718170F7C3A29", type: "advancement", advancement: "backrooms:story/gaze", criterion: "" }]
+			rewards: [{ id: "1CC06F523C71B2F8", type: "xp", xp: 80 }]
+		}
+		{
+			id: "2B1E4085C16DCC4A"
+			icon: { id: "backrooms:torn_page" }
+			shape: "rsquare"
+			x: 14d
+			y: 1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["2B8CF58EBE5AF71D"]
+			hide_details_until_startable: true
+			tasks: [{ id: "19085E8428A1AF07", type: "advancement", advancement: "backrooms:story/page_4", criterion: "" }]
+			rewards: [{ id: "2F578BF36235605D", type: "xp", xp: 80 }]
+		}
+		{
+			id: "5843F800EE02A568"
+			icon: { id: "backrooms:reality_anchor" }
+			shape: "rsquare"
+			x: 16d
+			y: -1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["2B1E4085C16DCC4A"]
+			hide_details_until_startable: true
+			tasks: [{ id: "479A38A060D53F1D", type: "advancement", advancement: "backrooms:story/reality_anchor", criterion: "" }]
+			rewards: [{ id: "101794657D2C2B4D", type: "xp", xp: 100 }]
+		}
+		{
+			id: "62AAD307E648588E"
+			icon: { id: "backrooms:torn_page" }
+			shape: "rsquare"
+			x: 18d
+			y: 1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["5843F800EE02A568"]
+			hide_details_until_startable: true
+			tasks: [{ id: "6C416E0BC3DE2F98", type: "advancement", advancement: "backrooms:story/page_5", criterion: "" }]
+			rewards: [{ id: "76BFA9CC805E7538", type: "xp", xp: 100 }]
+		}
+		{
+			id: "040788625A95E1C7"
+			icon: { id: "backrooms:door_frame" }
+			shape: "rsquare"
+			x: 20d
+			y: -1.5d
+			size: 1.5d
+			min_width: 260
+			dependencies: ["62AAD307E648588E"]
+			hide_details_until_startable: true
+			tasks: [{ id: "4D10E36EA26C5215", type: "advancement", advancement: "backrooms:story/door_frame", criterion: "" }]
+			rewards: [{ id: "1B5F5665B6C366B0", type: "xp", xp: 120 }]
+		}
+		{
+			id: "443AA692FCC7D3CA"
+			icon: { id: "backrooms:red_wallpaper" }
+			shape: "hexagon"
+			x: 22d
+			y: 0d
+			size: 2.5d
+			min_width: 260
+			dependencies: ["040788625A95E1C7", "62AAD307E648588E"]
+			hide_details_until_startable: true
+			tasks: [{ id: "0ABD9133232A386C", type: "advancement", advancement: "backrooms:story/will", criterion: "" }]
+			rewards: [{ id: "5CB7FAE5713F4D3D", type: "xp", xp: 200 }]
+		}
+		{
+			id: "6932E7A89A351BCE"
+			icon: { id: "minecraft:white_bed" }
+			shape: "hexagon"
+			x: 25d
+			y: 0d
+			size: 2d
+			min_width: 260
+			dependencies: ["443AA692FCC7D3CA"]
+			hide_until_deps_complete: true
+			tasks: [{ id: "08095E3E04CE7353", type: "advancement", advancement: "backrooms:story/end", criterion: "" }]
+			rewards: [{ id: "4B27B5A33A052F68", type: "xp", xp: 100 }]
 		}
 	]
 }

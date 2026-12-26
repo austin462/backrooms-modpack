@@ -98,6 +98,9 @@ public final class ModBlocks {
         return BLOCKS.registerBlock(name, p -> new ExitDoorBlock(style, p),
                 BlockBehaviour.Properties.of().mapColor(color).strength(-1f, 3600000f).noOcclusion().isViewBlocking((s, l, b) -> true).sound(sound));
     }
+    /** 主線：研究桌（見 story/Story.java）。 */
+    public static final DeferredBlock<dev.backrooms.block.ResearchDeskBlock> RESEARCH_DESK = BLOCKS.registerBlock("research_desk", dev.backrooms.block.ResearchDeskBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 6f).noOcclusion().sound(SoundType.WOOD));
     public static final DeferredBlock<Block> EXIT_SIGN = BLOCKS.registerSimpleBlock("exit_sign",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(-1f, 3600000f).sound(SoundType.GLASS).lightLevel(s -> 10));
 

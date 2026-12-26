@@ -35,6 +35,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /backrooms sanity <0-100>      設定理智值
  * /backrooms map <層> <半徑區塊> <y>   把真正生成的地形畫成俯視圖 PNG
  * /backrooms slice <層> <長度> <z>     側面剖面圖 PNG
+ * /backrooms story next|status|reset|will|gaze|cut   主線測試：往下推一步／現在的目標／重來／直接進場／馬上注視／拔一條根
  * /backrooms zone <區域>        Level 0：找最近的拱廊／柱廳／洞區／停電區／紅房間／馬尼拉房間
  * /backrooms thin               最近的薄牆在哪（測試用）
  * /backrooms check <層> <半徑>    檢查生成結果：頭上沒有屋頂的位置、會漏的水
@@ -77,6 +78,13 @@ public final class BackroomsCommand {
                 .then(Commands.literal("halls").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .then(Commands.argument("radius", IntegerArgumentType.integer(16, 2000)).executes(c -> halls(c.getSource(),
                                 StringArgumentType.getString(c, "level"), IntegerArgumentType.getInteger(c, "radius"))))))
+                .then(Commands.literal("story").requires(s -> s.hasPermission(2)).then(Commands.argument("do", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("next", "status", "reset", "will", "gaze", "cut", "front"), b))
+                        .executes(c -> {
+                            Component out = dev.backrooms.story.Story.command(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "do"));
+                            c.getSource().sendSuccess(() -> out, false);
+                            return 1;
+                        })))
                 .then(Commands.literal("mirage").executes(c -> {
                     boolean ok = dev.backrooms.Lobby.mirageNow(c.getSource().getPlayerOrException());
                     c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("mirage: " + ok), false);

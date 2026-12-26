@@ -4,4 +4,9 @@ package dev.backrooms.net;
 public final class ClientSanity {
     public static volatile float value = 100f;
     private ClientSanity() {}
+
+    /** 注視的狀態（見 GazePayload）與開始的時間。 */
+    public static int gaze;
+    public static long gazeAt;
+    public static void gaze(int state) { gaze = state; gazeAt = net.minecraft.Util.getMillis(); }
 }

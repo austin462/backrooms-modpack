@@ -3,7 +3,7 @@ import json
 """產生 FTB Quests 任務書（SNBT）。輸出到 pack/config/ftbquests/quests/。
 
 設計：第一章「從這裡開始」是真的要去做的事（START），只給經驗值，物資照原版方式取得。
-- 「主線」：先留空，內容還在想。
+- 「主線」：兩條線交錯、最後會合（story_def.py）。整條線一開始就看得到，玩家知道有多長、卡在哪。
 - 「M.E.G. 流浪者手冊」：講解機制的參考資料，做到對應的事才出現（HB_AFTER）。
 - 「層級檔案」群組：0～999 每層一張檔案卡（生存難度、三個特徵、介紹；cards.py），每 50 層一頁。抵達過才會出現。
 - 「物品檔案」：每件 Object 一條，拿到（設施是看到）之後才出現，寫明功能、副作用與獲取方式（objects_def.py）。
@@ -18,6 +18,7 @@ from opencc import OpenCC
 
 import cards
 import gen_quest_art
+from story_def import QUESTS as STORY
 from objects_def import M, O, PLACES, RECIPES, SHOPS
 
 T2S = OpenCC("t2s").convert
@@ -613,8 +614,11 @@ def main():
     chapter_file("start", st_id, "backrooms:field_log", 0, st)
 
     mn_id = qid("chapter:main")
-    # FTB 不顯示沒有任務的章節，所以放一格完成不了的佔位；主線定案後整格換掉
-    chapter_file("main", mn_id, "backrooms:exit_sign", 1, [quest_snbt("mn:empty", 0, 0, "minecraft:paper", f'{{ id: "{qid("task:mn:empty")}", type: "custom" }}', "rsquare", ["\t\t\tsize: 1.5d", "\t\t\tdisable_toast: true"])])
+    chapter_file("main", mn_id, "backrooms:torn_page", 1, [
+        quest_snbt("mn:" + k, x, y, icon, f'{{ id: "{qid("task:mn:" + k)}", type: "advancement", advancement: "backrooms:story/{adv}", criterion: "" }}',
+                   "hexagon" if size >= 2 else "rsquare",
+                   [f"\t\t\tsize: {size}d", "\t\t\tmin_width: 260"] + ([f"\t\t\tdependencies: [{', '.join(chr(34) + qid('quest:mn:' + d) + chr(34) for d in deps)}]", "\t\t\thide_until_deps_complete: true" if k == "end" else "\t\t\thide_details_until_startable: true"] if deps else []), xp)
+        for k, x, y, size, icon, adv, deps, xp, _, _ in STORY])
 
     cards.reset()
     known = {q[0]: q for q in ARCHIVE}
@@ -641,10 +645,11 @@ def main():
                f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
                f"\tchapter_group.{GROUP}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
         out += [f'\tchapter.{page_id(s)}.title: "Level {s}–{s + PER_PAGE - 1}"' for s in range(0, 1000, PER_PAGE)]
-        mq = qid("quest:mn:empty")
-        out += [f"\tquest.{mq}.title: {snbt_str({'zh_tw': '空白的一頁', 'zh_cn': '空白的一页', 'en_us': 'A Blank Page'}[lang])}",
-                f"\tquest.{mq}.quest_subtitle: {snbt_str({'zh_tw': '還沒有人寫到這裡。', 'zh_cn': '还没有人写到这里。', 'en_us': 'Nobody has written this far yet.'}[lang])}",
-                f"\ttask.{qid('task:mn:empty')}.title: \"……\""]
+        for k, *_, zh, en in STORY:
+            title, sub, desc = text(*zh, *en)[lang]
+            q = qid("quest:mn:" + k)
+            out += [f"\tquest.{q}.title: {snbt_str(title)}", f"\tquest.{q}.quest_subtitle: {snbt_str(sub)}",
+                    f"\tquest.{q}.quest_desc: [" + ", ".join(snbt_str(l) for l in desc) + "]", f"\ttask.{qid('task:mn:' + k)}.title: {snbt_str(sub)}"]
         for k, *_, t in START:
             title, sub, desc = t[lang]
             q = qid("quest:st:" + k)

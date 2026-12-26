@@ -62,7 +62,7 @@ public final class Handbook {
         boolean in = Levels.isBackrooms(p.level().dimension());
         int level = -1;
         if (in) try { level = Integer.parseInt(path.substring(6)); } catch (NumberFormatException ignored) { }
-        PacketDistributor.sendToPlayer(p, new LogPayload(level, List.of(here(p, in), next(p), alive())));
+        PacketDistributor.sendToPlayer(p, new LogPayload(level, List.of(here(p, in), next(p), alive(), dev.backrooms.story.Story.pocket(p))));
         p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 0.8f);
     }
 
@@ -105,6 +105,10 @@ public final class Handbook {
         int bits = update(p), n = Home.explored(p);
         out.add(t("pages", n).copy().withStyle(ChatFormatting.BOLD));
         out.add(Component.empty());
+        out.add(t("story").copy().withStyle(ChatFormatting.UNDERLINE));
+        out.add(Component.literal("▶ ").append(dev.backrooms.story.Story.goal(p)).withStyle(ChatFormatting.DARK_RED));
+        out.add(Component.empty());
+        out.add(t("journey").copy().withStyle(ChatFormatting.UNDERLINE));
         boolean shown = false;
         for (int i = 0; i < GOALS.size() && !shown; i++) {
             Goal g = GOALS.get(i);

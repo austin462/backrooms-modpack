@@ -25,9 +25,58 @@
 	chapter.44FD061AE719A886.title: "Level 850–899"
 	chapter.629AAC5C225EC5B8.title: "Level 900–949"
 	chapter.39C70D2762670147.title: "Level 950–999"
-	quest.3860033F24A0FFC7.title: "A Blank Page"
-	quest.3860033F24A0FFC7.quest_subtitle: "Nobody has written this far yet."
-	task.49993F3540B36ABD.title: "……"
+	quest.234BF76DC230C876.title: "Someone Was Here Before You"
+	quest.234BF76DC230C876.quest_subtitle: "Pick up the first page."
+	quest.234BF76DC230C876.quest_desc: ["After you have seen &etwo different levels&r you will hear paper fall nearby. Look for a faint sparkle on the floor.", "", "You may ignore it. If you do, this story will leave you alone.", "", "&8Page two of your handbook always shows the next step.&r"]
+	task.5B7FF3F9ADAF48D9.title: "Pick up the first page."
+	quest.533A609E55F7E572.title: "A Desk Is Enough"
+	quest.533A609E55F7E572.quest_subtitle: "Place a Research Desk and use it."
+	quest.533A609E55F7E572.quest_desc: ["Research Desk: &efive planks and one sheet of paper&r. Take barrels or chests apart for planks.", "Use it with something from the Backrooms in your hand to study it. &aNothing is used up&r, and anything counts."]
+	task.3E4E02531355FCBF.title: "Place a Research Desk and use it."
+	quest.1538DF671EB608EC.title: "Not Pointing North"
+	quest.1538DF671EB608EC.quest_subtitle: "Build the Exit Locator."
+	quest.1538DF671EB608EC.quest_desc: ["Study &e3&r different things. Your flashlight, a battery and almond water all count.", "It points to the nearest exit, and it will be useful on every level from now on."]
+	task.34D175BF6786DA4A.title: "Build the Exit Locator."
+	quest.1A87A8EC9646A593.title: "Hidden Paper"
+	quest.1A87A8EC9646A593.quest_subtitle: "Find page two with the locator."
+	quest.1A87A8EC9646A593.quest_desc: ["Once you have seen &e4&r levels the locator starts clicking. Use it and follow the arrow."]
+	task.31102A6661604CAC.title: "Find page two with the locator."
+	quest.62036D443E6BBE9B.title: "They Hate Being Seen"
+	quest.62036D443E6BBE9B.quest_subtitle: "Build the Flash Unit."
+	quest.62036D443E6BBE9B.quest_desc: ["Study &e5&r different things.", "It harms nothing. It only stops them for five seconds, which is enough to walk away."]
+	task.2E92A63CB7F50A2D.title: "Build the Flash Unit."
+	quest.7E30AFB9811D6C00.title: "It Knows That I Know"
+	quest.7E30AFB9811D6C00.quest_subtitle: "Find page three."
+	quest.7E30AFB9811D6C00.quest_desc: ["See &e6&r levels.", "&cOnce you have read this one, it will start to notice you.&r"]
+	task.06FA3C4784E161D3.title: "Find page three."
+	quest.2B8CF58EBE5AF71D.title: "Count to Five"
+	quest.2B8CF58EBE5AF71D.quest_subtitle: "Survive its gaze once."
+	quest.2B8CF58EBE5AF71D.quest_desc: ["When you hear the heartbeat, &estop&r. You may turn your head, but do not walk.", "Moving costs sanity and attracts something, but will not kill you. It will look again after a few minutes.", "It never looks while something is chasing you."]
+	task.6BF718170F7C3A29.title: "Survive its gaze once."
+	quest.2B1E4085C16DCC4A.title: "Like Cloth Being Lifted"
+	quest.2B1E4085C16DCC4A.quest_subtitle: "Find page four."
+	quest.2B1E4085C16DCC4A.quest_desc: ["See &e8&r levels."]
+	task.19085E8428A1AF07.title: "Find page four."
+	quest.5843F800EE02A568.title: "Pin Down One Small Piece"
+	quest.5843F800EE02A568.quest_subtitle: "Build the Reality Anchor."
+	quest.5843F800EE02A568.quest_desc: ["Study &e7&r different things.", "For five minutes your sanity does not drain and it cannot see you."]
+	task.479A38A060D53F1D.title: "Build the Reality Anchor."
+	quest.62AAD307E648588E.title: "Familiar Handwriting"
+	quest.62AAD307E648588E.quest_subtitle: "Find page five."
+	quest.62AAD307E648588E.quest_desc: ["See &e10&r levels."]
+	task.6C416E0BC3DE2F98.title: "Find page five."
+	quest.040788625A95E1C7.title: "An Empty Frame"
+	quest.040788625A95E1C7.quest_subtitle: "Build the Folding Door Frame."
+	quest.040788625A95E1C7.quest_desc: ["Study &e9&r different things. This is the last device."]
+	task.4D10E36EA26C5215.title: "Build the Folding Door Frame."
+	quest.443AA692FCC7D3CA.title: "The Will of the Backrooms"
+	quest.443AA692FCC7D3CA.quest_subtitle: "Make it close its eye."
+	quest.443AA692FCC7D3CA.quest_desc: ["Bring food, a charged &eFlash Unit&r and &eReality Anchor&r, and the &eExit Locator&r.", "", "- Stand beside a root for three seconds to pull it out. There are four.", "- When the eye opens, stand still or hide behind a pillar.", "- When the floor turns red, leave it.", "", "&aFalling does not kill you or cost you items.&r Try as often as you like."]
+	task.0ABD9133232A386C.title: "Make it close its eye."
+	quest.6932E7A89A351BCE.title: "Day 1"
+	quest.6932E7A89A351BCE.quest_subtitle: "Read the page on the table."
+	quest.6932E7A89A351BCE.quest_desc: ["You are home.", "", "&8From now on your sanity drains at half speed. It no longer looks at you.&r"]
+	task.08095E3E04CE7353.title: "Read the page on the table."
 	quest.7129B4DE8FBF57F9.title: "You Are Holding a Handbook"
 	quest.7129B4DE8FBF57F9.quest_subtitle: "The name on the cover is scratched off."
 	quest.7129B4DE8FBF57F9.quest_desc: ["You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "", "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go.", "", "Something is stuffed inside the back cover: bread, torches, a flashlight and two batteries. &eClick the rewards at the top right to take them.&r"]

@@ -46,11 +46,18 @@ public final class CommonEvents {
             be.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, BackroomsMod.id("chests/barrel")), pos.asLong() ^ level.getSeed());
     }
 
+    /** 後室意志的肚子裡不會真的死。 */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && dev.backrooms.story.Will.saved(p)) e.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Levels.Info here = Levels.of(player.level().dimension());
         dev.backrooms.entity.EntitySpawner.tick(player);
+        if (player.isAlive()) dev.backrooms.story.Story.tick(player);
 
         // 掉出地板 → 不會死，而是切出到別的層
         // Level 0 的洞底下就是虛空，掉得快，早一點接住（不然會先摔死）
@@ -88,9 +95,10 @@ public final class CommonEvents {
             if (sanity < 100f) Sanity.add(player, 0.5f);
             return;
         }
-        float drain = here.sanityDrain();
+        float drain = here.sanityDrain() * (dev.backrooms.story.Story.done(player) ? 0.5f : 1);
         BlockPos eye = BlockPos.containing(player.getEyePosition());
-        if (!here.calm() && player.level().getBrightness(LightLayer.BLOCK, eye) < 4 && !dev.backrooms.item.ObjectItem.holdsLight(player)) drain += 0.12f; // 待在黑暗裡掉更快
+        if (dev.backrooms.story.DeviceItem.anchored(player)) drain = 0;
+        else if (!here.calm() && player.level().getBrightness(LightLayer.BLOCK, eye) < 4 && !dev.backrooms.item.ObjectItem.holdsLight(player)) drain += 0.12f; // 待在黑暗裡掉更快
         Sanity.add(player, -drain);
         sanity = Sanity.get(player);
 
@@ -226,7 +234,7 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) { Lobby.forget(p); Dread.forget(p); Matrix.forget(p); ThinWalls.forget(p); Stages.forgetPlayer(p); }
+        if (event.getEntity() instanceof ServerPlayer p) { Lobby.forget(p); Dread.forget(p); Matrix.forget(p); ThinWalls.forget(p); Stages.forgetPlayer(p); dev.backrooms.story.Story.forget(p); }
     }
 
     @SubscribeEvent
@@ -243,6 +251,11 @@ public final class CommonEvents {
                     (payload, ctx) -> ClientSanity.value = payload.value());
             reg.playToClient(dev.backrooms.net.LogPayload.TYPE, dev.backrooms.net.LogPayload.STREAM_CODEC,
                     (payload, ctx) -> dev.backrooms.client.LogScreen.show(payload));
+            reg.playToClient(dev.backrooms.net.PagePayload.TYPE, dev.backrooms.net.PagePayload.STREAM_CODEC, (payload, ctx) -> dev.backrooms.client.PageScreen.show(payload));
+            reg.playToClient(dev.backrooms.net.DeskPayload.TYPE, dev.backrooms.net.DeskPayload.STREAM_CODEC, (payload, ctx) -> dev.backrooms.client.DeskScreen.show(payload));
+            reg.playToClient(dev.backrooms.net.GazePayload.TYPE, dev.backrooms.net.GazePayload.STREAM_CODEC, (payload, ctx) -> ClientSanity.gaze(payload.state()));
+            reg.playToServer(dev.backrooms.net.BuildPayload.TYPE, dev.backrooms.net.BuildPayload.STREAM_CODEC,
+                    (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) dev.backrooms.story.Story.build(sp, payload.device()); }));
             reg.playToServer(dev.backrooms.net.WallPushPayload.TYPE, dev.backrooms.net.WallPushPayload.STREAM_CODEC,
                     (payload, ctx) -> ctx.enqueueWork(() -> {
                         if (ctx.player() instanceof ServerPlayer sp) Entry.onWallPush(sp);
