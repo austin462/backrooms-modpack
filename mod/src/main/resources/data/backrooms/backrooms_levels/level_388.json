@@ -1,25 +1,18 @@
 {
   "dimension": "backrooms:level_388",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
-      "to": "backrooms:level_9_3",
-      "desc": "在森林中行走过远会导致流浪者发觉自身来到了Level 9.3或是Level 3…",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_309",
-      "desc": "在森林中行走过远会导致流浪者发觉自身来到了Level 9.3或是Level 3…",
-      "weight": 3
+      "desc": "一直往楓林深處走",
+      "trigger": "far:620"
     },
     {
       "how": "door",
       "to": "backrooms:level_4",
-      "desc": "找到一个带有门的白色长方体并进入其中会将流浪者传送至Level 4",
-      "style": "metal",
-      "weight": 3
+      "desc": "白色大盒子裡的門",
+      "style": "white"
     }
   ]
 }

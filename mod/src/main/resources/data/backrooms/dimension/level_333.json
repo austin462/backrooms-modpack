@@ -1,5 +1,5 @@
 {
-  "type": "backrooms:liminal",
+  "type": "backrooms:blank",
   "generator": {
     "type": "backrooms:backrooms",
     "biome_source": {

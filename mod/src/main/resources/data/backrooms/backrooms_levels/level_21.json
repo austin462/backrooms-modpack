@@ -41,7 +41,8 @@
       "how": "special",
       "to": "backrooms:level_356",
       "desc": "門牌 356",
-      "trigger": "label:356"
+      "trigger": "label:356",
+      "weight": 4
     },
     {
       "how": "special",

@@ -117,6 +117,12 @@ public final class BackroomsCommand {
                     }
                     return 0;
                 })))
+                // 測試用：每一層隨機抽很多區塊來生成，抓少見的例外（不會改到世界）
+                .then(Commands.literal("gentest").requires(s -> s.hasPermission(2)).then(Commands.argument("chunks", IntegerArgumentType.integer(1, 2000)).executes(c -> {
+                    String r = dev.backrooms.gen.BackroomsChunkGenerator.genTest(IntegerArgumentType.getInteger(c, "chunks"));
+                    c.getSource().sendSuccess(() -> Component.literal(r), false);
+                    return 1;
+                })))
                 // 測試用：這一層的每種出口在附近各長了幾個、最近的在哪
                 .then(Commands.literal("census").requires(s -> s.hasPermission(2)).then(Commands.argument("level", StringArgumentType.word())
                         .then(Commands.argument("radius", IntegerArgumentType.integer(16, 2000)).executes(c -> {

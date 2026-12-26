@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_337",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_45",
+      "desc": "蹲在舊床墊邊，睡著為止",
+      "trigger": "kneel:old_mattress"
+    }
+  ]
 }

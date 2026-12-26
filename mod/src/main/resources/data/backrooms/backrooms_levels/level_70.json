@@ -95,7 +95,8 @@
       "how": "special",
       "to": "backrooms:level_369",
       "desc": "在鋪滿草的辦公室裡睡著",
-      "trigger": "near:minecraft.short_grass:20"
+      "trigger": "near:minecraft.short_grass:20",
+      "weight": 4
     },
     {
       "how": "door",

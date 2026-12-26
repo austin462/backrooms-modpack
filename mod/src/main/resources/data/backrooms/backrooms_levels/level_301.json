@@ -1,37 +1,17 @@
 {
   "dimension": "backrooms:level_301",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_300",
-      "desc": "位置： Level 300",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_299",
-      "desc": "位置： Level 299",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_299",
-      "desc": "一名在Level 299行走的流浪者试图联系该层的M.E.G.基地",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_171",
-      "desc": "位置： Level 171",
-      "weight": 3
-    },
-    {
       "how": "door",
-      "to": "backrooms:level_171",
-      "desc": "M.E.G.的一名远征队员被Level 171的实体包围，走投无路之际，他穿过…",
-      "style": "wooden",
-      "weight": 3
+      "to": "backrooms:level_300",
+      "desc": "大廳盡頭還沒被酸蝕穿的那扇木門",
+      "style": "wooden"
+    },
+    {
+      "how": "other",
+      "to": "backrooms:unknown",
+      "desc": "窗戶間的窗外是巴黎。知道它的人越多，這一層就壞得越快；窗已經打不開了"
     }
   ]
 }

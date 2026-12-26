@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_308",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_46",
-      "desc": "我在Level 46发现了一处小型废墟，废墟的墙上生长着植被",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:level_169",
+      "desc": "離開綠洲，一直往沙漠深處走",
+      "trigger": "far:560"
     }
   ]
 }

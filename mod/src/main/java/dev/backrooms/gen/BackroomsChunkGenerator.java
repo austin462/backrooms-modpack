@@ -333,6 +333,59 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
             Map.entry("level_298", TwoHundreds6.L298::new),
             Map.entry("level_299", TwoHundreds6.L299::new),
             Map.entry("level_300", TwoHundreds6.L300::new),
+            Map.entry("level_301", ThreeHundreds1.L301::new),
+            Map.entry("level_302", ThreeHundreds1.L302::new),
+            Map.entry("level_303", ThreeHundreds1.L303::new),
+            Map.entry("level_304", ThreeHundreds1.L304::new),
+            Map.entry("level_305", ThreeHundreds1.L305::new),
+            Map.entry("level_307", ThreeHundreds1.L307::new),
+            Map.entry("level_308", ThreeHundreds1.L308::new),
+            Map.entry("level_309", ThreeHundreds1.L309::new),
+            Map.entry("level_310", ThreeHundreds1.L310::new),
+            Map.entry("level_311", ThreeHundreds1.L311::new),
+            Map.entry("level_312", ThreeHundreds1.L312::new),
+            Map.entry("level_313", ThreeHundreds1.L313::new),
+            Map.entry("level_314", ThreeHundreds1.L314::new),
+            Map.entry("level_317", ThreeHundreds2.L317::new),
+            Map.entry("level_320", ThreeHundreds2.L320::new),
+            Map.entry("level_321", ThreeHundreds2.L321::new),
+            Map.entry("level_322", ThreeHundreds2.L322::new),
+            Map.entry("level_323", ThreeHundreds2.L323::new),
+            Map.entry("level_325", ThreeHundreds2.L325::new),
+            Map.entry("level_326", ThreeHundreds2.L326::new),
+            Map.entry("level_327", ThreeHundreds2.L327::new),
+            Map.entry("level_330", ThreeHundreds3.L330::new),
+            Map.entry("level_333", ThreeHundreds3.L333::new),
+            Map.entry("level_335", ThreeHundreds3.L335::new),
+            Map.entry("level_337", ThreeHundreds3.L337::new),
+            Map.entry("level_340", ThreeHundreds3.L340::new),
+            Map.entry("level_343", ThreeHundreds3.L343::new),
+            Map.entry("level_345", ThreeHundreds3.L345::new),
+            Map.entry("level_350", ThreeHundreds3.L350::new),
+            Map.entry("level_352", ThreeHundreds3.L352::new),
+            Map.entry("level_353", ThreeHundreds3.L353::new),
+            Map.entry("level_356", ThreeHundreds4.L356::new),
+            Map.entry("level_357", ThreeHundreds4.L357::new),
+            Map.entry("level_360", ThreeHundreds4.L360::new),
+            Map.entry("level_363", ThreeHundreds4.L363::new),
+            Map.entry("level_365", ThreeHundreds4.L365::new),
+            Map.entry("level_368", ThreeHundreds4.L368::new),
+            Map.entry("level_369", ThreeHundreds4.L369::new),
+            Map.entry("level_370", ThreeHundreds4.L370::new),
+            Map.entry("level_371", ThreeHundreds5.L371::new),
+            Map.entry("level_372", ThreeHundreds5.L372::new),
+            Map.entry("level_373", ThreeHundreds5.L373::new),
+            Map.entry("level_374", ThreeHundreds5.L374::new),
+            Map.entry("level_375", ThreeHundreds5.L375::new),
+            Map.entry("level_380", ThreeHundreds5.L380::new),
+            Map.entry("level_381", ThreeHundreds5.L381::new),
+            Map.entry("level_386", ThreeHundreds5.L386::new),
+            Map.entry("level_387", ThreeHundreds6.L387::new),
+            Map.entry("level_388", ThreeHundreds6.L388::new),
+            Map.entry("level_389", ThreeHundreds6.L389::new),
+            Map.entry("level_395", ThreeHundreds6.L395::new),
+            Map.entry("level_398", ThreeHundreds6.L398::new),
+            Map.entry("level_400", ThreeHundreds6.L400::new),
             Map.entry("level_37", Level37Layout::new));
 
     /** 100 以後、沒有專屬地形的層。 */
@@ -371,6 +424,22 @@ public class BackroomsChunkGenerator extends ChunkGenerator {
         layout().column(w, x, z, seed);
         ThresholdOverlay.apply(w, layoutName, x >> 4, z >> 4, seed);
         return col;
+    }
+
+    public static String genTest(int chunks) {
+        var bad = new java.util.concurrent.ConcurrentSkipListMap<String, String>();
+        LAYOUTS.entrySet().parallelStream().forEach(en -> {
+            Layout l = en.getValue().get(); var r = new java.util.Random(en.getKey().hashCode());
+            Writer w = new Writer((x, y, z, s) -> { if (s == null) throw new NullPointerException("null block at y=" + y); }, 0, 256);
+            for (int i = 0; i < chunks; i++) {
+                long seed = r.nextLong(); int cx = r.nextInt(2400) - 1200, cz = r.nextInt(2400) - 1200;
+                for (int k = 0; k < 256; k++) try { l.column(w, (cx << 4) + (k & 15), (cz << 4) + (k >> 4), seed); } catch (RuntimeException e) {
+                    StackTraceElement at = java.util.Arrays.stream(e.getStackTrace()).filter(t -> t.getClassName().contains("$L") || t.getClassName().contains("gen.")).skip(e.getStackTrace()[0].getClassName().endsWith("Writer") ? 1 : 0).findFirst().orElse(e.getStackTrace()[0]);
+                    bad.merge(en.getKey() + " " + e + " " + at.getFileName() + ":" + at.getLineNumber(), "1", (p, q) -> String.valueOf(Integer.parseInt(p) + 1));
+                }
+            }
+        });
+        return "gentest " + LAYOUTS.size() + " 層 × " + chunks + " 區塊，錯誤 " + bad.size() + "：" + bad;
     }
 
     @Override

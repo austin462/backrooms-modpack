@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_345",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_148",
-      "desc": "在游戏中作弊或在游乐场表现出破坏行为会将你传送到Level 148",
-      "weight": 3
+      "desc": "偷走猜重量攤位的獎品，被趕出樂園",
+      "trigger": "use:toy_engine"
     }
   ]
 }

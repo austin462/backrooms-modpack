@@ -1,25 +1,26 @@
 {
   "dimension": "backrooms:level_302",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_8",
-      "desc": "Level 8 - 岩洞系统：在Level 302的入口处攀入同一座隧道",
-      "weight": 3
+      "desc": "爬進山壁隧道旁的岩洞",
+      "trigger": "touch:cave_mouth",
+      "weight": 4
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_93",
-      "desc": "Level 93 - 顶峰：爬上Level 302的山巅将到达Level 93…",
-      "weight": 3
+      "desc": "登上山頂，發現自己站在另一座山頂",
+      "trigger": "on:minecraft.snow_block",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_998",
-      "desc": "Level 998 - 此路向死，或向远方：进入一扇类似电梯的金属双开门将进入…",
-      "style": "elevator",
-      "weight": 3
+      "desc": "隧道盡頭那扇像電梯的金屬雙開門",
+      "style": "elevator"
     }
   ]
 }

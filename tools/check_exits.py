@@ -10,6 +10,7 @@ bad = 0
 for n in sorted(src):
     node = json.load(open(f"{root}/resources/data/backrooms/backrooms_levels/level_{n}.json", encoding="utf-8"))
     b = src[n]
+    if '"kitchen"' in b: b += " magnet_fridge "   # Kit2.furnish 的廚房有冰箱
     if "CABINETS" in b: b += " arcade_red arcade_blue arcade_yellow "   # Kit.CABINETS 三種都會放
     for e in node["exits"]:
         s = json.dumps(e, ensure_ascii=False)

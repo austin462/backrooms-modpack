@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_375",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:back",
+      "desc": "用泥土和馬鈴薯當門框的門",
+      "style": "wooden"
+    }
+  ]
 }

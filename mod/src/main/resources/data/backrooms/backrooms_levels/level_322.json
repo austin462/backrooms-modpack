@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_322",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_109",
-      "desc": "在此层级昏倒会传送至 Level 109",
-      "weight": 3
+      "desc": "被閃到昏倒",
+      "trigger": "time:240-120"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_0",
-      "desc": "在层级内碰触任意发出任意绿色光的物体可以传送至 Level 0 或 Level…",
-      "weight": 3
+      "desc": "碰任何綠色的東西",
+      "trigger": "touch:led_green"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "在层级内碰触任意发出任意绿色光的物体可以传送至 Level 0 或 Level…",
-      "weight": 3
+      "desc": "碰任何綠色的東西",
+      "trigger": "touch:led_green"
     }
   ]
 }

@@ -125,6 +125,13 @@ final class Hazards {
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 2, true, false));
                 if (p.tickCount % 100 < 20) { warn(p, "theatre"); p.hurt(p.damageSources().magic(), 2); }
             }
+            case "level_380" -> {      // 站在車道上：先聽見喇叭，再來就是車
+                String on = BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(p.getBlockPosBelowThatAffectsMyMovement()).getBlock()).getPath();
+                int n = on.equals("deadly_road") || on.equals("yellow_concrete") ? p.getPersistentData().getInt("backrooms_road") + 1 : 0; p.getPersistentData().putInt("backrooms_road", n);
+                if (n == 1) { warn(p, "road"); p.level().playSound(null, at, net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, net.minecraft.sounds.SoundSource.BLOCKS, 1.2f, 0.5f); }
+                if (n > 2) p.hurt(p.damageSources().flyIntoWall(), 200);
+            }
+            case "level_322" -> { if (p.tickCount % 900 < 20 && p.tickCount > 900) { warn(p, "strobe"); p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 160, 0, true, false)); } }      // 一直閃的牆
             default -> { }
         }
     }

@@ -37,7 +37,8 @@
       "how": "door",
       "to": "backrooms:level_389",
       "desc": "出現在莫名其妙位置的木門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
@@ -90,7 +91,8 @@
     {
       "how": "noclip",
       "to": "backrooms:level_305",
-      "desc": "切入一棵枯樹"
+      "desc": "切入一棵枯樹",
+      "weight": 4
     },
     {
       "how": "noclip",

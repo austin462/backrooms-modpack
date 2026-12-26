@@ -1,5 +1,26 @@
 {
   "dimension": "backrooms:level_360",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "嵌在柱子之間的金屬門",
+      "style": "metal",
+      "weight": 4
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_922",
+      "desc": "嵌在柱子之間的金屬門",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_95",
+      "desc": "嵌在柱子之間的金屬門",
+      "style": "metal",
+      "weight": 4
+    }
+  ]
 }

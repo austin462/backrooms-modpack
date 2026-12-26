@@ -478,5 +478,7 @@ BLOCKS3 = [
     ("life_bark", "cube", 0, "Bark of the Tree of Life", "生命之樹的樹皮", "生命之树的树皮"),
     ("thick_bush", "wade", 0, "Dense Thicket", "茂密的灌木叢", "茂密的灌木丛"),
 ]
+from blocks_300 import BLOCKS_300  # noqa: E402
+BLOCKS3 += [b[:6] for b in BLOCKS_300]
 CUBES = [b[0] for b in BLOCKS3 if b[1] in ("cube", "slip", "lamp", "shell", "wade", "gel", "bounce")]
 OF = lambda kind: [b[0] for b in BLOCKS3 if b[1] == kind]  # noqa: E731

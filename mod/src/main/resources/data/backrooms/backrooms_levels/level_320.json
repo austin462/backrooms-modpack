@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_320",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "背對大門一直走，直到看不見樂園",
+      "trigger": "far:300"
+    }
+  ]
 }

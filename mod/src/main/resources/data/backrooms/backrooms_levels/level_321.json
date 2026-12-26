@@ -1,37 +1,24 @@
 {
   "dimension": "backrooms:level_321",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_184",
-      "desc": "如果你发现一扇门上贴着一捆麦穗和一把锤子的图案，走进这扇门将会带你进入 Lev…",
-      "style": "metal",
-      "weight": 3
+      "desc": "刻著麥穗和鎚子的門",
+      "style": "wooden"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_57",
-      "desc": "切入艺术支架或画架会将你传送至 Level 57",
-      "weight": 3
+      "desc": "切進畫架上的風景",
+      "trigger": "touch:art_easel"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_6_1",
-      "desc": "切入冰箱会将你传送到 Level 6.1",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_184",
-      "desc": "造物主要栖息于 Level 321（他们称之为“艺术之地”）和 Level 1…",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_94",
-      "desc": "“原初者”是一群曾经是人类、从 Level 94（他们称之为“谎言之地”）逃出…",
-      "weight": 3
+      "desc": "打開冰箱，裡面比外面大",
+      "trigger": "use:magnet_fridge"
     }
   ]
 }

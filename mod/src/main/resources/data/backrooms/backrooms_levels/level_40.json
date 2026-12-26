@@ -6,64 +6,55 @@
       "how": "door",
       "to": "backrooms:level_9",
       "desc": "旋轉門",
-      "style": "glass",
-      "weight": 4
+      "style": "glass"
     },
     {
       "how": "door",
       "to": "backrooms:level_10",
       "desc": "旋轉門",
-      "style": "glass",
-      "weight": 4
+      "style": "glass"
     },
     {
       "how": "door",
       "to": "backrooms:level_11",
       "desc": "旋轉門",
-      "style": "glass",
-      "weight": 4
+      "style": "glass"
     },
     {
       "how": "door",
       "to": "backrooms:level_0",
       "desc": "僅供職員使用的區域",
-      "style": "white",
-      "weight": 4
+      "style": "white"
     },
     {
       "how": "door",
       "to": "backrooms:level_5",
       "desc": "生鏽的舊樓梯，通往 Level 5 的鍋爐房",
-      "style": "stairwell",
-      "weight": 4
+      "style": "stairwell"
     },
     {
       "how": "door",
       "to": "backrooms:level_1",
       "desc": "生鏽的金屬門",
-      "style": "rusty",
-      "weight": 4
+      "style": "rusty"
     },
     {
       "how": "special",
       "to": "backrooms:level_98",
       "desc": "走進垃圾桶",
-      "trigger": "touch:minecraft.composter",
-      "weight": 4
+      "trigger": "touch:minecraft.composter"
     },
     {
       "how": "special",
       "to": "backrooms:level_176",
       "desc": "在儲藏室待太久",
-      "trigger": "near:minecraft.barrel:60",
-      "weight": 4
+      "trigger": "near:minecraft.barrel:60"
     },
     {
       "how": "special",
       "to": "backrooms:level_81",
       "desc": "玩「動物飼養員」街機",
-      "trigger": "use:arcade_zoo",
-      "weight": 4
+      "trigger": "use:arcade_zoo"
     },
     {
       "how": "special",
@@ -75,8 +66,7 @@
       "how": "special",
       "to": "backrooms:level_121",
       "desc": "被藤蔓和污漬覆蓋的遊戲機",
-      "trigger": "use:arcade_vine",
-      "weight": 4
+      "trigger": "use:arcade_vine"
     }
   ]
 }

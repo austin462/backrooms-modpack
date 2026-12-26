@@ -1,18 +1,12 @@
 {
   "dimension": "backrooms:level_352",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_96",
-      "desc": "Level 96",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
-      "to": "backrooms:level_96",
-      "desc": "爬进一个38*29厘米尺寸的通风口会带你到Level 96，但这个出口可能被一…",
-      "weight": 3
+      "desc": "擠進牆腳那個 38 × 29 公分的通風口",
+      "trigger": "touch:small_vent"
     }
   ]
 }

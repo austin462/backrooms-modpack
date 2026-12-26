@@ -1,30 +1,31 @@
 {
   "dimension": "backrooms:level_303",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_103",
-      "desc": "登上母舰的甲板会将流浪者带到Level 103",
-      "weight": 3
+      "desc": "爬上那艘航空母艦的甲板",
+      "trigger": "on:carrier_deck",
+      "weight": 4
     },
     {
       "how": "noclip",
       "to": "backrooms:level_149",
-      "desc": "从绿洲外的固态水中切出有均等的概率将流浪者带入Level 149或者Level…",
-      "weight": 3
+      "desc": "切進固化的海水",
+      "weight": 4
     },
     {
       "how": "noclip",
       "to": "backrooms:level_945",
-      "desc": "从绿洲外的固态水中切出有均等的概率将流浪者带入Level 149或者Level…",
-      "weight": 3
+      "desc": "切進固化的海水"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_353",
-      "desc": "站在绿洲穹顶中一个格格不入的救生员座位上会把流浪者传送至Level 353",
-      "weight": 3
+      "desc": "坐上綠洲裡的救生員座椅",
+      "trigger": "sit:lifeguard_chair:4",
+      "weight": 4
     }
   ]
 }

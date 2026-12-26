@@ -1,31 +1,60 @@
 {
   "dimension": "backrooms:level_304",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "special",
+      "to": "backrooms:level_158",
+      "desc": "右鍵吃掉暗麵包店裡的起司火腿火雞麵包（最安全的一種）",
+      "trigger": "use:cursed_pan_a",
+      "weight": 4
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_18",
+      "desc": "右鍵吃掉暗麵包店裡的起司麵包",
+      "trigger": "use:cursed_pan_b",
+      "weight": 4
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_11",
+      "desc": "右鍵吃掉沒有標籤的麵包，去哪裡全看運氣",
+      "weight": 12,
+      "trigger": "use:cursed_pan_c"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_4",
+      "desc": "右鍵吃掉沒有標籤的麵包，去哪裡全看運氣",
+      "weight": 12,
+      "trigger": "use:cursed_pan_c"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_67",
+      "desc": "右鍵吃掉沒有標籤的麵包，去哪裡全看運氣",
+      "trigger": "use:cursed_pan_c",
+      "weight": 4
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_458",
+      "desc": "右鍵吃掉沒有標籤的麵包，去哪裡全看運氣",
+      "trigger": "use:cursed_pan_c"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_404",
-      "desc": "在超自然面包店吃糕点有可能将流浪者送到几个不同的层级，但在一名流浪者最终到达L…",
-      "weight": 3
+      "desc": "右鍵吃掉沒有標籤的麵包，去哪裡全看運氣",
+      "trigger": "use:cursed_pan_c"
     },
     {
       "how": "door",
       "to": "backrooms:level_11",
-      "desc": "有传言称存在一个可以通往外面的门，大概通往Level 11，但不建议这么做，因…",
+      "desc": "傳聞中的一扇門",
       "style": "metal",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_6",
-      "desc": "房间黑的跟Level 6一样，但至少我们的手电筒能起作用",
-      "weight": 3
-    },
-    {
-      "how": "other",
-      "to": "backrooms:level_11",
-      "desc": "有人说这只是通往Level 11的出口，但也有理由相信，它能通向其他更神秘的层…",
-      "weight": 3
+      "weight": 4
     }
   ]
 }

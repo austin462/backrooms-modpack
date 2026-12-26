@@ -1,48 +1,54 @@
 {
   "dimension": "backrooms:level_330",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_7",
-      "desc": "Level 7",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "blue"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_43",
-      "desc": "Level 43",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "blue"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_130",
-      "desc": "Level 130",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_173",
-      "desc": "Level 173",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "wooden"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_1",
-      "desc": "Level 1",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "white"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_9",
-      "desc": "Level 9",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "white"
     },
     {
-      "how": "other",
+      "how": "door",
       "to": "backrooms:level_11",
-      "desc": "Level 11",
-      "weight": 3
+      "desc": "跟房子連在一起的門，每一扇都通往固定的地方",
+      "style": "metal"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:anywhere",
+      "desc": "獨自立在草地上的門",
+      "style": "dark_wood"
     }
   ]
 }

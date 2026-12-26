@@ -1,5 +1,25 @@
 {
   "dimension": "backrooms:level_323",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_48",
+      "desc": "往外海一直航行",
+      "trigger": "far:480",
+      "weight": 4
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_422",
+      "desc": "往外海一直航行",
+      "trigger": "far:480"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_711",
+      "desc": "在海上被暴風雨追上",
+      "trigger": "storm"
+    }
+  ]
 }

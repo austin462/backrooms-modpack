@@ -6,8 +6,7 @@
       "how": "special",
       "to": "backrooms:level_100",
       "desc": "沉船上的某些牆壁",
-      "trigger": "touch:wall_hole",
-      "weight": 4
+      "trigger": "touch:wall_hole"
     },
     {
       "how": "door",
@@ -19,8 +18,7 @@
       "how": "special",
       "to": "backrooms:level_84",
       "desc": "撥開島上的藤葉",
-      "trigger": "touch:minecraft.vine",
-      "weight": 4
+      "trigger": "touch:minecraft.vine"
     }
   ]
 }

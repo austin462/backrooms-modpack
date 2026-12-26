@@ -54,7 +54,8 @@
       "how": "door",
       "to": "backrooms:level_381",
       "desc": "要塞裡鎖上的門",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "other",

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "backrooms:block/rules_board"
+    }
+  }
+}

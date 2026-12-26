@@ -1,30 +1,33 @@
 {
   "dimension": "backrooms:level_365",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "触碰此层级中的一个镜子可能会切入Level 1",
-      "weight": 3
+      "desc": "照不出你的那面鏡子",
+      "trigger": "touch:faint_mirror",
+      "weight": 4
     },
     {
-      "how": "noclip",
-      "to": "backrooms:level_148",
-      "desc": "从该层级内一面高大的铜镜处切出可将你送至Level 148",
-      "weight": 3
-    },
-    {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_725",
-      "desc": "穿过这些镜子会将流浪者传送到Level 725",
-      "weight": 3
+      "desc": "表面像水一樣的鏡子，穿過去",
+      "trigger": "in:liquid_mirror"
     },
     {
-      "how": "noclip",
+      "how": "special",
+      "to": "backrooms:level_148",
+      "desc": "那面高高的銅鏡",
+      "trigger": "touch:copper_mirror",
+      "weight": 4
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_345",
-      "desc": "当你听到周围响起狂欢节的音乐时，触摸这里的扭曲哈哈镜可以使你切入Level 3…",
-      "weight": 3
+      "desc": "傳出嘉年華音樂的哈哈鏡",
+      "trigger": "touch:carnival_mirror",
+      "weight": 4
     }
   ]
 }

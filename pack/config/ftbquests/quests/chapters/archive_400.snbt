@@ -12,7 +12,7 @@
 	quests: [
 		{
 			id: "70EDBF8350FFE411"
-			icon: { id: "minecraft:barrel" }
+			icon: { id: "backrooms:pyramid_edge" }
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d

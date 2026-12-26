@@ -6,8 +6,7 @@
       "how": "special",
       "to": "backrooms:level_166",
       "desc": "掉進虛空裡",
-      "trigger": "fall",
-      "weight": 4
+      "trigger": "fall"
     },
     {
       "how": "special",
@@ -19,8 +18,7 @@
       "how": "special",
       "to": "backrooms:anywhere",
       "desc": "在這裡切不出去；只有「意外」才能讓你離開",
-      "trigger": "time:1800-900",
-      "weight": 4
+      "trigger": "time:1800-900"
     }
   ]
 }

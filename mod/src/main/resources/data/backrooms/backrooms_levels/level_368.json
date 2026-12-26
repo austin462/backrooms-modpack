@@ -1,24 +1,26 @@
 {
   "dimension": "backrooms:level_368",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_73",
-      "desc": "进入任何似乎开放或者室外的区域将来到Level 73",
-      "weight": 3
+      "desc": "屋頂塌掉的地方長出來的草地",
+      "trigger": "on:grass_window",
+      "weight": 4
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_92",
-      "desc": "使用Level 368内的任何一个楼梯都将使人员切出至Level 92",
-      "weight": 3
+      "desc": "燒焦的樓梯，走到最上面",
+      "trigger": "on:charred_step",
+      "weight": 4
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_940",
-      "desc": "沐浴在少见随机出现的红色聚光灯下，最终将来到Level 940",
-      "weight": 3
+      "desc": "站進紅色的聚光燈",
+      "trigger": "in:red_spotlight"
     }
   ]
 }

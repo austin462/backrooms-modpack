@@ -32,6 +32,20 @@ public final class Shaped {
         @Override protected float getShadeBrightness(BlockState s, BlockGetter g, BlockPos p) { return 1; }
     }
 
+    /** 貼在地上的薄片（紙張、木屑、積水）。 */
+    public static class Flat extends Cross {
+        private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 1, 16);
+        public Flat(Properties p) { super(p); }
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return SHAPE; }
+    }
+
+    /** 矮盒子（輪床、床墊、泳圈）：踩得上去。 */
+    public static class Low extends Block {
+        private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 9, 15);
+        public Low(Properties p) { super(p); }
+        @Override protected VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return SHAPE; }
+    }
+
     /** 帶刺鐵絲網：勾住你、會流血。 */
     public static class Wire extends Cross {
         public Wire(Properties p) { super(p); }

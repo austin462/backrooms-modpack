@@ -18,10 +18,10 @@ final class Outdoor2 {
             int tx = cx * cell + 1 + ri(seed, cx, cz, salt + 1, Math.max(1, cell - 2)), tz = cz * cell + 1 + ri(seed, cx, cz, salt + 2, Math.max(1, cell - 2)), dx = x - tx, dz = z - tz, d = dx * dx + dz * dz;
             if (d > 16) continue;
             int base = g.y(tx, tz), top = base + height * 2 / 3 + ri(seed, tx, tz, salt, Math.max(1, height * 2 / 3));
-            if (d == 0) { w.fill(x, y + 1, top, z, log.defaultBlockState()); w.fill(x, top + 1, top + 1, z, leaves); trunk = true; continue; }
+            if (d == 0) { w.fill(x, y + 1, top, z, log.defaultBlockState()); w.fill(x, top + 1, top + (conifer ? 2 : 1), z, leaves); trunk = true; continue; }
             if (leaves.isAir()) continue;
             if (conifer) {
-                for (int k = top; k > Math.max(y + 1, base + height / 4); k--) { double r = Math.min(3.6, (top - k) * 0.32 + 0.6) * (fm(top - k, 3) == 2 ? 0.6 : 1); if (d <= r * r) w.set(x, k, z, leaves); }
+                for (int k = top; k > Math.max(y + 1, base + height / 4); k--) { double r = Math.max(1, Math.min(3.6, (top - k) * 0.32 + 0.6) * (fm(top - k, 3) == 2 ? 0.6 : 1)); if (d <= r * r) w.set(x, k, z, leaves); }
             } else { int k = d / 5; w.fill(x, Math.max(y + 2, top - 3 + k), top + 2 - k, z, leaves); }
         }
         return trunk;

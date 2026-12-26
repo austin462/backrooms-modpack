@@ -1330,23 +1330,23 @@
 	task.5C6F1C1C3ACE0C61.title: "抵達 Level 300"
 	quest.4B4845C45B6478E2.title: "Level 301「希望之窗」"
 	quest.4B4845C45B6478E2.quest_subtitle: "M.E.G. 層級檔案"
-	quest.4B4845C45B6478E2.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l致命環境危害&r", "&#CC3733◆&r &l出口唯一&r", "", "Level 301是一處荒蕪的室內空間，籠罩在黑暗之中。空氣中懸浮著少量發光塵埃，但其亮度不足以照亮整片區域，所以必須藉助額外光源進行探索。藉著微弱的光線，最先映入眼簾的是灰色牆壁。牆面覆蓋著厚厚的灰塵，可對比該層級其他區域而言，這並不算什麼。層級內散落著大量破損傢俱，大多漆面剝落，所有傢俱都鏽蝕嚴重，部分位置被鏽蝕出細密的網狀孔洞。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4B4845C45B6478E2.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l致命環境危害&r", "&#CC3733◆&r &l出口唯一&r", "", "Level 301是一處荒蕪的室內空間，籠罩在黑暗之中。空氣中懸浮著少量發光塵埃，但其亮度不足以照亮整片區域，所以必須藉助額外光源進行探索。藉著微弱的光線，最先映入眼簾的是灰色牆壁。牆面覆蓋著厚厚的灰塵，可對比該層級其他區域而言，這並不算什麼。層級內散落著大量破損傢俱，大多漆面剝落，所有傢俱都鏽蝕嚴重，部分位置被鏽蝕出細密的網狀孔洞。", "", "希望之窗：窗外是巴黎鐵塔。&c地板會慢慢變成瀝青&r，窗戶打不開。", "", "&a&l紀錄過的走法&r", "・大廳盡頭還沒被酸蝕穿的那扇木門", "・窗戶間的窗外是巴黎。知道它的人越多，這一層就壞得越快；窗已經打不開了", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7DB8F1D0F010A390.title: "抵達 Level 301"
 	quest.1C3423E7263B4A21.title: "Level 302「虛緲蔚觀」"
 	quest.1C3423E7263B4A21.quest_subtitle: "M.E.G. 層級檔案"
-	quest.1C3423E7263B4A21.quest_desc: ["{image:backrooms:textures/card/be54d756fca4.png width:210 height:28 align:center}", "", "&#4051FF◆&r &l隱藏的檔案&r", "&#4051FF◆&r &l機密性質&r", "&#4051FF◆&r &l受保護的實體&r", "", "Level 302是一片廣袤的針葉林，被多座作為此層級明確的界限的高山環繞。在包圍之內的區域內，Level 302的海拔高度一致，通常僅有2～6米（6.5～19寸）差距。Level 302的溫度相當溫和，全時段皆處於11°C左右；但其之火山作用可能導致其溫度在21°C至6°C左右波動。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.1C3423E7263B4A21.quest_desc: ["{image:backrooms:textures/card/be54d756fca4.png width:210 height:28 align:center}", "", "&#4051FF◆&r &l隱藏的檔案&r", "&#4051FF◆&r &l機密性質&r", "&#4051FF◆&r &l受保護的實體&r", "", "Level 302是一片廣袤的針葉林，被多座作為此層級明確的界限的高山環繞。在包圍之內的區域內，Level 302的海拔高度一致，通常僅有2～6米（6.5～19寸）差距。Level 302的溫度相當溫和，全時段皆處於11°C左右；但其之火山作用可能導致其溫度在21°C至6°C左右波動。", "", "虛緲蔚觀：環形山裡的針葉林、溫泉湖和間歇泉。", "", "&a&l紀錄過的走法&r", "・爬進山壁隧道旁的岩洞", "・登上山頂，發現自己站在另一座山頂", "・隧道盡頭那扇像電梯的金屬雙開門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7F251AABA143036B.title: "抵達 Level 302"
 	quest.28424688680C73EF.title: "Level 303「浮夢浪卷」"
 	quest.28424688680C73EF.quest_subtitle: "M.E.G. 層級檔案"
-	quest.28424688680C73EF.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "Level 303是一片被認為延伸向無限區域以外，形似海洋的寬廣水域。雖然研究鑑定此層級的水僅為低鹽度的普通水，但其似乎處在一種保留了大部分液相性質的固態當中，而這使得在水上行走成為可能。這種類型獨特的水所呈現出的固相表現得與沉積岩最為接近。將水的該實體暴露在極端的高溫或低溫之下並不會引起任何的相態變化。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.28424688680C73EF.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "Level 303是一片被認為延伸向無限區域以外，形似海洋的寬廣水域。雖然研究鑑定此層級的水僅為低鹽度的普通水，但其似乎處在一種保留了大部分液相性質的固態當中，而這使得在水上行走成為可能。這種類型獨特的水所呈現出的固相表現得與沉積岩最為接近。將水的該實體暴露在極端的高溫或低溫之下並不會引起任何的相態變化。", "", "浮夢浪卷：踩得住的海。陽光照著的地方可以潛下去，底下有一座綠洲。", "", "&a&l紀錄過的走法&r", "・爬上那艘航空母艦的甲板", "・切進固化的海水", "・坐上綠洲裡的救生員座椅", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.6FD89C95A604F71A.title: "抵達 Level 303"
 	quest.48EC814916B20105.title: "Level 304「麪包店」"
 	quest.48EC814916B20105.quest_subtitle: "M.E.G. 層級檔案"
-	quest.48EC814916B20105.quest_desc: ["{image:backrooms:textures/card/39ddd973a645.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性變化&r", "&#CCCCCC◆&r &l穩定性無法預測&r", "&#CCCCCC◆&r &l實體數目波動&r", "", "Level 304是一個有限的麵包店建築群，西班牙語稱它們為“Panaderias”。其中的30家已經被探索過。我們——Los Panaderos（見下文）和M.E.G.——於一名女M.E.G.成員在Level 67吃了一塊粉色蛋糕後到達此層級並開始探索這些麵包店。我們的團隊因緣際會地相遇，並決定攜手合作，把這裡的一切都詳細記錄下來。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.48EC814916B20105.quest_desc: ["{image:backrooms:textures/card/39ddd973a645.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l安全性變化&r", "&#CCCCCC◆&r &l穩定性無法預測&r", "&#CCCCCC◆&r &l實體數目波動&r", "", "Level 304是一個有限的麵包店建築群，西班牙語稱它們為“Panaderias”。其中的30家已經被探索過。我們——Los Panaderos（見下文）和M.E.G.——於一名女M.E.G.成員在Level 67吃了一塊粉色蛋糕後到達此層級並開始探索這些麵包店。我們的團隊因緣際會地相遇，並決定攜手合作，把這裡的一切都詳細記錄下來。", "", "麵包店：彩色的那間很安全。暗的那間，每種麵包會把你送到不同地方。", "", "&a&l紀錄過的走法&r", "・右鍵吃掉暗麵包店裡的起司火腿火雞麵包（最安全的一種）", "・右鍵吃掉暗麵包店裡的起司麵包", "・右鍵吃掉沒有標籤的麵包，去哪裡全看運氣", "・傳聞中的一扇門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.04F59367C4EF0677.title: "抵達 Level 304"
 	quest.7DE56D78D309C5D2.title: "Level 305「墮入黑暗」"
 	quest.7DE56D78D309C5D2.quest_subtitle: "M.E.G. 層級檔案"
-	quest.7DE56D78D309C5D2.quest_desc: ["{image:backrooms:textures/card/a1f8174f5f60.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不穩定&r", "&#CC3333◆&r &l少量實體&r", "", "Level 305 是一片不存在晝夜循環的永暗森林。該層級的主體為黑暗所籠罩，齊腰高的濃霧遮擋住了視野，唯一能見的事物就是潦草搭建的棚屋。這些木屋會在多種情況下出現，有時可以提供臨時的庇護。流浪者們對木屋的一手觀察資料提到，這些屋子裡空空如也，沒有任何傢俱、家電的跡象，也看不出其中曾有過裝潢。由於該層級黑暗的特性，非常建議流浪者們帶上一支手電筒行事。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7DE56D78D309C5D2.quest_desc: ["{image:backrooms:textures/card/a1f8174f5f60.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不穩定&r", "&#CC3333◆&r &l少量實體&r", "", "Level 305 是一片不存在晝夜循環的永暗森林。該層級的主體為黑暗所籠罩，齊腰高的濃霧遮擋住了視野，唯一能見的事物就是潦草搭建的棚屋。這些木屋會在多種情況下出現，有時可以提供臨時的庇護。流浪者們對木屋的一手觀察資料提到，這些屋子裡空空如也，沒有任何傢俱、家電的跡象，也看不出其中曾有過裝潢。由於該層級黑暗的特性，非常建議流浪者們帶上一支手電筒行事。", "", "墮入黑暗：永夜的枯林。&c那條河不是水&r，笑魘很多。", "", "&a&l紀錄過的走法&r", "・小屋裡還溫著的烤爐，聞得到麵包香", "・黑藤整個鑽進樹皮裡的那種樹，用身體貼上去", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.76F8080B7FEFD14F.title: "抵達 Level 305"
 	quest.71986E7990047260.title: "Level 306（尚無紀錄）"
 	quest.71986E7990047260.quest_subtitle: "M.E.G. 層級檔案"
@@ -1354,35 +1354,35 @@
 	task.0C270C1E62DD1826.title: "抵達 Level 306"
 	quest.021F12A3F199E0F4.title: "Level 307「蛇怪巢室」"
 	quest.021F12A3F199E0F4.quest_subtitle: "M.E.G. 層級檔案"
-	quest.021F12A3F199E0F4.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l極度危險實體&r", "", "Level 307是一條長達6公里（約4英里）的爬行動物與兩棲動物展示長廊。該層級常年籠罩在極端潮溼的環境中，地面上遍佈著泛綠的髒汙水窪。當流浪者進入時，身後的入口總會詭異地變成上鎖的門扉——無論原始入口的形態或位置如何。更凸顯其選擇性非歐幾里得特性的是：當抵達終點展廳時，出口會再度異變為懸掛塑料防撞鏈的加寬門洞。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.021F12A3F199E0F4.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l極度危險實體&r", "", "Level 307是一條長達6公里（約4英里）的爬行動物與兩棲動物展示長廊。該層級常年籠罩在極端潮溼的環境中，地面上遍佈著泛綠的髒汙水窪。當流浪者進入時，身後的入口總會詭異地變成上鎖的門扉——無論原始入口的形態或位置如何。更凸顯其選擇性非歐幾里得特性的是：當抵達終點展廳時，出口會再度異變為懸掛塑料防撞鏈的加寬門洞。", "", "蛇怪巢室：很長很長的爬蟲館。走到底，別回頭看。", "", "&a&l紀錄過的走法&r", "・穿過最後一間展廳的塑膠門簾，回到進來的地方", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5A23C475BA19B129.title: "抵達 Level 307"
 	quest.5CBCBCFBD4B8DAC0.title: "Level 308「生命之力」"
 	quest.5CBCBCFBD4B8DAC0.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5CBCBCFBD4B8DAC0.quest_desc: ["{image:backrooms:textures/card/08b37ebb74ae.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極微環境危害&r", "", "Level 308包含一片荒漠以及一處位於其中心的綠洲。層級擁有正常的晝夜循環，然而不同於尋常沙漠，即使處於夜晚，level 308的溫度也不會改變。這導致了層級內溫度永處於約30℃。由於層級內的溫暖環境，以及Level 308內的特殊現象，若流浪者攜帶了水，則其消散速率會加快，且流浪者有概率更快感到口渴。正因如此，流浪者在穿行此層級時需攜帶足量飲用水。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5CBCBCFBD4B8DAC0.quest_desc: ["{image:backrooms:textures/card/08b37ebb74ae.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極微環境危害&r", "", "Level 308包含一片荒漠以及一處位於其中心的綠洲。層級擁有正常的晝夜循環，然而不同於尋常沙漠，即使處於夜晚，level 308的溫度也不會改變。這導致了層級內溫度永處於約30℃。由於層級內的溫暖環境，以及Level 308內的特殊現象，若流浪者攜帶了水，則其消散速率會加快，且流浪者有概率更快感到口渴。正因如此，流浪者在穿行此層級時需攜帶足量飲用水。", "", "生命之力：沙漠裡唯一的綠洲。", "", "&a&l紀錄過的走法&r", "・離開綠洲，一直往沙漠深處走", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.32F9F5DBB5C55211.title: "抵達 Level 308"
 	quest.575C8F9C4AE7432B.title: "Level 309「霧與行途」"
 	quest.575C8F9C4AE7432B.quest_subtitle: "M.E.G. 層級檔案"
-	quest.575C8F9C4AE7432B.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 309 是後室的第310層，外觀表現為一森林，植被生物覆蓋密集。森林中最常見的樹木為白樺木，但也可以發現其他的品種。 Level 309 內的土壤肥沃，可供大部分花草生長，也可以種植作物。 有許多流浪者報告稱他們在層級內為繞圈而非直線行走，因此 Level 309 被認定為非歐幾里得空間。層級內地勢平坦，但偶爾也會出現小山。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.575C8F9C4AE7432B.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 309 是後室的第310層，外觀表現為一森林，植被生物覆蓋密集。森林中最常見的樹木為白樺木，但也可以發現其他的品種。 Level 309 內的土壤肥沃，可供大部分花草生長，也可以種植作物。 有許多流浪者報告稱他們在層級內為繞圈而非直線行走，因此 Level 309 被認定為非歐幾里得空間。層級內地勢平坦，但偶爾也會出現小山。", "", "行途：沿著木板路走，走越久去得越遠。離開路，霧會變濃。", "", "&a&l紀錄過的走法&r", "・一直走在木板路上，走得夠遠就會換地方", "・爬上掛著向上箭頭的那棵樹", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.22215BE391FF1DF2.title: "抵達 Level 309"
 	quest.2A5303A1EBA160A0.title: "Level 310「反常之城」"
 	quest.2A5303A1EBA160A0.quest_subtitle: "M.E.G. 層級檔案"
-	quest.2A5303A1EBA160A0.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l環境危害&r", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l潛在異常實體&r", "", "Level 310 是一系列嚴重受損的城區，延伸跨越兩個相對的平面，兩者之間相距約三公里。這兩個平面垂直放置，一個懸於另一個之上，使得遠處對面的城市景象顯得朦朧。流浪者進入時可能出現在任意一側；然而，要確切判斷自己在哪一側十分困難——尤其是結伴進入時，因為出現在兩側的概率是均等的。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2A5303A1EBA160A0.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l環境危害&r", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l潛在異常實體&r", "", "Level 310 是一系列嚴重受損的城區，延伸跨越兩個相對的平面，兩者之間相距約三公里。這兩個平面垂直放置，一個懸於另一個之上，使得遠處對面的城市景象顯得朦朧。流浪者進入時可能出現在任意一側；然而，要確切判斷自己在哪一側十分困難——尤其是結伴進入時，因為出現在兩側的概率是均等的。", "", "反常之城：頭頂上還有一座倒過來的城，中間是一顆裂開的燈泡。", "", "&a&l紀錄過的走法&r", "・碎磚堆裡踩起來不太穩的地方", "・路口的人孔蓋", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.59F852C86AA3B19E.title: "抵達 Level 310"
 	quest.15186371AB8C5D63.title: "Level 311「黃室」"
 	quest.15186371AB8C5D63.quest_subtitle: "M.E.G. 層級檔案"
-	quest.15186371AB8C5D63.quest_desc: ["{image:backrooms:textures/card/912e931e7758.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l新近發現&r", "&#CCCCCC◆&r &l不穩定&r", "&#CCCCCC◆&r &l極難逃離&r", "", "可通過觸摸Level 0牆紙上近乎無法察覺的更黃部分切入Level 311。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.15186371AB8C5D63.quest_desc: ["{image:backrooms:textures/card/912e931e7758.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l新近發現&r", "&#CCCCCC◆&r &l不穩定&r", "&#CCCCCC◆&r &l極難逃離&r", "", "可通過觸摸Level 0牆紙上近乎無法察覺的更黃部分切入Level 311。", "", "黃室：跟 Level 0 一模一樣，只是更黃。衝向那塊標誌。", "", "&a&l紀錄過的走法&r", "・全速衝進那塊大得離譜的標誌", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1FCC8CBA21171CF3.title: "抵達 Level 311"
 	quest.69035994F5D877E7.title: "Level 312「永別了，人類」"
 	quest.69035994F5D877E7.quest_subtitle: "M.E.G. 層級檔案"
-	quest.69035994F5D877E7.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l穩定&r", "&#F7E375◆&r &l實體絕跡&r", "", "Level 312 中的實驗室設備架，其上井然有序地放置有清潔的錐形瓶和量筒。Level 312 是一座面積約為 30m 的小型生物安全實驗室，其內部設備數量龐大，包括多個通風櫥、實驗臺，以及一整套分子生物學分析儀器。整個實驗室看似仍嶄新，可其中的大部分實驗設備均有使用過的痕跡。值得注意的是，主入口的正對面有一條橫幅，雖字跡已然斑駁，但仍能辨認出“人類必將勝利”。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.69035994F5D877E7.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l穩定&r", "&#F7E375◆&r &l實體絕跡&r", "", "Level 312 中的實驗室設備架，其上井然有序地放置有清潔的錐形瓶和量筒。Level 312 是一座面積約為 30m 的小型生物安全實驗室，其內部設備數量龐大，包括多個通風櫥、實驗臺，以及一整套分子生物學分析儀器。整個實驗室看似仍嶄新，可其中的大部分實驗設備均有使用過的痕跡。值得注意的是，主入口的正對面有一條橫幅，雖字跡已然斑駁，但仍能辨認出“人類必將勝利”。", "", "永別了，人類：小小的實驗室，橫幅寫著「人類必將勝利」。", "", "&a&l紀錄過的走法&r", "・從進來的那扇門回去", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.4EEC5D34EC678572.title: "抵達 Level 312"
 	quest.5A724C09E1284A38.title: "Level 313「幻境溫室」"
 	quest.5A724C09E1284A38.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5A724C09E1284A38.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 313完全由互相聯通的線性走廊組成，建築風格類似於溫室。若精確來說，更類似於舉辦特殊活動的溫室。所以進入Level 313的流浪者可以在各處發現大量的傢俱。其中較為常見的傢俱有椅子、桌子、以及與前廳基本相同的用於種植植被的花盆。偶爾也可以見到掛在裸露的槓桿上或屋簷下的LED燈線。該層級的地面由一條筆直且位於中央的石質通道和與之相連的小道組成。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5A724C09E1284A38.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 313完全由互相聯通的線性走廊組成，建築風格類似於溫室。若精確來說，更類似於舉辦特殊活動的溫室。所以進入Level 313的流浪者可以在各處發現大量的傢俱。其中較為常見的傢俱有椅子、桌子、以及與前廳基本相同的用於種植植被的花盆。偶爾也可以見到掛在裸露的槓桿上或屋簷下的LED燈線。該層級的地面由一條筆直且位於中央的石質通道和與之相連的小道組成。", "", "霧裡的玻璃溫室，沒有盡頭，也沒有客人。", "", "&a&l紀錄過的走法&r", "・待到昏倒為止", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1C9D1E889E7E38EE.title: "抵達 Level 313"
 	quest.23AAEEC0D7997FCA.title: "Level 314「‘伊甸園’計劃」"
 	quest.23AAEEC0D7997FCA.quest_subtitle: "M.E.G. 層級檔案"
-	quest.23AAEEC0D7997FCA.quest_desc: ["{image:backrooms:textures/card/7c0aac42c1e2.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l不存在&r", "&#CCCCCC◆&r &l缺失物質&r", "&#CCCCCC◆&r &l不適合生命存在&r", "", "Level 314由一片大小未知的真空空間組成，但據推測是有限的。本層級的唯一一次機器人勘探，則揭示出這片空間內不存在任何形式的物質與能量。本層級完全黑暗，而光照則顯露不出任何事物，因為這裡沒有能反射光照的東西。首個進入本層級的探測器上的加速度計及磁強計上沒有讀數，表明本層級沒有絲毫的重力及磁場。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.23AAEEC0D7997FCA.quest_desc: ["{image:backrooms:textures/card/7c0aac42c1e2.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l不存在&r", "&#CCCCCC◆&r &l缺失物質&r", "&#CCCCCC◆&r &l不適合生命存在&r", "", "Level 314由一片大小未知的真空空間組成，但據推測是有限的。本層級的唯一一次機器人勘探，則揭示出這片空間內不存在任何形式的物質與能量。本層級完全黑暗，而光照則顯露不出任何事物，因為這裡沒有能反射光照的東西。首個進入本層級的探測器上的加速度計及磁強計上沒有讀數，表明本層級沒有絲毫的重力及磁場。", "", "「伊甸園」計畫：什麼都沒有。&c理智掉得很快。&r", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0FFAFCE5F6FA5516.title: "抵達 Level 314"
 	quest.3B82C2C47B719755.title: "Level 315（尚無紀錄）"
 	quest.3B82C2C47B719755.quest_subtitle: "M.E.G. 層級檔案"
@@ -1394,7 +1394,7 @@
 	task.11003F92BAD9EBA4.title: "抵達 Level 316"
 	quest.54406C70F53DB2E6.title: "Level 317「霓虹沙壺球」"
 	quest.54406C70F53DB2E6.quest_subtitle: "M.E.G. 層級檔案"
-	quest.54406C70F53DB2E6.quest_desc: ["{image:backrooms:textures/card/b5f2f2c91fa0.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l娛樂場所&r", "&#CCA036◆&r &l複雜謎題&r", "&#CCA036◆&r &l豐厚獎勵&r", "", "Level 317是一個怪異的、像是實驗室的設施。該層級內的所有傢俱和建築物均呈現以黑色為主色調，外框為亮藍色霓虹燈的樣式。該層級被分為兩部分——控制室和大廳。Level 317的控制室像是一個在窗邊有著長櫃檯的空曠的巡洋艦控制甲板，它擁有一個附屬於中心的D-pad。房間的後方是一個未被觀察到載重限制的電梯。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.54406C70F53DB2E6.quest_desc: ["{image:backrooms:textures/card/b5f2f2c91fa0.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l娛樂場所&r", "&#CCA036◆&r &l複雜謎題&r", "&#CCA036◆&r &l豐厚獎勵&r", "", "Level 317是一個怪異的、像是實驗室的設施。該層級內的所有傢俱和建築物均呈現以黑色為主色調，外框為亮藍色霓虹燈的樣式。該層級被分為兩部分——控制室和大廳。Level 317的控制室像是一個在窗邊有著長櫃檯的空曠的巡洋艦控制甲板，它擁有一個附屬於中心的D-pad。房間的後方是一個未被觀察到載重限制的電梯。", "", "霓虹沙壺球：黑色設施、藍色霓虹，窗外是一座巨大的遊戲盤。", "", "&a&l紀錄過的走法&r", "・大廳的電梯，會停在任何一個有電梯的層級", "・洗手間裡畫著倒五芒星的鏡子", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.28A36A7DB06400B1.title: "抵達 Level 317"
 	quest.0A91D0AF82BD55F3.title: "Level 318（尚無紀錄）"
 	quest.0A91D0AF82BD55F3.quest_subtitle: "M.E.G. 層級檔案"
@@ -1406,19 +1406,19 @@
 	task.66D8DD19FC26F277.title: "抵達 Level 319"
 	quest.3B83609F1285B358.title: "Level 320「娛樂天地，全新升級！」"
 	quest.3B83609F1285B358.quest_subtitle: "M.E.G. 層級檔案"
-	quest.3B83609F1285B358.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 320是一個邊長200米的遊樂園。你進入這個層級時處在它的入口外。入口崗亭有著一名售票員。崗亭位於一個標著“娛樂天地”幾個發光大字的大拱廊之下。進入遊樂園的方法與進入Level 30中溫室的方法相同。詢問有關報名費的事務，便可參加抽獎。食品車會免費“售賣”食物與油炸杏仁水。所有遊樂項目均不收費，因為你會佩戴著一個你記憶中不曾擁有的古怪腕帶。這就是“免費通行”腕帶。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3B83609F1285B358.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 320是一個邊長200米的遊樂園。你進入這個層級時處在它的入口外。入口崗亭有著一名售票員。崗亭位於一個標著“娛樂天地”幾個發光大字的大拱廊之下。進入遊樂園的方法與進入Level 30中溫室的方法相同。詢問有關報名費的事務，便可參加抽獎。食品車會免費“售賣”食物與油炸杏仁水。所有遊樂項目均不收費，因為你會佩戴著一個你記憶中不曾擁有的古怪腕帶。這就是“免費通行”腕帶。", "", "娛樂天地：海灘上的老遊樂園，雲霄飛車從最高點斷掉。", "", "&a&l紀錄過的走法&r", "・背對大門一直走，直到看不見樂園", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0ED5E956E3D370BD.title: "抵達 Level 320"
 	quest.5E03300B4068C89F.title: "Level 321「無垠藝術工作室」"
 	quest.5E03300B4068C89F.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5E03300B4068C89F.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 321 看似無窮無盡，內部遍佈色彩斑斕的走廊，還有許多中小型房間。較大的房間裡往往陳設著老舊的動畫設備、分鏡臺，以及弗萊舍時代風格角色的海報。牆面也常以紅、藍、黃、白四色瓷磚鋪就。與大多數層級不同，這裡的走廊在功能上更接近道路，佈局近乎網格狀，十分易於穿行。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5E03300B4068C89F.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 321 看似無窮無盡，內部遍佈色彩斑斕的走廊，還有許多中小型房間。較大的房間裡往往陳設著老舊的動畫設備、分鏡臺，以及弗萊舍時代風格角色的海報。牆面也常以紅、藍、黃、白四色瓷磚鋪就。與大多數層級不同，這裡的走廊在功能上更接近道路，佈局近乎網格狀，十分易於穿行。", "", "無垠藝術工作室：彩色走廊、畫室和三〇年代的卡通海報。", "", "&a&l紀錄過的走法&r", "・刻著麥穗和鎚子的門", "・切進畫架上的風景", "・打開冰箱，裡面比外面大", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.66860749CBF9A9C4.title: "抵達 Level 321"
 	quest.7FCB8339D19F4C8F.title: "Level 322「不可辨認的圖案」"
 	quest.7FCB8339D19F4C8F.quest_subtitle: "M.E.G. 層級檔案"
-	quest.7FCB8339D19F4C8F.quest_desc: ["{image:backrooms:textures/card/7ceaf68a5e38.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l非實體危害&r", "", "Level 322 由未知數量的相互間隔的房間與走廊組成，與 Level 0 較為相似。兩層級的建築佈局類似，但不同之處在於 Level 322 並非線性空間。 就像 Level 0 一樣，Level 322 的房間或走廊內完全不存在物品或實體。但兩層級仍明顯存在差異。其中一條差異便是 Level 322 的牆壁與天花板，（偶爾也會有長一點的走廊）均著不同的顏色。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7FCB8339D19F4C8F.quest_desc: ["{image:backrooms:textures/card/7ceaf68a5e38.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l非實體危害&r", "", "Level 322 由未知數量的相互間隔的房間與走廊組成，與 Level 0 較為相似。兩層級的建築佈局類似，但不同之處在於 Level 322 並非線性空間。 就像 Level 0 一樣，Level 322 的房間或走廊內完全不存在物品或實體。但兩層級仍明顯存在差異。其中一條差異便是 Level 322 的牆壁與天花板，（偶爾也會有長一點的走廊）均著不同的顏色。", "", "不可辨認的圖案：十三公尺高的故障牆。&c不要一直盯著看。&r碰綠色就能離開。", "", "&a&l紀錄過的走法&r", "・被閃到昏倒", "・碰任何綠色的東西", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.67669863345D1F4F.title: "抵達 Level 322"
 	quest.78E914EA073F0265.title: "Level 323「島嶼使用政策」"
 	quest.78E914EA073F0265.quest_subtitle: "M.E.G. 層級檔案"
-	quest.78E914EA073F0265.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "Level 323是一片廣袤的海洋，附近有大量的中小島嶼。目前，人們相信Level 323中的島嶼都是海底火山噴發的產物，因為它的主要成分為玄武岩，以及一次對海床的勘探表明，在水下約100英尺處有火山口存在。目前所有的火山均為休眠火山或死火山，因此人們認為新島嶼不會再形成。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.78E914EA073F0265.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "Level 323是一片廣袤的海洋，附近有大量的中小島嶼。目前，人們相信Level 323中的島嶼都是海底火山噴發的產物，因為它的主要成分為玄武岩，以及一次對海床的勘探表明，在水下約100英尺處有火山口存在。目前所有的火山均為休眠火山或死火山，因此人們認為新島嶼不會再形成。", "", "島嶼使用政策：上百座玄武岩島，其中一座蓋了排綠水的工廠。", "", "&a&l紀錄過的走法&r", "・往外海一直航行", "・在海上被暴風雨追上", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.4E7B66661C10CC9F.title: "抵達 Level 323"
 	quest.33257C19EEC6B3A5.title: "Level 324（尚無紀錄）"
 	quest.33257C19EEC6B3A5.quest_subtitle: "M.E.G. 層級檔案"
@@ -1426,15 +1426,15 @@
 	task.095C8D0EC13AE177.title: "抵達 Level 324"
 	quest.2BACA6EB7F620EBA.title: "Level 325「繁榮城」"
 	quest.2BACA6EB7F620EBA.quest_subtitle: "M.E.G. 層級檔案"
-	quest.2BACA6EB7F620EBA.quest_desc: ["{image:backrooms:textures/card/d868f69385b5.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l非實體危害&r", "", "Level 325，別稱“繁榮城”，是一片由不斷延長的摩天大樓構成的無限鋼筋叢林。每棟建築都被獨特的竹製腳手架包裹，其密集結構令人聯想到香港，塑造了層級的標誌性景觀。腳手架如同活物般向上延展，無縫銜接新樓層的建造。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.2BACA6EB7F620EBA.quest_desc: ["{image:backrooms:textures/card/d868f69385b5.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l非實體危害&r", "", "Level 325，別稱“繁榮城”，是一片由不斷延長的摩天大樓構成的無限鋼筋叢林。每棟建築都被獨特的竹製腳手架包裹，其密集結構令人聯想到香港，塑造了層級的標誌性景觀。腳手架如同活物般向上延展，無縫銜接新樓層的建造。", "", "繁榮城：整座城都包在竹棚和綠網裡，施工從來沒停過。", "", "&a&l紀錄過的走法&r", "・鷹架大樓地下室的門", "・鷹架大樓地下室的門（很少見）", "・還在放音樂的冰淇淋車", "・坐進路邊的廢車", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.3D62DFA7B04C5828.title: "抵達 Level 325"
 	quest.689F6B4BCE024CC7.title: "Level 326「焦土前線」"
 	quest.689F6B4BCE024CC7.quest_subtitle: "M.E.G. 層級檔案"
-	quest.689F6B4BCE024CC7.quest_desc: ["{image:backrooms:textures/card/c7d4f2d8574f.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性質未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明實體&r", "", "你從眼前的實驗室殘骸漫步而過，感到昏頭脹腦。不到一個月之前，你還知道這地方是研究反衰退武器的“最後陣線”。直到所有的通訊都被毫無預兆地切斷。從你營地來的人們傳言道衰退已經將他們盡數吞噬了；其他人則相信他們找到了出口。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.689F6B4BCE024CC7.quest_desc: ["{image:backrooms:textures/card/c7d4f2d8574f.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l性質未解明&r", "&#CCCCCC◆&r &l信息未知&r", "&#CCCCCC◆&r &l未探明實體&r", "", "你從眼前的實驗室殘骸漫步而過，感到昏頭脹腦。不到一個月之前，你還知道這地方是研究反衰退武器的“最後陣線”。直到所有的通訊都被毫無預兆地切斷。從你營地來的人們傳言道衰退已經將他們盡數吞噬了；其他人則相信他們找到了出口。", "", "焦土前線：深綠色的老病房，設計圖上全是同一座塔。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.37D85E9DC85C7AAA.title: "抵達 Level 326"
 	quest.66B2058FEEFB5357.title: "Level 327「聯合行動」"
 	quest.66B2058FEEFB5357.quest_subtitle: "M.E.G. 層級檔案"
-	quest.66B2058FEEFB5357.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l實體絕跡&r", "", "Level 327的外觀為現代住宅的二層，包含眾多無終止的狹窄走廊，走廊兩側有房間相鄰。額外地，層級內也可發現樓梯，其可能通向層級的另一區域，那裡有透亮的窗戶與更為寬廣的走廊。隨著層級延伸，室內設計風格卻了無變動，保持一致。房間與走廊的牆壁均是由混凝土構成，且被刷上淡白色，一直延伸到天花板。在走廊內，淡色牆壁上有一條橫向貫穿的石英線，這是其設計的一部分。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.66B2058FEEFB5357.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l實體絕跡&r", "", "Level 327的外觀為現代住宅的二層，包含眾多無終止的狹窄走廊，走廊兩側有房間相鄰。額外地，層級內也可發現樓梯，其可能通向層級的另一區域，那裡有透亮的窗戶與更為寬廣的走廊。隨著層級延伸，室內設計風格卻了無變動，保持一致。房間與走廊的牆壁均是由混凝土構成，且被刷上淡白色，一直延伸到天花板。在走廊內，淡色牆壁上有一條橫向貫穿的石英線，這是其設計的一部分。", "", "聯合行動：一棟沒有盡頭的房子的二樓。床底下特別深。", "", "&a&l紀錄過的走法&r", "・爬進床底下", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.16E892496C1C1261.title: "抵達 Level 327"
 	quest.1CA4C3B21A546229.title: "Level 328（尚無紀錄）"
 	quest.1CA4C3B21A546229.quest_subtitle: "M.E.G. 層級檔案"
@@ -1446,7 +1446,7 @@
 	task.249994C3892D554F.title: "抵達 Level 329"
 	quest.451AF08E80AC1757.title: "Level 330「一抹色彩」"
 	quest.451AF08E80AC1757.quest_subtitle: "M.E.G. 層級檔案"
-	quest.451AF08E80AC1757.quest_desc: ["{image:backrooms:textures/card/eae543b0390c.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l不安全&r", "&#CCA036◆&r &l危險的體態變化&r", "&#CCA036◆&r &l人類禁止進入！！！&r", "", "層級本身具有一種獨特的效果影響，使得周遭的環境看起來像手繪一般，而 2D 平面的物體將會豎立並佔有立體的空間。該影響同樣會對流浪者在此層級中行動時遇到的實體起效。然而，流浪者們會發現自己和其他人的身體仍保持正常。由於在某一特定距離之外，顏色將會褪入一片漆黑之中，所以流浪者只能看見其周圍一定距離之內的地方。因此，無法理論計算或實地測量該層級的佔地大小。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.451AF08E80AC1757.quest_desc: ["{image:backrooms:textures/card/eae543b0390c.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l不安全&r", "&#CCA036◆&r &l危險的體態變化&r", "&#CCA036◆&r &l人類禁止進入！！！&r", "", "層級本身具有一種獨特的效果影響，使得周遭的環境看起來像手繪一般，而 2D 平面的物體將會豎立並佔有立體的空間。該影響同樣會對流浪者在此層級中行動時遇到的實體起效。然而，流浪者們會發現自己和其他人的身體仍保持正常。由於在某一特定距離之外，顏色將會褪入一片漆黑之中，所以流浪者只能看見其周圍一定距離之內的地方。因此，無法理論計算或實地測量該層級的佔地大小。", "", "一抹色彩：小孩畫的紙板世界。&c別待超過兩小時。&r", "", "&a&l紀錄過的走法&r", "・跟房子連在一起的門，每一扇都通往固定的地方", "・獨自立在草地上的門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.173550DA2527D434.title: "抵達 Level 330"
 	quest.246C72932156E0BC.title: "Level 331（尚無紀錄）"
 	quest.246C72932156E0BC.quest_subtitle: "M.E.G. 層級檔案"
@@ -1458,7 +1458,7 @@
 	task.3F93A841423E6C94.title: "抵達 Level 332"
 	quest.184395F58920FEF5.title: "Level 333「房中房」"
 	quest.184395F58920FEF5.quest_subtitle: "M.E.G. 層級檔案"
-	quest.184395F58920FEF5.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 333表現為一間普通白色房間，中間的支架上放有一個房間的微縮模型。這個微型房間似乎是大房間的某種模型。流浪者可以看到裡面有縮小版的自己和房間裡其他物件。所有放進微型房間的物品都會等比例放大並出現在大房間裡。你也可以把自己的手伸進微型房間裡，這會使你的手以放大的比例出現在大房間。這一現象能產生許多怪異效果。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.184395F58920FEF5.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 333表現為一間普通白色房間，中間的支架上放有一個房間的微縮模型。這個微型房間似乎是大房間的某種模型。流浪者可以看到裡面有縮小版的自己和房間裡其他物件。所有放進微型房間的物品都會等比例放大並出現在大房間裡。你也可以把自己的手伸進微型房間裡，這會使你的手以放大的比例出現在大房間。這一現象能產生許多怪異效果。", "", "房中房：房間中央擺著這個房間的模型。", "", "&a&l紀錄過的走法&r", "・待夠久就會被放回去", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.6624FF95BA38C822.title: "抵達 Level 333"
 	quest.50DE9140EAA789D7.title: "Level 334（尚無紀錄）"
 	quest.50DE9140EAA789D7.quest_subtitle: "M.E.G. 層級檔案"
@@ -1466,7 +1466,7 @@
 	task.0C0E8841D6CBDA25.title: "抵達 Level 334"
 	quest.6E3252B91A0D0743.title: "Level 335「醒醒。」"
 	quest.6E3252B91A0D0743.quest_subtitle: "M.E.G. 層級檔案"
-	quest.6E3252B91A0D0743.quest_desc: ["{image:backrooms:textures/card/dd41f8f2938e.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l醒醒&r", "&#CCA036◆&r &l醒醒&r", "&#CCA036◆&r &l醒醒&r", "", "你發現自己身在一處隱約熟悉的地方。這裡十分接近你的故鄉，然而無物是真正完美的。記憶細節十分艱難，但是身旁的事物似乎與記憶中的場景相差無幾。然而即使記憶事物難如登天，你醒後仍舊發現身旁有些事物並非完美吻合。你房屋的位置可能與真正位置有些許錯位，你所處街道的名稱也許略微謬誤，房屋間距大概比以前多一米、或是少一米，亦或者也許腳下地面的觸感不同？你甚至還記得你家屋頂的顏色嗎？", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6E3252B91A0D0743.quest_desc: ["{image:backrooms:textures/card/dd41f8f2938e.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l醒醒&r", "&#CCA036◆&r &l醒醒&r", "&#CCA036◆&r &l醒醒&r", "", "你發現自己身在一處隱約熟悉的地方。這裡十分接近你的故鄉，然而無物是真正完美的。記憶細節十分艱難，但是身旁的事物似乎與記憶中的場景相差無幾。然而即使記憶事物難如登天，你醒後仍舊發現身旁有些事物並非完美吻合。你房屋的位置可能與真正位置有些許錯位，你所處街道的名稱也許略微謬誤，房屋間距大概比以前多一米、或是少一米，亦或者也許腳下地面的觸感不同？你甚至還記得你家屋頂的顏色嗎？", "", "醒醒。：很像你小時候的社區，但每棟都有點不對。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.6CFC6A3F3F88076B.title: "抵達 Level 335"
 	quest.1BE3FDA7B3CD6BBE.title: "Level 336（尚無紀錄）"
 	quest.1BE3FDA7B3CD6BBE.quest_subtitle: "M.E.G. 層級檔案"
@@ -1474,7 +1474,7 @@
 	task.56666270D17749A4.title: "抵達 Level 336"
 	quest.44AFC6570D7050F9.title: "Level 337「狹室」"
 	quest.44AFC6570D7050F9.quest_subtitle: "M.E.G. 層級檔案"
-	quest.44AFC6570D7050F9.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l不穩定&r", "&#F5B23D◆&r &l實體絕跡&r", "", "Level 337 是一片由狹長通道構成的無盡網絡，被漆成淺黃與白色調。牆壁上排布著小型燈具，散發出柔和溫暖的黃光，讓人聯想到 Level 0。但這裡的光線表現十分怪異：影子會變得過分纖細、伸得極長，甚至徹底消失；牆面對光線的反射十分均勻，使得通道看起來平坦，幾乎是兩面的。兩側牆壁間距極近，勉強不到一米。 隨著時間推移，牆壁會不斷向內收攏。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.44AFC6570D7050F9.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l不穩定&r", "&#F5B23D◆&r &l實體絕跡&r", "", "Level 337 是一片由狹長通道構成的無盡網絡，被漆成淺黃與白色調。牆壁上排布著小型燈具，散發出柔和溫暖的黃光，讓人聯想到 Level 0。但這裡的光線表現十分怪異：影子會變得過分纖細、伸得極長，甚至徹底消失；牆面對光線的反射十分均勻，使得通道看起來平坦，幾乎是兩面的。兩側牆壁間距極近，勉強不到一米。 隨著時間推移，牆壁會不斷向內收攏。", "", "狹室：不到一公尺寬的走廊。&c綠色出口牌下的樓梯別下去。&r", "", "&a&l紀錄過的走法&r", "・蹲在舊床墊邊，睡著為止", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1E192A9BA1CC84A6.title: "抵達 Level 337"
 	quest.0D47936700CA0FDE.title: "Level 338（尚無紀錄）"
 	quest.0D47936700CA0FDE.quest_subtitle: "M.E.G. 層級檔案"
@@ -1486,7 +1486,7 @@
 	task.176086D59CB9523C.title: "抵達 Level 339"
 	quest.73976D9D82634A9F.title: "Level 340「史上最大最惡騙局」"
 	quest.73976D9D82634A9F.quest_subtitle: "M.E.G. 層級檔案"
-	quest.73976D9D82634A9F.quest_desc: ["{image:backrooms:textures/card/7c0aac42c1e2.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l疑似不存在&r", "&#CCCCCC◆&r &l信息來源不可靠&r", "&#CCCCCC◆&r &l無法進入&r", "", "要我說的話，整個採訪中最有意思的部分就在於聽這幫人信誓旦旦地跟我扯淡說Level 340是可以進去的。幾乎每一個被問到的人都堅定地相信這個層級絕對存在，但甚至沒有一個人能說出個具體的入口。我真的很好奇，為什麼人類對這種空穴來風的荒謬理論總是會信以為真？我很自信這個層級根本不存在，所以自然也沒什麼出入口可言，這一部分我就省略了。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.73976D9D82634A9F.quest_desc: ["{image:backrooms:textures/card/7c0aac42c1e2.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &l疑似不存在&r", "&#CCCCCC◆&r &l信息來源不可靠&r", "&#CCCCCC◆&r &l無法進入&r", "", "要我說的話，整個採訪中最有意思的部分就在於聽這幫人信誓旦旦地跟我扯淡說Level 340是可以進去的。幾乎每一個被問到的人都堅定地相信這個層級絕對存在，但甚至沒有一個人能說出個具體的入口。我真的很好奇，為什麼人類對這種空穴來風的荒謬理論總是會信以為真？我很自信這個層級根本不存在，所以自然也沒什麼出入口可言，這一部分我就省略了。", "", "史上最大最惡騙局：這一層不存在。每個人說的都不一樣。", "", "&a&l紀錄過的走法&r", "・這個層級不存在，所以也沒有出口", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.30B2DE8E211368BB.title: "抵達 Level 340"
 	quest.263EDBE70E80E061.title: "Level 341（尚無紀錄）"
 	quest.263EDBE70E80E061.quest_subtitle: "M.E.G. 層級檔案"
@@ -1498,7 +1498,7 @@
 	task.180F6E9D41BB42C4.title: "抵達 Level 342"
 	quest.3C34C30784652553.title: "Level 343「想要能跨越麻煩層級的通訊工具？」"
 	quest.3C34C30784652553.quest_subtitle: "M.E.G. 層級檔案"
-	quest.3C34C30784652553.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "昏暗、灰階的石質沙漠，地面毫無起伏，天空被不透明的雲層蓋住。沒有光源卻看得清楚，也沒有影子。WiFi 在這裡長期存在。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.3C34C30784652553.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "昏暗、灰階的石質沙漠，地面毫無起伏，天空被不透明的雲層蓋住。沒有光源卻看得清楚，也沒有影子。WiFi 在這裡長期存在。", "", "灰色平原上架滿天線的巨大骸骨。你會活著離開。", "", "&a&l紀錄過的走法&r", "・活下去。來過這裡的人都活著回去了", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0672BEF233C2AF60.title: "抵達 Level 343"
 	quest.337BB6FF7E8CBF56.title: "Level 344（尚無紀錄）"
 	quest.337BB6FF7E8CBF56.quest_subtitle: "M.E.G. 層級檔案"
@@ -1506,7 +1506,7 @@
 	task.1DCA3092B0BB5070.title: "抵達 Level 344"
 	quest.75DEB146CF8BA0F6.title: "Level 345「閾限森林」"
 	quest.75DEB146CF8BA0F6.quest_subtitle: "M.E.G. 層級檔案"
-	quest.75DEB146CF8BA0F6.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "“胡鬧廁所”是閾限森林最狂野刺激的遊樂設施，沒有任何標記能揭示它內裡的秘密，這間神秘廁所的廬山真面目在你進入裡面一探究竟前，一切都不得而知，它綽號“雷霆之箱”，這間藍色的茅房在任意人員進入其中後便會把門反鎖，開始“倒計時”。十秒鐘後，它將上升，上升，然後飛走！乘坐這個驚險刺激的遊樂設施會給予遊客10張票券的報酬。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.75DEB146CF8BA0F6.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "“胡鬧廁所”是閾限森林最狂野刺激的遊樂設施，沒有任何標記能揭示它內裡的秘密，這間神秘廁所的廬山真面目在你進入裡面一探究竟前，一切都不得而知，它綽號“雷霆之箱”，這間藍色的茅房在任意人員進入其中後便會把門反鎖，開始“倒計時”。十秒鐘後，它將上升，上升，然後飛走！乘坐這個驚險刺激的遊樂設施會給予遊客10張票券的報酬。", "", "閾限森林：森林裡的夜間樂園。流動廁所不要亂開。", "", "&a&l紀錄過的走法&r", "・偷走猜重量攤位的獎品，被趕出樂園", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.4C558B43C11ED947.title: "抵達 Level 345"
 	quest.2E47E43334342733.title: "Level 346（尚無紀錄）"
 	quest.2E47E43334342733.quest_subtitle: "M.E.G. 層級檔案"
@@ -1526,7 +1526,7 @@
 	task.39ABE72614A25F55.title: "抵達 Level 349"
 	quest.0CC750091C8AE321.title: "Level 350「零日」"
 	quest.0CC750091C8AE321.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0CC750091C8AE321.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 350是一處寬廣的異常空間，主要由一片可怖的草甸構成，層級具有一種效應，會降低所有曾擁有色彩之物的飽和度，因此無論何種顏色，在此均不復存在。令人疑惑的是，一切活物的存在跡象都被其對應的人工製品取代了——先前有記錄報導觀測到了精巧而有感知的仿蟲機器。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0CC750091C8AE321.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 350是一處寬廣的異常空間，主要由一片可怖的草甸構成，層級具有一種效應，會降低所有曾擁有色彩之物的飽和度，因此無論何種顏色，在此均不復存在。令人疑惑的是，一切活物的存在跡象都被其對應的人工製品取代了——先前有記錄報導觀測到了精巧而有感知的仿蟲機器。", "", "黑白草地：沒有顏色的山坡，黑盒子其實是屋子。", "", "&a&l紀錄過的走法&r", "・黑盒子屋裡還開著的電腦", "・站在放射性物質旁邊", "・在完全黑暗的角落睡著", "・學校裡的黑板", "・沉進流沙。紀錄上寫著 Level 4402", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.13F60AD2B73A3A8A.title: "抵達 Level 350"
 	quest.65F9FD01A6655C79.title: "Level 351（尚無紀錄）"
 	quest.65F9FD01A6655C79.quest_subtitle: "M.E.G. 層級檔案"
@@ -1534,11 +1534,11 @@
 	task.282809733C7EB9A9.title: "抵達 Level 351"
 	quest.5C2A0C7BE2ECA3AB.title: "Level 352「所言即咎」"
 	quest.5C2A0C7BE2ECA3AB.quest_subtitle: "M.E.G. 層級檔案"
-	quest.5C2A0C7BE2ECA3AB.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "1998年9月25日，bHZsMzUy被發現了。它是一系列隨機生成的儲存間，沒有確定的大小。bHZsMzUy整個層級就是由走廊和兩邊的儲存間所組成，而且儲存間被編上了偽隨機的序號。除了一些丁字路口對面的門和在儲存間門邊的小垃圾箱外，bHZsMzUy中完全沒有可以定向的標識。 bHZsMzUy為一列列存儲單元旁的熒光燈所照亮，或者也有些熒光燈位於層級的牆上。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.5C2A0C7BE2ECA3AB.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "1998年9月25日，bHZsMzUy被發現了。它是一系列隨機生成的儲存間，沒有確定的大小。bHZsMzUy整個層級就是由走廊和兩邊的儲存間所組成，而且儲存間被編上了偽隨機的序號。除了一些丁字路口對面的門和在儲存間門邊的小垃圾箱外，bHZsMzUy中完全沒有可以定向的標識。 bHZsMzUy為一列列存儲單元旁的熒光燈所照亮，或者也有些熒光燈位於層級的牆上。", "", "所言即咎：自助倉儲。找牆腳那個很小的通風口。", "", "&a&l紀錄過的走法&r", "・擠進牆腳那個 38 × 29 公分的通風口", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5054BED5E601BCB9.title: "抵達 Level 352"
 	quest.7C524E6D5304EAD4.title: "Level 353「克萊門特的 公共 私人泳池」"
 	quest.7C524E6D5304EAD4.quest_subtitle: "M.E.G. 層級檔案"
-	quest.7C524E6D5304EAD4.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level C-353是一間美式獨棟別墅，其主要區域是一個面積約為25平方米的游泳池。該層級的時間永遠停止在了下午4：30分，具體原因未知。游泳池的建設較為奢華，其有著花崗岩貼磚，池水澄澈，帶有一種菠蘿味的飄香；泳池旁配備著完好的救援措施，在泳池的四周擺放著一兩張沙灘椅於其配對的白色圓形小桌，外圍則栽種著一兩顆熱帶植物。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.7C524E6D5304EAD4.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level C-353是一間美式獨棟別墅，其主要區域是一個面積約為25平方米的游泳池。該層級的時間永遠停止在了下午4：30分，具體原因未知。游泳池的建設較為奢華，其有著花崗岩貼磚，池水澄澈，帶有一種菠蘿味的飄香；泳池旁配備著完好的救援措施，在泳池的四周擺放著一兩張沙灘椅於其配對的白色圓形小桌，外圍則栽種著一兩顆熱帶植物。", "", "永遠是下午四點半的別墅和泳池。先看規則。", "", "&a&l紀錄過的走法&r", "・別墅的正門", "・翻過圍籬（規則不准）", "・把泳圈帶走", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1E57486AC03DFF3A.title: "抵達 Level 353"
 	quest.01A62E037C8A1F3A.title: "Level 354（尚無紀錄）"
 	quest.01A62E037C8A1F3A.quest_subtitle: "M.E.G. 層級檔案"
@@ -1550,11 +1550,11 @@
 	task.1A7A747426F500B8.title: "抵達 Level 355"
 	quest.0BCB7AD8AA24B765.title: "Level 356「閾限的定義」"
 	quest.0BCB7AD8AA24B765.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0BCB7AD8AA24B765.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "你跨過門檻閾界，從一個非黑即白的世界，進入了一個充滿灰色地帶的世界。邊界變得模糊；你不太清楚一種色調在哪裡結束，另一種又從哪裡開始。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0BCB7AD8AA24B765.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "你跨過門檻閾界，從一個非黑即白的世界，進入了一個充滿灰色地帶的世界。邊界變得模糊；你不太清楚一種色調在哪裡結束，另一種又從哪裡開始。", "", "閾限的定義：每走一段，走廊就變成另一條你好像去過的走廊。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.3525728B6B1602CD.title: "抵達 Level 356"
 	quest.57A8317D73EDF0AE.title: "Level 357「鋼琴室」"
 	quest.57A8317D73EDF0AE.quest_subtitle: "M.E.G. 層級檔案"
-	quest.57A8317D73EDF0AE.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l穩定&r", "&#F7E375◆&r &l實體絕跡&r", "", "一條封閉走廊盡頭的書房：成排書架、一張單人沙發、壁爐，以及正中央的鋼琴。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.57A8317D73EDF0AE.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l穩定&r", "&#F7E375◆&r &l實體絕跡&r", "", "一條封閉走廊盡頭的書房：成排書架、一張單人沙發、壁爐，以及正中央的鋼琴。", "", "鋼琴室：走廊盡頭的書房，壁爐是熱的。", "", "&a&l紀錄過的走法&r", "・走廊另一頭，回飯店的門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.1560AE2942FC4E56.title: "抵達 Level 357"
 	quest.226C5F8FD24B85B3.title: "Level 358（尚無紀錄）"
 	quest.226C5F8FD24B85B3.quest_subtitle: "M.E.G. 層級檔案"
@@ -1566,7 +1566,7 @@
 	task.621AB008B91E4B2B.title: "抵達 Level 359"
 	quest.0573D867CBB6F235.title: "Level 360「往昔嘶喊之廊」"
 	quest.0573D867CBB6F235.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0573D867CBB6F235.quest_desc: ["{image:backrooms:textures/card/3ec236fed853.png width:210 height:28 align:center}", "", "&#CCB794◆&r &l時間異常&r", "&#CCB794◆&r &l祖父悖論&r", "&#CCB794◆&r &l時間循環&r", "", "Level 360，亦稱拱頂廊道，大體以一系列室內廊道的形式呈現，前廳中多種類型的拱頂結構均在該層級有所體現。對M.E.G.考察隊拍攝並上報的多份圖像資料進行深入分析後發現，其中大部分地點的原始記載可追溯至1850至1950年代，而記錄最為詳盡的是被普遍稱為“入口”的結構部分，其建造風格與華盛頓國家座堂高度相似。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0573D867CBB6F235.quest_desc: ["{image:backrooms:textures/card/3ec236fed853.png width:210 height:28 align:center}", "", "&#CCB794◆&r &l時間異常&r", "&#CCB794◆&r &l祖父悖論&r", "&#CCB794◆&r &l時間循環&r", "", "Level 360，亦稱拱頂廊道，大體以一系列室內廊道的形式呈現，前廳中多種類型的拱頂結構均在該層級有所體現。對M.E.G.考察隊拍攝並上報的多份圖像資料進行深入分析後發現，其中大部分地點的原始記載可追溯至1850至1950年代，而記錄最為詳盡的是被普遍稱為“入口”的結構部分，其建造風格與華盛頓國家座堂高度相似。", "", "往昔嘶喊之廊：不同教堂的走廊一段接一段。", "", "&a&l紀錄過的走法&r", "・嵌在柱子之間的金屬門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0A713CF844E26A4B.title: "抵達 Level 360"
 	quest.3F2A12ED51C1E62A.title: "Level 361（尚無紀錄）"
 	quest.3F2A12ED51C1E62A.quest_subtitle: "M.E.G. 層級檔案"
@@ -1578,7 +1578,7 @@
 	task.630CACCA1203690B.title: "抵達 Level 362"
 	quest.1B0607E8EEE1BF8E.title: "Level 363「你作弊了。」"
 	quest.1B0607E8EEE1BF8E.quest_subtitle: "M.E.G. 層級檔案"
-	quest.1B0607E8EEE1BF8E.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "你立即感覺到你摔入地方的混凝土地板的冰冷，堅硬的觸感。而後，摔落造成的疼痛降臨到了你的身上。儘管你看起來不像是有了骨折，你的身體還在盡力使自身恢復正常運作。然而，這不是你第一次意外切出，所以你得以避免出現慌亂的心態。你清楚地記著你在後室的不同經歷，也還持有你用於應對緊急狀態的那些材料。這次摔倒很不幸，但你在此時感到的與其說是恐懼不如說是煩躁。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.1B0607E8EEE1BF8E.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "你立即感覺到你摔入地方的混凝土地板的冰冷，堅硬的觸感。而後，摔落造成的疼痛降臨到了你的身上。儘管你看起來不像是有了骨折，你的身體還在盡力使自身恢復正常運作。然而，這不是你第一次意外切出，所以你得以避免出現慌亂的心態。你清楚地記著你在後室的不同經歷，也還持有你用於應對緊急狀態的那些材料。這次摔倒很不幸，但你在此時感到的與其說是恐懼不如說是煩躁。", "", "你作弊了。：一個房間，穿牆只會回到原地。", "", "&a&l紀錄過的走法&r", "・穿牆只會回到同一個房間。這次你沒辦法作弊", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.6B294EE64C8BE2EA.title: "抵達 Level 363"
 	quest.508387E43A17500D.title: "Level 364（尚無紀錄）"
 	quest.508387E43A17500D.quest_subtitle: "M.E.G. 層級檔案"
@@ -1586,7 +1586,7 @@
 	task.0BB561536D8E1A83.title: "抵達 Level 364"
 	quest.6D33274D6E535FE7.title: "Level 365「你最大的敵人」"
 	quest.6D33274D6E535FE7.quest_subtitle: "M.E.G. 層級檔案"
-	quest.6D33274D6E535FE7.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 365 是一個由走廊所組成的複雜迷宮，這裡沒有房間，只有鏡子。鏡子安裝在這些走廊左邊，右邊或兩邊的牆壁上。耀眼的手電筒光束照進佈滿鏡子的黑暗走廊，變為了無色的萬花筒。有些鏡子如哈哈鏡一般將你所看到的事物盡數扭曲。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.6D33274D6E535FE7.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l不安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l中量實體&r", "", "Level 365 是一個由走廊所組成的複雜迷宮，這裡沒有房間，只有鏡子。鏡子安裝在這些走廊左邊，右邊或兩邊的牆壁上。耀眼的手電筒光束照進佈滿鏡子的黑暗走廊，變為了無色的萬花筒。有些鏡子如哈哈鏡一般將你所看到的事物盡數扭曲。", "", "你最大的敵人：鏡子迷宮。&c別盯著全黑的鏡子。&r電梯裡最安全。", "", "&a&l紀錄過的走法&r", "・照不出你的那面鏡子", "・表面像水一樣的鏡子，穿過去", "・那面高高的銅鏡", "・傳出嘉年華音樂的哈哈鏡", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.4D240FAEA3B4CEE2.title: "抵達 Level 365"
 	quest.13EC510B3665DC53.title: "Level 366（尚無紀錄）"
 	quest.13EC510B3665DC53.quest_subtitle: "M.E.G. 層級檔案"
@@ -1598,35 +1598,35 @@
 	task.2EABE6EB6E78584A.title: "抵達 Level 367"
 	quest.19D10AEC5978A119.title: "Level 368「繁縟」"
 	quest.19D10AEC5978A119.quest_subtitle: "M.E.G. 層級檔案"
-	quest.19D10AEC5978A119.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l生命絕跡&r", "", "Level 368為一由不斷燃燒的無限大的木製房間的集合，這些房間原有的油漆與大部分板牆都徹底燒燬或燒焦。這些房間的設計極其簡單，均為任意大小的正方形房間，與其最大的區別為偶爾凸出的部分，使得其成為一個複合的L形房間。Level 368的地板上佈滿了木屑與持續燃燒的火焰。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.19D10AEC5978A119.quest_desc: ["{image:backrooms:textures/card/9cb76986ea4d.png width:210 height:28 align:center}", "", "&#F9823E◆&r &l安全&r", "&#F9823E◆&r &l不穩定&r", "&#F9823E◆&r &l生命絕跡&r", "", "Level 368為一由不斷燃燒的無限大的木製房間的集合，這些房間原有的油漆與大部分板牆都徹底燒燬或燒焦。這些房間的設計極其簡單，均為任意大小的正方形房間，與其最大的區別為偶爾凸出的部分，使得其成為一個複合的L形房間。Level 368的地板上佈滿了木屑與持續燃燒的火焰。", "", "繁縟：永遠燒不完的木屋，火不燙人。", "", "&a&l紀錄過的走法&r", "・屋頂塌掉的地方長出來的草地", "・燒焦的樓梯，走到最上面", "・站進紅色的聚光燈", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.25DA17E8FF5691ED.title: "抵達 Level 368"
 	quest.28534B2A371CAE0C.title: "Level 369「疏朗」"
 	quest.28534B2A371CAE0C.quest_subtitle: "M.E.G. 層級檔案"
-	quest.28534B2A371CAE0C.quest_desc: ["{image:backrooms:textures/card/9d2acd2d14a3.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全&r", "&#CCA036◆&r &l宜居&r", "&#CCA036◆&r &l危害絕跡&r", "", "在後室的遠處，藏匿著一座永恆美麗的繁盛之園——Level 369，它被深鎖在色彩柔和的原始石膏與堅磚所砌成的高牆之中。這一室內建築並非是不歡迎那繁榮的奇花異草之處。其中房間的形狀是複合的簡單圖形，大小各異。每一間房似乎都蓄意地設計為了適合一種植物的大小。有些房間裝上了明亮的天窗；而另一些則被來自光譜每個角落的柔和顏色漆飾；另外一些甚至有著獨特的彎曲鈍角形狀的牆壁。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.28534B2A371CAE0C.quest_desc: ["{image:backrooms:textures/card/9d2acd2d14a3.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l安全&r", "&#CCA036◆&r &l宜居&r", "&#CCA036◆&r &l危害絕跡&r", "", "在後室的遠處，藏匿著一座永恆美麗的繁盛之園——Level 369，它被深鎖在色彩柔和的原始石膏與堅磚所砌成的高牆之中。這一室內建築並非是不歡迎那繁榮的奇花異草之處。其中房間的形狀是複合的簡單圖形，大小各異。每一間房似乎都蓄意地設計為了適合一種植物的大小。有些房間裝上了明亮的天窗；而另一些則被來自光譜每個角落的柔和顏色漆飾；另外一些甚至有著獨特的彎曲鈍角形狀的牆壁。", "", "疏朗：長在室內的花園，很安全。", "", "&a&l紀錄過的走法&r", "・穿過軟得像窗簾的牆", "・藤蔓拱門", "・全黑的死路", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7D12A58D9233A8EF.title: "抵達 Level 369"
 	quest.0CEA1250ABE80B31.title: "Level 370「池房」"
 	quest.0CEA1250ABE80B31.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0CEA1250ABE80B31.quest_desc: ["{image:backrooms:textures/card/08b37ebb74ae.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l非實體影響&r", "", "Level 370之中許多桌子中的一張，上面擺放著一局廢棄的玩到一半了的桌球。Level 370是一個有限的，室內的場景，整體由大小相異的空房間組成，每間房間內都包含著一張功能完備的檯球池。這些房間本身的大小及寬度都是不同的，並被漆為種種溫暖色調，如棕色、黃色、橙色以及紅色，偶爾也會有著藍色；房間內部也會覆蓋著如上顏色的地毯。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0CEA1250ABE80B31.quest_desc: ["{image:backrooms:textures/card/08b37ebb74ae.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l非實體影響&r", "", "Level 370之中許多桌子中的一張，上面擺放著一局廢棄的玩到一半了的桌球。Level 370是一個有限的，室內的場景，整體由大小相異的空房間組成，每間房間內都包含著一張功能完備的檯球池。這些房間本身的大小及寬度都是不同的，並被漆為種種溫暖色調，如棕色、黃色、橙色以及紅色，偶爾也會有著藍色；房間內部也會覆蓋著如上顏色的地毯。", "", "池房：每間都有一張撞球桌。每扇門、每扇窗都通往不同地方。", "", "&a&l紀錄過的走法&r", "・灰色的霓虹門", "・黑色的霓虹門", "・白色的霓虹門", "・黃色的霓虹門", "・往上的樓梯", "・生鏽的鐵櫃", "・霓虹櫃子", "・嵌在牆上的商場玻璃門", "・看得到樹的窗", "・看得到郊區的窗", "・房間中央的書櫃", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.758104C799AD16F1.title: "抵達 Level 370"
 	quest.29DEF36B46BE34EA.title: "Level 371「黯然」"
 	quest.29DEF36B46BE34EA.quest_subtitle: "M.E.G. 層級檔案"
-	quest.29DEF36B46BE34EA.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l宜居&r", "&#F7E375◆&r &l恐懼消盡&r", "", "Level 371為一由寬闊且形狀複雜的空辦公室所組成的無邊界的巨大、單調的集合。所有這些辦公室的地板上都經常散佈有巨大敞開的孔洞，通向一個不斷擴大，充滿雲朵的空間中。無序排列的房間可以是任何形狀，無論其簡單複雜與否，只要該形狀本身是歐幾里得的。牆壁自身為典型的灰泥材質，具有光滑的紋理與無法損傷的外形。房間通常為白色，藍灰色與黃灰色的混合，並點綴著單調的白色。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.29DEF36B46BE34EA.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l宜居&r", "&#F7E375◆&r &l恐懼消盡&r", "", "Level 371為一由寬闊且形狀複雜的空辦公室所組成的無邊界的巨大、單調的集合。所有這些辦公室的地板上都經常散佈有巨大敞開的孔洞，通向一個不斷擴大，充滿雲朵的空間中。無序排列的房間可以是任何形狀，無論其簡單複雜與否，只要該形狀本身是歐幾里得的。牆壁自身為典型的灰泥材質，具有光滑的紋理與無法損傷的外形。房間通常為白色，藍灰色與黃灰色的混合，並點綴著單調的白色。", "", "黯然：空的辦公室，地板的洞底下是天空。掉下去會再掉回來。", "", "&a&l紀錄過的走法&r", "・牆腳的通風口", "・往上一層的樓梯", "・走過鐵橋，踏上大洞中央的草島", "・掉進地板的洞：穿過天空，又掉回來", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5D1D80B0BC25A88C.title: "抵達 Level 371"
 	quest.4B9D96D4C145B1F2.title: "Level 372「昏睡」"
 	quest.4B9D96D4C145B1F2.quest_subtitle: "M.E.G. 層級檔案"
-	quest.4B9D96D4C145B1F2.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 372 的中心區域的變化看似十分隨機，其通常會在幾分鐘到幾天的時間內都不會發生任何改變；但在這之後便會發生“重組事件”。當該事件發生時，整個 Level 372 的外觀都會發生巨大的變化，有著從平凡的前廳風格到未來主義或夢幻般的環境變化。儘管該層級的變化不可預測，但其會經常出現一些特定的外觀。這些外觀已被指定為本層級特有的 372.1 號房間至 372.4 號房間。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.4B9D96D4C145B1F2.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l極少量實體&r", "", "Level 372 的中心區域的變化看似十分隨機，其通常會在幾分鐘到幾天的時間內都不會發生任何改變；但在這之後便會發生“重組事件”。當該事件發生時，整個 Level 372 的外觀都會發生巨大的變化，有著從平凡的前廳風格到未來主義或夢幻般的環境變化。儘管該層級的變化不可預測，但其會經常出現一些特定的外觀。這些外觀已被指定為本層級特有的 372.1 號房間至 372.4 號房間。", "", "昏睡：白色沙漠中間的一小塊夢，每次來位置都不一樣。", "", "&a&l紀錄過的走法&r", "・離開夢境，往白色沙漠一直走", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.62B83D143168248F.title: "抵達 Level 372"
 	quest.49772E5188FB1B62.title: "Level 373「霧河」"
 	quest.49772E5188FB1B62.quest_subtitle: "M.E.G. 層級檔案"
-	quest.49772E5188FB1B62.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l少量實體&r", "", "Level 373的河流呈灰藍色，河岸邊緣處——樹根從水中探出的地方生長著斑駁的褪色綠藻。河流相當平緩，使得涉水而行相當容易。此前對河流的探索表明其水深極深，至今仍未探明河底。 哦他們找到了。河岸邊緣存在陡峭的斷崖式落差，也就意味著若是有人跳入後跌入水中可能會更難脫身。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.49772E5188FB1B62.quest_desc: ["{image:backrooms:textures/card/43eaf7ce14a5.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l穩定&r", "&#FFD440◆&r &l少量實體&r", "", "Level 373的河流呈灰藍色，河岸邊緣處——樹根從水中探出的地方生長著斑駁的褪色綠藻。河流相當平緩，使得涉水而行相當容易。此前對河流的探索表明其水深極深，至今仍未探明河底。 哦他們找到了。河岸邊緣存在陡峭的斷崖式落差，也就意味著若是有人跳入後跌入水中可能會更難脫身。", "", "霧河：枯樹、綠光漿果、沒有人划的渡船。", "", "&a&l紀錄過的走法&r", "・漆黑的樹", "・從渡船上跳進河裡", "・樹林深處的茅廁", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.0A33688DB4ED7B6E.title: "抵達 Level 373"
 	quest.10653FBA3BBCC27C.title: "Level 374「枝繁葉茂」"
 	quest.10653FBA3BBCC27C.quest_subtitle: "M.E.G. 層級檔案"
-	quest.10653FBA3BBCC27C.quest_desc: ["{image:backrooms:textures/card/6150db60b57a.png width:210 height:28 align:center}", "", "&#9ACC33◆&r &l不安全&r", "&#9ACC33◆&r &l雜草叢生&r", "&#9ACC33◆&r &l重大生物危害&r", "", "Level 374是一條大型混凝土隧道，延伸約1250公/776英里。層級的主要光源來源於一條雜亂地懸掛在隧道頂部的長長的熒光束。隧道的溫度恆定保持在令人不舒適的80華氏度/27攝氏度，致使得Level 374 的植被能夠茁壯生長。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.10653FBA3BBCC27C.quest_desc: ["{image:backrooms:textures/card/6150db60b57a.png width:210 height:28 align:center}", "", "&#9ACC33◆&r &l不安全&r", "&#9ACC33◆&r &l雜草叢生&r", "&#9ACC33◆&r &l重大生物危害&r", "", "Level 374是一條大型混凝土隧道，延伸約1250公/776英里。層級的主要光源來源於一條雜亂地懸掛在隧道頂部的長長的熒光束。隧道的溫度恆定保持在令人不舒適的80華氏度/27攝氏度，致使得Level 374 的植被能夠茁壯生長。", "", "枝繁葉茂：植物吞掉了整條鐵道隧道和列車。", "", "&a&l紀錄過的走法&r", "・走進開著的車門", "・藍色的維修門", "・紅鏽色的維修門", "・茂密的灌木叢", "・長滿發光藤蔓的洞", "・切出地板", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.46BA4FBA86A12AC2.title: "抵達 Level 374"
 	quest.005C1A451D8C7146.title: "Level 375「馬鈴薯田」"
 	quest.005C1A451D8C7146.quest_subtitle: "M.E.G. 層級檔案"
-	quest.005C1A451D8C7146.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "很久以前我們家就搬過來了，自那時起，這些土豆就一直是我們家庭的支柱。這一方陸地無盡而美幻，有那明晰亮藍色的天空，亦有散佈四方的那些樹木，還有那美味而又營養均衡的馬鈴薯。這所有的所有，都是源於這片土壤，其被我發現使得我所植下的其他莊稼同樣地受益。這些莊稼有洋蔥、大蒜、姜、蕪菁以及蘿蔔。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.005C1A451D8C7146.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l長期聚居地&r", "&#33CCB3◆&r &l無有害實體&r", "", "很久以前我們家就搬過來了，自那時起，這些土豆就一直是我們家庭的支柱。這一方陸地無盡而美幻，有那明晰亮藍色的天空，亦有散佈四方的那些樹木，還有那美味而又營養均衡的馬鈴薯。這所有的所有，都是源於這片土壤，其被我發現使得我所植下的其他莊稼同樣地受益。這些莊稼有洋蔥、大蒜、姜、蕪菁以及蘿蔔。", "", "馬鈴薯田：晴天、小木屋、無止盡的馬鈴薯。很安全。", "", "&a&l紀錄過的走法&r", "・用泥土和馬鈴薯當門框的門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.05CFA05F58CFBAF2.title: "抵達 Level 375"
 	quest.0FDA6A7C69D0AF63.title: "Level 376（尚無紀錄）"
 	quest.0FDA6A7C69D0AF63.quest_subtitle: "M.E.G. 層級檔案"
@@ -1646,11 +1646,11 @@
 	task.16EC2F6163CD3AAC.title: "抵達 Level 379"
 	quest.795C4D9174571CF1.title: "Level 380「行人之難」"
 	quest.795C4D9174571CF1.quest_subtitle: "M.E.G. 層級檔案"
-	quest.795C4D9174571CF1.quest_desc: ["{image:backrooms:textures/card/42c29c2024d1.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l非實體危害&r", "", "Level 380 有條兩側長著北方針葉林的雙車道，是為“行人之難”。路緣處則是一條沿車道雙向通行的人行土路。車道長 50 km，隨後便循環至起點，全程維持著完全筆直的形態。切忌為到達對面，而嘗試跨越道路，此類行為都會導致人員死亡。雖然道路前後看不到車輛，但若流浪者嘗試橫跨車道，則會招致汽車等載具從視線外出現，並以高速路段的常規車速撞向流浪者。然後，載具和屍體都會消失不見。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.795C4D9174571CF1.quest_desc: ["{image:backrooms:textures/card/42c29c2024d1.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l非實體危害&r", "", "Level 380 有條兩側長著北方針葉林的雙車道，是為“行人之難”。路緣處則是一條沿車道雙向通行的人行土路。車道長 50 km，隨後便循環至起點，全程維持著完全筆直的形態。切忌為到達對面，而嘗試跨越道路，此類行為都會導致人員死亡。雖然道路前後看不到車輛，但若流浪者嘗試橫跨車道，則會招致汽車等載具從視線外出現，並以高速路段的常規車速撞向流浪者。然後，載具和屍體都會消失不見。", "", "行人之難：筆直的馬路。&c不要踩上柏油路面。&r", "", "&a&l紀錄過的走法&r", "・過路者營地的變電所", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.32C0DAD6EF9294C2.title: "抵達 Level 380"
 	quest.0EEA48EB3B64D508.title: "Level 381「舒適地窖」"
 	quest.0EEA48EB3B64D508.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0EEA48EB3B64D508.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l可維持社區（比如您就可以前來！）&r", "&#33CCB3◆&r &l無有害實體&r", "", "這裡曾經是一個地牢，但我們已經把它打掃得乾乾淨淨，連床墊都放好了！呃，因為放在石板上面，床墊可能有點冷，所以我們還加了毯子！我們做了燒火鹽的臨時壁爐，為了不讓石頭地面凍您的腳，還鋪上了地毯。我們甚至弄了一些海報來裝飾牆壁！建議不要碰牆壁，它們……比較冷……而且……有髒東西……我們試過用牆紙和木材覆蓋牆面，但那些，呃，髒東西，又會出現在上面，只有海報蓋得住。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0EEA48EB3B64D508.quest_desc: ["{image:backrooms:textures/card/2756ebb42def.png width:210 height:28 align:center}", "", "&#33CCB3◆&r &l安全&r", "&#33CCB3◆&r &l可維持社區（比如您就可以前來！）&r", "&#33CCB3◆&r &l無有害實體&r", "", "這裡曾經是一個地牢，但我們已經把它打掃得乾乾淨淨，連床墊都放好了！呃，因為放在石板上面，床墊可能有點冷，所以我們還加了毯子！我們做了燒火鹽的臨時壁爐，為了不讓石頭地面凍您的腳，還鋪上了地毯。我們甚至弄了一些海報來裝飾牆壁！建議不要碰牆壁，它們……比較冷……而且……有髒東西……我們試過用牆紙和木材覆蓋牆面，但那些，呃，髒東西，又會出現在上面，只有海報蓋得住。", "", "舒適地窖：地牢改裝的公寓。別掀開海報。", "", "&a&l紀錄過的走法&r", "・走廊盡頭的木門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.765EC2EF866A7D09.title: "抵達 Level 381"
 	quest.0C36DBDC938D5978.title: "Level 382（尚無紀錄）"
 	quest.0C36DBDC938D5978.quest_subtitle: "M.E.G. 層級檔案"
@@ -1670,19 +1670,19 @@
 	task.2111355F63C3E4A8.title: "抵達 Level 385"
 	quest.198A0C5D95D7938E.title: "Level 386「小巷」"
 	quest.198A0C5D95D7938E.quest_subtitle: "M.E.G. 層級檔案"
-	quest.198A0C5D95D7938E.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l大量實體&r", "", "在本層級中，已知可進入的區域只有位於本層級中的建築與形成牆體的結構之間的混凝土小巷。這些區域的整體外觀類似於城中小巷，由不同來源與尺寸的路燈照明。雖然Level 386乍一看平平無奇，但本層級具有與其基本外觀截然不同的奇特性質。例如，有時會看見物體在空中漂浮，或者處於懸停狀態，如完全不受重力影響一般，甚至在另一處表面內劇烈震動，如被使勁推入其它物體一般。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.198A0C5D95D7938E.quest_desc: ["{image:backrooms:textures/card/69bf309513b6.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不穩定&r", "&#FE5040◆&r &l大量實體&r", "", "在本層級中，已知可進入的區域只有位於本層級中的建築與形成牆體的結構之間的混凝土小巷。這些區域的整體外觀類似於城中小巷，由不同來源與尺寸的路燈照明。雖然Level 386乍一看平平無奇，但本層級具有與其基本外觀截然不同的奇特性質。例如，有時會看見物體在空中漂浮，或者處於懸停狀態，如完全不受重力影響一般，甚至在另一處表面內劇烈震動，如被使勁推入其它物體一般。", "", "小巷：永夜、濕地面、樣式都不同的路燈。找掛木牌的門。", "", "&a&l紀錄過的走法&r", "・掛著雕刻木牌的門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.65858577B00E5C6F.title: "抵達 Level 386"
 	quest.30A3FF69985E983F.title: "Level 387「迷霧圈地」"
 	quest.30A3FF69985E983F.quest_subtitle: "M.E.G. 層級檔案"
-	quest.30A3FF69985E983F.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l穩定&r", "&#F7E375◆&r &l實體絕跡&r", "", "Level 387表觀上為一含一幢混凝土公寓樓、一條較短馬路與一片陰鬱森林的小型晦暗層級。該層級內可通行區域僅有30000m之多，任何逾越該界限的嘗試皆導致了不幸的後果。本層級永久性地停滯於清晨時分，因此不存在晝夜循環。其中的氣候相對涼爽，一直保持在6°C的水平。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.30A3FF69985E983F.quest_desc: ["{image:backrooms:textures/card/3e14fd49f08b.png width:210 height:28 align:center}", "", "&#F7E375◆&r &l安全&r", "&#F7E375◆&r &l穩定&r", "&#F7E375◆&r &l實體絕跡&r", "", "Level 387表觀上為一含一幢混凝土公寓樓、一條較短馬路與一片陰鬱森林的小型晦暗層級。該層級內可通行區域僅有30000m之多，任何逾越該界限的嘗試皆導致了不幸的後果。本層級永久性地停滯於清晨時分，因此不存在晝夜循環。其中的氣候相對涼爽，一直保持在6°C的水平。", "", "迷霧圈地：十八層公寓、一條路和一圈霧牆。", "", "&a&l紀錄過的走法&r", "・切進公寓的牆", "・某一間套房的門（很少成功）", "・地下室裡積了灰、卻新得不像話的門", "・在馬路中央睡著", "・走進霧牆。沒有人回來說過那邊是哪裡", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.7219CB78451EEC37.title: "抵達 Level 387"
 	quest.51E002B2004E647E.title: "Level 388「豐收計劃」"
 	quest.51E002B2004E647E.quest_subtitle: "M.E.G. 層級檔案"
-	quest.51E002B2004E647E.quest_desc: ["{image:backrooms:textures/card/0bc70be68a35.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l信息受保護&r", "&#CCA036◆&r &l存在秘密行動&r", "&#CCA036◆&r &l未授權入口缺省&r", "", "Level 388在B.N.T.G.中是最為機密，也是最具優先級的項目與資產之一。本層級以其極度昏暗、充斥樹木，且被假定為面積無限的廣地為特徵。這片森林異常腥紅，儘管存在著其中土壤應可允許一些雜草生長的事實，其中卻找不到任何綠色植被。存在於本層級內的唯一樹木，乃至植株只有日本楓樹與其他更大型的紅楓樹。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.51E002B2004E647E.quest_desc: ["{image:backrooms:textures/card/0bc70be68a35.png width:210 height:28 align:center}", "", "&#CCA036◆&r &l信息受保護&r", "&#CCA036◆&r &l存在秘密行動&r", "&#CCA036◆&r &l未授權入口缺省&r", "", "Level 388在B.N.T.G.中是最為機密，也是最具優先級的項目與資產之一。本層級以其極度昏暗、充斥樹木，且被假定為面積無限的廣地為特徵。這片森林異常腥紅，儘管存在著其中土壤應可允許一些雜草生長的事實，其中卻找不到任何綠色植被。存在於本層級內的唯一樹木，乃至植株只有日本楓樹與其他更大型的紅楓樹。", "", "豐收計劃：深紅楓林裡的研究塔，窗還亮著。", "", "&a&l紀錄過的走法&r", "・一直往楓林深處走", "・白色大盒子裡的門", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.65A7CCB155573752.title: "抵達 Level 388"
 	quest.0CF0B2523ACD538B.title: "Level 389「遊戲大廳」"
 	quest.0CF0B2523ACD538B.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0CF0B2523ACD538B.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l少量實體&r", "", "Level 389為一系列無邊無際、變幻莫測的房間，這些房間集中在一個俗稱“儲藏室”的中心區域——因其中舉辦的遊戲數量之多而得名。儲藏室是本層級中流浪者駐足的主要區域，也是遊戲大師主持遊戲的地方。儲藏室看起來像一間大劇院的後臺，有著棋盤般的方格地板。其內部擺滿了各種工業用置物架，架子上擺放著琳琅滿目遊戲。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0CF0B2523ACD538B.quest_desc: ["{image:backrooms:textures/card/e46d168b0106.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l穩定&r", "&#F5B23D◆&r &l少量實體&r", "", "Level 389為一系列無邊無際、變幻莫測的房間，這些房間集中在一個俗稱“儲藏室”的中心區域——因其中舉辦的遊戲數量之多而得名。儲藏室是本層級中流浪者駐足的主要區域，也是遊戲大師主持遊戲的地方。儲藏室看起來像一間大劇院的後臺，有著棋盤般的方格地板。其內部擺滿了各種工業用置物架，架子上擺放著琳琅滿目遊戲。", "", "遊戲大廳：棋盤地板、黑幕和六扇鎖著的門。浴缸裡有鱷魚。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.63327874A045CFB6.title: "抵達 Level 389"
 	quest.4680139CE3237CA7.title: "Level 390（尚無紀錄）"
 	quest.4680139CE3237CA7.quest_subtitle: "M.E.G. 層級檔案"
@@ -1706,7 +1706,7 @@
 	task.1495AB0A9EB30D38.title: "抵達 Level 394"
 	quest.1395F3CB9BD58ADC.title: "Level 395「你還記得嗎？」"
 	quest.1395F3CB9BD58ADC.quest_subtitle: "M.E.G. 層級檔案"
-	quest.1395F3CB9BD58ADC.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l環境危害&r", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l潛在異常實體&r", "", "Level C-395是一層老式宿舍樓，大部分房間內僅有一張破舊的床。那是我的朋友們住的地方，現在他們都走了。值得注意的是，在其中有一約為20平方米，內部為粉色裝修風格的房間裡。內有塌掉的床、床頭櫃、衣櫃、書桌等傢俱。需注意的是，房間內的粉色牆紙有一定程度上的破損。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.1395F3CB9BD58ADC.quest_desc: ["{image:backrooms:textures/card/ddfae1e4cd6d.png width:210 height:28 align:center}", "", "&#CC3733◆&r &l環境危害&r", "&#CC3733◆&r &l極度不宜居&r", "&#CC3733◆&r &l潛在異常實體&r", "", "Level C-395是一層老式宿舍樓，大部分房間內僅有一張破舊的床。那是我的朋友們住的地方，現在他們都走了。值得注意的是，在其中有一約為20平方米，內部為粉色裝修風格的房間裡。內有塌掉的床、床頭櫃、衣櫃、書桌等傢俱。需注意的是，房間內的粉色牆紙有一定程度上的破損。", "", "窗外只有紅色的舊宿舍。&c笑魘很多&r，找粉紅色的房間。", "", "&a&l紀錄過的走法&r", "・粉紅色房間裡，躲到黃色的床底下", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.14EB27F93F773DF0.title: "抵達 Level 395"
 	quest.44D1F95328ACE517.title: "Level 396（尚無紀錄）"
 	quest.44D1F95328ACE517.quest_subtitle: "M.E.G. 層級檔案"
@@ -1718,7 +1718,7 @@
 	task.1D8CED03F4198D84.title: "抵達 Level 397"
 	quest.0C39B6022B62899B.title: "Level 398「四時林」"
 	quest.0C39B6022B62899B.quest_subtitle: "M.E.G. 層級檔案"
-	quest.0C39B6022B62899B.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "我親愛的人類，很高興看到你對這片小樹林感興趣。這裡既是我的家園——我獵手們的家園，也是我族同胞的棲身之所。哈，你以為這片小樹林裡就住著我和我的獵手們？錯了，我們不過是些跟隨著助你突破極限之目的，而走出樹林之眾。其他同族更想呆在老窩裡，與我們帶來的訪客同樂。你們人類給我們安過不少名頭——神明、惡魔、精靈、怪物，稀奇古怪的。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.0C39B6022B62899B.quest_desc: ["{image:backrooms:textures/card/542abfa09ecd.png width:210 height:28 align:center}", "", "&#CCB994◆&r &l頁面沒有寫等級&r", "&#CCB994◆&r &l安全、穩定、實體都要自己判斷&r", "", "我親愛的人類，很高興看到你對這片小樹林感興趣。這裡既是我的家園——我獵手們的家園，也是我族同胞的棲身之所。哈，你以為這片小樹林裡就住著我和我的獵手們？錯了，我們不過是些跟隨著助你突破極限之目的，而走出樹林之眾。其他同族更想呆在老窩裡，與我們帶來的訪客同樂。你們人類給我們安過不少名頭——神明、惡魔、精靈、怪物，稀奇古怪的。", "", "四時林：春夏秋冬各佔一邊，中間是一棵比山高的心樹。", "", "&a&l紀錄過的走法&r", "・沒有任何出口的紀錄", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.5399DDFF809148DA.title: "抵達 Level 398"
 	quest.3B15F4B1A0542B1D.title: "Level 399（尚無紀錄）"
 	quest.3B15F4B1A0542B1D.quest_subtitle: "M.E.G. 層級檔案"
@@ -1726,7 +1726,7 @@
 	task.4E9189854997611E.title: "抵達 Level 399"
 	quest.70EDBF8350FFE411.title: "Level 400「大腦已1是軟0件」"
 	quest.70EDBF8350FFE411.quest_subtitle: "M.E.G. 層級檔案"
-	quest.70EDBF8350FFE411.quest_desc: ["{image:backrooms:textures/card/c07d36d2bc26.png width:210 height:28 align:center}", "", "&#B987D4◆&r &l不安全且不穩定&r", "&#B987D4◆&r &l未知實體數量&r", "&#B987D4◆&r &l文件被篡改&r", "", "Level 400 為一具有金屬與瓷磚鋪設的地板的巨大倉庫，其正中有一顏色暗淡的金字塔。 編碼員在此層級內橫行，故應當儘量避免進入此層級。這是編碼員唯一出現的層級。深入層級有可能發現一個房間，其中放滿了科技產品（電腦、筆記本電腦、路由器等）。建議不要觸摸這些物體，因為這樣做似乎會使得附近的編碼員受提醒。", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
+	quest.70EDBF8350FFE411.quest_desc: ["{image:backrooms:textures/card/c07d36d2bc26.png width:210 height:28 align:center}", "", "&#B987D4◆&r &l不安全且不穩定&r", "&#B987D4◆&r &l未知實體數量&r", "&#B987D4◆&r &l文件被篡改&r", "", "Level 400 為一具有金屬與瓷磚鋪設的地板的巨大倉庫，其正中有一顏色暗淡的金字塔。 編碼員在此層級內橫行，故應當儘量避免進入此層級。這是編碼員唯一出現的層級。深入層級有可能發現一個房間，其中放滿了科技產品（電腦、筆記本電腦、路由器等）。建議不要觸摸這些物體，因為這樣做似乎會使得附近的編碼員受提醒。", "", "大腦已1是軟0件：巨大倉庫中央的金字塔，電腦裡有你的檔案。", "", "&a&l紀錄過的走法&r", "・切進故障的牆", "・打開金字塔裡的電腦，找到你自己的檔案", "", "&8整理自後室 Wiki（CC BY-SA 3.0）&r"]
 	task.69342FBB1CAA0D6C.title: "抵達 Level 400"
 	quest.473369C5BC9DE026.title: "Level 401「選擇」"
 	quest.473369C5BC9DE026.quest_subtitle: "M.E.G. 層級檔案"

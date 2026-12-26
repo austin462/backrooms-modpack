@@ -13,7 +13,8 @@
       "how": "door",
       "to": "backrooms:level_365",
       "desc": "電梯門",
-      "style": "elevator"
+      "style": "elevator",
+      "weight": 4
     },
     {
       "how": "door",
@@ -87,13 +88,15 @@
       "how": "door",
       "to": "backrooms:level_369",
       "desc": "雜草叢生的房間",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_374",
       "desc": "雜草叢生的房間",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     }
   ]
 }

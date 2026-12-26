@@ -1,25 +1,24 @@
 {
   "dimension": "backrooms:level_353",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
       "how": "door",
       "to": "backrooms:level_167",
-      "desc": "选择从前门出去，就可以传送到Level 167",
-      "style": "metal",
-      "weight": 3
+      "desc": "別墅的正門",
+      "style": "dark_wood"
     },
     {
-      "how": "threshold",
-      "to": "backrooms:level_119",
-      "desc": "如果你在离开本层时携带了游泳圈之类的物品，你会被传送到Level 119",
-      "weight": 3
-    },
-    {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_167",
-      "desc": "如果流浪者试图翻出栅栏，也会来到Level 167",
-      "weight": 3
+      "desc": "翻過圍籬（規則不准）",
+      "trigger": "use:villa_fence"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:level_119",
+      "desc": "把泳圈帶走",
+      "trigger": "use:pool_ring"
     }
   ]
 }

@@ -27,7 +27,8 @@
       "how": "special",
       "to": "backrooms:level_317",
       "desc": "在洗手間的鏡子上畫一個鑽石",
-      "trigger": "touch:washroom_mirror"
+      "trigger": "touch:washroom_mirror",
+      "weight": 4
     },
     {
       "how": "special",

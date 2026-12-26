@@ -1,12 +1,36 @@
 {
   "dimension": "backrooms:level_317",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
+      "how": "door",
+      "to": "backrooms:level_1",
+      "desc": "大廳的電梯，會停在任何一個有電梯的層級",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_4",
+      "desc": "大廳的電梯，會停在任何一個有電梯的層級",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "大廳的電梯，會停在任何一個有電梯的層級",
+      "style": "elevator"
+    },
+    {
+      "how": "door",
+      "to": "backrooms:level_25",
+      "desc": "大廳的電梯，會停在任何一個有電梯的層級",
+      "style": "elevator"
+    },
+    {
+      "how": "special",
       "to": "backrooms:level_158",
-      "desc": "在大厅浴室的镜子上画一个倒五角星将使你来到Level 158",
-      "weight": 3
+      "desc": "洗手間裡畫著倒五芒星的鏡子",
+      "trigger": "touch:pentagram_mirror"
     }
   ]
 }

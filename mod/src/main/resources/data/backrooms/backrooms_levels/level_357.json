@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_357",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "door",
+      "to": "backrooms:level_5",
+      "desc": "走廊另一頭，回飯店的門",
+      "style": "dark_wood"
+    }
+  ]
 }

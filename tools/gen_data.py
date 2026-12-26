@@ -233,6 +233,17 @@ for b in OF("cross") + OF("wire"):
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": f"{NS}:block/{b}"}})
     w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     w(f"assets/{NS}/models/item/{b}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/{b}"}})
+for b in OF("flat"):       # 貼在地上的薄片
+    w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/block", "render_type": "minecraft:translucent", "textures": {"t": f"{NS}:block/{b}", "particle": f"{NS}:block/{b}"},
+      "elements": [{"from": [0, 0.4, 0], "to": [16, 0.4, 16], "faces": {"up": {"texture": "#t"}, "down": {"texture": "#t"}}}]})
+    w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
+    w(f"assets/{NS}/models/item/{b}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:block/{b}"}})
+LOW_BOX = {"coconut": [box([4, 0, 4], [10, 6, 10]), box([9, 0, 9], [13, 4, 13])], "gurney": [box([0, 7, 1], [16, 9, 15]), box([1, 0, 2], [2, 7, 3]), box([14, 0, 2], [15, 7, 3]), box([1, 0, 13], [2, 7, 14]), box([14, 0, 13], [15, 7, 14])],
+           "pool_ring": [box([1, 0, 1], [15, 4, 4]), box([1, 0, 12], [15, 4, 15]), box([1, 0, 4], [4, 4, 12]), box([12, 0, 4], [15, 4, 12])], "old_mattress": [box([0, 0, 0], [16, 5, 16])]}
+for b in OF("low"):
+    w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/{b}", "particle": f"{NS}:block/{b}"}, "elements": LOW_BOX.get(b, [box([1, 0, 1], [15, 9, 15])])})
+    w(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
+    w(f"assets/{NS}/models/item/{b}.json", {"parent": f"{NS}:block/{b}"})
 for b in OF("liquid"):
     w(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/block", "textures": {"t": f"{NS}:block/{b}", "particle": f"{NS}:block/{b}"}, "elements": [
         {"from": [0, 0, 0], "to": [16, 14, 16], "faces": {f: {"texture": "#t"} | ({} if f == "up" else {"cullface": f}) for f in ("north", "south", "east", "west", "up", "down")}}]})
@@ -287,7 +298,7 @@ w(f"assets/{NS}/blockstates/stagnant_fluid.json", {"variants": {"": {"model": f"
 # 只有燈具挖得下來；牆、地板、天花板比照強化深板岩，不掉東西（ModBlocks.solid）
 import shutil  # noqa: E402
 shutil.rmtree(os.path.join(RES, "data", NS, "loot_table", "blocks"), ignore_errors=True)
-LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("arcade") + OF("handlamp")
+LAMPS = ["fluorescent_light", "flickering_light", "dead_light", "dim_bulb", "pool_light"] + [b[0] for b in BLOCKS2 if b[6]] + OF("lamp") + OF("seat") + OF("table") + OF("low") + OF("arcade") + OF("handlamp")
 for b in LAMPS:
     w(f"data/{NS}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
         "rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}],
@@ -729,7 +740,8 @@ import levels_21_50  # noqa: E402
 import levels_51_100  # noqa: E402
 import levels_101_200  # noqa: E402
 import levels_201_300  # noqa: E402
-OWN = levels_21_50.build(E, S) | levels_51_100.build(E, S) | levels_101_200.build(E, S) | levels_201_300.build(E, S)
+import levels_301_400  # noqa: E402
+OWN = levels_21_50.build(E, S) | levels_51_100.build(E, S) | levels_101_200.build(E, S) | levels_201_300.build(E, S) | levels_301_400.build(E, S)
 
 for lid, r in WIKI.items():
     n = r["n"]
@@ -786,15 +798,15 @@ for lid, r in WIKI.items():
     else:
         PH_NAMES[lid] = (f"Level {n}", f"Level {n} —「{S2T(name)}」" if name else f"Level {n}", f"Level {n} —「{name}」" if name else f"Level {n}")
 
-# 還沒做的層（301 以後）權重降到四分之一：前面的路大多通往做好的層，偶爾才會走進沒有人記錄過的地方
+# 還沒做的層（401 以後）權重降到四分之一：前面的路大多通往做好的層，偶爾才會走進沒有人記錄過的地方
 for _f in os.listdir(os.path.join(RES, f"data/{NS}/backrooms_levels")):
     _p = f"data/{NS}/backrooms_levels/{_f}"
     _o = json.load(open(os.path.join(RES, _p), encoding="utf-8"))
     _num = lambda t: int(t.rsplit("_", 1)[1]) if t.rsplit("_", 1)[-1].isdigit() else 0
-    if _num(_f[:-5]) > 300 or not any(_num(e["to"]) > 300 for e in _o["exits"]) or all(_num(e["to"]) > 300 for e in _o["exits"]):
+    if _num(_f[:-5]) > 400 or not any(_num(e["to"]) > 400 for e in _o["exits"]) or all(_num(e["to"]) > 400 for e in _o["exits"]):
         continue
     for e in _o["exits"]:
-        if _num(e["to"]) <= 300:
+        if _num(e["to"]) <= 400:
             e["weight"] = e.get("weight", 1) * 4
     w(_p, _o)
 
@@ -812,6 +824,8 @@ MSG = {
     "hazard.vanish": ("The dark is taking you apart. Get back under a street lamp.", "黑暗正在把你一點一點抹掉。快回到路燈底下。", "黑暗正在把你一点一点抹掉。快回到路灯底下。"),
     "hazard.digest": ("The seat is warm. And wet. It is digesting you.", "椅子是溫的，還濕濕的。它正在消化你。", "椅子是温的，还湿湿的。它正在消化你。"),
     "hazard.sewage": ("The black water burns.", "黑色的水在灼燒你。", "黑色的水在灼烧你。"),
+    "hazard.road": ("A horn, very close. GET OFF THE ROAD!", "喇叭聲，很近。快離開車道！"),
+    "hazard.strobe": ("The walls will not stop flashing. You feel sick.", "牆一直在閃，你想吐。"),
     "hazard.rust": ("You are breathing rust. Cover your head.", "你正在吸進鐵鏽。找個東西罩住頭。", "你正在吸进铁锈。找个东西罩住头。"),
     "hazard.beam": ("THE LIGHT. Get out of its sight!", "那道光。躲開它的視線！", "那道光。躲开它的视线！"),
     "arcade.dead": ("The machine is dead.", "這台早就壞了。"),

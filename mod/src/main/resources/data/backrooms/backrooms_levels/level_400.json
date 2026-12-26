@@ -1,12 +1,18 @@
 {
   "dimension": "backrooms:level_400",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "other",
-      "to": "backrooms:level_119",
-      "desc": "滑下 Level 119 的绿色滑梯也可以抵达",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "切進故障的牆",
+      "trigger": "in:glitch_wall"
+    },
+    {
+      "how": "special",
+      "to": "backrooms:anywhere",
+      "desc": "打開金字塔裡的電腦，找到你自己的檔案",
+      "trigger": "use:brain_terminal"
     }
   ]
 }

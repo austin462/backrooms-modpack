@@ -12,7 +12,7 @@
 	quests: [
 		{
 			id: "0CC750091C8AE321"
-			icon: { id: "backrooms:rusty_pipes" }
+			icon: { id: "backrooms:ash_grass" }
 			shape: "circle"
 			x: 0.0d
 			y: 0.0d
@@ -34,7 +34,7 @@
 		}
 		{
 			id: "5C2A0C7BE2ECA3AB"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:storage_door_orange" }
 			shape: "circle"
 			x: 3.0d
 			y: 0.0d
@@ -45,7 +45,7 @@
 		}
 		{
 			id: "7C524E6D5304EAD4"
-			icon: { id: "backrooms:pool_tile" }
+			icon: { id: "backrooms:pool_ring" }
 			shape: "circle"
 			x: 4.5d
 			y: 0.0d
@@ -78,7 +78,7 @@
 		}
 		{
 			id: "0BCB7AD8AA24B765"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:hotel_door_fake" }
 			shape: "circle"
 			x: 9.0d
 			y: 0.0d
@@ -89,7 +89,7 @@
 		}
 		{
 			id: "57A8317D73EDF0AE"
-			icon: { id: "minecraft:light_gray_concrete" }
+			icon: { id: "backrooms:piano_keys" }
 			shape: "circle"
 			x: 10.5d
 			y: 0.0d
@@ -122,7 +122,7 @@
 		}
 		{
 			id: "0573D867CBB6F235"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "minecraft:orange_stained_glass" }
 			shape: "circle"
 			x: 0.0d
 			y: 1.75d
@@ -155,7 +155,7 @@
 		}
 		{
 			id: "1B0607E8EEE1BF8E"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:beige_wall" }
 			shape: "circle"
 			x: 4.5d
 			y: 1.75d
@@ -177,7 +177,7 @@
 		}
 		{
 			id: "6D33274D6E535FE7"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:night_mirror" }
 			shape: "circle"
 			x: 7.5d
 			y: 1.75d
@@ -210,7 +210,7 @@
 		}
 		{
 			id: "19D10AEC5978A119"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:ember_wood" }
 			shape: "circle"
 			x: 12.0d
 			y: 1.75d
@@ -221,7 +221,7 @@
 		}
 		{
 			id: "28534B2A371CAE0C"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "minecraft:pink_tulip" }
 			shape: "circle"
 			x: 13.5d
 			y: 1.75d
@@ -232,7 +232,7 @@
 		}
 		{
 			id: "0CEA1250ABE80B31"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:billiard_balls" }
 			shape: "circle"
 			x: 0.0d
 			y: 3.5d
@@ -243,7 +243,7 @@
 		}
 		{
 			id: "29DEF36B46BE34EA"
-			icon: { id: "backrooms:office_carpet" }
+			icon: { id: "backrooms:office_blue" }
 			shape: "circle"
 			x: 1.5d
 			y: 3.5d
@@ -254,7 +254,7 @@
 		}
 		{
 			id: "4B9D96D4C145B1F2"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:dream_floor" }
 			shape: "circle"
 			x: 3.0d
 			y: 3.5d
@@ -265,7 +265,7 @@
 		}
 		{
 			id: "49772E5188FB1B62"
-			icon: { id: "minecraft:oak_sapling" }
+			icon: { id: "backrooms:green_glow_bush" }
 			shape: "circle"
 			x: 4.5d
 			y: 3.5d
@@ -276,7 +276,7 @@
 		}
 		{
 			id: "10653FBA3BBCC27C"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:tunnel_vine" }
 			shape: "circle"
 			x: 6.0d
 			y: 3.5d
@@ -287,7 +287,7 @@
 		}
 		{
 			id: "005C1A451D8C7146"
-			icon: { id: "minecraft:light_gray_concrete" }
+			icon: { id: "minecraft:potato" }
 			shape: "circle"
 			x: 7.5d
 			y: 3.5d
@@ -342,7 +342,7 @@
 		}
 		{
 			id: "795C4D9174571CF1"
-			icon: { id: "minecraft:light_gray_concrete" }
+			icon: { id: "backrooms:crossing_sign" }
 			shape: "circle"
 			x: 0.0d
 			y: 5.25d
@@ -353,7 +353,7 @@
 		}
 		{
 			id: "0EEA48EB3B64D508"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:cozy_poster" }
 			shape: "circle"
 			x: 1.5d
 			y: 5.25d
@@ -408,7 +408,7 @@
 		}
 		{
 			id: "198A0C5D95D7938E"
-			icon: { id: "minecraft:pointed_dripstone" }
+			icon: { id: "backrooms:carved_sign" }
 			shape: "circle"
 			x: 9.0d
 			y: 5.25d
@@ -419,7 +419,7 @@
 		}
 		{
 			id: "30A3FF69985E983F"
-			icon: { id: "minecraft:oak_door" }
+			icon: { id: "backrooms:lit_window" }
 			shape: "circle"
 			x: 10.5d
 			y: 5.25d
@@ -430,7 +430,7 @@
 		}
 		{
 			id: "51E002B2004E647E"
-			icon: { id: "minecraft:oak_sapling" }
+			icon: { id: "backrooms:maple_leaves" }
 			shape: "circle"
 			x: 12.0d
 			y: 5.25d
@@ -441,7 +441,7 @@
 		}
 		{
 			id: "0CF0B2523ACD538B"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:board_game_0" }
 			shape: "circle"
 			x: 13.5d
 			y: 5.25d
@@ -507,7 +507,7 @@
 		}
 		{
 			id: "1395F3CB9BD58ADC"
-			icon: { id: "backrooms:yellow_wallpaper" }
+			icon: { id: "backrooms:blood_window" }
 			shape: "circle"
 			x: 7.5d
 			y: 7.0d
@@ -540,7 +540,7 @@
 		}
 		{
 			id: "0C39B6022B62899B"
-			icon: { id: "minecraft:bookshelf" }
+			icon: { id: "backrooms:heartstone" }
 			shape: "circle"
 			x: 12.0d
 			y: 7.0d

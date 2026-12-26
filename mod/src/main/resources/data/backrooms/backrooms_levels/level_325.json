@@ -1,26 +1,31 @@
 {
   "dimension": "backrooms:level_325",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_2",
-      "desc": "进入设有地下室的建筑并沿楼梯向下前往地下室，通常会通向Level 2，但极少情…"
+      "desc": "鷹架大樓地下室的門",
+      "style": "metal",
+      "weight": 6
     },
     {
-      "how": "threshold",
+      "how": "door",
       "to": "backrooms:level_71",
-      "desc": "进入设有地下室的建筑并沿楼梯向下前往地下室，通常会通向Level 2，但极少情…"
+      "desc": "鷹架大樓地下室的門（很少見）",
+      "style": "metal"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_9",
-      "desc": "找到并进入一辆罕见的冰淇淋车，会将流浪者切出至Level 9"
+      "desc": "還在放音樂的冰淇淋車",
+      "trigger": "touch:icecream_truck"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_69",
-      "desc": "进入车内有极小的几率切出至Level 69，在此情况下，流浪者进入的车辆会成为…"
+      "desc": "坐進路邊的廢車",
+      "trigger": "touch:car_cabin"
     }
   ]
 }

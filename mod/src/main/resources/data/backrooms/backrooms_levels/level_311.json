@@ -1,12 +1,12 @@
 {
   "dimension": "backrooms:level_311",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "Level 311可通过以10mph（英里/时）/16.09344kmph（千…",
-      "weight": 3
+      "desc": "全速衝進那塊大得離譜的標誌",
+      "trigger": "touch:level311_sign,minecraft.red_concrete"
     }
   ]
 }

@@ -1,24 +1,24 @@
 {
   "dimension": "backrooms:level_305",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_304",
-      "desc": "在棚屋中找到一个烤箱，从中切入 Level 304",
-      "weight": 3
+      "desc": "小屋裡還溫著的烤爐，聞得到麵包香",
+      "trigger": "near:hut_oven:4"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_1",
-      "desc": "在 Level 305 中切入一棵树会抵达 Level 1 或 Level 11",
-      "weight": 3
+      "desc": "黑藤整個鑽進樹皮裡的那種樹，用身體貼上去",
+      "trigger": "touch:vein_bark"
     },
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_11",
-      "desc": "在 Level 305 中切入一棵树会抵达 Level 1 或 Level 11",
-      "weight": 3
+      "desc": "黑藤整個鑽進樹皮裡的那種樹，用身體貼上去",
+      "trigger": "touch:vein_bark"
     }
   ]
 }

@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_343",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "活下去。來過這裡的人都活著回去了",
+      "trigger": "time:480-240"
+    }
+  ]
 }

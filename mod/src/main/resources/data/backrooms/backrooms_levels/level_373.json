@@ -1,23 +1,24 @@
 {
   "dimension": "backrooms:level_373",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "noclip",
+      "how": "special",
       "to": "backrooms:level_39",
-      "desc": "切入一棵罕见的乌黑色树木会将你送至Level 39"
+      "desc": "漆黑的樹",
+      "trigger": "touch:jet_black_tree"
     },
     {
-      "how": "other",
+      "how": "special",
       "to": "backrooms:level_230",
-      "desc": "从摆渡人的渡船上纵身跃入水中，你将到达Level 230的码头",
-      "weight": 3
+      "desc": "從渡船上跳進河裡",
+      "trigger": "swim"
     },
     {
-      "how": "threshold",
+      "how": "special",
       "to": "backrooms:level_118",
-      "desc": "走进位于森林深处的一间茅房会将你送至Level 118",
-      "weight": 3
+      "desc": "樹林深處的茅廁",
+      "trigger": "in:outhouse_pit"
     }
   ]
 }

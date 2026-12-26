@@ -1306,6 +1306,8 @@ def twohundreds5():
     a = base((250, 240, 204), 2, 1017); T("clock_dial", a)
     a = base((104, 58, 36), 8, 1018); a[:, ::5] = (66, 34, 22); a[(yy + xx * 3) % 11 == 0] = (134, 82, 50); T("life_bark", a)
     a = base((38, 84, 30), 16, 1019); a[r.random((16, 16)) < 0.2] = (12, 30, 10); a[r.random((16, 16)) < 0.14] = (98, 150, 60); T("thick_bush", a)
+    import textures_300
+    textures_300.draw(T, base, rng, BLOCK)
 
 
 def third():

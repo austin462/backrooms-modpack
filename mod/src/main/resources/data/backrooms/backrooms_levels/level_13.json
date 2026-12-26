@@ -20,13 +20,15 @@
       "how": "door",
       "to": "backrooms:level_327",
       "desc": "單調、不顯眼的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_395",
       "desc": "單調、不顯眼的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
@@ -77,7 +79,8 @@
       "how": "door",
       "to": "backrooms:level_387",
       "desc": "進入任何公寓建築（幾乎沒有紀錄）",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "special",

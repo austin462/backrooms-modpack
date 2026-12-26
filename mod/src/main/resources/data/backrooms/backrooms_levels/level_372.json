@@ -1,5 +1,12 @@
 {
   "dimension": "backrooms:level_372",
-  "_note": "由 Wiki 自動整理（佔位層級）",
-  "exits": []
+  "_note": "照 Wiki 手動整理",
+  "exits": [
+    {
+      "how": "special",
+      "to": "backrooms:level_124",
+      "desc": "離開夢境，往白色沙漠一直走",
+      "trigger": "far:560"
+    }
+  ]
 }

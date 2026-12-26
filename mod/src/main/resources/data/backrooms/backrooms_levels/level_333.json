@@ -1,13 +1,12 @@
 {
   "dimension": "backrooms:level_333",
-  "_note": "由 Wiki 自動整理（佔位層級）",
+  "_note": "照 Wiki 手動整理",
   "exits": [
     {
-      "how": "door",
-      "to": "backrooms:level_188",
-      "desc": "通过Level 188一扇发光的白门可以抵达该层级",
-      "style": "metal",
-      "weight": 3
+      "how": "special",
+      "to": "backrooms:back",
+      "desc": "待夠久就會被放回去",
+      "trigger": "time:420-120"
     }
   ]
 }

@@ -189,6 +189,8 @@ public final class ModBlocks {
                 case "seat" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.SeatBlock::new, soft);
                 case "table" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Table::new, soft);
                 case "cross" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Cross::new, soft.noCollission());
+                case "flat" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Flat::new, soft.noCollission());
+                case "low" -> BLOCKS.registerBlock(s.id(), dev.backrooms.block.Shaped.Low::new, soft);
                 case "wade" -> BLOCKS.registerSimpleBlock(s.id(), soft.noCollission().lightLevel(x -> s.light()));      // 看起來是實心的，其實走得進去
                 case "gel" -> BLOCKS.registerBlock(s.id(), net.minecraft.world.level.block.TransparentBlock::new, solid(MapColor.COLOR_LIGHT_GREEN, SoundType.HONEY_BLOCK).noOcclusion());
                 case "bounce" -> BLOCKS.registerBlock(s.id(), net.minecraft.world.level.block.SlimeBlock::new, solid(MapColor.COLOR_BLACK, SoundType.WOOL));
