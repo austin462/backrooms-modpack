@@ -1,6 +1,8 @@
 package dev.backrooms.entity;
 
+import dev.backrooms.Dread;
 import dev.backrooms.ModEntities;
+import dev.backrooms.Stages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,11 +18,15 @@ import java.util.List;
 
 /**
  * 自己的生成器（不用原版的自然生成）：節奏放慢，大部分時間是空的，偶爾才會遇到東西。
- * 每位玩家每 10 秒擲一次（機率照這一層的 Wiki 生存難度，見 backrooms_spawn.json），從這一層的實體裡依權重挑一種，生在 16–36 格外、你沒在看的地方。
+ * 敵對的和無害的分開算：
+ * - 敵對：每一層有自己的節奏（backrooms_spawn.json，多少分鐘遇到一次，照 Wiki 寫的實體數量）。剛到一層、或剛遇過一次之後有一段喘息時間；
+ *   太久沒遇到、或這一層正在惡化，會變快。出現前先從那個方向傳來一點聲音。
+ * - 無害的：大約三分鐘一次。
+ * 都生在 16–36 格外、你沒在看的地方。
  */
 public final class EntitySpawner {
-    private static final int HOSTILE_CAP = 2, TOTAL_CAP = 4;
-    private static final java.util.Map<String, Float> CHANCE = load();
+    private static final int PEACEFUL_CAP = 2;
+    private static final java.util.Map<String, Float> PACE = load();
 
     private static java.util.Map<String, Float> load() {
         var in = EntitySpawner.class.getResourceAsStream("/backrooms_spawn.json");
@@ -29,35 +35,54 @@ public final class EntitySpawner {
     }
 
     public static void tick(ServerPlayer p) {
-        if (p.tickCount % 200 != 37 || p.isSpectator() || !(p.level() instanceof ServerLevel level)) return;
-        List<EntityDef> pool = EntityDef.BY_LEVEL.get(level.dimension().location().getPath());
-        if (pool != null) pool = pool.stream().filter(d -> !Bosses.IDS.contains(d.n())).toList();
-        if (pool == null || pool.isEmpty() || !level.dimension().location().getNamespace().equals("backrooms")) return;
+        if (p.tickCount % 200 != 37 || p.isSpectator() || !(p.level() instanceof ServerLevel level) || !level.dimension().location().getNamespace().equals("backrooms")) return;
         RandomSource r = p.getRandom();
-        float chance = CHANCE.getOrDefault(level.dimension().location().getPath(), 0.04f);
-        // 太久沒遇到東西，機率就慢慢往上爬；那一層惡化得越厲害也越高
-        float rate = chance <= 0.01f ? chance : chance * 1.6f * (1 + Math.min(4, dev.backrooms.Stages.quiet(p) / 240f)) * (1 + dev.backrooms.Stages.intensity(p));
-        if (r.nextFloat() > rate) return;
-        List<BackroomsEntity> near = level.getEntitiesOfClass(BackroomsEntity.class, p.getBoundingBox().inflate(64));
-        if (near.size() >= TOTAL_CAP) return;
-        EntityDef d = pick(pool, r);
-        if (d == null) return;
-        boolean peaceful = level.getDifficulty() == Difficulty.PEACEFUL;
-        if (d.hostile() && (peaceful || near.stream().filter(e -> e.def().hostile()).count() >= (chance <= 0.02f ? 1 : HOSTILE_CAP))) return;
-        EntityType<BackroomsEntity> type = ModEntities.MOBS.get(d.n()).get();
-        if (d.uniq() && !level.getEntities(type, e -> true).isEmpty()) return;
-        BlockPos at = findSpot(level, p, d, type, r);
-        if (at == null) return;
-        int count = chance <= 0.02f ? 1 : d.grp()[0] + r.nextInt(Math.max(1, d.grp()[1] - d.grp()[0] + 1));
-        for (int i = 0; i < count; i++) {
-            BackroomsEntity e = type.create(level);
-            if (e == null) return;
-            e.moveTo(at.getX() + 0.5 + (i == 0 ? 0 : r.nextGaussian() * 0.8), at.getY(), at.getZ() + 0.5 + (i == 0 ? 0 : r.nextGaussian() * 0.8),
-                    r.nextFloat() * 360, 0);
-            e.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null);
-            level.addFreshEntity(e);
-            if (d.hostile()) dev.backrooms.Stages.met(p);
+        if (r.nextFloat() < 0.038f) spawn(p, level, false);
+        float pace = pace(level);
+        int quiet = Stages.quiet(p);
+        // 喘息：節奏的三分之一。之後每 10 秒擲一次，讓中位數剛好落在 pace 分鐘
+        if (quiet < pace * 20) return;
+        double rate = 1 - Math.pow(2, -10 / (40 * pace));
+        rate *= (quiet > pace * 150 ? 1.5 : 1) * (1 + Stages.intensity(p));
+        if (r.nextDouble() < rate) spawn(p, level, true);
+    }
+
+    private static float pace(ServerLevel level) { return PACE.getOrDefault(level.dimension().location().getPath(), 7f); }
+
+    /** 試著生一次。回傳生出來的是什麼；條件不合或找不到位置就是 null。 */
+    public static EntityDef spawn(ServerPlayer p, ServerLevel level, boolean hostile) {
+        if (hostile && level.getDifficulty() == Difficulty.PEACEFUL) return null;
+        List<EntityDef> pool = EntityDef.BY_LEVEL.getOrDefault(level.dimension().location().getPath(), List.of()).stream()
+                .filter(d -> d.hostile() == hostile && !Bosses.IDS.contains(d.n())).toList();
+        if (pool.isEmpty()) return null;
+        RandomSource r = p.getRandom();
+        float pace = pace(level);
+        int cap = !hostile ? PEACEFUL_CAP : pace <= 1.5f ? 3 : pace <= 2.5f ? 2 : 1;
+        if (level.getEntitiesOfClass(BackroomsEntity.class, p.getBoundingBox().inflate(64), e -> e.isAlive() && e.def().hostile() == hostile).size() >= cap) return null;
+        // 有的只在暗處、有的太大站不下：換一種再試
+        for (int attempt = 0; attempt < 4; attempt++) {
+            EntityDef d = pick(pool, r);
+            if (d == null) return null;
+            EntityType<BackroomsEntity> type = ModEntities.MOBS.get(d.n()).get();
+            if (d.uniq() && !level.getEntities(type, e -> true).isEmpty()) continue;
+            BlockPos at = findSpot(level, p, d, type, r);
+            if (at == null) continue;
+            int count = hostile && pace >= 6 ? 1 : d.grp()[0] + r.nextInt(Math.max(1, d.grp()[1] - d.grp()[0] + 1));
+            for (int i = 0; i < count; i++) {
+                BackroomsEntity e = type.create(level);
+                if (e == null) return null;
+                e.moveTo(at.getX() + 0.5 + (i == 0 ? 0 : r.nextGaussian() * 0.8), at.getY(), at.getZ() + 0.5 + (i == 0 ? 0 : r.nextGaussian() * 0.8),
+                        r.nextFloat() * 360, 0);
+                e.finalizeSpawn(level, level.getCurrentDifficultyAt(at), MobSpawnType.NATURAL, null);
+                level.addFreshEntity(e);
+            }
+            if (hostile) {
+                Stages.met(p);
+                if (r.nextInt(3) > 0) Dread.omen(p, Vec3.atCenterOf(at));
+            }
+            return d;
         }
+        return null;
     }
 
     private static EntityDef pick(List<EntityDef> pool, RandomSource r) {

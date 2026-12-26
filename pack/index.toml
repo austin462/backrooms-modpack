@@ -179,7 +179,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "d826fdb62b5d1cfb71f2065623dfe3fb7885332afbdc05019ed131b2aeed1095"
+hash = "2d1d154bf3db7c7ce118e4880d3f7b51e74e701da7d99a9d47b2b437de9f7955"
 
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"

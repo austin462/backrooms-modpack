@@ -7,10 +7,11 @@
 - 生怪蛋的物品模型
 出沒層級：以 Wiki 的「層級頁」為準（Level 0–20、37 見 BY_PAGE，其他見 wiki_entity_levels.json）。
 沒有任何層級頁提到的實體，才用牠自己頁面寫的層，而且只給最低的出現權重。寫明沒有實體的層就是沒有。
-- resources/backrooms_spawn.json         每一層的出現機率（照生存難度）
+- resources/backrooms_spawn.json         每一層多久遇到一次敵對實體（分鐘，照 Wiki 寫的實體數量）
 """
 import json
 import os
+import re
 import random
 import sys
 
@@ -19,6 +20,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 from entity_models import ARCH  # noqa: E402
+from entity_models2 import PAINT, fill  # noqa: E402
 from entities_def import E_LIST, NAMES  # noqa: E402
 
 HERE = os.path.dirname(__file__)
@@ -191,6 +193,8 @@ def draw_face(img, glow, rect, e):
 
 def texture(e):
     a = ARCH[e["arch"]]
+    if e["arch"] in PAINT:
+        return fill(a, e, faces)
     tw, th = a["tex"]
     img = np.zeros((th, tw, 4))
     glow = np.zeros((th, tw, 4))
@@ -210,7 +214,9 @@ def texture(e):
 
 # ---------------- 資料 ----------------
 
-EXTRA_LEVELS = {201: [33]}   # Wiki 沒寫層級的：藍環鹿放在 Level 33（光暈抗病毒血清的材料）
+# 補在 BY_PAGE 之外的：藍環鹿放 Level 33（光暈抗病毒血清的材料）；35 笑魘蟄伏其中；93 帳篷裡會生出獵犬與悲屍；
+# 215 街上常見獵犬與笑靨；171「疫病」是常見實體混成的一群；212 起降區的實體爆發沒寫是哪幾種，用最常見的
+EXTRA_LEVELS = {201: [33], 3: [35, 171, 212, 215], 8: [93, 171, 212, 215], 15: [93, 171, 212], 10: [171, 212]}
 
 
 # 層級頁自己寫的實體。空的 = 頁面寫明沒有，或沒有提到任何一種
@@ -229,13 +235,20 @@ BY_PAGE = {0: [], 1: [3, 5, 6, 8, 10, 15, 16, 17, 25], 2: [3, 4, 5, 8, 9, 10, 15
            73: [2, 3, 4, 5, 6, 8, 10, 24, 31], 74: [], 75: [], 76: [], 77: [16], 78: [15, 6, 4], 79: [], 80: [], 81: [],
            82: [9, 3, 8, 11, 32, 116], 83: [], 84: [3, 8, 9, 10], 85: [], 86: [9, 41], 87: [], 88: [], 89: [], 90: [], 91: [],
            92: [5, 8, 3], 93: [], 94: [32, 3, 10, 8, 4, 24], 95: [], 96: [], 97: [], 98: [], 99: [], 100: []}
-# 每 10 秒出現一次的機率
-RATE = {1: .02, 2: .06, 3: .12, 4: .008, 5: .05, 7: .06, 8: .06, 9: .12, 11: .06, 16: .01, 17: .05, 18: .02, 20: .04,
-        21: .10, 22: .015, 23: .06, 24: .04, 26: .16, 29: .02, 30: .04, 31: .05, 32: .05, 33: .05, 34: .08, 38: .05,
-        40: .05, 41: .04, 43: .02, 44: .03, 45: .02, 46: .04, 49: .05,
-        54: .02, 57: .03, 58: .08, 60: .10, 61: .03, 62: .03, 64: .05, 67: .06, 70: .04, 73: .08, 77: .06, 78: .015, 80: .05,
-        82: .05, 84: .025, 85: .02, 86: .02, 92: .09, 94: .03, 97: .10, 98: .03, 99: .08}
-CLASS_RATE = {-1: .04, 0: 0, 1: .015, 2: .035, 3: .07, 4: .11, 5: .16, 9: .05}
+# 多久會遇到一次敵對實體（分鐘，中位數）。照層級頁檔案卡上寫的實體數量；沒寫的看生存難度
+CARDS = json.load(open(os.path.join(HERE, "level_cards.json"), encoding="utf-8"))
+AMOUNT = [(20, "绝迹|无有害|无敌|无实体|无害|无危险|无已知实体|友好|友善|善意|无威胁|温和|消极行为|非实体"), (1.5, "横行|侵扰|支配|主导|猛攻|强大实体"),
+          (2.5, "大量|高数量|渐增|咫尺争端"), (4, "中量|中等"), (11, "极少"), (6.5, "少量|低实体")]
+
+
+def pace(n):
+    t = "|".join(CARDS.get(str(n), {}).get("traits", []))
+    for minutes, words in AMOUNT:
+        if re.search(words, t):
+            return minutes
+    return {5: 3, 4: 4, 3: 5.5}.get(CLASSES.get(n), 7)
+
+
 CLASSES = {int(v["n"]): v["class"] for v in json.load(open(os.path.join(HERE, "wiki_levels.json"), encoding="utf-8")).values()}
 FALLBACK = set()
 HOSTILE = {"hunter", "stare", "smiler", "angel", "ambush", "burst", "swarm", "trap"}
@@ -298,7 +311,7 @@ def write(w, existing_levels):
     with open(os.path.join(RES, "backrooms_entities.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
-    rate = {f"level_{x}": r for x, r in RATE.items()} | {f"level_{x}": CLASS_RATE[c] for x, c in CLASSES.items() if x not in BY_PAGE}
+    rate = {f"level_{x}": pace(x) for x in range(1000)}
     with open(os.path.join(RES, "backrooms_spawn.json"), "w", encoding="utf-8") as f:
         json.dump(rate, f, separators=(",", ":"))
 

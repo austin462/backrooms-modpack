@@ -15,7 +15,7 @@ P = math.pi
 def part(name, pivot, cubes, anim=None, rot=(0, 0, 0), **kw):
     """cubes: [(x, y, z, w, h, d, 色號)]，色號 1=主色 2=副色；第一個方塊的正面是「臉」（head 部位）。"""
     d = {"name": name, "pivot": list(pivot), "rot": list(rot), "anim": anim or "",
-         "cubes": [{"o": list(c[:3]), "s": list(c[3:6]), "c": c[6] if len(c) > 6 else 1} for c in cubes]}
+         "cubes": [{"o": list(c[:3]), "s": list(c[3:6]), "c": c[6] if len(c) > 6 else 1, **({"p": c[7]} if len(c) > 7 else {})} for c in cubes]}
     d.update(kw)
     return d
 
@@ -214,6 +214,9 @@ def pack(arch):
     arch["tex"] = [tw, max(th2, 32)]
     return arch
 
+
+from entity_models2 import ARCH2  # noqa: E402  （專屬模型；放這裡是因為它要用 part）
+ARCH.update(ARCH2)
 
 for a in ARCH.values():
     pack(a)

@@ -80,7 +80,7 @@ public final class Dread {
         if (--s.wait > 0) return;
         float sanity = Sanity.get(p) / 100f;
         // 理智越低、這一層惡化得越厲害、安靜得越久，來得越密
-        s.wait = (int) ((900 + p.getRandom().nextInt(2400)) * (0.35f + 0.65f * sanity) * (1 - 0.5f * Stages.intensity(p)) * (Stages.quiet(p) > 600 ? 0.7f : 1));
+        s.wait = (int) ((900 + p.getRandom().nextInt(2400)) * (0.35f + 0.65f * sanity) * (1 - 0.5f * Stages.intensity(p)) * (Stages.quiet(p) > 600 ? 0.7f : 1) * (lonely(level) ? 0.7f : 1));
         float r = p.getRandom().nextFloat();
         Event e = r < 0.36f ? Event.SOUND : r < 0.54f ? Event.LIGHTS : r < 0.68f ? Event.WATCHER : r < 0.78f ? Event.STEPS : r < 0.88f ? Event.KNOCK : r < 0.96f ? Event.BREATH : Event.RUN;
         if (!fire(p, e)) fire(p, Event.SOUND);
@@ -135,6 +135,17 @@ public final class Dread {
 
     private static void play(ServerPlayer p, Holder<SoundEvent> s, Vec3 at, float vol, float pitch) {
         p.connection.send(new ClientboundSoundPacket(s, SoundSource.AMBIENT, at.x, at.y, at.z, vol, pitch, p.getRandom().nextLong()));
+    }
+
+    /** 這一層沒有會傷人的東西：保持安全，但多一點「好像有人」的動靜。 */
+    private static boolean lonely(ServerLevel l) {
+        return EntityDef.BY_LEVEL.getOrDefault(l.dimension().location().getPath(), List.of()).stream().noneMatch(EntityDef::hostile);
+    }
+
+    /** 有東西剛出現在那個方向。 */
+    public static void omen(ServerPlayer p, Vec3 from) {
+        Vec3 dir = from.subtract(p.getEyePosition()).normalize();
+        play(p, p.getRandom().nextBoolean() ? ModSounds.DREAD_DRAG : ModSounds.DREAD_DOOR, p.getEyePosition().add(dir.scale(11)), 0.6f, 0.75f + p.getRandom().nextFloat() * 0.15f);
     }
 
     private static boolean distant(ServerPlayer p) {

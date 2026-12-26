@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /backrooms info                翻開手冊（所有人都能用）
  * /backrooms go <層|home>        傳送（測試用）
  * /backrooms noclip              立刻隨機切出
+ * /backrooms hunt           馬上試著生一隻這一層的敵對實體
  * /backrooms slip <秒>          現實裡已經過了幾秒（300 起可能掉進後室，900 一定）
  * /backrooms intro              重播開場、重新提醒翻手冊（測試用）
  * /backrooms sanity <0-100>      設定理智值
@@ -160,6 +161,12 @@ public final class BackroomsCommand {
                     dev.backrooms.Stages.skip(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "seconds"));
                     return 1;
                 })))
+                .then(Commands.literal("hunt").requires(s -> s.hasPermission(2)).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    var hunted = dev.backrooms.entity.EntitySpawner.spawn(p, p.serverLevel(), true);
+                    c.getSource().sendSuccess(() -> Component.literal(hunted == null ? "none" : "e_" + hunted.n()), false);
+                    return hunted == null ? 0 : hunted.n();
+                }))
                 .then(Commands.literal("slip").requires(s -> s.hasPermission(2)).then(Commands.argument("seconds", IntegerArgumentType.integer(0)).executes(c -> {
                     dev.backrooms.Slip.set(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "seconds"));
                     return 1;

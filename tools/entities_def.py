@@ -34,16 +34,16 @@ def E(n, arch, c1, c2, face, ai, hp, dmg=0, spd=0.25, **kw):
 
 
 # ---- 前幾層最常見的 ----
-E(3, "tall", 0x060608, 0x0a0a0c, "smile", "smiler", 40, 8, 0.30, glow=0xF4F4EC, dark=True, w=10, snd="none", fx="darkness")
-E(8, "crawler", 0x6C6A66, 0x3E3C3A, "eyes", "stare", 30, 6, 0.34, glow=0xC8C040, w=8, snd="wolf", pat="skin")
-E(5, "blob", 0xC89A80, 0x8A4A3A, "none", "hunter", 30, 7, 0.38, w=5, snd="spider", pat="flesh")
-E(6, "humanoid", 0x56595F, 0x46494F, "blank", "angel", 25, 6, 0.30, w=6, snd="none")
-E(9, "humanoid", 0x1C1C20, 0x2E3A52, "blank", "friendly", 20, 0, 0.23, w=8, talk=True, snd="none")
-E(10, "tall", 0xC8A08A, 0x5A3A30, "hollow", "hunter", 50, 9, 0.30, s=1.15, w=6, snd="zombie", pat="skin")
-E(11, "crawler", 0x9AA070, 0x6A7A30, "eyes", "burst", 20, 10, 0.30, w=5, snd="slime", fx="poison", pat="spots")
-E(15, "humanoid", 0x8A8A78, 0x4A4A42, "hollow", "hunter", 25, 5, 0.22, w=8, snd="zombie", fx="hunger", pat="skin")
-E(4, "moth", 0x8A7A5A, 0x5A4A30, "eyes", "swarm", 8, 3, 0.35, glow=0xFF4020, grp=(2, 4), w=5, snd="bee", fx="poison", pat="wings")
-E(24, "quad", 0x5A5048, 0xC09080, "eyes", "swarm", 6, 2, 0.33, s=0.45, glow=0xFF3030, grp=(2, 4), w=6, snd="silverfish", pat="fur")
+E(3, "smiler", 0x060608, 0x0a0a0c, "smile", "smiler", 40, 8, 0.30, glow=0xF4F4EC, dark=True, w=10, snd="none", fx="darkness")
+E(8, "hound", 0x6C6A66, 0x3E3C3A, "eyes", "stare", 30, 6, 0.34, glow=0xC8C040, w=8, snd="wolf", pat="skin")
+E(5, "clump", 0xC89A80, 0x8A4A3A, "none", "hunter", 30, 7, 0.38, w=5, snd="spider", pat="flesh")
+E(6, "duller", 0x56595F, 0x46494F, "blank", "angel", 25, 6, 0.30, w=6, snd="none")
+E(9, "faceling", 0x1C1C20, 0x2E3A52, "blank", "friendly", 20, 0, 0.23, w=8, talk=True, snd="none")
+E(10, "stealer", 0xD8CC98, 0x5A3A30, "hollow", "hunter", 50, 9, 0.30, s=1.15, w=6, snd="zombie", pat="skin")
+E(11, "burster", 0x9AA070, 0x6A7A30, "eyes", "burst", 20, 10, 0.30, w=5, snd="slime", fx="poison", pat="spots")
+E(15, "wretch", 0x8A8A78, 0x4A4A42, "hollow", "hunter", 25, 5, 0.22, w=8, snd="zombie", fx="hunger", pat="skin")
+E(4, "deathmoth", 0x8A7A5A, 0x5A4A30, "eyes", "swarm", 8, 3, 0.35, glow=0xFF4020, grp=(2, 4), w=5, snd="bee", fx="poison", pat="wings")
+E(24, "rat", 0x5A5048, 0xC09080, "eyes", "swarm", 6, 2, 0.33, s=0.7, glow=0xFF3030, grp=(2, 4), w=6, snd="silverfish", pat="fur")
 E(20, "spider", 0x8A6A4A, 0xB08A60, "eyes", "flee", 4, 0, 0.30, s=0.35, w=6, snd="silverfish", pat="shell")
 E(2, "panel", 0x3A3F4A, 0x0D0F14, "eyes", "trap", 30, 6, 0.0, glow=0xF0F0E0, w=3, snd="none")
 E(7, "bird", 0xF0D040, 0xE08020, "eyes", "neutral", 6, 12, 0.30, w=2, snd="parrot")
@@ -234,12 +234,34 @@ E(9097, "humanoid", 0x6A705A, 0x3A3A30, "hollow", "hunter", 24, 4, 0.16, w=8, gr
 E(9098, "humanoid", 0xB0A090, 0x707078, "blank", "static", 20, 0, 0.0, w=6, snd="none", lv=[98])                                 # 失焦的客人
 E(9099, "humanoid", 0x8A6A50, 0x6A3A20, "hollow", "friendly", 30, 0, 0.20, w=8, talk=True, lv=[99])                              # 鎮上的食屍鬼
 
+# ---- 層級頁自己寫的、沒有編號的實體（9 + 層級）：原本那幾層標了「有實體」卻一隻都沒有 ----
+E(9047, "quad", 0x6A6A64, 0x3A3A38, "eyes", "stalker", 16, 0, 0.32, glow=0xC8B040, w=4, snd="wolf", pat="fur", lv=[47])          # 偵察狼：長時間近距離跟著你，不攻擊
+E(9065, "centipede", 0x0C0A0C, 0x5A0A10, "eyes", "hunter", 30, 7, 0.32, s=2.0, glow=0x9A1018, w=8, snd="spider", pat="shell", lv=[65])  # 血蜈蚣：兩公尺長、黑亮外骨骼
+E(9121, "humanoid", 0xC8B8A8, 0x4A3A5A, "eyes", "friendly", 30, 0, 0.24, glow=0xA050F0, w=5, talk=True, snd="none", lv=[121])      # 紫眸者
+E(9122, "bird", 0x8A7A64, 0x1A1A1A, "eyes", "neutral", 10, 3, 0.30, s=1.4, w=4, snd="chicken", lv=[121])                           # 躍鵝
+E(9144, "tall", 0x2A2A30, 0x4A4A52, "eye1", "neutral", 300, 16, 0.24, s=4.0, glow=0xFFF8D8, w=6, snd="none", lv=[144])              # Effulgentine：巨大的人形，頭上的光來回掃
+E(9145, "tall", 0x1A1A1E, 0x2A2A30, "hollow", "hunter", 300, 14, 0.27, s=4.0, w=4, snd="warden", lv=[144])                          # 追捕時會把自己的燈熄掉
+E(9158, "gown", 0xE8E0D0, 0x2A2420, "blank", "neutral", 40, 8, 0.24, w=6, snd="none", lv=[157])                                     # 棋子：守著自己的國域
+E(9187, "blob", 0xC8A040, 0x8A6A20, "none", "stalker", 30, 0, 0.20, s=1.6, w=6, snd="none", pat="fur", lv=[187])                    # 草垛
+E(9202, "tall", 0x2A2A2C, 0x1A1A1C, "blank", "stalker", 20, 0, 0.26, w=4, snd="none", lv=[202])                                     # 書寫者：只在遠處看著
+E(9215, "humanoid", 0xC8B088, 0x7A6A90, "hollow", "hunter", 28, 6, 0.24, w=6, snd="zombie", fx="poison", pat="spots", lv=[215])     # 鏽蝕體：繃緊的塑膠袋和真空包裝的肉
+E(9234, "humanoid", 0xB8B0A8, 0x5A5450, "blank", "hunter", 45, 8, 0.30, w=6, snd="none", lv=[234])                                  # 擬形者
+E(9247, "tall", 0x4A7A38, 0x2E4A22, "hollow", "neutral", 140, 14, 0.22, s=1.5, w=5, snd="none", pat="fur", lv=[247])                # 園丁：被打才還手
+E(9253, "small", 0xC8B8A8, 0x5A3A4A, "blank", "ambush", 14, 4, 0.34, s=0.9, w=6, snd="none", lv=[253])                              # 幼年無面靈：靠太近、太吵就撲上來
+E(9280, "tall", 0x101014, 0x1C1C22, "blank", "angel", 40, 8, 0.32, w=6, snd="none", lv=[280])                                       # 追逐者：你不動，它也不動
+E(9298, "small", 0x3A4A6A, 0x8A2A2A, "hollow", "angel", 16, 5, 0.30, w=6, snd="none", lv=[298])                                     # 「孩子」：咯咯笑著逼近
+
+
 NAMES = {
     18: ("The Beast of Level 5", "第五層的野獸"), 9007: ("The Thing on Level 7", "七層之物"), 9107: ("Tiny", "小小"),
     9132: ("Belle", "貝麗"), 9077: ("Nguithr'xurh Queen", "Nguithr'xurh 女王"),
     9057: ("The Painter", "畫家"), 9157: ("The Muralist", "壁畫師"), 9061: ("Caddy", "球童"), 9161: ("Greenskeeper", "果嶺維護員"),
     9064: ("Lurker", "潛伏者"), 9080: ("Resident", "模糊的居民"), 9085: ("Robot Pet", "機器寵物"), 9097: ("Ghoul", "食屍鬼"),
     9098: ("Unfocused Guest", "失焦的客人"), 9099: ("Ghoultown Local", "食屍鬼鎮民"),
+    9047: ("Scout Wolf", "偵察狼"), 9065: ("Blood Centipede", "血蜈蚣"), 9121: ("Violet-Eyed", "紫眸者"), 9122: ("Leap Goose", "躍鵝"),
+    9144: ("Effulgentine", "Effulgentine"), 9145: ("Effulgentine (Dark)", "熄燈的 Effulgentine"), 9158: ("Chessfolk", "棋子"),
+    9187: ("Hay-Stack", "草-垛"), 9202: ("The Writer", "書寫者"), 9215: ("Corroded", "鏽蝕體"), 9234: ("Mimeform", "擬形者"),
+    9247: ("Gardener", "園丁"), 9253: ("Child Faceling", "幼年無面靈"), 9280: ("Chaser", "追逐者"), 9298: ("\"Child\"", "「孩子」"),
     9024: ("Moon Mite", "月蟎"), 9030: ("Memory Lurker", "記憶潛伏者"), 9031: ("The Coach", "教練"), 9032: ("The Skeleton Queen", "骷髏女皇"),
     9040: ("Pat", "Pat"), 9041: ("Collagen Leviathan", "膠原利維坦"), 9046: ("Sand Spirit", "沙靈"),
     5: ("Clump", "肢團"), 11: ("Burster", "爆酸者"), 12: ("Dunk", "灌籃崽"), 14: ("Reviook", "地棲怪"),

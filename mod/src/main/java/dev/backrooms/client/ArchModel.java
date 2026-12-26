@@ -41,6 +41,7 @@ public class ArchModel extends EntityModel<BackroomsEntity> {
         JsonObject a = ARCH.get(arch);
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
+        Map<String, PartDefinition> made = new java.util.HashMap<>();   // parent：接在哪個部位上（手肘、膝蓋）；父部位要寫在前面
         for (JsonElement pe : a.getAsJsonArray("parts")) {
             JsonObject p = pe.getAsJsonObject();
             CubeListBuilder b = CubeListBuilder.create();
@@ -51,7 +52,9 @@ public class ArchModel extends EntityModel<BackroomsEntity> {
                 b.texOffs(uv.get(0).getAsInt(), uv.get(1).getAsInt()).addBox(o[0], o[1], o[2], s[0], s[1], s[2]);
             }
             float[] pv = f3(p, "pivot"), r = f3(p, "rot");
-            root.addOrReplaceChild(p.get("name").getAsString(), b, PartPose.offsetAndRotation(pv[0], pv[1], pv[2], r[0], r[1], r[2]));
+            String name = p.get("name").getAsString();
+            made.put(name, (p.has("parent") ? made.get(p.get("parent").getAsString()) : root)
+                    .addOrReplaceChild(name, b, PartPose.offsetAndRotation(pv[0], pv[1], pv[2], r[0], r[1], r[2])));
         }
         var tex = a.getAsJsonArray("tex");
         return LayerDefinition.create(mesh, tex.get(0).getAsInt(), tex.get(1).getAsInt());
@@ -70,10 +73,13 @@ public class ArchModel extends EntityModel<BackroomsEntity> {
     public ArchModel(ModelPart root, String arch) {
         this.root = root;
         boolean arms = false;
+        Map<String, ModelPart> made = new java.util.HashMap<>();
         for (JsonElement pe : ARCH.get(arch).getAsJsonArray("parts")) {
             JsonObject p = pe.getAsJsonObject();
             String name = p.get("name").getAsString();
-            parts.add(root.getChild(name));
+            ModelPart part = (p.has("parent") ? made.get(p.get("parent").getAsString()) : root).getChild(name);
+            made.put(name, part);
+            parts.add(part);
             anims.add(new Anim(name, p.get("anim").getAsString(), p.has("ph") ? p.get("ph").getAsInt() : 0,
                     p.has("side") ? p.get("side").getAsInt() : 0, p.has("i") ? p.get("i").getAsInt() : 0,
                     p.has("amp") ? p.get("amp").getAsFloat() : 1f));
@@ -127,6 +133,16 @@ public class ArchModel extends EntityModel<BackroomsEntity> {
                     p.xRot += Mth.sin(age * 0.35f + a.i() * 1.7f) * 0.35f + Mth.cos(swing * 0.9f + a.i()) * amount * 0.8f;
                     p.zRot += Mth.cos(age * 0.27f + a.i()) * 0.25f;
                 }
+                case "knee" -> p.xRot += Math.max(0, Mth.sin(swing * 0.6662f + a.ph() * Mth.PI)) * a.amp() * amount;
+                case "jaw" -> p.xRot += (e.isAggressive() ? 0.45f + Mth.sin(age * 0.9f) * 0.12f : 0.05f + Mth.sin(age * 0.08f) * 0.05f) * a.amp();
+                case "breathe" -> { float b = 1 + Mth.sin(age * 0.11f) * 0.025f * a.amp(); p.xScale = b; p.zScale = b; }
+                case "twitch" -> {   // 大多時候不動，偶爾猛然歪一下
+                    p.yRot += yaw * Mth.DEG_TO_RAD * 0.8f;
+                    p.xRot += pitch * Mth.DEG_TO_RAD * 0.8f;
+                    float w = Mth.sin(age * 0.043f) + Mth.sin(age * 0.071f + e.getId());
+                    if (w > 1.5f) p.zRot += Mth.sin(age * 2.6f) * 0.22f * a.amp();
+                }
+                case "hair" -> { p.xRot += Mth.sin(age * 0.07f + a.i()) * 0.06f - amount * 0.25f; p.zRot += Mth.cos(age * 0.05f + a.i()) * 0.04f; }
                 case "sway" -> p.zRot += Mth.sin(age * 0.06f) * 0.07f;
                 default -> { }
             }
