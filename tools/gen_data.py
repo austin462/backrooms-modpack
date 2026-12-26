@@ -403,7 +403,7 @@ def adv(name, parent, icon, criteria, frame="task", background=None):
     d = {"icon": {"id": icon},
          "title": {"translate": f"advancements.{NS}.{name}.title"},
          "description": {"translate": f"advancements.{NS}.{name}.description"},
-         "frame": frame, "show_toast": True, "announce_to_chat": True}
+         "frame": frame, "show_toast": not name.startswith("level_"), "announce_to_chat": not name.startswith("level_")}   # 到新的層由手冊提醒，不另外跳通知
     if background:
         d["background"] = background
     obj = {"display": d, "criteria": criteria}

@@ -2,6 +2,7 @@
 	chapter.6AE053D1C17CDAE0.title: "Object Archive"
 	chapter.42B91E5BDCC4CC4C.title: "Materials"
 	chapter.1CE4EAE5C8575E5D.title: "Start Here"
+	chapter.609884E26D277373.title: "Main Story"
 	chapter.551A90B77D68A751.title: "M.E.G. Wanderer Handbook"
 	chapter_group.31B8FB487B196A25.title: "Level Archive"
 	chapter.20B9BC2CA6DF5FB1.title: "Level 0–49"
@@ -24,6 +25,9 @@
 	chapter.44FD061AE719A886.title: "Level 850–899"
 	chapter.629AAC5C225EC5B8.title: "Level 900–949"
 	chapter.39C70D2762670147.title: "Level 950–999"
+	quest.3860033F24A0FFC7.title: "A Blank Page"
+	quest.3860033F24A0FFC7.quest_subtitle: "Nobody has written this far yet."
+	task.49993F3540B36ABD.title: "……"
 	quest.7129B4DE8FBF57F9.title: "You Are Holding a Handbook"
 	quest.7129B4DE8FBF57F9.quest_subtitle: "The name on the cover is scratched off."
 	quest.7129B4DE8FBF57F9.quest_desc: ["You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "", "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go."]

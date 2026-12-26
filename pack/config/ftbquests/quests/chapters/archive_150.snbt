@@ -1,6 +1,8 @@
 {
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
+	disable_toast: true
+	images: [{ x: 6.75d, y: 3.75d, width: 17.5d, height: 10.2083d, rotation: 0.0d, image: "backrooms:textures/gui/quests/archive_150.png", order: -1 }]
 	filename: "archive_150"
 	group: "31B8FB487B196A25"
 	icon: { id: "backrooms:pool_tile" }
@@ -15,6 +17,7 @@
 			x: 0.0d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "3F9754A150FA54A0", type: "dimension", dimension: "backrooms:level_150" }]
 			rewards: [ ]
 		}
@@ -25,6 +28,7 @@
 			x: 1.5d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "32F9107A2BAD2B59", type: "dimension", dimension: "backrooms:level_151" }]
 			rewards: [ ]
 		}
@@ -35,6 +39,7 @@
 			x: 3.0d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "7BE86C081B96BEFA", type: "dimension", dimension: "backrooms:level_152" }]
 			rewards: [ ]
 		}
@@ -45,6 +50,7 @@
 			x: 4.5d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "33C2DE9D481A32EF", type: "dimension", dimension: "backrooms:level_153" }]
 			rewards: [ ]
 		}
@@ -55,6 +61,7 @@
 			x: 6.0d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "504424488E6930AC", type: "dimension", dimension: "backrooms:level_154" }]
 			rewards: [ ]
 		}
@@ -65,6 +72,7 @@
 			x: 7.5d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "77188913296D2526", type: "dimension", dimension: "backrooms:level_155" }]
 			rewards: [ ]
 		}
@@ -75,6 +83,7 @@
 			x: 9.0d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "5A9A3515A797A165", type: "dimension", dimension: "backrooms:level_156" }]
 			rewards: [ ]
 		}
@@ -85,6 +94,7 @@
 			x: 10.5d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "4152489E3B95BA1C", type: "dimension", dimension: "backrooms:level_157" }]
 			rewards: [ ]
 		}
@@ -95,6 +105,7 @@
 			x: 12.0d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "491EA1782CBCD99A", type: "dimension", dimension: "backrooms:level_158" }]
 			rewards: [ ]
 		}
@@ -105,6 +116,7 @@
 			x: 13.5d
 			y: 0.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "425710A9E702AAF2", type: "dimension", dimension: "backrooms:level_159" }]
 			rewards: [ ]
 		}
@@ -113,8 +125,9 @@
 			icon: { id: "minecraft:dead_bush" }
 			shape: "circle"
 			x: 0.0d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "28DDD0DC1B4C74B0", type: "dimension", dimension: "backrooms:level_160" }]
 			rewards: [ ]
 		}
@@ -123,8 +136,9 @@
 			icon: { id: "backrooms:flower_wall" }
 			shape: "circle"
 			x: 1.5d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "6D948D505DCA0F0A", type: "dimension", dimension: "backrooms:level_161" }]
 			rewards: [ ]
 		}
@@ -133,8 +147,9 @@
 			icon: { id: "backrooms:concrete_face" }
 			shape: "circle"
 			x: 3.0d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "1357874960891FE6", type: "dimension", dimension: "backrooms:level_162" }]
 			rewards: [ ]
 		}
@@ -143,8 +158,9 @@
 			icon: { id: "backrooms:lift_lamp" }
 			shape: "circle"
 			x: 4.5d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "5A310769CE8FC1D1", type: "dimension", dimension: "backrooms:level_163" }]
 			rewards: [ ]
 		}
@@ -153,8 +169,9 @@
 			icon: { id: "minecraft:gold_block" }
 			shape: "circle"
 			x: 6.0d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "0E0494E54AEB5C94", type: "dimension", dimension: "backrooms:level_164" }]
 			rewards: [ ]
 		}
@@ -163,8 +180,9 @@
 			icon: { id: "backrooms:plastic_grass" }
 			shape: "circle"
 			x: 7.5d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "216833D35D2E2376", type: "dimension", dimension: "backrooms:level_165" }]
 			rewards: [ ]
 		}
@@ -173,8 +191,9 @@
 			icon: { id: "backrooms:static_tv" }
 			shape: "circle"
 			x: 9.0d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "580691AD0025A3EA", type: "dimension", dimension: "backrooms:level_166" }]
 			rewards: [ ]
 		}
@@ -183,8 +202,9 @@
 			icon: { id: "backrooms:stadium_grass" }
 			shape: "circle"
 			x: 10.5d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "189648059039AC28", type: "dimension", dimension: "backrooms:level_167" }]
 			rewards: [ ]
 		}
@@ -193,8 +213,9 @@
 			icon: { id: "backrooms:cave_mouth" }
 			shape: "circle"
 			x: 12.0d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "246087ED6687EB65", type: "dimension", dimension: "backrooms:level_168" }]
 			rewards: [ ]
 		}
@@ -203,8 +224,9 @@
 			icon: { id: "backrooms:exit_sign" }
 			shape: "circle"
 			x: 13.5d
-			y: 1.5d
+			y: 1.75d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "665922361F949BCF", type: "dimension", dimension: "backrooms:level_169" }]
 			rewards: [ ]
 		}
@@ -213,8 +235,9 @@
 			icon: { id: "backrooms:damp_concrete" }
 			shape: "circle"
 			x: 0.0d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "61DAD21F24C86EA4", type: "dimension", dimension: "backrooms:level_170" }]
 			rewards: [ ]
 		}
@@ -223,8 +246,9 @@
 			icon: { id: "backrooms:green_damask" }
 			shape: "circle"
 			x: 1.5d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "5F671F1B0B3548C8", type: "dimension", dimension: "backrooms:level_171" }]
 			rewards: [ ]
 		}
@@ -233,8 +257,9 @@
 			icon: { id: "backrooms:lift_slat" }
 			shape: "circle"
 			x: 3.0d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "5DC45632FF8EA3B8", type: "dimension", dimension: "backrooms:level_172" }]
 			rewards: [ ]
 		}
@@ -243,8 +268,9 @@
 			icon: { id: "backrooms:cave_end" }
 			shape: "circle"
 			x: 4.5d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "3857CF94DFA7D697", type: "dimension", dimension: "backrooms:level_173" }]
 			rewards: [ ]
 		}
@@ -253,8 +279,9 @@
 			icon: { id: "minecraft:gunpowder" }
 			shape: "circle"
 			x: 6.0d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "1F860406D7A483E7", type: "dimension", dimension: "backrooms:level_174" }]
 			rewards: [ ]
 		}
@@ -263,8 +290,9 @@
 			icon: { id: "backrooms:do_not_enter" }
 			shape: "circle"
 			x: 7.5d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "4186F90F0E615521", type: "dimension", dimension: "backrooms:level_175" }]
 			rewards: [ ]
 		}
@@ -273,8 +301,9 @@
 			icon: { id: "minecraft:red_sandstone" }
 			shape: "circle"
 			x: 9.0d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "7421AE6BD2E0F092", type: "dimension", dimension: "backrooms:level_176" }]
 			rewards: [ ]
 		}
@@ -283,8 +312,9 @@
 			icon: { id: "backrooms:seat_red" }
 			shape: "circle"
 			x: 10.5d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "071E08DCCC3E45F2", type: "dimension", dimension: "backrooms:level_177" }]
 			rewards: [ ]
 		}
@@ -293,8 +323,9 @@
 			icon: { id: "backrooms:paper_lantern" }
 			shape: "circle"
 			x: 12.0d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "545C5FBA6947085A", type: "dimension", dimension: "backrooms:level_178" }]
 			rewards: [ ]
 		}
@@ -303,8 +334,9 @@
 			icon: { id: "backrooms:clothes_0" }
 			shape: "circle"
 			x: 13.5d
-			y: 3.0d
+			y: 3.5d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "62A826E54B34263E", type: "dimension", dimension: "backrooms:level_179" }]
 			rewards: [ ]
 		}
@@ -313,8 +345,9 @@
 			icon: { id: "minecraft:oak_boat" }
 			shape: "circle"
 			x: 0.0d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "04D69119774EA8FA", type: "dimension", dimension: "backrooms:level_180" }]
 			rewards: [ ]
 		}
@@ -323,8 +356,9 @@
 			icon: { id: "backrooms:telepath_gem" }
 			shape: "circle"
 			x: 1.5d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "51DB501EC528D45E", type: "dimension", dimension: "backrooms:level_181" }]
 			rewards: [ ]
 		}
@@ -333,8 +367,9 @@
 			icon: { id: "backrooms:blue_cap" }
 			shape: "circle"
 			x: 3.0d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "24E8058E0951A2BA", type: "dimension", dimension: "backrooms:level_182" }]
 			rewards: [ ]
 		}
@@ -343,8 +378,9 @@
 			icon: { id: "backrooms:not_water" }
 			shape: "circle"
 			x: 4.5d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "45C4013BC82C52BA", type: "dimension", dimension: "backrooms:level_183" }]
 			rewards: [ ]
 		}
@@ -353,8 +389,9 @@
 			icon: { id: "backrooms:rapeseed" }
 			shape: "circle"
 			x: 6.0d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "2A71A267BE8BE357", type: "dimension", dimension: "backrooms:level_184" }]
 			rewards: [ ]
 		}
@@ -363,8 +400,9 @@
 			icon: { id: "backrooms:departure_board" }
 			shape: "circle"
 			x: 7.5d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "07087F112C37629F", type: "dimension", dimension: "backrooms:level_185" }]
 			rewards: [ ]
 		}
@@ -373,8 +411,9 @@
 			icon: { id: "backrooms:rail_iron" }
 			shape: "circle"
 			x: 9.0d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "362AD003C864CEC7", type: "dimension", dimension: "backrooms:level_186" }]
 			rewards: [ ]
 		}
@@ -383,8 +422,9 @@
 			icon: { id: "minecraft:hay_block" }
 			shape: "circle"
 			x: 10.5d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "17DC509B8FA5F3BA", type: "dimension", dimension: "backrooms:level_187" }]
 			rewards: [ ]
 		}
@@ -393,8 +433,9 @@
 			icon: { id: "backrooms:vacant_window" }
 			shape: "circle"
 			x: 12.0d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "0F7AD154E075AF40", type: "dimension", dimension: "backrooms:level_188" }]
 			rewards: [ ]
 		}
@@ -403,8 +444,9 @@
 			icon: { id: "backrooms:till" }
 			shape: "circle"
 			x: 13.5d
-			y: 4.5d
+			y: 5.25d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "0896125928401A62", type: "dimension", dimension: "backrooms:level_189" }]
 			rewards: [ ]
 		}
@@ -413,8 +455,9 @@
 			icon: { id: "backrooms:school_locker" }
 			shape: "circle"
 			x: 0.0d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "662ABC905E0F682F", type: "dimension", dimension: "backrooms:level_190" }]
 			rewards: [ ]
 		}
@@ -423,8 +466,9 @@
 			icon: { id: "backrooms:floating_arms" }
 			shape: "circle"
 			x: 1.5d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "1CAD7DC3976125C1", type: "dimension", dimension: "backrooms:level_191" }]
 			rewards: [ ]
 		}
@@ -433,8 +477,9 @@
 			icon: { id: "backrooms:burl_eye" }
 			shape: "circle"
 			x: 3.0d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "297170FC9B2D88CB", type: "dimension", dimension: "backrooms:level_192" }]
 			rewards: [ ]
 		}
@@ -443,8 +488,9 @@
 			icon: { id: "backrooms:blank_epitaph" }
 			shape: "circle"
 			x: 4.5d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "4F61947CA6D66B1C", type: "dimension", dimension: "backrooms:level_193" }]
 			rewards: [ ]
 		}
@@ -453,8 +499,9 @@
 			icon: { id: "minecraft:jungle_leaves" }
 			shape: "circle"
 			x: 6.0d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "3B83097B9D494CD7", type: "dimension", dimension: "backrooms:level_194" }]
 			rewards: [ ]
 		}
@@ -463,8 +510,9 @@
 			icon: { id: "backrooms:golden_nest" }
 			shape: "circle"
 			x: 7.5d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "64E7D2A61C9778DE", type: "dimension", dimension: "backrooms:level_195" }]
 			rewards: [ ]
 		}
@@ -473,8 +521,9 @@
 			icon: { id: "backrooms:oval_emblem" }
 			shape: "circle"
 			x: 9.0d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "66EC1B865B5282F2", type: "dimension", dimension: "backrooms:level_196" }]
 			rewards: [ ]
 		}
@@ -483,8 +532,9 @@
 			icon: { id: "backrooms:amethyst_crystal" }
 			shape: "circle"
 			x: 10.5d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "77D4B87DB6B61224", type: "dimension", dimension: "backrooms:level_197" }]
 			rewards: [ ]
 		}
@@ -493,8 +543,9 @@
 			icon: { id: "backrooms:wind_wall" }
 			shape: "circle"
 			x: 12.0d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "4EE5978EC1F27E5D", type: "dimension", dimension: "backrooms:level_198" }]
 			rewards: [ ]
 		}
@@ -503,8 +554,9 @@
 			icon: { id: "backrooms:dream_bloom" }
 			shape: "circle"
 			x: 13.5d
-			y: 6.0d
+			y: 7.0d
 			invisible: true
+			disable_toast: true
 			tasks: [{ id: "2C485B1E184B93A4", type: "dimension", dimension: "backrooms:level_199" }]
 			rewards: [ ]
 		}

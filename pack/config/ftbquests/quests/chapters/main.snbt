@@ -1,0 +1,23 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "main"
+	group: ""
+	icon: { id: "backrooms:exit_sign" }
+	id: "609884E26D277373"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "3860033F24A0FFC7"
+			icon: { id: "minecraft:paper" }
+			shape: "rsquare"
+			x: 0d
+			y: 0d
+			size: 1.5d
+			disable_toast: true
+			tasks: [{ id: "49993F3540B36ABD", type: "custom" }]
+			rewards: [ ]
+		}
+	]
+}

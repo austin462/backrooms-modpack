@@ -1,0 +1,21 @@
+[*]
+background:                 backrooms:textures/gui/quests/wallpaper.png; tile_size=64
+chapter_panel_background:   hollow_rectangle:{{widget_border}}; round_edges + backrooms:textures/gui/quests/panel.png; tile_size=64; padding=1
+key_reference_background:   backrooms:textures/gui/quests/panel.png; tile_size=64
+context_menu:               hollow_rectangle:{{widget_border}}; round_edges + backrooms:textures/gui/quests/panel.png; tile_size=64; padding=1
+selected_chapter_highlight_1: #60C8A850
+selected_chapter_highlight_2: #28C8A850
+text_color:                 #F0E6C4
+hover_text_color:           #FFE27A
+disabled_text_color:        #A09470
+widget_border:              #15100A
+widget_background:          #44000000
+tasks_text_color:           #E0B84C
+rewards_text_color:         #B8C878
+quest_view_title:           #F0E6C4
+quest_completed_color:      #C8C8DC6E
+quest_started_color:        #C8FFD25A
+quest_not_started_color:    #96E8DCB0
+dependency_line_completed_color:   #B4B450
+dependency_line_uncompleted_color: #B4A08C5A
+dependency_line_unavailable_color: #64A08C5A

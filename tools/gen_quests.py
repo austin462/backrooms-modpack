@@ -3,10 +3,13 @@ import json
 """產生 FTB Quests 任務書（SNBT）。輸出到 pack/config/ftbquests/quests/。
 
 設計：第一章「從這裡開始」是真的要去做的事（START），只給經驗值，物資照原版方式取得。
-- 第二章「M.E.G. 流浪者手冊」：講解機制的參考資料，做到對應的事才出現（HB_AFTER）。
+- 「主線」：先留空，內容還在想。
+- 「M.E.G. 流浪者手冊」：講解機制的參考資料，做到對應的事才出現（HB_AFTER）。
 - 「層級檔案」群組：0～999 每層一張檔案卡（生存難度、三個特徵、介紹；cards.py），每 50 層一頁。抵達過才會出現。
-- 第三章「物品檔案」：每件 Object 一條，拿到（設施是看到）之後才出現，寫明功能、副作用與獲取方式（objects_def.py）。
-- 第四章「材料與其他」：做東西會用到的材料。
+- 「物品檔案」：每件 Object 一條，拿到（設施是看到）之後才出現，寫明功能、副作用與獲取方式（objects_def.py）。
+- 「材料與其他」：做東西會用到的材料。
+- 只有「從這裡開始」和「主線」完成時會跳通知；其餘都是收集與參考，安靜地記下來。
+外觀（背景、面板、層級檔案的編號格）在 gen_quest_art.py。
 """
 import hashlib
 import os
@@ -14,6 +17,7 @@ import os
 from opencc import OpenCC
 
 import cards
+import gen_quest_art
 from objects_def import M, O, PLACES, RECIPES, SHOPS
 
 T2S = OpenCC("t2s").convert
@@ -462,12 +466,18 @@ def snbt_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def chapter_file(fname, cid, icon, order, quests, group=""):
+def chapter_file(fname, cid, icon, order, quests, group="", quiet=False, image=None):
+    images = ""
+    if image:
+        g = gen_quest_art.GRID
+        images = f'\timages: [{{ x: {g["x"]}d, y: {g["y"]}d, width: {g["width"]}d, height: {g["height"]}d, rotation: 0.0d, image: "{image}", order: -1 }}]\n'
+    if quiet:
+        images = "\tdisable_toast: true\n" + images
     with open(os.path.join(OUT, "chapters", f"{fname}.snbt"), "w", encoding="utf-8") as f:
         f.write(f"""{{
 \tdefault_hide_dependency_lines: false
 \tdefault_quest_shape: ""
-\tfilename: "{fname}"
+{images}\tfilename: "{fname}"
 \tgroup: "{group}"
 \ticon: {{ id: "{icon}" }}
 \tid: "{cid}"
@@ -584,14 +594,18 @@ def main():
     kinds = {v["n"]: v["kind"] for v in wiki.values() if v["lang"] != "none"}
     res = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod", "src", "main", "resources", "assets", "backrooms", "lang")
     hb = [quest_snbt("hb:" + k, x, y, icon, f'{{ id: "{qid("task:hb:" + k)}", type: "checkmark" }}', "square",
-                     [f'\t\t\tdependencies: ["{qid("quest:st:" + HB_AFTER[k])}"]', "\t\t\thide_until_deps_complete: true"])
+                     [f'\t\t\tdependencies: ["{qid("quest:st:" + HB_AFTER[k])}"]', "\t\t\thide_until_deps_complete: true", "\t\t\tdisable_toast: true"])
           for i, (k, x, y, icon, _) in enumerate(HANDBOOK)]
-    chapter_file("handbook", hb_id, "minecraft:writable_book", 1, hb)
+    chapter_file("handbook", hb_id, "minecraft:writable_book", 2, hb, quiet=True)
     st_id = qid("chapter:start")
     st = [quest_snbt("st:" + k, x, y, icon, f'{{ id: "{qid("task:st:" + k)}", {task} }}', "hexagon" if size > 1.5 else "rsquare" if size > 1 else "circle",
                      [f"\t\t\tsize: {size}d", "\t\t\tmin_width: 260"] + ([f"\t\t\tdependencies: [{', '.join(chr(34) + qid('quest:st:' + d) + chr(34) for d in deps)}]"] if deps else []), xp)
           for k, x, y, size, icon, task, deps, xp, _ in START]
     chapter_file("start", st_id, "backrooms:field_log", 0, st)
+
+    mn_id = qid("chapter:main")
+    # FTB 不顯示沒有任務的章節，所以放一格完成不了的佔位；主線定案後整格換掉
+    chapter_file("main", mn_id, "backrooms:exit_sign", 1, [quest_snbt("mn:empty", 0, 0, "minecraft:paper", f'{{ id: "{qid("task:mn:empty")}", type: "custom" }}', "rsquare", ["\t\t\tsize: 1.5d", "\t\t\tdisable_toast: true"])])
 
     cards.reset()
     known = {q[0]: q for q in ARCHIVE}
@@ -600,23 +614,28 @@ def main():
         for i in range(PER_PAGE):
             n = start + i
             icon = known[n][2] if n in known else KIND_ICON.get(kinds.get(n), "backrooms:exit_sign")
-            ar.append(quest_snbt(f"ar:{n}", (i % 10) * 1.5, (i // 10) * 1.5, icon,
+            ar.append(quest_snbt(f"ar:{n}", (i % 10) * gen_quest_art.GRID["dx"], (i // 10) * gen_quest_art.GRID["dy"], icon,
                                  f'{{ id: "{qid(f"task:ar:{n}")}", type: "dimension", dimension: "backrooms:level_{n}" }}',
-                                 "circle", ["\t\t\tinvisible: true"]))
-        chapter_file(f"archive_{start:03d}", page_id(start), PAGE_ICON[start // PER_PAGE % len(PAGE_ICON)], start // PER_PAGE, ar, GROUP)
+                                 "circle", ["\t\t\tinvisible: true", "\t\t\tdisable_toast: true"]))
+        chapter_file(f"archive_{start:03d}", page_id(start), PAGE_ICON[start // PER_PAGE % len(PAGE_ICON)], start // PER_PAGE, ar, GROUP, True, f"backrooms:textures/gui/quests/archive_{start:03d}.png")
 
     objs, mats = object_quests()
     ob_id, mt_id = qid("chapter:objects"), qid("chapter:materials")
     for fname, cid, icon, order, qs, cols in (("objects", ob_id, "backrooms:object_99", 3, objs, 12), ("materials", mt_id, "backrooms:object_82", 4, mats, 7)):
-        chapter_file(fname, cid, icon, order, [quest_snbt(k, (i % cols) * 1.5, (i // cols) * 1.5, ic, task, "square" if blk else "circle", ["\t\t\tinvisible: true"]) for i, (k, ic, task, blk, _) in enumerate(qs)])
+        chapter_file(fname, cid, icon, order, [quest_snbt(k, (i % cols) * 1.5, (i // cols) * 1.5, ic, task, "square" if blk else "circle", ["\t\t\tinvisible: true", "\t\t\tdisable_toast: true"]) for i, (k, ic, task, blk, _) in enumerate(qs)], quiet=True)
 
     for lang in ("zh_tw", "zh_cn", "en_us"):
         out = [f"\tchapter.{ob_id}.title: {snbt_str({'zh_tw': '物品檔案（Object）', 'zh_cn': '物品档案（Object）', 'en_us': 'Object Archive'}[lang])}",
                f"\tchapter.{mt_id}.title: {snbt_str({'zh_tw': '材料與其他', 'zh_cn': '材料与其他', 'en_us': 'Materials'}[lang])}",
                f"\tchapter.{st_id}.title: {snbt_str({'zh_tw': '從這裡開始', 'zh_cn': '从这里开始', 'en_us': 'Start Here'}[lang])}",
+               f"\tchapter.{mn_id}.title: {snbt_str({'zh_tw': '主線', 'zh_cn': '主线', 'en_us': 'Main Story'}[lang])}",
                f"\tchapter.{hb_id}.title: {snbt_str({'zh_tw': 'M.E.G. 流浪者手冊', 'zh_cn': 'M.E.G. 流浪者手册', 'en_us': 'M.E.G. Wanderer Handbook'}[lang])}",
                f"\tchapter_group.{GROUP}.title: {snbt_str({'zh_tw': '層級檔案', 'zh_cn': '层级档案', 'en_us': 'Level Archive'}[lang])}"]
         out += [f'\tchapter.{page_id(s)}.title: "Level {s}–{s + PER_PAGE - 1}"' for s in range(0, 1000, PER_PAGE)]
+        mq = qid("quest:mn:empty")
+        out += [f"\tquest.{mq}.title: {snbt_str({'zh_tw': '空白的一頁', 'zh_cn': '空白的一页', 'en_us': 'A Blank Page'}[lang])}",
+                f"\tquest.{mq}.quest_subtitle: {snbt_str({'zh_tw': '還沒有人寫到這裡。', 'zh_cn': '还没有人写到这里。', 'en_us': 'Nobody has written this far yet.'}[lang])}",
+                f"\ttask.{qid('task:mn:empty')}.title: \"……\""]
         for k, *_, t in START:
             title, sub, desc = t[lang]
             q = qid("quest:st:" + k)

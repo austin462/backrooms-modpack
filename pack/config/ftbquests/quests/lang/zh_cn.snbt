@@ -2,6 +2,7 @@
 	chapter.6AE053D1C17CDAE0.title: "物品档案（Object）"
 	chapter.42B91E5BDCC4CC4C.title: "材料与其他"
 	chapter.1CE4EAE5C8575E5D.title: "从这里开始"
+	chapter.609884E26D277373.title: "主线"
 	chapter.551A90B77D68A751.title: "M.E.G. 流浪者手册"
 	chapter_group.31B8FB487B196A25.title: "层级档案"
 	chapter.20B9BC2CA6DF5FB1.title: "Level 0–49"
@@ -24,6 +25,9 @@
 	chapter.44FD061AE719A886.title: "Level 850–899"
 	chapter.629AAC5C225EC5B8.title: "Level 900–949"
 	chapter.39C70D2762670147.title: "Level 950–999"
+	quest.3860033F24A0FFC7.title: "空白的一页"
+	quest.3860033F24A0FFC7.quest_subtitle: "还没有人写到这里。"
+	task.49993F3540B36ABD.title: "……"
 	quest.7129B4DE8FBF57F9.title: "你手上有一本手册"
 	quest.7129B4DE8FBF57F9.quest_subtitle: "封面上的名字被刮掉了。"
 	quest.7129B4DE8FBF57F9.quest_desc: ["你不记得是在哪里捡到的。前面写的都是普通的日子，最后一页停在一半。", "", "- &e右键翻开它&r：现在在哪、接下来做什么。", "- 这一页会跟著你走过的地方，慢慢多出内容。"]

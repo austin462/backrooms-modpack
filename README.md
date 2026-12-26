@@ -141,6 +141,7 @@ Level 51–100 在 `tools/levels_51_100.py`、`tools/blocks3.py`（方塊），�
 
 任務書（FTB Quests，繁中／簡中／英文，由 `tools/gen_quests.py` 產生）——不是通關清單，沒有前置條件也沒有獎勵（物資只能照原版方式拿）：
 
+- **主線**：先留空（一格佔位），內容還沒決定。
 - **M.E.G. 流浪者手冊**：講解機制，讀完按勾勾。這裡是後室、怎麼進來、理智、杏仁水、M.E.G. 紀錄（出口說明）、三種出口、C.L.I.P.P. 協議、補給、每一層都不一樣、死路。
 - **層級檔案卡**：FTB 任務書的「層級檔案」有 Level 0–999 每層一張卡（生存難度、三個特徵、介紹），照 Wiki 頁首的樣子做，每 50 層一頁；去過的層才會出現。資料：`tools/parse_cards.py` → `tools/level_cards.json`，手寫補充在 `tools/card_fixes.py`，排版在 `tools/cards.py`。
 

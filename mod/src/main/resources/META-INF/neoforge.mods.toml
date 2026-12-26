@@ -29,3 +29,11 @@ side="BOTH"
 
 [[mixins]]
 config = "backrooms.mixins.json"
+
+# 任務介面的主題檔要蓋過 FTB 的預設主題，所以排在它後面載入
+[[dependencies.backrooms]]
+    modId="ftbquests"
+    type="optional"
+    versionRange="[2101,)"
+    ordering="AFTER"
+    side="BOTH"
