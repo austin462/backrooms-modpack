@@ -93,7 +93,7 @@ E(61, "quad", 0x6A4A2A, 0xF0F0E0, "eyes", "neutral", 8, 3, 0.32, s=0.4, w=3, snd
 E(62, "tall", 0x2A2A2A, 0x1A1A1A, "eyes", "hunter", 50, 8, 0.30, s=1.5, glow=0xE0E0E0, dark=True, w=2, snd="none")
 E(63, "humanoid", 0xA07060, 0x6A2020, "hollow", "hunter", 35, 7, 0.26, w=2, snd="zombie", pat="flesh")
 E(66, "humanoid", 0x5A6A7A, 0x80E0FF, "eyes", "hunter", 35, 7, 0.28, glow=0x80E0FF, fx="shock", w=2, snd="none")
-E(67, "humanoid", 0xF0D020, 0xF0D020, "party", "hunter", 40, 7, 0.30, talk=True, w=5, snd="none")
+E(67, "humanoid", 0xF0D020, 0xF0D020, "party", "hunter", 40, 7, 0.30, talk=True, w=16, grp=(1, 3), snd="none")
 E(68, "humanoid", 0x9A9AA0, 0x6A6A70, "frown", "friendly", 25, 0, 0.23, talk=True, w=3, snd="none")
 E(70, "moth", 0x3A3A2A, 0xF0FF80, "none", "passive", 2, 0, 0.30, s=0.3, bright=True, grp=(2, 5), w=3, snd="none")
 E(73, "blob", 0x101018, 0x302040, "eyes", "hunter", 40, 6, 0.20, glow=0xB040FF, fx="wither", w=2, snd="slime")

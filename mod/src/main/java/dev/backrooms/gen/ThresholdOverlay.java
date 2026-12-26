@@ -13,27 +13,39 @@ import net.minecraft.world.level.block.state.BlockState;
  * 平滑閾界走廊：疊加在任何層上的一條 44 格長走廊。
  * 越往裡走，牆、地板、天花板越多地被替換成目標層的材質（「故障逐漸加劇」），
  * 走到盡頭穿過看不見的閾界方塊，就無縫進入目標層。
- * 每 256x256 的大區塊最多一條（約 55% 機率）。
+ * 每 160x160 的大區塊一條，所以走到哪裡附近都有。
  */
 public final class ThresholdOverlay {
-    static final int MACRO = 256, LEN = 44, H = 11, F = Layout.FLOOR;
+    static final int MACRO = 160, LEN = 44, H = 11, F = Layout.FLOOR;
 
     /** 決定這個大區塊的閾界通往哪裡。不用世界種子 → 方塊被踩到時也能算出同樣的答案。 */
     public static LevelGraph.Exit targetAt(ResourceKey<Level> dim, int x, int z) {
         return LevelGraph.pick(LevelGraph.get(dim).thresholds(), h(0, fd(x, MACRO), fd(z, MACRO), 501));
     }
 
-    /** 回傳 {x0, z0}；這個大區塊沒有閾界 → null。（除錯指令用） */
+    /** 回傳入口 {x0, z0}。 */
     public static int[] start(long seed, int mx, int mz) {
-        if (!(mx == 0 && mz == 0) && u(seed, mx, mz, 500) > 0.55) return null;
         return new int[] {mx * MACRO + 24 + ri(seed, mx, mz, 502, MACRO - LEN - 48), mz * MACRO + 24 + ri(seed, mx, mz, 503, MACRO - 48)};
+    }
+
+    /** 離這裡最近的閾界入口；這一層沒有 → null。 */
+    public static net.minecraft.core.BlockPos nearest(net.minecraft.server.level.ServerLevel l, net.minecraft.core.BlockPos at) {
+        if (LevelGraph.get(l.dimension()).thresholds().isEmpty() || !(l.getChunkSource().getGenerator() instanceof BackroomsChunkGenerator gen)) return null;
+        long seed = gen.seed(l.getChunkSource().randomState());
+        int cx = fd(at.getX(), MACRO), cz = fd(at.getZ(), MACRO);
+        net.minecraft.core.BlockPos best = null;
+        for (int mx = cx - 1; mx <= cx + 1; mx++) for (int mz = cz - 1; mz <= cz + 1; mz++) {
+            int[] s = start(seed, mx, mz);
+            var b = new net.minecraft.core.BlockPos(s[0], F + 1, s[1] + 1);
+            if (best == null || b.distSqr(at) < best.distSqr(at)) best = b;
+        }
+        return best;
     }
 
     public static void apply(Writer w, String levelId, int chunkX, int chunkZ, long seed) {
         var thresholds = LevelGraph.get(levelId).thresholds();
         if (thresholds.isEmpty()) return;
         int mx = fd(chunkX << 4, MACRO), mz = fd(chunkZ << 4, MACRO);
-        if (!(mx == 0 && mz == 0) && u(seed, mx, mz, 500) > 0.55) return;
         LevelGraph.Exit exit = LevelGraph.pick(thresholds, h(0, mx, mz, 501));
         Palette from = Palette.of(levelId), to = Palette.of(exit.to().location().getPath());
 

@@ -359,7 +359,9 @@ w(f"data/{NS}/loot_table/chests/barrel.json", {"type": "minecraft:chest", "pools
 w(f"data/{NS}/loot_table/chests/barrel_items.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
     item(f"{NS}:almond_water", 10), item("minecraft:bread", 8, 1, 2), item("minecraft:baked_potato", 6, 1, 3), item("minecraft:torch", 9, 2, 5), item("minecraft:string", 6, 1, 4),
     item("minecraft:stick", 6, 2, 6), item("minecraft:iron_nugget", 7, 3, 12), item("minecraft:paper", 5, 1, 4), item("minecraft:glass_bottle", 5, 1, 2), item(f"{NS}:battery", 4),
-    item("minecraft:coal", 5, 1, 4), item("minecraft:leather", 3, 1, 2), item("minecraft:bone", 3, 1, 3), item("minecraft:rotten_flesh", 4, 1, 4)]}]})
+    item("minecraft:coal", 5, 1, 4), item("minecraft:leather", 3, 1, 2), item("minecraft:bone", 3, 1, 3), item("minecraft:rotten_flesh", 4, 1, 4),
+    item("minecraft:sugar", 4, 1, 3), item("minecraft:cocoa_beans", 3, 1, 3), item("minecraft:white_wool", 4, 1, 3), item("minecraft:redstone", 3, 1, 4), item("minecraft:copper_ingot", 4, 1, 3),
+    item("minecraft:feather", 2, 1, 2), item("minecraft:spider_eye", 2)]}]})
 w(f"data/{NS}/loot_table/chests/boss.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [
     item(f"{NS}:almond_water", 8, 2, 4), item("minecraft:golden_apple", 5, 1, 2), item("minecraft:diamond", 6, 1, 3), item("minecraft:iron_ingot", 6, 4, 10), item("minecraft:gold_ingot", 4, 3, 8),
     item("minecraft:ender_pearl", 4, 1, 3), item(f"{NS}:battery", 4, 3, 6), item("minecraft:experience_bottle", 5, 4, 10), item("minecraft:totem_of_undying", 1), item("minecraft:netherite_scrap", 2)]}]})
@@ -382,11 +384,21 @@ import gen_objects  # noqa: E402
 OBJ_LANG = gen_objects.write(w, SUPPLY_POOL)
 
 # ---------- 配方 ----------
-# 手電筒與電池：原版材料就做得出來（照原版的取得方式），後室的補給箱裡也找得到
+# 每個配方的材料都要在後室裡找得到（箱子、木桶、實體、地上），不必回現實
 w(f"data/{NS}/recipe/flashlight.json", {
-    "type": "minecraft:crafting_shaped", "category": "tools", "pattern": ["G", "R", "I"],
-    "key": {"G": {"item": "minecraft:glass_pane"}, "R": {"item": "minecraft:redstone_torch"}, "I": {"item": "minecraft:iron_ingot"}},
+    "type": "minecraft:crafting_shaped", "category": "tools", "pattern": ["G", "B", "I"],
+    "key": {"G": {"item": "minecraft:glass_bottle"}, "B": {"item": f"{NS}:battery"}, "I": {"item": "minecraft:iron_ingot"}},
     "result": {"id": f"{NS}:flashlight", "count": 1}})
+w(f"data/{NS}/recipe/battery_coal.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["N", "C", "N"],
+    "key": {"N": {"item": "minecraft:iron_nugget"}, "C": {"tag": "minecraft:coals"}},
+    "result": {"id": f"{NS}:battery", "count": 1}})
+# 背包：原本要八張皮革，後室裡湊不到
+w(f"data/{NS}/recipe/backpack.json", {
+    "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "sophisticatedbackpacks"}],
+    "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SLS", "SBS", " L "],
+    "key": {"S": {"item": "minecraft:string"}, "L": {"item": "minecraft:leather"}, "B": [{"item": "minecraft:barrel"}, {"item": "minecraft:chest"}]},
+    "result": {"id": "sophisticatedbackpacks:backpack", "count": 1}})
 w(f"data/{NS}/recipe/battery.json", {
     "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "R", "C"],
     "key": {"C": {"item": "minecraft:copper_ingot"}, "R": {"item": "minecraft:redstone"}},
@@ -844,7 +856,7 @@ MSG = {
     "home.unlocked": ("There is a key in your pocket. It was not there a moment ago. (Fifteen levels: hold use on the House Key to go home.)", "你的口袋裡多了一把鑰匙，剛才還沒有的。（走過 15 層：按住右鍵使用家門鑰匙，就能回家）"),
     "home.restock": ("The pantry has been refilled. You live alone.", "食物櫃又滿了。你是一個人住的。"),
     "home.rested": ("You slept. Really slept.", "你睡著了。真的睡著了。"),
-    "home.lost": ("You kept a quarter of what you carried. The rest is still lying in %s, at %s, %s, %s.", "你只保住了身上四分之一的東西。其餘的還躺在 %s（%s, %s, %s）。"),
+    "home.lost": ("You kept half of what you carried. The rest is still lying in %s, at %s, %s, %s.", "你只保住了身上一半的東西。其餘的還躺在 %s（%s, %s, %s）。"),
     "home.warn": ("One page of the handbook is circled in red: \"Die in here and you drop %s%% of what you carry.\"", "手冊有一頁被紅筆圈了起來：「死在這裡，身上的東西會掉 %s%%。」"),
     "home.warn2": ("What you drop stays where you died. Don't carry everything valuable at once.", "掉的東西會留在你死掉的地方，可以回去撿。貴重的別全帶在身上。"),
     "home.home": ("You are home.", "你回到家了。"),

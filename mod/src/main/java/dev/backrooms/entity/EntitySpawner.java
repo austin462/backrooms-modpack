@@ -39,15 +39,17 @@ public final class EntitySpawner {
         RandomSource r = p.getRandom();
         if (r.nextFloat() < 0.038f) spawn(p, level, false);
         float pace = pace(level);
-        int quiet = Stages.quiet(p);
+        // 「實體橫行」的層（例如 Level 26 的派對）：剛到半分鐘就會遇到第一次
+        int secs = Stages.secs(p), quiet = Stages.quiet(p);
+        if (pace <= 1 && secs >= 25 && quiet >= secs && spawn(p, level, true) != null) return;
         // 喘息：節奏的三分之一。之後每 10 秒擲一次，讓中位數剛好落在 pace 分鐘
-        if (quiet < pace * 20) return;
+        if (quiet < Math.min(pace * 20, 90)) return;
         double rate = 1 - Math.pow(2, -10 / (40 * pace));
         rate *= (quiet > pace * 150 ? 1.5 : 1) * (1 + Stages.intensity(p));
         if (r.nextDouble() < rate) spawn(p, level, true);
     }
 
-    private static float pace(ServerLevel level) { return PACE.getOrDefault(level.dimension().location().getPath(), 7f); }
+    private static float pace(ServerLevel level) { return PACE.getOrDefault(level.dimension().location().getPath(), 4.5f); }
 
     /** 試著生一次。回傳生出來的是什麼；條件不合或找不到位置就是 null。 */
     public static EntityDef spawn(ServerPlayer p, ServerLevel level, boolean hostile) {
@@ -57,7 +59,7 @@ public final class EntitySpawner {
         if (pool.isEmpty()) return null;
         RandomSource r = p.getRandom();
         float pace = pace(level);
-        int cap = !hostile ? PEACEFUL_CAP : pace <= 1.5f ? 3 : pace <= 2.5f ? 2 : 1;
+        int cap = !hostile ? PEACEFUL_CAP : pace <= 1f ? 3 : pace <= 2.5f ? 2 : 1;
         if (level.getEntitiesOfClass(BackroomsEntity.class, p.getBoundingBox().inflate(64), e -> e.isAlive() && e.def().hostile() == hostile).size() >= cap) return null;
         // 有的只在暗處、有的太大站不下：換一種再試
         for (int attempt = 0; attempt < 4; attempt++) {
@@ -67,7 +69,7 @@ public final class EntitySpawner {
             if (d.uniq() && !level.getEntities(type, e -> true).isEmpty()) continue;
             BlockPos at = findSpot(level, p, d, type, r);
             if (at == null) continue;
-            int count = hostile && pace >= 6 ? 1 : d.grp()[0] + r.nextInt(Math.max(1, d.grp()[1] - d.grp()[0] + 1));
+            int count = hostile && pace >= 4 ? 1 : d.grp()[0] + r.nextInt(Math.max(1, d.grp()[1] - d.grp()[0] + 1));
             for (int i = 0; i < count; i++) {
                 BackroomsEntity e = type.create(level);
                 if (e == null) return null;

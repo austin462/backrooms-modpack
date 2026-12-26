@@ -14,7 +14,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.fml.ModList;
 
-/** 翻開的手冊：右邊四張頁籤，下面兩張便條通往 FTB 任務。不會暫停遊戲。 */
+/** 翻開的手冊：右邊五張頁籤，下面兩張便條通往 FTB 任務。不會暫停遊戲。 */
 public final class LogScreen extends Screen {
     private static final int W = 268, H = 196, INK = 0xFF2B2118, PAPER = 0xFFE6DAB4;
     private static final ResourceLocation WALL = ResourceLocation.fromNamespaceAndPath("backrooms", "textures/block/yellow_wallpaper.png");
@@ -93,14 +93,14 @@ public final class LogScreen extends Screen {
         g.fill(x0 + 26, y0, x0 + 27, y0 + H, 0x30B03020);
         for (int i = 0; i < log.pages().size(); i++) {
             boolean on = i == page, over = tab(mx, my) == i;
-            int ty = y0 + 12 + i * 25, tw = on ? 46 : over ? 43 : 40;
-            g.fill(x0 + W, ty, x0 + W + tw, ty + 22, 0xFF15110A);
-            g.fill(x0 + W, ty + 1, x0 + W + tw - 1, ty + 21, on ? PAPER : over ? 0xFFD8C888 : 0xFFB8A565);
+            int ty = y0 + 12 + i * 21, tw = on ? 46 : over ? 43 : 40;
+            g.fill(x0 + W, ty, x0 + W + tw, ty + 19, 0xFF15110A);
+            g.fill(x0 + W, ty + 1, x0 + W + tw - 1, ty + 18, on ? PAPER : over ? 0xFFD8C888 : 0xFFB8A565);
             Component t = Component.translatable("backrooms.log.tab." + i);
-            g.drawString(font, t, x0 + W + (tw - font.width(t)) / 2, ty + 7, INK, false);
+            g.drawString(font, t, x0 + W + (tw - font.width(t)) / 2, ty + 5, INK, false);
         }
         if (ftb()) for (int i = 0; i < 2; i++) if (i == 0 || log.level() >= 0) {
-            int ty = y0 + 118 + i * 34; boolean over = note(mx, my) == i;
+            int ty = y0 + 124 + i * 34; boolean over = note(mx, my) == i;
             g.fill(x0 + W + 4, ty, x0 + W + 52, ty + 28, 0xFF15110A);
             g.fill(x0 + W + 5, ty + 1, x0 + W + 51, ty + 27, over ? 0xFFF6F0D8 : i == 0 ? 0xFFC9D3C0 : 0xFFD6C6B8);
             g.fill(x0 + W + 20, ty - 3, x0 + W + 36, ty + 3, 0x90E8E0A0);                                             // 膠帶
@@ -118,12 +118,12 @@ public final class LogScreen extends Screen {
     }
 
     private int tab(double mx, double my) {
-        for (int i = 0; i < log.pages().size(); i++) if (mx >= x0 + W && mx < x0 + W + 46 && my >= y0 + 12 + i * 25 && my < y0 + 34 + i * 25) return i;
+        for (int i = 0; i < log.pages().size(); i++) if (mx >= x0 + W && mx < x0 + W + 46 && my >= y0 + 12 + i * 21 && my < y0 + 31 + i * 21) return i;
         return -1;
     }
 
     private int note(double mx, double my) {
-        for (int i = 0; i < 2; i++) if (mx >= x0 + W + 4 && mx < x0 + W + 52 && my >= y0 + 118 + i * 34 && my < y0 + 146 + i * 34) return i;
+        for (int i = 0; i < 2; i++) if (mx >= x0 + W + 4 && mx < x0 + W + 52 && my >= y0 + 124 + i * 34 && my < y0 + 152 + i * 34) return i;
         return -1;
     }
 

@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 /**
  * 家：一個單獨的維度，被挖不動的牆圍起來，裡面有一棟房子和一點物資（tools/build_home.py 產生 structure/home.nbt）。
  * 走過 {@link #NEED} 個不同的層才進得去。拿「家門鑰匙」按住右鍵五秒 → 回家；在家再用一次、或走牆上那扇綠色的門 → 回到剛才離開的地方。
- * 死在後室：身上的東西掉 75% 在原地，只留 25%；有家的人在家裡醒來。
+ * 死在後室：身上的東西掉一半在原地，留一半；有家的人在家裡醒來。
  */
 @EventBusSubscriber(modid = BackroomsMod.MODID)
 public final class Home {
@@ -55,7 +55,7 @@ public final class Home {
 
     public static GameRules.Key<GameRules.IntegerValue> LOSS;
 
-    static void rules() { LOSS = GameRules.register("backroomsDeathLoss", GameRules.Category.DROPS, GameRules.IntegerValue.create(75)); }
+    static void rules() { LOSS = GameRules.register("backroomsDeathLoss", GameRules.Category.DROPS, GameRules.IntegerValue.create(50)); }
 
     // ---------- 解鎖 ----------
 
@@ -180,7 +180,7 @@ public final class Home {
         if (c == null || !bounds(c).contains(p.position())) enter(p, GATE);
     }
 
-    // ---------- 死亡：掉 75%，留 25% ----------
+    // ---------- 死亡：掉一半，留一半 ----------
 
     private static boolean ours(ServerPlayer p) { return Levels.isBackrooms(p.level().dimension()) || inside(p.level()) || dev.backrooms.obj.Visits.isVisit(p); }
 
@@ -195,13 +195,28 @@ public final class Home {
         for (ItemEntity it : List.copyOf(e.getDrops())) {
             ItemStack s = it.getItem();
             if (s.is(ModItems.HOME_KEY.get()) || dev.backrooms.story.Story.isStory(s)) { kept.add(s.save(p.registryAccess())); e.getDrops().remove(it); continue; }   // 鑰匙和主線的東西永遠不會掉
+            if (backpack(s)) {        // 背包本身一定留著，裡面的東西照一樣的比例掉
+                var in = s.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM);
+                if (in != null) for (int i = 0; i < in.getSlots(); i++) {
+                    ItemStack x = in.getStackInSlot(i);
+                    int gone = x.isEmpty() ? 0 : x.getCount() - part(x.getCount() * keep, r);
+                    if (gone <= 0) continue;
+                    ItemStack out = in.extractItem(i, gone, false);
+                    if (out.isEmpty()) continue;
+                    e.getDrops().add(new ItemEntity(p.level(), p.getX(), p.getY() + 0.5, p.getZ(), out));
+                    lost += out.getCount();
+                }
+                kept.add(s.save(p.registryAccess()));
+                e.getDrops().remove(it);
+                continue;
+            }
             if (s.getMaxStackSize() == 1) { single.add(it); continue; }
             int n = part(s.getCount() * keep, r);
             if (n > 0) kept.add(s.split(n).save(p.registryAccess()));
             if (s.isEmpty()) e.getDrops().remove(it);
             else { it.setItem(s); lost += s.getCount(); }
         }
-        java.util.Collections.shuffle(single, new java.util.Random(r.nextLong()));      // 裝備：每四件隨機留一件
+        java.util.Collections.shuffle(single, new java.util.Random(r.nextLong()));      // 裝備：每兩件隨機留一件
         int n = part(single.size() * keep, r);
         for (int i = 0; i < single.size(); i++) {
             if (i >= n) { lost++; continue; }
@@ -215,6 +230,18 @@ public final class Home {
             t.putLong("pos", p.blockPosition().asLong());
             p.getPersistentData().put(LOST, t);
         }
+    }
+
+    private static boolean backpack(ItemStack s) {
+        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());
+        return id.getNamespace().equals("sophisticatedbackpacks") && id.getPath().endsWith("backpack");
+    }
+
+    /** 舊存檔的遊戲規則還記著 75：改成新的 50（自己設過別的數字就不動）。 */
+    @SubscribeEvent
+    public static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent e) {
+        var rule = e.getServer().getGameRules().getRule(LOSS);
+        if (rule.get() == 75) rule.set(50, e.getServer());
     }
 
     /** 第一次待在後室的時候先把規矩講清楚，不要等死了才知道。 */
@@ -235,7 +262,7 @@ public final class Home {
 
     private static int part(double x, net.minecraft.util.RandomSource r) { int n = (int) x; return n + (r.nextDouble() < x - n ? 1 : 0); }
 
-    /** 重生後把留住的那四分之一還給他。 */
+    /** 重生後把留住的那一半還給他。 */
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;

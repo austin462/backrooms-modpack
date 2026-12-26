@@ -35,7 +35,7 @@ Level 0 以外的層會偶爾發生只有你自己看得到的怪事（遠處的
 
 **主線（beta）**：走過兩個不同的層之後，附近會掉下一張撕下來的紙。之後是兩條交錯的線：在**研究桌**研究撿到的東西，做出出口定位器、閃光器、現實錨、折疊門框；用它們找到其餘的紙，知道後室意志是什麼，最後面對它。沒有武器。紙頁收在手冊第四頁，下一步永遠寫在手冊第二頁和任務書的「主線」。不撿第一張紙就不會開始。設計理由與數字：[docs/story-beta.md](docs/story-beta.md)。測試用：`/backrooms story next`。
 
-**死亡**：在後室裡死掉只留得住 25% 的東西（可疊的按數量、裝備每四件隨機一件，家門鑰匙一定留著），其餘掉在原地。比例用 `/gamerule backroomsDeathLoss <0–100>` 改。
+**死亡**：在後室裡死掉只留得住一半的東西（可疊的按數量、裝備每兩件隨機一件；背包本身和家門鑰匙一定留著，背包裡面的也掉一半），其餘掉在原地。比例用 `/gamerule backroomsDeathLoss <0–100>` 改。
 
 **怎麼進去**：沒有傳送門，也不能合成任何東西進去，進入後室永遠是意外（照 Wiki「在錯誤的地方切出現實」）：
 
@@ -43,7 +43,7 @@ Level 0 以外的層會偶爾發生只有你自己看得到的怪事（遠處的
 - 一直推著同一面牆走也會穿過去（最久 15 秒，陰暗處 8 秒），這個也不會教。
 - 卡在牆裡窒息時有機率直接掉進去；掉進主世界底下的虛空也會。
 
-第一次進世界會看到三句開場，手上多一本**流浪者手冊**：右鍵翻開，有「這裡」（層級、出口）、「接下來」（一次一個目標）、「活下去」（基本常識）、「紙頁」（主線）四頁，按鈕可以直接翻到 FTB 任務和本層檔案。死了也不會弄丟。
+第一次進世界會看到三句開場，手上多一本**流浪者手冊**：右鍵翻開，有「這裡」（層級、出口）、「接下來」（一次一個目標）、「活下去」（基本常識）、「紙頁」（主線）、「層級」（撿到的層級紙）五頁，按鈕可以直接翻到 FTB 任務和本層檔案。死了也不會弄丟。
 
 不管用哪種方式，從主世界進去**一律醒在 Level 0**。
 
@@ -54,6 +54,8 @@ Level 0 以外的層會偶爾發生只有你自己看得到的怪事（遠處的
 - **牆很硬**：組成層級的牆、地板、天花板比照強化深板岩（不管用什麼工具都要約 82 秒一格，不掉東西，炸不開）。燈和家具照常可以拆。
 
 **後室沒有出口**：沒有任何門通往現實。連死亡也不是——在後室裡死掉，會在家裡醒來，沒有家就在 Level 0 的某處醒來（床和重生錨在後室裡不能用）。只有在現實裡死掉才會照原版重生。
+
+**層級紙**（`story/LevelNotes.java`）：每一層都有一張前人留下的紙，到達後幾秒落在附近。撿起來會打開，寫著這是哪一層、通往哪些層、最近的出口在哪個方向，並自動夾進手冊第五頁。
 
 進入新的層級時畫面上只有層級名稱，**出口只寫在手冊的第一頁**（還沒做好的出口不列）。同一種方式通往不同地方時會標出機率（例如 Level 2 的出口門各約 33%）。Wiki 沒有寫數字，機率是依照「一般／通常」「有時」「極少」這類用詞換算成權重的。隨時可以用 `/backrooms info` 再看一次。
 
@@ -166,7 +168,7 @@ Level 51–100 在 `tools/levels_51_100.py`、`tools/blocks3.py`（方塊），�
 - **M.E.G. 流浪者手冊**：講解機制，讀完按勾勾。這裡是後室、怎麼進來、理智、杏仁水、M.E.G. 紀錄（出口說明）、三種出口、C.L.I.P.P. 協議、補給、每一層都不一樣、死路。
 - **層級檔案卡**：FTB 任務書的「層級檔案」有 Level 0–999 每層一張卡（生存難度、三個特徵、介紹），照 Wiki 頁首的樣子做，每 50 層一頁；去過的層才會出現。資料：`tools/parse_cards.py` → `tools/level_cards.json`，手寫補充在 `tools/card_fixes.py`，排版在 `tools/cards.py`。
 
-搭配模組：FTB Quests、JEI、Jade（已設定不顯示切出方塊、閾界、出口門的名字，避免爆雷）、ModernFix、FerriteCore、Sound Physics Remastered（巨廳回音）。
+搭配模組：FTB Quests、JEI、AppleSkin、Sophisticated Backpacks（背包：線×4、皮革×2、木桶或箱子，放在身上按 B 打開）、Jade（已設定不顯示切出方塊、閾界、出口門的名字，避免爆雷）、ModernFix、FerriteCore、Sound Physics Remastered（巨廳回音）。
 
 優化、光影與氣氛（只裝在客戶端的會標 *）：
 - 優化：Sodium*、Lithium、Entity Culling*、ImmediatelyFast*、Sodium Extra*、Reese's Sodium Options*
@@ -207,8 +209,8 @@ Sodium 固定在 0.8.13，因為 Iris 只支援這版；Sodium Extra 與 Reese's
 - `mod/`：模組原始碼（Java，NeoForge 21.1）
 - `pack/`：模組包（packwiz 格式）
 - `tools/`：貼圖、音效、JSON 產生器（全部程式生成，沒有外部素材）
-- `Liminal-Descent-0.2.0-beta.1.zip`：匯出的模組包（CurseForge 格式），可直接匯入 CurseForge App / Prism / HMCL / PCL2
-- `Liminal-Descent-0.2.0-beta.1.mrpack`：同一個模組包的 Modrinth 格式，可匯入 Modrinth App / Prism
+- `Liminal-Descent-0.2.0-beta.2.zip`：匯出的模組包（CurseForge 格式），可直接匯入 CurseForge App / Prism / HMCL / PCL2
+- `Liminal-Descent-0.2.0-beta.2.mrpack`：同一個模組包的 Modrinth 格式，可匯入 Modrinth App / Prism
 
 ## 建置
 

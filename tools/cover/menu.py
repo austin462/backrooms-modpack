@@ -37,7 +37,7 @@ for k, (h, w, hh, out) in enumerate(shots):
 subprocess.run(["node", "-e", js + "await b.close()})()"], check=True)
 from logo_box import box
 t, (x0, y0, x1, y1) = box(fonts + "/../logo.png"); cv2.imwrite(AS + "/title.png", cv2.resize(t, None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA)); q = 196 / (x1 - x0); th, tw = t.shape[:2]
-ic = cv2.imread(ROOT + "/docs/cover/icon.png"); [cv2.imwrite(f"{AS}/icon{s}.png", cv2.resize(ic, (s, s), interpolation=cv2.INTER_AREA)) for s in (16, 32)]
+ic = cv2.imread(ROOT + "/docs/cover/icon.png"); [cv2.imwrite(f"{AS}/icon{s}.png", cv2.cvtColor(cv2.resize(ic, (s, s), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2BGRA))      # 一定要有透明通道，不然視窗圖示會變雜訊 for s in (16, 32)]
 # ---- 版面
 A = "[source:local]/config/fancymenu/assets/"
 def sec(t, **k): return t + " {\n" + "".join(f"  {a} = {b}\n" for a, b in k.items()) + "}\n\n"

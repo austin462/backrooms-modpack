@@ -641,14 +641,20 @@ public final class ObjectUse {
     // =====================================================================================
     //  對著方塊、生物
     // =====================================================================================
+    private static boolean hot(BlockState st) {
+        return st.is(Blocks.FIRE) || st.is(Blocks.SOUL_FIRE) || st.is(Blocks.LAVA) || st.is(Blocks.MAGMA_BLOCK) || st.is(Blocks.TORCH) || st.is(Blocks.WALL_TORCH) || st.is(Blocks.SOUL_TORCH) || st.is(Blocks.SOUL_WALL_TORCH)
+                || (st.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) && st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
+                && (st.is(BlockTags.CAMPFIRES) || st.is(BlockTags.CANDLES) || st.is(Blocks.FURNACE) || st.is(Blocks.SMOKER) || st.is(Blocks.BLAST_FURNACE)));
+    }
+
     static boolean useOn(ServerPlayer p, UseOnContext ctx, String id) {
         ItemStack s = ctx.getItemInHand();
         ServerLevel level = p.serverLevel();
         BlockPos pos = ctx.getClickedPos();
         BlockState st = level.getBlockState(pos);
-        boolean heat = st.is(Blocks.FIRE) || st.is(Blocks.SOUL_FIRE) || st.is(Blocks.LAVA) || st.is(Blocks.MAGMA_BLOCK)
-                || (st.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) && st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
-                && (st.is(BlockTags.CAMPFIRES) || st.is(Blocks.FURNACE) || st.is(Blocks.SMOKER) || st.is(Blocks.BLAST_FURNACE)));
+        // 火源就在點到的方塊旁邊也算，不必剛好瞄到那根火把
+        boolean heat = false;
+        for (BlockPos b : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 1, 1))) if (hot(level.getBlockState(b))) { heat = true; break; }
         switch (id) {
             case "object_2" -> { return key(p, s, st, pos, ctx); }
             case "object_28" -> {

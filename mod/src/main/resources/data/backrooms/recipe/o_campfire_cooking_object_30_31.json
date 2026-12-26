@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "ingredient": {
+    "item": "backrooms:object_30"
+  },
+  "result": {
+    "id": "backrooms:object_30",
+    "components": {
+      "minecraft:custom_data": {
+        "melted": true
+      }
+    }
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

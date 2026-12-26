@@ -13,7 +13,7 @@ public final class PageScreen extends Screen {
     private static final int W = 200, INK = 0xFF2B2118;
     private final PagePayload page;
     private List<FormattedCharSequence> lines = List.of();
-    private int x0, y0, h;
+    private int x0, y0, h, scroll;
 
     private PageScreen(PagePayload p) { super(Component.translatable("item.backrooms.torn_page")); page = p; }
 
@@ -43,7 +43,18 @@ public final class PageScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         super.render(g, mx, my, pt);
-        for (int i = 0; i < lines.size() && i * 11 < h - 28; i++) g.drawString(font, lines.get(i), x0 + 20, y0 + 17 + i * 11, INK, false);
+        int rows = rows();
+        for (int i = 0; i < rows && i + scroll < lines.size(); i++) g.drawString(font, lines.get(i + scroll), x0 + 20, y0 + 17 + i * 11, INK, false);
+        if (scroll + rows < lines.size()) g.drawCenteredString(font, "▼", x0 + W / 2, y0 + h - 11, 0xFFB03020);      // 還有下文，滾輪往下捲
+        if (scroll > 0) g.drawCenteredString(font, "▲", x0 + W / 2, y0 + 5, 0xFFB03020);
+    }
+
+    private int rows() { return (h - 28) / 11; }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        scroll = Math.clamp(scroll - (int) Math.signum(dy) * 2, 0, Math.max(0, lines.size() - rows()));
+        return true;
     }
 
     @Override

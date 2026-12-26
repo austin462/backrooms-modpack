@@ -161,7 +161,7 @@ def write(w, supply_pool):
         kind = r[0]
         if kind == "heat":
             for t, time in (("smelting", 200), ("campfire_cooking", 600)):
-                w(f"data/{NS}/recipe/o_{t}_{r[2].split(':')[-1]}_{k}.json", {"type": f"minecraft:{t}", "category": "misc", "ingredient": ing(r[1]), "result": {"id": nid(r[2])}, "experience": 0.1, "cookingtime": time})
+                w(f"data/{NS}/recipe/o_{t}_{r[2].split(':')[-1]}_{k}.json", {"type": f"minecraft:{t}", "category": "misc", "ingredient": ing(r[1]), "result": {"id": nid(r[2]), **({"components": {"minecraft:custom_data": r[3]}} if len(r) > 3 else {})}, "experience": 0.1, "cookingtime": time})
             continue
         out = {"id": nid(r[2]), "count": r[3]}
         path = f"data/{NS}/recipe/o_{r[2].split(':')[-1]}_{k}.json"

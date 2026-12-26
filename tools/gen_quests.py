@@ -147,13 +147,13 @@ HANDBOOK = [
             "家裡有食物、工具、菜園、工作台和床。食物櫃吃完，每隔一小時會自己補滿。待在家裡理智會回升，睡一覺就全滿。",
             "在家再用一次鑰匙，或走進牆上那扇&e綠色的門&r，會回到剛才離開的地方。冷卻三分鐘，被追殺時不能用。",
             "鑰匙丟了可以再做：鐵錠×2、電池×1、杏仁水×1。",
-            "", "&e死在後室&r：身上的東西只留得住四分之一，其餘的掉在原地。有家的人在家裡醒來，沒有家的人醒在 Level 0。"],
+            "", "&e死在後室&r：身上的東西只留得住一半，其餘的掉在原地。有家的人在家裡醒來，沒有家的人醒在 Level 0。"],
         "Home", "Somewhere you can always go back to.", [
             "After &efifteen different levels&r a &eHouse Key&r turns up in your pocket. &eHold use for five seconds&r on any Backrooms level to go home: a house of your own in a walled garden. The walls cannot be broken.",
             "It has food, tools, a vegetable patch, workstations and a bed. An empty pantry refills itself every hour. Sanity recovers at home, and a night's sleep restores it all.",
             "Use the key again at home, or walk into the &egreen door&r in the wall, to return to where you were. Three-minute cooldown; useless while something is hunting you.",
             "Lost the key? 2 iron ingots, 1 battery, 1 almond water.",
-            "", "&eDying in the Backrooms&r: you keep a quarter of what you carry, the rest drops where you fell. If you have a home you wake up there, otherwise on Level 0."])),
+            "", "&eDying in the Backrooms&r: you keep half of what you carry, the rest drops where you fell. If you have a home you wake up there, otherwise on Level 0."])),
     ("stages", 7.5, 1.5, "minecraft:candle", text(
         "溫水煮青蛙", "它不會一開始就告訴你。", [
             "有些層&e待得越久、或走得越遠，就越糟&r：",

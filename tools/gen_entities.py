@@ -244,16 +244,40 @@ BY_PAGE = {0: [], 1: [3, 5, 6, 8, 10, 15, 16, 17, 25], 2: [3, 4, 5, 8, 9, 10, 15
            92: [5, 8, 3], 93: [], 94: [32, 3, 10, 8, 4, 24], 95: [], 96: [], 97: [], 98: [], 99: [], 100: []}
 # 多久會遇到一次敵對實體（分鐘，中位數）。照層級頁檔案卡上寫的實體數量；沒寫的看生存難度
 CARDS = json.load(open(os.path.join(HERE, "level_cards.json"), encoding="utf-8"))
-AMOUNT = [(20, "绝迹|无有害|无敌|无实体|无害|无危险|无已知实体|友好|友善|善意|无威胁|温和|消极行为|非实体"), (1.5, "横行|侵扰|支配|主导|猛攻|强大实体"),
-          (2.5, "大量|高数量|渐增|咫尺争端"), (4, "中量|中等"), (11, "极少"), (6.5, "少量|低实体")]
+AMOUNT = [(20, "绝迹|无有害|无敌|无实体|无害|无危险|无已知实体|友好|友善|善意|无威胁|温和|消极行为|非实体"), (1, "横行|侵扰|支配|主导|猛攻|强大实体"),
+          (1.5, "大量|高数量|渐增|咫尺争端"), (2.5, "中量|中等"), (6, "极少"), (4, "少量|低实体")]
 
 
 def pace(n):
+    if n == 4:      # 「接近實體絕跡」
+        return 12
     t = "|".join(CARDS.get(str(n), {}).get("traits", []))
     for minutes, words in AMOUNT:
         if re.search(words, t):
             return minutes
-    return {5: 3, 4: 4, 3: 5.5}.get(CLASSES.get(n), 7)
+    return {5: 2, 4: 2.5, 3: 3.5}.get(CLASSES.get(n), 4.5)
+
+
+COMMON = ([3, 10], [8, 15], [3, 5], [8, 24], [10, 15], [3, 8], [6, 4], [5, 8])
+# 頁面自己說完全沒有東西的
+EMPTY = {12, 15, 25, 27, 36, 37, 39, 42, 55}
+
+
+def fill_empty(out):
+    """名單上沒有敵對實體、但檔案卡沒說「實體絕跡」的層：放最常見的兩種（每層固定），再加無面靈。不然那一層永遠遇不到東西。"""
+    by = {d["n"]: d for d in out}
+    has = {l for d in out if d["ai"] in HOSTILE for l in d["levels"]}
+    added = 0
+    for x in range(1000):
+        lv = f"level_{x}"
+        if lv in has or x in EMPTY or pace(x) >= 20 or CLASSES.get(x) == 0:
+            continue
+        pick = [3] if x == 0 else COMMON[(x * 7 + x // 10) % len(COMMON)] + [9]      # Level 0：只有停電區裡的笑魘
+        for n in pick:
+            if lv not in by[n]["levels"]:
+                by[n]["levels"].append(lv)
+        added += 1
+    return added
 
 
 CLASSES = {int(v["n"]): v["class"] for v in json.load(open(os.path.join(HERE, "wiki_levels.json"), encoding="utf-8")).values()}
@@ -316,6 +340,9 @@ def write(w, existing_levels):
             langs[i][f"entity.backrooms.e_{n}"] = nm
             langs[i][f"item.backrooms.e_{n}_spawn_egg"] = (f"{nm} Spawn Egg", f"{nm}生怪蛋", f"{nm}刷怪蛋")[i]
         w(f"assets/backrooms/models/item/e_{n}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+    print("entities: filled", fill_empty(out), "levels")
+    for d in out:
+        d["levels"].sort()
     with open(os.path.join(RES, "backrooms_entities.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 

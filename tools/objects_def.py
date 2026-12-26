@@ -237,7 +237,7 @@ put("item:object_29", "corner", 0.006, [25, 40])
 
 o(30, "油膩棉花糖", "Greasy Marshmallows", "marshmallow", 0xF4EEE0, 0xD8C8A0, "c",
   "融化後再吃。沒融化的會像水泥一樣沉在胃裡。", "Melt it before you eat it. Unmelted, it sits in your stomach like cement.",
-  ["拿著它對火或營火按右鍵融化，再吃：補充能量、動作變快。"],
+  ["拿著它對火把、蠟燭、火或營火按右鍵，整疊一起融化，再吃：補充能量、動作變快。"],
   ["沒融化就吃：疲勞、變慢。香味會引來實體。", "短時間內吃超過 30 顆頭痛胃痛；50 顆皮膚變得鬆軟；100 顆，你就變成棉花糖了。"],
   ["任何層級都有。"],
   "Melt it on a fire first, then it gives energy; raw it makes you heavy and slow. The smell draws entities. Over 30 hurts, 50 softens your skin, and at 100 you become one.",
@@ -1034,7 +1034,7 @@ RECIPES = [
     ("shapeless", ["blue_slurry", AW], "object_78", 2),
     ("shaped", {"C": "minecraft:copper_ingot", "G": "object_78"}, "battery", 4, ["C", "G", "C"]),
     ("shapeless", ["object_78", "object_15", "object_48", "minecraft:copper_ingot", "minecraft:copper_ingot"], "battery", 8),
-    ("shaped", {"L": "minecraft:leather", "S": "minecraft:string", "W": "#minecraft:wool"}, "cloth_bag", 1, ["SLS", "W W", "WWW"]),
+    ("shaped", {"L": "minecraft:leather", "S": "minecraft:string", "W": "#minecraft:wool"}, "cloth_bag", 1, ["SLS", "WWW"]),
     ("shaped", {"S": "scrap_steel", "R": "minecraft:redstone"}, "object_49", 1, ["SSS", "SRS", "SSS"]),
     ("shapeless", ["memory_worm"] * 4 + [AW, "#minecraft:wool"], "raw_memory", 1),
     ("shapeless", ["object_37"] * 5 + [AW], "star_syrup", 1),
@@ -1057,5 +1057,5 @@ RECIPES = [
     ("shapeless", [AW] * 4 + ["object_15"], "boiled_almond", 4),   # 一撮火鹽就能煮沸
     ("heat", AW, "boiled_almond"), ("heat", "raw_memory", "memory_juice"), ("heat", "object_15", "fire_oil"),
     ("heat", "crimson_bark", "boiled_bark"), ("heat", "boiled_bark", "dried_bark"), ("heat", "minecraft:spider_eye", "fried_spider"),
-    ("heat", "object_82", "minecraft:glass"),
+    ("heat", "object_82", "minecraft:glass"), ("heat", "object_30", "object_30", {"melted": True}),
 ]

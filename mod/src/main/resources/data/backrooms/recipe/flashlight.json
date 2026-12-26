@@ -3,15 +3,15 @@
   "category": "tools",
   "pattern": [
     "G",
-    "R",
+    "B",
     "I"
   ],
   "key": {
     "G": {
-      "item": "minecraft:glass_pane"
+      "item": "minecraft:glass_bottle"
     },
-    "R": {
-      "item": "minecraft:redstone_torch"
+    "B": {
+      "item": "backrooms:battery"
     },
     "I": {
       "item": "minecraft:iron_ingot"

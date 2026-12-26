@@ -6,11 +6,11 @@ hash = "b193db18bab396efeb191e0a3be01def33ee742db4ccaad1e57c0f445ceba169"
 
 [[files]]
 file = "config/fancymenu/assets/icon16.png"
-hash = "3493282442625be37414c1c99ff279a751c9c7069c346d5b7f03759fc9d4e4fa"
+hash = "01f654d0d80ba895b70a90e06331fd41d7a612056db8e2df478cd195b9ec9a67"
 
 [[files]]
 file = "config/fancymenu/assets/icon32.png"
-hash = "e43604f27216b90893f57dfa78359d971413dfb648b6f0050e2c86a07e187272"
+hash = "76f25e8e64e9ad1041c951c0055662f9652c3a8b6e213b833449da135217cecb"
 
 [[files]]
 file = "config/fancymenu/assets/loading.png"
@@ -146,15 +146,15 @@ hash = "3dd7e7595a7e75428b8465f0118765f776f3d53557d61e06e8638902327336d7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "5dd853a2969b6de48c86e17de3a770eb1a0e8475cc281ce31b3116362360b280"
+hash = "8ebbb029fab7ca9cc2c52fe25f58045216b712381ca9719b8daf835e35a441c9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "f1296cdcce20a7d1f1b542e5a0db6768ca80619ae22336b734f2f9372c304b2c"
+hash = "6d378ff3cbe1a9e976e734afd375f651afb66d969112af8ddc740bfb8b92a735"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "0194beb0932ce6143ebb1412d9e07c387a7b89899043a6d20d452aeb79cd7798"
+hash = "f2f0a16fb2fd4af195c16e95de17d68b40e34feeff52ce2285cc4095c496b5e4"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -173,13 +173,18 @@ file = "icon.png"
 hash = "62a243725196caf8fea71075adefb1dc8becf4a66ae29777e225925158b070b8"
 
 [[files]]
+file = "mods/appleskin.pw.toml"
+hash = "3f910a2722d6884203aba5eee8f5c129ea3c2e0b78bc683b2d7b5604fec755f5"
+metafile = true
+
+[[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
 metafile = true
 
 [[files]]
-file = "mods/backrooms-core-0.2.0-beta.1.jar"
-hash = "db4a6c2f8d608a2077d4a6ab2d310df9f1b69b0a0481f374e6c54a962ab884f3"
+file = "mods/backrooms-core-0.2.0-beta.2.jar"
+hash = "e34c4f3e08e7f5e13868cded301d2b0133db8e923e64ef02a82ba423844235e2"
 
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
@@ -304,6 +309,16 @@ metafile = true
 [[files]]
 file = "mods/sodium.pw.toml"
 hash = "2a001cdb3d5ac4970d422914083c27380eba8ebd40dfd435754fe6566ba78beb"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "15ad2ded0f4396add5c0174129d8e6ce8660ceffda560b734a7bdd04ad102809"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "7e0684061826177d8dee2126014abd6930b45128e3700bc09c5ef281caf18525"
 metafile = true
 
 [[files]]

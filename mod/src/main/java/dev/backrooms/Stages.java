@@ -47,7 +47,9 @@ public final class Stages {
         CompoundTag t = p.getPersistentData().getCompound(KEY);
         String lv = path(p);
         if (!t.getString("lv").equals(lv)) {
+            int quiet = t.getInt("quiet");      // 多久沒遇到東西：換層不歸零，不然一直往前走的人永遠遇不到
             t = new CompoundTag();
+            t.putInt("quiet", quiet);
             t.putString("lv", lv);
             t.putInt("x", p.getBlockX());
             t.putInt("z", p.getBlockZ());

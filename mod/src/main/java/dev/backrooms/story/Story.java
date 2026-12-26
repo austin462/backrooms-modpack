@@ -193,6 +193,7 @@ public final class Story {
     /** 撿起來就夾進手冊（不佔背包），馬上攤開來讀。 */
     public static void picked(ServerPlayer p, ItemStack s) {
         if (!s.is(ModItems.TORN_PAGE.get())) return;
+        if (LevelNotes.is(s)) { LevelNotes.picked(p, Obj.tag(s).getString("level")); return; }
         int n = Obj.tag(s).getInt("page");
         CompoundTag d = data(p);
         if (n == 6 && !done(p)) {
@@ -296,9 +297,7 @@ public final class Story {
         int n = due(p);
         if (at == null && n > 0) at = drop(p, n, 18, 40);
         if (at != null && n > 0) { p.displayClientMessage(t("locator.page", Obj.arrow(p, at)), true); return at; }
-        BlockPos wall = ThinWalls.nearest(p, 32), door = Obj.nearestExit(p.serverLevel(), p.blockPosition());
-        if (wall == null || door != null && door.distSqr(p.blockPosition()) < wall.distSqr(p.blockPosition())) wall = door;
-        return wall;
+        return LevelNotes.wayOut(p);
     }
 
     // ---------- 注視 ----------
@@ -367,6 +366,7 @@ public final class Story {
         if (!Levels.isBackrooms(p.level().dimension())) { if (EYES.remove(p.getUUID()) != null) show(p, 0); return; }
         gazing(p);
         if (p.tickCount % 20 != 0 || p.isCreative()) return;
+        LevelNotes.second(p);
         CompoundTag s = data(p);
         // 第一張紙自己會落在附近；之後的要用定位器找
         BlockPos at = lying(p);

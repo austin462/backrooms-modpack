@@ -169,6 +169,7 @@ milk.unlucky|那不是香蕉口味。冷的運氣款會帶來厄運。|That was 
 milk.badluck|倒楣的事發生了。|Something unlucky happens.
 glasses.stuck|眼鏡貼在你臉上。你從後面看著自己。|The glasses cling to your face. You watch yourself from behind.
 marsh.raw|沒有融化的棉花糖像水泥一樣沉在胃裡。|Unmelted, it sits in your stomach like cement.
+marsh.how|融化：對著火把或營火按右鍵|To melt: right-click a torch or a campfire
 marsh.melt|棉花糖融化了，香味飄了出去。|The marshmallow melts. The smell drifts away down the hall.
 marsh.ache|你吃太多了。頭痛、胃痛。|You have eaten too many. Your head and stomach ache.
 marsh.skin|你的皮膚變得又白又鬆軟。|Your skin is turning white and fluffy.

@@ -66,6 +66,7 @@ public class ObjectItem extends Item implements Equipable {
         }
         if (t.getBoolean("hot")) lines.add(Component.translatable("backrooms.o.hot").withStyle(ChatFormatting.RED));
         if (t.getBoolean("frozen")) lines.add(Component.translatable("backrooms.o.frozen").withStyle(ChatFormatting.AQUA));
+        if (def.id().equals("object_30") && !t.getBoolean("melted")) lines.add(Component.translatable("backrooms.o.marsh.how").withStyle(ChatFormatting.YELLOW));
         if (t.getBoolean("melted")) lines.add(Component.translatable("backrooms.o.melted").withStyle(ChatFormatting.GOLD));
         if (def.n() > 0) lines.add(Component.translatable("backrooms.o.see_book").withStyle(ChatFormatting.DARK_GRAY));
     }

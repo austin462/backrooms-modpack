@@ -127,9 +127,15 @@ NAMES = {   # 名稱、說明
 }
 
 MSG = {
-    "log.story": ("Main story", "主線"), "log.journey": ("The journey", "旅程"), "log.tab.3": ("Pages", "紙頁"),
+    "log.story": ("Main story", "主線"), "log.journey": ("The journey", "旅程"), "log.tab.3": ("Pages", "紙頁"), "log.tab.4": ("Levels", "層級"),
     "story.pocket": ("Pages tucked into the handbook", "夾在手冊裡的紙"),
     "story.pocket.none": ("Nothing here yet.", "還沒有任何東西。"),
+    "story.note.title": ("Notes on %s levels", "%s 層的紙"),
+    "story.note.how": ("Every level has one sheet someone left behind. It falls near you soon after you arrive. Pick it up and it goes in here.", "每一層都有一張前人留下的紙，到那一層不久就會落在附近。撿起來就會夾在這裡。"),
+    "story.note.near": ("Nearest way out: %s", "最近的出口：%s"),
+    "story.note.none": ("No known way out.", "沒有已知的出口。"),
+    "story.note.blank": ("The sheet is blank.", "紙上什麼都沒寫。"),
+    "story.note.tucked": ("You tuck the sheet into your handbook. (Fifth tab.)", "你把紙夾進手冊裡。（第五個頁籤）"),
     "story.studied": ("Studied: %s. You now understand %s things.", "研究完成：%s。你弄懂了 %s 種東西。"),
     "story.studied.already": ("You have already studied this.", "這個已經研究過了。"),
     "story.ready": ("That is enough to build the %s.", "弄懂這些，就做得出「%s」了。"),

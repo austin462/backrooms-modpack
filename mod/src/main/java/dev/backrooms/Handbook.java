@@ -26,7 +26,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * 流浪者手冊：第一次進世界時撿到的一本書，前一個主人沒寫完。
- * 三頁：這裡（層級、狀態、出口）、接下來（一次只給一個目標）、活下去（最少要知道的事）。
+ * 五頁，前三頁：這裡（層級、狀態、出口）、接下來（一次只給一個目標）、活下去（最少要知道的事）。
  * 詳細的檔案在 FTB 任務裡，手冊的按鈕會直接翻過去。死了也不會弄丟。
  */
 @EventBusSubscriber(modid = BackroomsMod.MODID)
@@ -62,7 +62,7 @@ public final class Handbook {
         boolean in = Levels.isBackrooms(p.level().dimension());
         int level = -1;
         if (in) try { level = Integer.parseInt(path.substring(6)); } catch (NumberFormatException ignored) { }
-        PacketDistributor.sendToPlayer(p, new LogPayload(level, List.of(here(p, in), next(p), alive(), dev.backrooms.story.Story.pocket(p))));
+        PacketDistributor.sendToPlayer(p, new LogPayload(level, List.of(here(p, in), next(p), alive(), dev.backrooms.story.Story.pocket(p), dev.backrooms.story.LevelNotes.pocket(p))));
         p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 0.8f);
     }
 

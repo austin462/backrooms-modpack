@@ -85,6 +85,14 @@ public final class ClientEvents {
     public static final class ModBus {
         @SubscribeEvent
         public static void registerLayers(RegisterGuiLayersEvent event) {
+            // 暗影墊在所有介面最底下，而且不寫深度；不然會把同一塊的東西（Jade 的提示框）擋掉
+            event.registerBelowAll(BackroomsMod.id("vignette"), (g, delta) -> {
+                g.flush();
+                com.mojang.blaze3d.systems.RenderSystem.depthMask(false);
+                drawVignette(g);
+                g.flush();
+                com.mojang.blaze3d.systems.RenderSystem.depthMask(true);
+            });
             event.registerAbove(VanillaGuiLayers.FOOD_LEVEL, BackroomsMod.id("sanity"), (g, delta) -> drawSanity(g));
         }
     }
@@ -103,13 +111,12 @@ public final class ClientEvents {
         for (int i = 0; i < 12; i++) { int c = a * (12 - i) / 16 << 24 | rgb, s = w / 60 + 1; g.fill(i * s, 0, i * s + s, h, c); g.fill(w - i * s - s, 0, w - i * s, h, c); }
     }
 
-    private static void drawSanity(GuiGraphics g) {
+    private static void drawVignette(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         drawGaze(g, mc);
         if (mc.options.hideGui || mc.player == null || mc.player.isCreative() || mc.player.isSpectator()) return;
         float s = ClientSanity.value;
         if (current() == null && s >= 100f) return;
-
         int w = g.guiWidth(), h = g.guiHeight();
         // 理智低時畫面四周變暗、會「呼吸」
         if (s < 35) {
@@ -120,6 +127,15 @@ public final class ClientEvents {
             g.fillGradient(0, 0, w, band, col, 0);
             g.fillGradient(0, h - band, w, h, 0, col);
         }
+    }
+
+    private static void drawSanity(GuiGraphics g) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.hideGui || mc.player == null || mc.player.isCreative() || mc.player.isSpectator()) return;
+        float s = ClientSanity.value;
+        if (current() == null && s >= 100f) return;
+
+        int w = g.guiWidth(), h = g.guiHeight();
         int x = w / 2 + 10, y = h - 49 - 10;
         int barW = 81;
         int filled = Math.round(barW * s / 100f);
