@@ -6,19 +6,22 @@
       "how": "special",
       "to": "backrooms:level_10",
       "desc": "爬進迷宮天花板上滲著黑色黏液的洞",
-      "trigger": "touch:black_ooze"
+      "trigger": "touch:black_ooze",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_20",
       "desc": "爬進迷宮天花板上滲著黑色黏液的洞",
-      "trigger": "touch:black_ooze"
+      "trigger": "touch:black_ooze",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_197",
       "desc": "神殿圓桌大廳裡沒上鎖的門",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "door",

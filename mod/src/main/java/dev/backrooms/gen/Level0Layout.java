@@ -83,6 +83,32 @@ public class Level0Layout implements Layout {
         return t;
     }
 
+    // ---------- 落點 ----------
+
+    /** 頭上那盞燈亮著的空地。 */
+    private static boolean lit(long seed, int x, int z) {
+        return zone(seed, x, z) == Zone.HALLS && partition(seed, x, z) == 0 && u(seed, fd(x, 9), fd(z, 7), 30) >= 0.24;
+    }
+
+    /** 掉進來的地方：開著燈的大廳，附近幾盞也亮著，離停電區、洞區、紅房間都有一段路。找不到就往旁邊挪。 */
+    @Override
+    public net.minecraft.core.BlockPos spawn(int x, int z, long seed) {
+        for (int t = 0; t < 400; t++) {
+            // 燈格的正中間
+            int px = fd(x, 9) * 9 + 4 + (t % 20) * 27, pz = fd(z, 7) * 7 + 3 + (t / 20) * 28, on = 0;
+            if (!lit(seed, px, pz)) continue;
+            for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) if (lit(seed, px + i * 9, pz + j * 7)) on++;
+            if (on < 6) continue;
+            boolean calm = true;
+            for (int i = -2; i <= 2 && calm; i++) for (int j = -2; j <= 2 && calm; j++) {
+                Zone n = zone(seed, px + i * 24, pz + j * 24);
+                calm = n == Zone.HALLS || n == Zone.ARCHES || n == Zone.PILLARS;
+            }
+            if (calm) return new net.minecraft.core.BlockPos(px, F + 1, pz);
+        }
+        return null;
+    }
+
     // ---------- 生成 ----------
 
     @Override

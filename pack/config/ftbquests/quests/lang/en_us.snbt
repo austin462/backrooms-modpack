@@ -38,7 +38,7 @@
 	task.24022F7982F62831.title: "Go about your day."
 	quest.741F2CFA2F04ED5A.title: "The Wall That Hums"
 	quest.741F2CFA2F04ED5A.quest_subtitle: "Leave the lobby and reach Level 1."
-	quest.741F2CFA2F04ED5A.quest_desc: ["No door leads out of the lobby. Some walls &eflicker black, shed crumbs and hum&r.", "Follow the sound and hold forward. After three seconds the screen tells you:", "- Solid: try another.", "- It gives way: keep pushing, about five seconds."]
+	quest.741F2CFA2F04ED5A.quest_desc: ["No door leads out of the lobby. Some walls &eflicker black, shed crumbs and hum&r.", "Follow the sound and hold forward. After three seconds the screen tells you:", "- Solid: try another.", "- It gives way: keep pushing, about five seconds.", "", "&cDying in the Backrooms drops three quarters of what you carry&r. It stays where you died; you can go back for it."]
 	task.2A802930C0C51A0E.title: "Leave the lobby and reach Level 1."
 	quest.7E2349729519573F.title: "The Only Thing You Can Trust"
 	quest.7E2349729519573F.quest_subtitle: "Find almond water."

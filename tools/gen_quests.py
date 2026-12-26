@@ -53,9 +53,9 @@ START = [
         "An Ordinary Day", "Go about your day.", ["Find some food, make a few torches, keep them on you.", "", "&8There is nothing you need to look for.&r"])),
     ("leave", 5, 0, 1.5, "backrooms:fluorescent_light", DIM("backrooms:level_1"), ["enter"], 20, text(
         "會嗡嗡響的牆", "離開大廳，抵達 Level 1。", [
-            "大廳沒有門可以走。有些牆會&e閃一下黑、掉碎屑、發出嗡鳴&r。", "循著聲音走過去，按住前進鍵。推三秒後畫面會說：", "- 「實心」：換一面。", "- 「牆在往後退」：繼續推，約五秒就過去了。"],
+            "大廳沒有門可以走。有些牆會&e閃一下黑、掉碎屑、發出嗡鳴&r。", "循著聲音走過去，按住前進鍵。推三秒後畫面會說：", "- 「實心」：換一面。", "- 「牆在往後退」：繼續推，約五秒就過去了。", "", "&c死在後室會掉四分之三的東西&r，留在死掉的地方，可以回去撿。"],
         "The Wall That Hums", "Leave the lobby and reach Level 1.", [
-            "No door leads out of the lobby. Some walls &eflicker black, shed crumbs and hum&r.", "Follow the sound and hold forward. After three seconds the screen tells you:", "- Solid: try another.", "- It gives way: keep pushing, about five seconds."])),
+            "No door leads out of the lobby. Some walls &eflicker black, shed crumbs and hum&r.", "Follow the sound and hold forward. After three seconds the screen tells you:", "- Solid: try another.", "- It gives way: keep pushing, about five seconds.", "", "&cDying in the Backrooms drops three quarters of what you carry&r. It stays where you died; you can go back for it."])),
     ("water", 7, -1.5, 1, "backrooms:almond_water", ITEM("backrooms:almond_water"), ["leave"], 20, text(
         "後室裡唯一可靠的東西", "找到杏仁水。", ["打開 Level 1 的補給箱找找。喝一瓶回復 35 點理智。"],
         "The Only Thing You Can Trust", "Find almond water.", ["Search the supply crates on Level 1. One bottle restores 35 sanity."])),

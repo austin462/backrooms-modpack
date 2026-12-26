@@ -6,19 +6,22 @@
       "how": "door",
       "to": "backrooms:level_11",
       "desc": "雙魚站的樓梯",
-      "style": "stairwell"
+      "style": "stairwell",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_2",
       "desc": "走進地鐵隧道的深處",
-      "trigger": "walk:minecraft.sculk:1"
+      "trigger": "walk:minecraft.sculk:1",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_59",
       "desc": "走進地鐵隧道的深處",
-      "trigger": "walk:minecraft.sculk:1"
+      "trigger": "walk:minecraft.sculk:1",
+      "weight": 4
     },
     {
       "how": "special",

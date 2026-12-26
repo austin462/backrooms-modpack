@@ -6,7 +6,8 @@
       "how": "special",
       "to": "backrooms:anywhere",
       "desc": "趁綠光亮著時穿過傳送門，由「庇護所」的人帶往其他層級",
-      "trigger": "touch:green_portal"
+      "trigger": "touch:green_portal",
+      "weight": 4
     },
     {
       "how": "special",

@@ -6,7 +6,8 @@
       "how": "special",
       "to": "backrooms:level_117",
       "desc": "切進木框圍起來的黑板，掉到另一個有黑板的層級",
-      "trigger": "touch:chalk_frame"
+      "trigger": "touch:chalk_frame",
+      "weight": 4
     },
     {
       "how": "special",

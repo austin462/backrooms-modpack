@@ -12,13 +12,15 @@
       "how": "special",
       "to": "backrooms:level_39",
       "desc": "掉進虛空：醒來時會在另一個安全的層級",
-      "trigger": "fall"
+      "trigger": "fall",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_30",
       "desc": "掉進虛空：醒來時會在另一個安全的層級",
-      "trigger": "fall"
+      "trigger": "fall",
+      "weight": 4
     }
   ]
 }

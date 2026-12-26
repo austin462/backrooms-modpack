@@ -12,19 +12,22 @@
       "how": "door",
       "to": "backrooms:level_165",
       "desc": "走進來時的那扇花園大門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_10",
       "desc": "走進來時的那扇花園大門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_84",
       "desc": "走進來時的那扇花園大門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "special",

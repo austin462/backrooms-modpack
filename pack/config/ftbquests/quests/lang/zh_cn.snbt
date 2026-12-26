@@ -38,7 +38,7 @@
 	task.24022F7982F62831.title: "过你的日子。"
 	quest.741F2CFA2F04ED5A.title: "会嗡嗡响的墙"
 	quest.741F2CFA2F04ED5A.quest_subtitle: "离开大厅，抵达 Level 1。"
-	quest.741F2CFA2F04ED5A.quest_desc: ["大厅没有门可以走。有些墙会&e闪一下黑、掉碎屑、发出嗡鸣&r。", "循著声音走过去，按住前进键。推三秒后画面会说：", "- 「实心」：换一面。", "- 「墙在往后退」：继续推，约五秒就过去了。"]
+	quest.741F2CFA2F04ED5A.quest_desc: ["大厅没有门可以走。有些墙会&e闪一下黑、掉碎屑、发出嗡鸣&r。", "循著声音走过去，按住前进键。推三秒后画面会说：", "- 「实心」：换一面。", "- 「墙在往后退」：继续推，约五秒就过去了。", "", "&c死在后室会掉四分之三的东西&r，留在死掉的地方，可以回去捡。"]
 	task.2A802930C0C51A0E.title: "离开大厅，抵达 Level 1。"
 	quest.7E2349729519573F.title: "后室里唯一可靠的东西"
 	quest.7E2349729519573F.quest_subtitle: "找到杏仁水。"
@@ -1140,7 +1140,7 @@
 	quest.7DCC99E7D05986AA.quest_subtitle: "M.E.G. 层级档案"
 	quest.7DCC99E7D05986AA.quest_desc: ["{image:backrooms:textures/card/b39f62c5ffea.png width:210 height:28 align:center}", "", "&#FE5040◆&r &l不安全&r", "&#FE5040◆&r &l不稳定&r", "&#FE5040◆&r &l大量实体&r", "", "多数流浪者遇见的第一家店铺是“路边小店”。这是典型的英国式便利店，通常可于前厅加油站旁边找到。该店铺给人以昏黑暗淡的感觉。墙壁苍白，地板呈现瓦砖样排列。照明全部关闭，店内无实体居住。“路边小店”是Level 253最小的店铺，因此上架的商品非常有限，包括：报纸，丰富的杏仁水、傻瓜口香糖、幸运豆奶及巧克力、糖果（袋装）等甜品。", "", "五家店：便利店、裁缝店、五金店、餐厅、儿童天地。越往里走，店越不对劲。", "", "&a&l纪录过的走法&r", "・在「路边小店」的柜台拿走大笔钱", "・逃出「儿童天地」", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.1327A2EE1451DE5E.title: "抵达 Level 253"
-	quest.25CA20B9A78B78BA.title: "Level 254「Starry Nights」"
+	quest.25CA20B9A78B78BA.title: "Level 254「繁星之夜」"
 	quest.25CA20B9A78B78BA.quest_subtitle: "M.E.G. 层级档案"
 	quest.25CA20B9A78B78BA.quest_desc: ["{image:backrooms:textures/card/de6b19454b75.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &lWiki 尚未收录&r", "&#CCCCCC◆&r &l安全、稳定、实体都未知&r", "", "中文 Wiki 目前没有这一层的页面。你看到的一切，都还没有人写下来。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.0174BCD1C0E70829.title: "抵达 Level 254"
@@ -2172,7 +2172,7 @@
 	quest.4C3C8B5C49A721B2.quest_subtitle: "M.E.G. 层级档案"
 	quest.4C3C8B5C49A721B2.quest_desc: ["{image:backrooms:textures/card/10d6d0b9aa67.png width:210 height:28 align:center}", "", "&#CC3333◆&r &l不安全&r", "&#CC3333◆&r &l不稳定&r", "&#CC3333◆&r &l潜在危害常存&r", "", "Level 511的外观表现为无尽的医院走廊，房间与楼梯，并不遵循任何常规的布局构造。Level 511的所有房间几乎均为现代设计风格，无一不展现出距今不到五年的建筑结构与科技水平。漫长的走廊组成了Level 511的大部分空间，几米之内通常鲜少出现交叉路口及门道。而这些过道中的家具则仅有医疗担架与座椅。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.568D48D4C64F4E3C.title: "抵达 Level 511"
-	quest.623F4E358C2B0E10.title: "Level 512「层级_模板」"
+	quest.623F4E358C2B0E10.title: "Level 512"
 	quest.623F4E358C2B0E10.quest_subtitle: "M.E.G. 层级档案"
 	quest.623F4E358C2B0E10.quest_desc: ["{image:backrooms:textures/card/8bb78ab2c9c1.png width:210 height:28 align:center}", "", "&#FFD440◆&r &l安全&r", "&#FFD440◆&r &l稳定&r", "&#FFD440◆&r &l极少量实体&r", "", "LEVEL_512是后室的第_513个层级。这一层级是由标准_结构的墙和地板以及天花板组成的.它在天天/月月/年年年年被发现.", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.7DEC518826888FE3.title: "抵达 Level 512"
@@ -2540,7 +2540,7 @@
 	quest.0FA6C0749402EEE5.quest_subtitle: "M.E.G. 层级档案"
 	quest.0FA6C0749402EEE5.quest_desc: ["{image:backrooms:textures/card/784909e08dfd.png width:210 height:28 align:center}", "", "&#F5B23D◆&r &l不安全&r", "&#F5B23D◆&r &l稳定&r", "&#F5B23D◆&r &l无实体威胁&r", "", "Level 603是一个大型景区，主要由在大多数西方国家出现的多种地理环境与人造物构成。该层级错落有致的乡村景观囊括了山脉、山谷和平原，分布着着农牧场、森林、带河流的草原和将它们分隔开的交错道路。该层级的景观缺乏物理变化，展现出无可比拟的单调，仅仅拥有大量地理地标，如河流、果园、山谷或山脉，紧邻数百条横穿层级的高架电缆线路。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.4755F5D829E5E2D6.title: "抵达 Level 603"
-	quest.2D1B1D3ED7C1D9F8.title: "Level 604「The swamp essence」"
+	quest.2D1B1D3ED7C1D9F8.title: "Level 604「沼泽精华」"
 	quest.2D1B1D3ED7C1D9F8.quest_subtitle: "M.E.G. 层级档案"
 	quest.2D1B1D3ED7C1D9F8.quest_desc: ["{image:backrooms:textures/card/de6b19454b75.png width:210 height:28 align:center}", "", "&#CCCCCC◆&r &lWiki 尚未收录&r", "&#CCCCCC◆&r &l安全、稳定、实体都未知&r", "", "中文 Wiki 目前没有这一层的页面。你看到的一切，都还没有人写下来。", "", "&8整理自后室 Wiki（CC BY-SA 3.0）&r"]
 	task.00D55DC17110476D.title: "抵达 Level 604"

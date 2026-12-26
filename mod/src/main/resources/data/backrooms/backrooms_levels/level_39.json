@@ -5,29 +5,34 @@
     {
       "how": "noclip",
       "to": "backrooms:level_63",
-      "desc": "切出山丘"
+      "desc": "切出山丘",
+      "weight": 4
     },
     {
       "how": "noclip",
       "to": "backrooms:level_170",
-      "desc": "切出樹木"
+      "desc": "切出樹木",
+      "weight": 4
     },
     {
       "how": "noclip",
       "to": "backrooms:level_192",
-      "desc": "切出地面"
+      "desc": "切出地面",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_280",
       "desc": "路邊小屋的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_300",
       "desc": "站在小徑上憑空出現的木板上",
-      "trigger": "on:minecraft.oak_planks"
+      "trigger": "on:minecraft.oak_planks",
+      "weight": 4
     },
     {
       "how": "special",
@@ -39,7 +44,7 @@
       "how": "special",
       "to": "backrooms:level_129",
       "desc": "邊界區域下起雪的地方",
-      "weight": 3,
+      "weight": 12,
       "trigger": "on:minecraft.snow_block"
     },
     {
@@ -57,7 +62,8 @@
     {
       "how": "other",
       "to": "backrooms:level_63_3",
-      "desc": "邊界區域的橋"
+      "desc": "邊界區域的橋",
+      "weight": 4
     }
   ]
 }

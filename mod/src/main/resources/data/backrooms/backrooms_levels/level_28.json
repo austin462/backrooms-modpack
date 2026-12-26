@@ -6,37 +6,43 @@
       "how": "special",
       "to": "backrooms:level_10_1",
       "desc": "墜入深淵池",
-      "trigger": "in:tar"
+      "trigger": "in:tar",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_41",
       "desc": "墜入深淵池",
-      "trigger": "in:tar"
+      "trigger": "in:tar",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_88",
       "desc": "墜入深淵池",
-      "trigger": "in:tar"
+      "trigger": "in:tar",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_4",
       "desc": "嵐石要塞裡的檯燈",
-      "trigger": "touch:minecraft.soul_lantern"
+      "trigger": "touch:minecraft.soul_lantern",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_5",
       "desc": "嵐石要塞裡的檯燈",
-      "trigger": "touch:minecraft.soul_lantern"
+      "trigger": "touch:minecraft.soul_lantern",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_73",
       "desc": "被閃電劈中",
-      "trigger": "storm"
+      "trigger": "storm",
+      "weight": 4
     },
     {
       "how": "special",
@@ -53,7 +59,8 @@
     {
       "how": "other",
       "to": "backrooms:level_9_3",
-      "desc": "穿過這一層的森林"
+      "desc": "穿過這一層的森林",
+      "weight": 4
     }
   ]
 }

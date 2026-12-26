@@ -6,13 +6,15 @@
       "how": "door",
       "to": "backrooms:level_21",
       "desc": "高樓層的樓梯間：通往 Level 21 地板上的洞",
-      "style": "stairwell"
+      "style": "stairwell",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_23",
       "desc": "跳進貫穿整棟的深坑，掉進 Level 23 天花板的洞",
-      "trigger": "fall"
+      "trigger": "fall",
+      "weight": 4
     },
     {
       "how": "noclip",

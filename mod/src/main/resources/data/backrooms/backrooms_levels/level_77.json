@@ -6,19 +6,22 @@
       "how": "special",
       "to": "backrooms:level_32",
       "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
-      "trigger": "far:600"
+      "trigger": "far:600",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_48",
       "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
-      "trigger": "far:600"
+      "trigger": "far:600",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_249",
       "desc": "在永夜的密林裡走上六公里（縮小為 600 格）",
-      "trigger": "far:600"
+      "trigger": "far:600",
+      "weight": 4
     },
     {
       "how": "special",

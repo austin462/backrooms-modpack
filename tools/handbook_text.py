@@ -52,9 +52,9 @@ HANDBOOK_TEXT = {
     "alive.0": ("理智在飢餓條上方。待在黑暗裡掉得更快，歸零會開始受傷。", "Sanity is above your hunger. It drains faster in the dark, and at zero you start getting hurt."),
     "alive.1": ("杏仁水回復理智。隨時留一瓶。", "Almond water restores sanity. Always keep one."),
     "alive.2": ("牠們追得上你，幾秒就能要你的命。看見了就繞開，拐彎，找門。", "They can catch you and kill you in seconds. Go around, turn corners, find a door."),
-    "alive.3": ("死了只留得住四分之一的東西，其餘掉在原地。這本手冊會跟著你。", "If you die you keep a quarter of what you carry; the rest stays where you fell. This handbook stays with you."),
+    "alive.3": ("死了只留得住四分之一的東西，其餘掉在原地，可以回去撿。貴重的別全帶在身上。手冊會跟著你。", "If you die you keep a quarter of what you carry; the rest stays where you fell, and you can go back for it. Do not carry everything valuable at once. This handbook stays with you."),
     "alive.4": ("碰到門就會進去，不用按鍵。", "Touch a door and you go through. No key needed."),
     "alive.5": ("沒有礦。把箱子拆成木板，再去拆機器上的鐵。", "There is no ore. Break crates into planks, then strip iron from the machines."),
     "alive.6": ("有些層待越久越糟。覺得太舒服的時候，就該走了。", "Some levels get worse the longer you stay. When it feels too comfortable, leave."),
-    "alive.7": ("按住 C 可以看遠一點。", "Hold C to see farther."),
+    "alive.7": ("按住 C 可以看遠一點。F8 選光影。", "Hold C to see farther. F8 picks a shader."),
 }

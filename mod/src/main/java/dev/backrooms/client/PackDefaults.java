@@ -22,7 +22,7 @@ import net.neoforged.neoforge.client.event.SelectMusicEvent;
  */
 @EventBusSubscriber(modid = BackroomsMod.MODID, value = Dist.CLIENT)
 public final class PackDefaults {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static boolean done;
 
     @SubscribeEvent
@@ -36,7 +36,8 @@ public final class PackDefaults {
             Minecraft mc = Minecraft.getInstance();
             if (old.isEmpty()) apply(mc);
             // 第 2 版：最前面的載入畫面用黑底，不要紅底
-            mc.options.darkMojangStudiosBackground().set(true);
+            if (!old.equals("2")) mc.options.darkMojangStudiosBackground().set(true);
+            keys(mc);
             mc.options.save();
             Files.writeString(marker, VERSION);
         } catch (IOException e) {
@@ -61,6 +62,21 @@ public final class PackDefaults {
         o.save();
         mc.resizeDisplay();
         BackroomsMod.LOGGER.info("Applied the Backrooms pack default settings");
+    }
+
+    /** 第 3 版：同一個鍵不要做兩件事。只動還停在預設值的，玩家自己改過的不碰。 */
+    private static void keys(Minecraft mc) {
+        for (KeyMapping key : mc.options.keyMappings) {
+            if (!key.isDefault()) continue;
+            InputConstants.Key to = switch (key.getName()) {
+                case "key.saveToolbarActivator" -> InputConstants.UNKNOWN;                              // C 留給放大鏡（這個只有創造模式會用到）
+                case "iris.keybind.reload", "iris.keybind.toggleShaders" -> InputConstants.UNKNOWN;     // R 留給 JEI 看配方；K 誤按會關掉光影
+                case "iris.keybind.shaderPackSelection" -> InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_F8);   // O 留給 JEI
+                default -> null;
+            };
+            if (to != null) key.setKey(to);
+        }
+        KeyMapping.resetMapping();
     }
 
     /** 後室裡沒有原版配樂（就算之後把音樂音量打開）。 */

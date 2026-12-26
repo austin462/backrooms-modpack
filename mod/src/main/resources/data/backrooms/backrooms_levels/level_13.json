@@ -6,13 +6,15 @@
       "how": "door",
       "to": "backrooms:level_0",
       "desc": "單調、不顯眼的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_114",
       "desc": "單調、不顯眼的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
@@ -36,34 +38,40 @@
       "how": "door",
       "to": "backrooms:level_70",
       "desc": "在底層透過樓梯或電梯往下",
-      "style": "stairwell"
+      "style": "stairwell",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_208",
       "desc": "在底層透過樓梯或電梯往下",
-      "style": "stairwell"
+      "style": "stairwell",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_157",
       "desc": "觸摸房間裡自然出現的西洋棋盤",
-      "trigger": "use:table_chess"
+      "trigger": "use:table_chess",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_235",
-      "desc": "標有「235」的門"
+      "desc": "標有「235」的門",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_275",
-      "desc": "紅色的門"
+      "desc": "紅色的門",
+      "weight": 4
     },
     {
       "how": "noclip",
       "to": "backrooms:level_289",
-      "desc": "切入壁紙顏色比較深黃的牆"
+      "desc": "切入壁紙顏色比較深黃的牆",
+      "weight": 4
     },
     {
       "how": "door",
@@ -75,7 +83,8 @@
       "how": "special",
       "to": "backrooms:level_280",
       "desc": "（罕見）樓梯開始沒有盡頭地往上延伸",
-      "trigger": "walk:minecraft.stone_brick_stairs:75"
+      "trigger": "walk:minecraft.stone_brick_stairs:75",
+      "weight": 4
     }
   ]
 }

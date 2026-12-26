@@ -6,13 +6,15 @@
       "how": "special",
       "to": "backrooms:level_289",
       "desc": "任選一扇黑色的門",
-      "trigger": "touch:black_door"
+      "trigger": "touch:black_door",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_0",
       "desc": "任選一扇黑色的門",
-      "trigger": "touch:black_door"
+      "trigger": "touch:black_door",
+      "weight": 4
     },
     {
       "how": "special",
@@ -24,7 +26,8 @@
       "how": "special",
       "to": "backrooms:level_2",
       "desc": "任選一扇黑色的門",
-      "trigger": "touch:black_door"
+      "trigger": "touch:black_door",
+      "weight": 4
     }
   ]
 }

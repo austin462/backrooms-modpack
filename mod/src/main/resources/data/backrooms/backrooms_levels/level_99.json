@@ -6,25 +6,29 @@
       "how": "door",
       "to": "backrooms:level_4",
       "desc": "進來時的同一扇門",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_11",
       "desc": "進來時的同一扇門",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_7",
       "desc": "鎮子西北方標著「游泳池」的門：直接把你丟進水裡",
-      "style": "blue"
+      "style": "blue",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_85",
       "desc": "鎮子南方標著「塵土」的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",

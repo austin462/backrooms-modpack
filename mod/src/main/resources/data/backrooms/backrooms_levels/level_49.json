@@ -6,31 +6,36 @@
       "how": "door",
       "to": "backrooms:level_14",
       "desc": "地堡中生鏽的門",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_65",
       "desc": "地堡中生鏽的門",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_50",
       "desc": "地堡中生鏽的門",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_3",
       "desc": "在暴雨中被閃電擊中",
-      "trigger": "storm"
+      "trigger": "storm",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_6",
       "desc": "沿著淹滿水的隧洞游",
-      "trigger": "swim"
+      "trigger": "swim",
+      "weight": 4
     },
     {
       "how": "other",

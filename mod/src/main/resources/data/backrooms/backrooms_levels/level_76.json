@@ -6,7 +6,8 @@
       "how": "special",
       "to": "backrooms:level_10",
       "desc": "丘陵深處的礫石小徑，沿著走一段時間",
-      "trigger": "walk:minecraft.gravel:40"
+      "trigger": "walk:minecraft.gravel:40",
+      "weight": 4
     },
     {
       "how": "special",
@@ -18,31 +19,36 @@
       "how": "special",
       "to": "backrooms:level_4",
       "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
-      "trigger": "touch:saola_horn"
+      "trigger": "touch:saola_horn",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_27",
       "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
-      "trigger": "touch:saola_horn"
+      "trigger": "touch:saola_horn",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_39",
       "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
-      "trigger": "touch:saola_horn"
+      "trigger": "touch:saola_horn",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_63",
       "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
-      "trigger": "touch:saola_horn"
+      "trigger": "touch:saola_horn",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_48",
       "desc": "觸摸中南大羚雕像的角：前往一個安全的層級",
-      "trigger": "touch:saola_horn"
+      "trigger": "touch:saola_horn",
+      "weight": 4
     }
   ]
 }

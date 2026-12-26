@@ -6,7 +6,8 @@
       "how": "special",
       "to": "backrooms:level_7",
       "desc": "跳進水坑",
-      "trigger": "swim"
+      "trigger": "swim",
+      "weight": 4
     },
     {
       "how": "special",
@@ -18,7 +19,8 @@
       "how": "special",
       "to": "backrooms:level_159",
       "desc": "危險路線上的層級密鑰",
-      "trigger": "touch:mine_key_b"
+      "trigger": "touch:mine_key_b",
+      "weight": 4
     }
   ]
 }

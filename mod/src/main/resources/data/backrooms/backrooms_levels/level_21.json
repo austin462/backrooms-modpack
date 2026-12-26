@@ -6,31 +6,36 @@
       "how": "door",
       "to": "backrooms:level_21",
       "desc": "沒有門牌的白門：多半只會出現在這一層的別處",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_46",
       "desc": "一扇生鏽的門",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_48",
       "desc": "紅黃漸層的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:anywhere",
       "desc": "「出口」霓虹後面、黑暗走廊裡重複的門（不值得信任）",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_0",
       "desc": "門牌 105",
-      "trigger": "label:105"
+      "trigger": "label:105",
+      "weight": 4
     },
     {
       "how": "special",
@@ -48,13 +53,15 @@
       "how": "special",
       "to": "backrooms:level_26",
       "desc": "畫著笑臉的門：一場 Party! =)",
-      "trigger": "label:1000"
+      "trigger": "label:1000",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:anywhere",
       "desc": "門牌 8～20：通往對應號碼的層級",
-      "trigger": "label:*"
+      "trigger": "label:*",
+      "weight": 4
     }
   ]
 }

@@ -12,13 +12,15 @@
       "how": "door",
       "to": "backrooms:level_1",
       "desc": "領養中心門廳裡標著「出口」的門",
-      "style": "glass"
+      "style": "glass",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:back",
       "desc": "待滿十二小時（遊戲裡十二分鐘）會被送回原來的層級",
-      "trigger": "time:720-60"
+      "trigger": "time:720-60",
+      "weight": 4
     }
   ]
 }

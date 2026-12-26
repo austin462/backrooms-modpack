@@ -5,19 +5,22 @@
     {
       "how": "noclip",
       "to": "backrooms:level_8",
-      "desc": "一直往下潛，潛進海底山的岩洞"
+      "desc": "一直往下潛，潛進海底山的岩洞",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_9",
       "desc": "水下石台上的木門（小心棲息在附近的東西）",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_83",
       "desc": "潛入深淵帶，讓自己陷入昏迷",
-      "trigger": "drown:2-24"
+      "trigger": "drown:2-24",
+      "weight": 4
     },
     {
       "how": "special",

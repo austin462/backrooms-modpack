@@ -6,28 +6,32 @@
       "how": "threshold",
       "to": "backrooms:level_2",
       "desc": "沿著管道與儀表盤逐漸顯現的方向走（非常穩定）",
-      "weight": 8
+      "weight": 32
     },
     {
       "how": "door",
       "to": "backrooms:level_22",
       "desc": "玻璃門",
-      "style": "glass"
+      "style": "glass",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_154",
-      "desc": "日光燈走廊盡頭、帶有獨特符號的門"
+      "desc": "日光燈走廊盡頭、帶有獨特符號的門",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_159",
-      "desc": "結冰的金屬門"
+      "desc": "結冰的金屬門",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_218",
-      "desc": "掩體門"
+      "desc": "掩體門",
+      "weight": 4
     },
     {
       "how": "door",
@@ -45,27 +49,32 @@
       "how": "door",
       "to": "backrooms:level_998_2",
       "desc": "純白木門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "other",
       "to": "backrooms:the_hub",
-      "desc": "依特定順序穿過門與走廊"
+      "desc": "依特定順序穿過門與走廊",
+      "weight": 4
     },
     {
       "how": "threshold",
       "to": "backrooms:level_19",
-      "desc": "爬進天花板上發著橙光的洞"
+      "desc": "爬進天花板上發著橙光的洞",
+      "weight": 4
     },
     {
       "how": "threshold",
       "to": "backrooms:level_38",
-      "desc": "走在一條故障逐漸加劇的小徑上"
+      "desc": "走在一條故障逐漸加劇的小徑上",
+      "weight": 4
     },
     {
       "how": "threshold",
       "to": "backrooms:level_128",
-      "desc": "牆上呈現出室外景色的缺口"
+      "desc": "牆上呈現出室外景色的缺口",
+      "weight": 4
     },
     {
       "how": "threshold",
@@ -75,7 +84,8 @@
     {
       "how": "noclip",
       "to": "backrooms:level_128",
-      "desc": "切出某些牆"
+      "desc": "切出某些牆",
+      "weight": 4
     },
     {
       "how": "noclip",

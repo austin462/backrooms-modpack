@@ -6,58 +6,68 @@
       "how": "door",
       "to": "backrooms:level_1",
       "desc": "牆上留有記號的未上鎖出口門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_3",
       "desc": "牆上留有記號的未上鎖出口門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_4",
       "desc": "牆上留有記號的未上鎖出口門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "threshold",
       "to": "backrooms:level_1",
-      "desc": "走回顏色較白、較乾淨的走廊"
+      "desc": "走回顏色較白、較乾淨的走廊",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_31",
       "desc": "膠合板做的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_137",
       "desc": "看起來老舊的木門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_70",
-      "desc": "刻著「70」、比一般門大得多的門"
+      "desc": "刻著「70」、比一般門大得多的門",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_283",
-      "desc": "漆成彩虹色、比一般門大得多的門"
+      "desc": "漆成彩虹色、比一般門大得多的門",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_175",
       "desc": "藍色的門",
-      "style": "blue"
+      "style": "blue",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_20",
       "desc": "寫著「娛樂區」的藍色門",
-      "style": "blue"
+      "style": "blue",
+      "weight": 4
     },
     {
       "how": "door",
@@ -73,7 +83,8 @@
     {
       "how": "other",
       "to": "backrooms:the_hub",
-      "desc": "用和 Level 1 一樣的方法切入"
+      "desc": "用和 Level 1 一樣的方法切入",
+      "weight": 4
     }
   ]
 }

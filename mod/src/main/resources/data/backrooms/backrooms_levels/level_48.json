@@ -12,18 +12,21 @@
       "how": "special",
       "to": "backrooms:level_121",
       "desc": "游到小湖的湖底",
-      "trigger": "swim:0-18"
+      "trigger": "swim:0-18",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_10",
       "desc": "森林裡隨機出現的農舍",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "other",
       "to": "backrooms:level_100",
-      "desc": "在海灘上被影子拖走（未證實）"
+      "desc": "在海灘上被影子拖走（未證實）",
+      "weight": 4
     }
   ]
 }

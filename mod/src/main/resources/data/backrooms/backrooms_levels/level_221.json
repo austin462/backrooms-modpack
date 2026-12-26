@@ -6,7 +6,8 @@
       "how": "special",
       "to": "backrooms:level_101",
       "desc": "靠近虛空的任何地方切出",
-      "trigger": "fall"
+      "trigger": "fall",
+      "weight": 4
     },
     {
       "how": "door",

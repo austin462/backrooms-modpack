@@ -6,7 +6,8 @@
       "how": "special",
       "to": "backrooms:level_140",
       "desc": "抵達本層級的邊界",
-      "trigger": "far:900"
+      "trigger": "far:900",
+      "weight": 4
     },
     {
       "how": "special",
@@ -24,7 +25,8 @@
       "how": "special",
       "to": "backrooms:unknown",
       "desc": "一直待在爆炸的正下方",
-      "trigger": "near:minecraft.magma_block:900"
+      "trigger": "near:minecraft.magma_block:900",
+      "weight": 4
     }
   ]
 }

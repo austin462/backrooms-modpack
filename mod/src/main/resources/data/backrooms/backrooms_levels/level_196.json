@@ -12,25 +12,29 @@
       "how": "door",
       "to": "backrooms:level_7",
       "desc": "門牌上畫著特別記號的門（箭頭、平靜的水面、奇怪的棋子、粉筆、空白）",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_157",
       "desc": "門牌上畫著特別記號的門（箭頭、平靜的水面、奇怪的棋子、粉筆、空白）",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_202",
       "desc": "門牌上畫著特別記號的門（箭頭、平靜的水面、奇怪的棋子、粉筆、空白）",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_197",
       "desc": "門牌上畫著特別記號的門（箭頭、平靜的水面、奇怪的棋子、粉筆、空白）",
-      "style": "dark_wood"
+      "style": "dark_wood",
+      "weight": 4
     }
   ]
 }

@@ -6,7 +6,8 @@
       "how": "door",
       "to": "backrooms:level_11",
       "desc": "建築裡一扇格格不入的現代門",
-      "style": "glass"
+      "style": "glass",
+      "weight": 4
     },
     {
       "how": "door",
@@ -18,13 +19,15 @@
       "how": "door",
       "to": "backrooms:level_159",
       "desc": "建築裡一扇沉重而損壞的鋼鐵門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_14",
       "desc": "鑽進樹洞",
-      "trigger": "touch:tree_hollow"
+      "trigger": "touch:tree_hollow",
+      "weight": 4
     },
     {
       "how": "special",

@@ -5,7 +5,8 @@
     {
       "how": "other",
       "to": "backrooms:unknown",
-      "desc": "沒有任何出口的紀錄"
+      "desc": "沒有任何出口的紀錄",
+      "weight": 4
     },
     {
       "how": "special",

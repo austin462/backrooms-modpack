@@ -6,13 +6,15 @@
       "how": "door",
       "to": "backrooms:level_32",
       "desc": "森林裡的木門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_14",
       "desc": "森林裡的木門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
@@ -24,7 +26,8 @@
       "how": "door",
       "to": "backrooms:level_23",
       "desc": "森林裡的木門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     }
   ]
 }

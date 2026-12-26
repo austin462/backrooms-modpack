@@ -6,13 +6,15 @@
       "how": "door",
       "to": "backrooms:level_159",
       "desc": "牆邊的大型旋轉門",
-      "style": "glass"
+      "style": "glass",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_241",
       "desc": "領養中心的門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
@@ -24,7 +26,8 @@
       "how": "door",
       "to": "backrooms:level_84",
       "desc": "一扇爬著葉子的門",
-      "style": "blue"
+      "style": "blue",
+      "weight": 4
     }
   ]
 }

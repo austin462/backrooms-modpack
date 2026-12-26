@@ -6,13 +6,15 @@
       "how": "special",
       "to": "backrooms:level_121",
       "desc": "潛進比較深的坑洞裡",
-      "trigger": "swim:0-39"
+      "trigger": "swim:0-39",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_233",
       "desc": "水裡一座還在運作的手扶梯，順著它走到頂",
-      "trigger": "on:minecraft.light_gray_glazed_terracotta"
+      "trigger": "on:minecraft.light_gray_glazed_terracotta",
+      "weight": 4
     },
     {
       "how": "special",

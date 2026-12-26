@@ -12,19 +12,22 @@
       "how": "special",
       "to": "backrooms:level_4",
       "desc": "走進棚屋，面對牆壁，再轉過身",
-      "trigger": "near:shed_wall:15"
+      "trigger": "near:shed_wall:15",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_10",
       "desc": "走進棚屋，面對牆壁，再轉過身",
-      "trigger": "near:shed_wall:15"
+      "trigger": "near:shed_wall:15",
+      "weight": 4
     },
     {
       "how": "special",
       "to": "backrooms:level_84",
       "desc": "灌木叢裡一個人形大小的洞",
-      "trigger": "touch:bush_hole"
+      "trigger": "touch:bush_hole",
+      "weight": 4
     }
   ]
 }

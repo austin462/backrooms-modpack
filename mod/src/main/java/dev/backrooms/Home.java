@@ -173,6 +173,7 @@ public final class Home {
 
     /** 每秒一次：在家理智慢慢回升；萬一跑到牆外面就拉回來。 */
     static void second(ServerPlayer p) {
+        warn(p);
         if (!inside(p.level()) || p.isCreative() || p.isSpectator()) return;
         Sanity.add(p, 0.5f);
         BlockPos c = p.getPersistentData().contains(ROOM) ? center(p.getPersistentData().getInt(ROOM)) : null;
@@ -214,6 +215,22 @@ public final class Home {
             t.putLong("pos", p.blockPosition().asLong());
             p.getPersistentData().put(LOST, t);
         }
+    }
+
+    /** 第一次待在後室的時候先把規矩講清楚，不要等死了才知道。 */
+    static void warn(ServerPlayer p) {
+        CompoundTag d = Obj.pd(p);
+        if (d.getBoolean("death_told") || !Levels.isBackrooms(p.level().dimension())) return;
+        int n = d.getInt("death_wait") + 1;
+        d.putInt("death_wait", n);
+        if (n < 12) return;                                       // 先讓人看一眼周圍
+        d.putBoolean("death_told", true);
+        d.remove("death_wait");
+        int loss = Math.clamp(p.level().getGameRules().getInt(LOSS), 0, 100);
+        if (loss == 0 || p.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
+        p.sendSystemMessage(Component.translatable("backrooms.home.warn", loss).withStyle(ChatFormatting.RED));
+        p.sendSystemMessage(Component.translatable("backrooms.home.warn2").withStyle(ChatFormatting.GRAY));
+        p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.6f);
     }
 
     private static int part(double x, net.minecraft.util.RandomSource r) { int n = (int) x; return n + (r.nextDouble() < x - n ? 1 : 0); }

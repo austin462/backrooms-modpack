@@ -12,7 +12,8 @@
       "how": "special",
       "to": "backrooms:level_215",
       "desc": "在這裡失蹤的人，通常會出現在 Level 215",
-      "trigger": "time:420-300"
+      "trigger": "time:420-300",
+      "weight": 4
     }
   ]
 }

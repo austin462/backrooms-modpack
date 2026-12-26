@@ -674,6 +674,11 @@ for _r in WIKI.values():      # 索引頁的正式名稱（補上標題空白的
     if (_nm := CARDS[_r["n"]]["name"]) and "不存在" not in _nm:
         _r["name"] = _nm
         _r["lang"] = "cn" if _r["n"] in (110, 119, 135) else _r["lang"]
+WIKI["level_512"]["name"] = ""                 # 索引頁把模板的名字寫進來了，頁面本身沒有標題
+ZH_NAME = {254: "繁星之夜", 604: "沼澤精華"}     # 只有英文頁的：名字自己譯
+# Wiki 上沒有任何紀錄的層：沒有描述可以照著做，用編號決定長相，不要四百多層都是同一種房間
+NONE_KINDS = ["LIMINAL", "CONCRETE", "OFFICE", "LIMINAL", "WAREHOUSE", "HOTEL", "INDUSTRIAL", "SCHOOL", "LIMINAL", "POOL", "HOUSE", "CONCRETE",
+              "HOSPITAL", "MALL", "LIMINAL", "OFFICE", "LIBRARY", "WAREHOUSE", "CONCRETE"]
 FOG_BY_KIND = {"LIMINAL": 0x6B6237, "OFFICE": 0x8A8F94, "HOTEL": 0x3A1A14, "MALL": 0xC8C8C8, "SCHOOL": 0x8A8F84,
                "HOSPITAL": 0xC8D4D4, "WAREHOUSE": 0x2E2E2E, "INDUSTRIAL": 0x1C120C, "POOL": 0xBFE3EA, "HOUSE": 0x6E6250,
                "LIBRARY": 0x3A2410, "DARK": 0x000000, "CAVE": 0x070707, "CONCRETE": 0x4A4A4A, "FIELD": 0xB8C4D0,
@@ -729,7 +734,7 @@ OWN = levels_21_50.build(E, S) | levels_51_100.build(E, S) | levels_101_200.buil
 for lid, r in WIKI.items():
     n = r["n"]
     own = OWN.get(n)
-    kind = r["kind"] if r["lang"] != "none" else "LIMINAL"
+    kind = r["kind"] if r["lang"] != "none" else NONE_KINDS[(n * 7 + n // 19) % len(NONE_KINDS)]
     outdoor = kind in ("OCEAN", "FOREST", "DESERT", "SNOW", "CITY", "FIELD")
     dtype = ("outdoor_night" if r["night"] else "outdoor_day") if outdoor else "liminal"
     fog = jitter(FOG_BY_KIND[kind], n)
@@ -771,13 +776,27 @@ for lid, r in WIKI.items():
             PH_EXIT_LANG[(lid, i)] = (en, S2T(e["desc"]), e["desc"])
     w(f"data/{NS}/backrooms_levels/{lid}.json", {"dimension": f"{NS}:{lid}", "_note": "照 Wiki 手動整理" if own else "由 Wiki 自動整理（佔位層級）", "exits": exits})
     name = r["name"]
-    if r["lang"] == "none":
+    if n in ZH_NAME:
+        PH_NAMES[lid] = (f"Level {n} — \"{name}\"", f"Level {n} —「{ZH_NAME[n]}」", f"Level {n} —「{T2S(ZH_NAME[n])}」")
+    elif r["lang"] == "none":
         PH_NAMES[lid] = (f"Level {n} (unrecorded)", f"Level {n}（尚無紀錄）", f"Level {n}（尚无记录）")
     elif r["lang"] == "en":
         PH_NAMES[lid] = (f"Level {n} — \"{name}\"" if name else f"Level {n}", f"Level {n} —「{name}」" if name else f"Level {n}",
                          f"Level {n} —「{name}」" if name else f"Level {n}")
     else:
         PH_NAMES[lid] = (f"Level {n}", f"Level {n} —「{S2T(name)}」" if name else f"Level {n}", f"Level {n} —「{name}」" if name else f"Level {n}")
+
+# 還沒做的層（301 以後）權重降到四分之一：前面的路大多通往做好的層，偶爾才會走進沒有人記錄過的地方
+for _f in os.listdir(os.path.join(RES, f"data/{NS}/backrooms_levels")):
+    _p = f"data/{NS}/backrooms_levels/{_f}"
+    _o = json.load(open(os.path.join(RES, _p), encoding="utf-8"))
+    _num = lambda t: int(t.rsplit("_", 1)[1]) if t.rsplit("_", 1)[-1].isdigit() else 0
+    if _num(_f[:-5]) > 300 or not any(_num(e["to"]) > 300 for e in _o["exits"]) or all(_num(e["to"]) > 300 for e in _o["exits"]):
+        continue
+    for e in _o["exits"]:
+        if _num(e["to"]) <= 300:
+            e["weight"] = e.get("weight", 1) * 4
+    w(_p, _o)
 
 with open(os.path.join(RES, "backrooms_placeholders.json"), "w", encoding="utf-8") as f:
     json.dump(PLACEHOLDERS, f, separators=(",", ":"))
@@ -808,6 +827,8 @@ MSG = {
     "home.restock": ("The pantry has been refilled. You live alone.", "食物櫃又滿了。你是一個人住的。"),
     "home.rested": ("You slept. Really slept.", "你睡著了。真的睡著了。"),
     "home.lost": ("You kept a quarter of what you carried. The rest is still lying in %s, at %s, %s, %s.", "你只保住了身上四分之一的東西。其餘的還躺在 %s（%s, %s, %s）。"),
+    "home.warn": ("One page of the handbook is circled in red: \"Die in here and you drop %s%% of what you carry.\"", "手冊有一頁被紅筆圈了起來：「死在這裡，身上的東西會掉 %s%%。」"),
+    "home.warn2": ("What you drop stays where you died. Don't carry everything valuable at once.", "掉的東西會留在你死掉的地方，可以回去撿。貴重的別全帶在身上。"),
     "home.home": ("You are home.", "你回到家了。"),
     "home.back": ("You are back where you left off.", "你回到了剛才離開的地方。"),
     "home.woke": ("You wake up at home.", "你在家裡醒來。"),

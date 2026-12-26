@@ -6,25 +6,29 @@
       "how": "door",
       "to": "backrooms:level_2",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_3",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_31",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_208",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
@@ -36,43 +40,50 @@
       "how": "door",
       "to": "backrooms:level_9",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_39",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_234",
       "desc": "白色的門",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_0",
       "desc": "建築物裡的某些門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_13",
       "desc": "建築物裡的某些門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_37",
       "desc": "建築物裡的某些門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_120",
       "desc": "建築物裡的某些門",
-      "style": "wooden"
+      "style": "wooden",
+      "weight": 4
     },
     {
       "how": "door",

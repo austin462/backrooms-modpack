@@ -6,7 +6,8 @@
       "how": "door",
       "to": "backrooms:level_225",
       "desc": "電梯門",
-      "style": "elevator"
+      "style": "elevator",
+      "weight": 4
     },
     {
       "how": "door",
@@ -30,49 +31,57 @@
       "how": "door",
       "to": "backrooms:level_35",
       "desc": "多層停車場的門",
-      "style": "metal"
+      "style": "metal",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_71",
       "desc": "巨大的空房間",
-      "style": "glass"
+      "style": "glass",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_175",
       "desc": "巨大的空房間",
-      "style": "glass"
+      "style": "glass",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_145",
       "desc": "狹窄的隔間",
-      "style": "white"
+      "style": "white",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_233",
       "desc": "被水淹沒的房間",
-      "style": "blue"
+      "style": "blue",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_37",
       "desc": "被水淹沒的房間",
-      "style": "blue"
+      "style": "blue",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_70",
       "desc": "凌亂的房間",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",
       "to": "backrooms:level_102",
       "desc": "凌亂的房間",
-      "style": "rusty"
+      "style": "rusty",
+      "weight": 4
     },
     {
       "how": "door",

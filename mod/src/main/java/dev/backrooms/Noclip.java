@@ -165,6 +165,9 @@ public final class Noclip {
                     candidates.add(y);
                 }
             }
+            // 沒做過的層：盡量落在看得見的地方
+            if (indoor && attempt < 40 && unrecorded(level.dimension()))
+                candidates.removeIf(y -> level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, new BlockPos(px, y, pz)) < 6);
             if (!candidates.isEmpty()) return new BlockPos(px, candidates.get(r.nextInt(candidates.size())), pz);
         }
         return new BlockPos(x, 40, z);

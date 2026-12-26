@@ -12,7 +12,8 @@
       "how": "special",
       "to": "backrooms:level_182",
       "desc": "在水流深處切出，掉進一條河裡",
-      "trigger": "swim:0-28"
+      "trigger": "swim:0-28",
+      "weight": 4
     }
   ]
 }

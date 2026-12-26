@@ -146,15 +146,15 @@ hash = "3dd7e7595a7e75428b8465f0118765f776f3d53557d61e06e8638902327336d7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "555639943a73a2d2a13d774f4390a1f9d831280be27d67a9826b356a6df136c6"
+hash = "90187b714554ba9efd64af325c243bb3c8672f8c595b0ca29b8788cfb5d75f36"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn.snbt"
-hash = "065d5e02dc805846b7cbbc5afa974c4e76c2cd892085bd8fd3fa3ae03fe984c6"
+hash = "934eec2da364bd1eca51e700b172be79bf37d0a401b2fe0ef07e9ad1ea6f0801"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_tw.snbt"
-hash = "0fbb9ce8a420d5055f8c23d24b17a7c58f8990466c8d7423b85d3320bf426b3b"
+hash = "572b838ca59e8d1bb68b262703630705f01f848f6d8a3a8ba7615d24f95b8a79"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -179,7 +179,7 @@ metafile = true
 
 [[files]]
 file = "mods/backrooms-core-0.1.0.jar"
-hash = "475e90020fa799dd2e2b9638724ce907e85be638ddcb586c86db8511d5286267"
+hash = "73ef2924254338f708a36870d7b509cee8996ad955391c67d824a78e542e6d71"
 
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
