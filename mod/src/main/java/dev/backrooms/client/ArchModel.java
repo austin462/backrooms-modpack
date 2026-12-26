@@ -92,6 +92,7 @@ public class ArchModel extends EntityModel<BackroomsEntity> {
     public void setupAnim(BackroomsEntity e, float swing, float amount, float age, float yaw, float pitch) {
         boolean frozen = e.isNoAi();
         if (frozen) age = 0;
+        if (e.has("jerky")) { age = (float) Math.floor(age / 4) * 4; swing = (float) Math.floor(swing / 1.5f) * 1.5f; }   // 動畫：一格一格的定格
         for (int k = 0; k < parts.size(); k++) {
             ModelPart p = parts.get(k);
             Anim a = anims.get(k);

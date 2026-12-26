@@ -1017,6 +1017,8 @@ SHOPS = {
     "foreign": ("外國攤販", "Foreign Trader", True, [sell(AW, 2, "object_85", 2), sell(AW, 1, "minecraft:sweet_berries", 8), sell(AW, 4, "minecraft:cooked_beef", 6), sell(AW, 3, "minecraft:leather", 4)]),
     "black_market": ("黑市", "Black Market", False, [sell(AW, 12, "object_201", day=1), sell(AW, 10, "object_92", day=1), sell(AW, 16, "power_outlet", day=1, b=AW, bn=16), sell(AW, 8, "object_48", day=2), sell(AW, 14, "object_3", day=1),
                      sell("minecraft:diamond", 24, "object_46", day=1, b=AW, bn=16)]),
+    "wanderer": ("以物易物", "Barter", False, [sell("minecraft:rotten_flesh", 8, AW, 1), sell("minecraft:bone", 8, "battery", 2), sell(AW, 1, "minecraft:cooked_beef", 3), sell(AW, 3, "object_74", 1, day=2),
+                 sell("minecraft:iron_ingot", 4, AW, 2), sell(AW, 2, "minecraft:arrow", 12), sell(AW, 5, "minecraft:golden_carrot", 6, day=2)]),
     "memory_merchant": ("記憶商人", "Memory Merchant", False, [sell(AW, 6, "memory_juice", day=2), sell(AW, 5, "object_7", day=1), sell("memory_worm", 2, AW, 3), sell("brain", 1, AW, 2)]),
 }
 

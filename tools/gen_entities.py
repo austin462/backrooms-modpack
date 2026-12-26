@@ -19,9 +19,16 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from entity_models import ARCH  # noqa: E402
+from entity_models import ARCH, PAINT3, SCALE  # noqa: E402
 from entity_models2 import PAINT, fill  # noqa: E402
 from entities_def import E_LIST, NAMES  # noqa: E402
+from entity_traits import FIX, SAY, TALKS, TRAITS  # noqa: E402
+
+PAINT.update(PAINT3)
+for _e in E_LIST:   # 有自己身體的（entity_bodies.py）就不用樣板；體型也看那邊
+    if f"x{_e['n']}" in ARCH:
+        _e.update(arch=f"x{_e['n']}", s=SCALE[_e["n"]])
+    _e.update(FIX.get(_e["n"], {}))
 
 HERE = os.path.dirname(__file__)
 RES = os.path.join(HERE, "..", "mod", "src", "main", "resources")
@@ -277,7 +284,7 @@ def write(w, existing_levels):
     wiki = json.load(open(os.path.join(HERE, "wiki_entities.json"), encoding="utf-8"))
     page_levels = json.load(open(os.path.join(HERE, "wiki_entity_levels.json"), encoding="utf-8"))
     models = {k: {"tex": v["tex"], "dims": v["dims"], "fly": v.get("fly", False), "static": v.get("static", False),
-                  "parts": v["parts"]} for k, v in ARCH.items()}
+                  "parts": v["parts"]} for k, v in ARCH.items() if k in {e["arch"] for e in E_LIST}}
     with open(os.path.join(RES, "backrooms_entity_models.json"), "w", encoding="utf-8") as f:
         json.dump(models, f, ensure_ascii=False, separators=(",", ":"))
 
@@ -296,9 +303,10 @@ def write(w, existing_levels):
         s = e.get("s", 1.0)
         d = {k: e[k] for k in ("n", "arch", "ai", "hp", "dmg", "spd")}
         d.update(scale=s, w=round(a["dims"][0] * s, 3), h=round(a["dims"][1] * s, 3),
-                 fly=e.get("fly", a.get("fly", False)), glow=glow is not None, fx=e.get("fx", ""), snd=e.get("snd", "none"),
+                 fly=a.get("fly", False) or e.get("fly", False), glow=glow is not None, fx=e.get("fx", ""), snd=e.get("snd", "none"),
                  grp=list(e.get("grp", (1, 1))), weight=e.get("w", 2), dark=e.get("dark", False), aura=e.get("aura", 0.0),
                  talk=e.get("talk", False), uniq=e.get("uniq", False), c1=e["c1"], c2=e["c2"],
+                 tr={k: v for k, _, v in (t.partition(":") for t in TRAITS.get(n, "").split())}, lines=len(TALKS.get(n, [])),
                  levels=levels_for(e, wiki, page_levels, existing_levels))
         if n in FALLBACK:
             d["weight"] = 1
@@ -318,6 +326,14 @@ def write(w, existing_levels):
     for i, t in enumerate(TALK):
         for k, line in enumerate(t):
             langs[i][f"backrooms.talk.{k}"] = line
+    for n, ls in TALKS.items():
+        for k, line in enumerate(ls):
+            tw, en = line.split("|")
+            for i, x in enumerate((en, tw, T2S(tw))):
+                langs[i][f"backrooms.talk.{n}.{k}"] = x
+    for k, (tw, en) in SAY.items():
+        for i, x in enumerate((en, tw, T2S(tw))):
+            langs[i][f"backrooms.e.{k}"] = x
     for i, (g, el) in enumerate(MSG):
         langs[i]["backrooms.talk.garbled"] = g
         langs[i]["backrooms.elevator"] = el

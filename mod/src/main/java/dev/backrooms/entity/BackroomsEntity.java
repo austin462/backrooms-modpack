@@ -58,6 +58,84 @@ public class BackroomsEntity extends Monster {
     private boolean frozenFully;
     private ServerPlayer guided;
 
+    // 習性（Traits）用的狀態
+    private static final net.minecraft.network.syncher.EntityDataAccessor<String> LOOK =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(BackroomsEntity.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
+    /** 會存檔的記憶：朋友、吃飽到什麼時候、偷來的東西… */
+    public net.minecraft.nbt.CompoundTag mem = new net.minecraft.nbt.CompoundTag();
+    int busy, waited, dash, up, heardTicks;
+    Vec3 heard;
+    java.util.UUID heardWho, leadWho;
+    BlockPos leadTo;
+    LivingEntity had;
+
+    /** 現在看起來是什麼："" 自己｜under 在地底下｜p:編號 披著人皮｜i:物品 裝成一樣東西 */
+    public String getLook() { return entityData.get(LOOK); }
+    public void setLook(String s) { entityData.set(LOOK, s); }
+    public boolean has(String trait) { return def().tr().containsKey(trait); }
+    double num(String trait, double d) { return Traits.num(def().tr().getOrDefault(trait, ""), d); }
+    boolean isFriend(Player p) { return mem.hasUUID("friend") && mem.getUUID("friend").equals(p.getUUID()); }
+    boolean isCalm() { return calmTicks > 0; }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, ""); }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag t) {
+        super.addAdditionalSaveData(t);
+        t.put("Mem", mem);
+        t.putString("Look", getLook());
+        if (calmTicks > 0) t.putInt("Calm", calmTicks);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag t) {
+        super.readAdditionalSaveData(t);
+        mem = t.getCompound("Mem");
+        setLook(t.getString("Look"));
+        calmTicks = t.getInt("Calm");
+    }
+
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor l, net.minecraft.world.DifficultyInstance d,
+                                                                   net.minecraft.world.entity.MobSpawnType why, net.minecraft.world.entity.SpawnGroupData g) {
+        Traits.born(this);
+        return super.finalizeSpawn(l, d, why, g);
+    }
+
+    @Override
+    public boolean hurt(DamageSource src, float amount) {
+        if (level().isClientSide || this instanceof BossEntity) return super.hurt(src, amount);
+        float a = Traits.hurt(this, src, amount);
+        return a >= 0 && super.hurt(src, a);
+    }
+
+    @Override
+    public void awardKillScore(Entity dead, int score, DamageSource src) { super.awardKillScore(dead, score, src); Traits.killed(this, dead); }
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel l, DamageSource src, boolean byPlayer) { super.dropCustomDeathLoot(l, src, byPlayer); Traits.died(this, l); }
+
+    @Override
+    public boolean isPickable() { return !getLook().equals("under") && super.isPickable(); }
+
+    /** 會爬牆的。 */
+    @Override
+    public boolean onClimbable() { return has("climb") && horizontalCollision && !level().isClientSide || super.onClimbable(); }
+
+    // 輪族：可以坐上去，自己開
+    @Override
+    public LivingEntity getControllingPassenger() { return has("ride") && getFirstPassenger() instanceof Player p ? p : super.getControllingPassenger(); }
+
+    @Override
+    protected Vec3 getRiddenInput(Player p, Vec3 v) { return new Vec3(p.xxa * 0.4, 0, p.zza > 0 ? p.zza : p.zza * 0.4); }
+
+    @Override
+    protected float getRiddenSpeed(Player p) { return (float) getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * 0.95f; }
+
+    @Override
+    protected void tickRidden(Player p, Vec3 v) { super.tickRidden(p, v); setRot(p.getYRot(), 0); yRotO = yBodyRot = yHeadRot = getYRot(); }
+
     /** 遠離 from 一段時間，期間不攻擊。 */
     public void scare(Vec3 from, int ticks) { fear = from; fearTicks = Math.max(fearTicks, ticks); setTarget(null); }
 
@@ -74,9 +152,10 @@ public class BackroomsEntity extends Monster {
     public void setTarget(LivingEntity t) { if (t == null || (fearTicks <= 0 && calmTicks <= 0)) super.setTarget(t); }
 
     @Override
-    protected boolean isImmobile() { return super.isImmobile() || (lagTicks > 0 && (frozenFully || lagTicks / 8 % 2 == 0)); }
+    protected boolean isImmobile() { return super.isImmobile() || Traits.frozen(this) || has("ride") && isVehicle() || (lagTicks > 0 && (frozenFully || lagTicks / 8 % 2 == 0)); }
 
     private void influences() {
+        if (!(this instanceof BossEntity)) Traits.tick(this);
         if (lagTicks > 0) { lagTicks--; if (isImmobile()) { getNavigation().stop(); setDeltaMovement(0, Math.min(0, getDeltaMovement().y), 0); } }
         if (calmTicks > 0) calmTicks--;
         if (fearTicks > 0) {
@@ -134,7 +213,7 @@ public class BackroomsEntity extends Monster {
             case "stalker" -> { goalSelector.addGoal(1, new FreezeWhenWatchedGoal(this)); goalSelector.addGoal(2, new StalkGoal(this)); }
             case "neutral" -> {
                 goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, false));
-                targetSelector.addGoal(1, new HurtByTargetGoal(this));
+                targetSelector.addGoal(1, Traits.revenge(this, d));
             }
             case "passive", "friendly" -> goalSelector.addGoal(1, new PanicGoal(this, 1.4));
             case "flee" -> {
@@ -143,7 +222,8 @@ public class BackroomsEntity extends Monster {
             }
             default -> { }
         }
-        if (!d.still() && !"ambush".equals(d.ai()) && d.spd() > 0) {
+        Traits.goals(this, d, goalSelector, targetSelector);
+        if (!d.still() && (!"ambush".equals(d.ai()) || d.tr().containsKey("burrow")) && d.spd() > 0) {
             float wander = "friendly".equals(d.ai()) || "passive".equals(d.ai()) ? 0.7f : 0.85f;
             if (d.fly()) goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, wander));
             else goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, wander));
@@ -154,10 +234,10 @@ public class BackroomsEntity extends Monster {
 
     private void attack(EntityDef d, int prio) {
         goalSelector.addGoal(prio, new MeleeAttackGoal(this, "swarm".equals(d.ai()) ? 1.3 : 1.15, false));
-        double range = "ambush".equals(d.ai()) ? 5 : 32;
+        double range = d.tr().containsKey("sound") ? 24 : d.tr().containsKey("web") ? 12 : "ambush".equals(d.ai()) ? 5 : 32;
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
                 p -> canHunt((Player) p, range)));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(1, Traits.revenge(this, d));
     }
 
     private boolean canHunt(Player p, double range) {
@@ -165,6 +245,7 @@ public class BackroomsEntity extends Monster {
         if ((def().n() == 8 || def().n() == 9) && level().dimension().location().getPath().equals("level_11")) return false;
         if ((p.hasEffect(ModEffects.REPELLENT) && def().n() == 3) || distanceTo(p) > range) return false;
         if (ObjectItem.wears(p, net.minecraft.world.entity.EquipmentSlot.FEET, "silent_boots") && !p.isSprinting() && distanceTo(p) > range * 0.3) return false; // 無聲鞋：聽不到腳步
+        if (!Traits.mayHunt(this, p)) return false;
         if ("smiler".equals(def().ai())) // 笑魘：被光和奔跑吸引；靠太近也會出手
             return p.isSprinting() || ObjectItem.holdsLight(p) || distanceTo(p) < 3.5;
         return true;
@@ -187,7 +268,7 @@ public class BackroomsEntity extends Monster {
     public boolean doHurtTarget(Entity target) {
         if (calmTicks > 0 || fearTicks > 0 || isImmobile()) return false;
         boolean hit = super.doHurtTarget(target);
-        if (hit && target instanceof LivingEntity le) applyFx(le);
+        if (hit && target instanceof LivingEntity le) { applyFx(le); Traits.hit(this, le); }
         return hit;
     }
 
@@ -237,7 +318,7 @@ public class BackroomsEntity extends Monster {
     /** 陷阱型：不會動，靠太近會被攻擊（八卦標燈這種沒傷害的只會掉理智）。 */
     private void trapTick(EntityDef d) {
         Player p = level().getNearestPlayer(this, getBbWidth() / 2 + 1.6);
-        if (p == null || p.isCreative() || p.isSpectator() || (p.hasEffect(ModEffects.REPELLENT) && d.n() == 3)) return;
+        if (p == null || p.isCreative() || p.isSpectator() || isCalm() || isFriend(p) || (p.hasEffect(ModEffects.REPELLENT) && d.n() == 3)) return;
         lookAt(p, 90, 90);
         swing(InteractionHand.MAIN_HAND);
         if ("spores".equals(d.fx())) {
@@ -286,11 +367,14 @@ public class BackroomsEntity extends Monster {
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if (d.talk() && getTarget() == null) {
+        if (hand == InteractionHand.MAIN_HAND && !(this instanceof BossEntity) && isAlive()) {
+            if (player instanceof ServerPlayer sp1) { if (Traits.use(this, sp1, player.getItemInHand(hand))) return InteractionResult.CONSUME; }
+            else if (!d.tr().isEmpty() && !d.hostile() && !d.talk()) return InteractionResult.SUCCESS;
+        }
+        if ((d.talk() || getLook().startsWith("p:")) && getTarget() == null) {
             if (!level().isClientSide && talkCooldown == 0) {
                 talkCooldown = 40;
-                Component line = Component.translatable("backrooms.talk." + random.nextInt(10));
-                player.sendSystemMessage(Component.literal("<").append(getDisplayName()).append("> ").append(line));
+                Traits.speak(this, player, Traits.line(this));
                 lookAt(player, 180, 180);
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
@@ -299,6 +383,10 @@ public class BackroomsEntity extends Monster {
     }
 
     // ---------------- 雜項 ----------------
+
+    /** 披著人皮時報的是假名字。 */
+    @Override
+    protected Component getTypeName() { return getLook().startsWith("p:") ? Component.translatable("backrooms.e.wanderer") : super.getTypeName(); }
 
     @Override
     public boolean shouldDespawnInPeaceful() { return def().hostile(); }
@@ -315,7 +403,7 @@ public class BackroomsEntity extends Monster {
     public boolean isPushable() { return !def().still() && super.isPushable(); }
 
     @Override
-    public float getVoicePitch() { return super.getVoicePitch() / (float) Math.sqrt(Math.max(0.3f, def().scale())); }
+    public float getVoicePitch() { return super.getVoicePitch() * (mem.contains("pace") ? mem.getFloat("pace") : 1) / (float) Math.sqrt(Math.max(0.3f, def().scale())); }
 
     @Override
     protected SoundEvent getAmbientSound() { return Sounds.of(def().snd())[0]; }
@@ -347,10 +435,10 @@ public class BackroomsEntity extends Monster {
         }
 
         @Override
-        public boolean canUse() { return mob.watched(); }
+        public boolean canUse() { return !mob.mem.getBoolean("rage") && mob.watched(); }
 
         @Override
-        public boolean canContinueToUse() { return mob.watched(); }
+        public boolean canContinueToUse() { return canUse(); }
 
         @Override
         public void start() { mob.getNavigation().stop(); }
@@ -402,7 +490,7 @@ public class BackroomsEntity extends Monster {
         @Override
         public boolean canUse() {
             prey = mob.level().getNearestPlayer(mob, 40);
-            return prey != null && !prey.isSpectator() && !prey.hasEffect(ModEffects.REPELLENT);
+            return prey != null && !mob.mem.getBoolean("rage") && !prey.isSpectator() && !prey.hasEffect(ModEffects.REPELLENT);
         }
 
         @Override

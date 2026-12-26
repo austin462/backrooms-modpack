@@ -30,7 +30,7 @@
 	task.49993F3540B36ABD.title: "……"
 	quest.7129B4DE8FBF57F9.title: "You Are Holding a Handbook"
 	quest.7129B4DE8FBF57F9.quest_subtitle: "The name on the cover is scratched off."
-	quest.7129B4DE8FBF57F9.quest_desc: ["You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "", "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go."]
+	quest.7129B4DE8FBF57F9.quest_desc: ["You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "", "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go.", "", "Something is stuffed inside the back cover: bread, torches, a flashlight and two batteries. &eClick the rewards at the top right to take them.&r"]
 	task.5CD2A1206C338CA9.title: "The name on the cover is scratched off."
 	quest.6451674CC39C43E8.title: "An Ordinary Day"
 	quest.6451674CC39C43E8.quest_subtitle: "Go about your day."

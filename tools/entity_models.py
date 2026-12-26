@@ -216,7 +216,10 @@ def pack(arch):
 
 
 from entity_models2 import ARCH2  # noqa: E402  （專屬模型；放這裡是因為它要用 part）
+import entity_bodies  # noqa: E402,F401  （其餘每一種自己的身體 x編號）
+from entity_kit import ARCH3, PAINT3, SCALE  # noqa: E402
 ARCH.update(ARCH2)
+ARCH.update(ARCH3)
 
 for a in ARCH.values():
     pack(a)

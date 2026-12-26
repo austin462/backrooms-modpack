@@ -44,10 +44,10 @@ START = [
     ("welcome", 0, 0, 2.5, "backrooms:field_log", DIM("minecraft:overworld"), [], 5, text(
         "你手上有一本手冊", "封面上的名字被刮掉了。", [
             "你不記得是在哪裡撿到的。前面寫的都是普通的日子，最後一頁停在一半。", "",
-            "- &e右鍵翻開它&r：現在在哪、接下來做什麼。", "- 這一頁會跟著你走過的地方，慢慢多出內容。"],
+            "- &e右鍵翻開它&r：現在在哪、接下來做什麼。", "- 這一頁會跟著你走過的地方，慢慢多出內容。", "", "封底的夾層裡塞著一些東西：麵包、火把、一支手電筒、兩顆電池。&e點右上角的獎勵領走&r。"],
         "You Are Holding a Handbook", "The name on the cover is scratched off.", [
             "You don't remember picking it up. The early pages are ordinary days. The last one stops halfway.", "",
-            "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go."])),
+            "- &eRight-click to open it&r: where you are, what to do next.", "- This page fills in as you go.", "", "Something is stuffed inside the back cover: bread, torches, a flashlight and two batteries. &eClick the rewards at the top right to take them.&r"])),
     ("enter", 3, 0, 1.5, "minecraft:bread", DIM("backrooms:level_0"), ["welcome"], 10, text(
         "普通的一天", "過你的日子。", ["找點吃的，做幾支火把，隨身帶著。", "", "&8你不需要去找什麼。&r"],
         "An Ordinary Day", "Go about your day.", ["Find some food, make a few torches, keep them on you.", "", "&8There is nothing you need to look for.&r"])),
@@ -490,8 +490,15 @@ def chapter_file(fname, cid, icon, order, quests, group="", quiet=False, image=N
 """)
 
 
+# 任務送的東西：(物品, 數量)
+GIFTS = {"st:welcome": [("minecraft:bread", 16), ("minecraft:torch", 32), ("backrooms:flashlight", 1), ("backrooms:battery", 2)],
+         "st:enter": [("backrooms:almond_water", 3)]}
+
+
 def quest_snbt(key, x, y, icon, task, shape, extra=(), xp=0):
-    reward = f'\t\t\trewards: [{{ id: "{qid("reward:" + key)}", type: "xp", xp: {xp} }}]' if xp else "\t\t\trewards: [ ]"
+    rs = [f'{{ id: "{qid("reward:" + key)}", type: "xp", xp: {xp} }}'] if xp else []
+    rs += [f'{{ id: "{qid(f"reward:{key}:{i}")}", type: "item", item: {{ count: 1, id: "{i}" }}, count: {n} }}' for i, n in GIFTS.get(key, [])]
+    reward = "\t\t\trewards: [" + (", ".join(rs) or " ") + "]"
     lines = [f'\t\t\tid: "{qid("quest:" + key)}"', f'\t\t\ticon: {{ id: "{icon}" }}', f'\t\t\tshape: "{shape}"',
              f"\t\t\tx: {x}d", f"\t\t\ty: {y}d", *extra, f"\t\t\ttasks: [{task}]", reward]
     return "\t\t{\n" + "\n".join(lines) + "\n\t\t}"

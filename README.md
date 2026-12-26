@@ -135,12 +135,20 @@ Level 51–100 在 `tools/levels_51_100.py`、`tools/blocks3.py`（方塊），�
 - **物品接上了**：驅笑劑會讓敵對實體避開你；抹了巴別潤唇膏才聽得懂臉人這類實體說的話（右鍵對話）。電梯實體右鍵會帶你去它能到的某一層。
 - 每個實體都有生怪蛋（創造模式）。
 
-- **專屬模型**：最常遇到的十種（笑魘、獵犬、竊皮者、悲屍、肢團、無面靈、鈍人、屍鼠、死亡飛蛾、爆酸者）有自己的身體、關節和貼圖（`tools/entity_models2.py`）；其他的還是共用樣板。`python3 tools/entity_sheet.py out.png [編號 …]` 可以不開遊戲就看全部的樣子。
+- **專屬模型**：205 種各有自己的身體和貼圖（`tools/entity_models2.py`、`entity_bodies.py`，零件在 `entity_kit.py`；`python3 tools/entity_sheet.py out.png` 可以離線看圖）。
+- **習性**：每一種照 Wiki 的描述掛上自己的行為（`tools/entity_traits.py` 列表，`entity/Traits.java` 執行）。例：竊皮者披著人皮走過來，殺了你就穿上你的皮、掛你的名字；娃娃臉收下杏仁水就跟著你走；追逐者只在你動的時候動；在巨蠕蟲頭上站太久會被頂飛；靠聲音找人的聽不到潛行。會說話的有自己的台詞。
 - **遇敵節奏**：每一層照 Wiki 寫的實體數量，1.5～20 分鐘遇到一次敵對實體；剛到一層或剛遇過一次之後有一段喘息時間，出現前常會先聽到聲音。
 
 ![專屬模型](screenshots/entities_new.png)
 
-![實體（創造模式展示）](screenshots/entities.png)
+![竊皮者](screenshots/skin_stealer.png)
+
+![實體 1](screenshots/entities_1.png)
+![實體 2](screenshots/entities_2.png)
+![實體 3](screenshots/entities_3.png)
+![實體 4](screenshots/entities_4.png)
+![實體 5](screenshots/entities_5.png)
+![實體 6](screenshots/entities_6.png)
 
 系統：理智值（越暗掉越快，低時畫面變暗、出現幻聽）、杏仁水、補給箱（原版物資）、進度成就。
 

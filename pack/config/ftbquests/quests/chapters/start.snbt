@@ -17,7 +17,7 @@
 			size: 2.5d
 			min_width: 260
 			tasks: [{ id: "5CD2A1206C338CA9", type: "dimension", dimension: "minecraft:overworld" }]
-			rewards: [{ id: "40DD23F7C53233D4", type: "xp", xp: 5 }]
+			rewards: [{ id: "40DD23F7C53233D4", type: "xp", xp: 5 }, { id: "183919E56873108C", type: "item", item: { count: 1, id: "minecraft:bread" }, count: 16 }, { id: "0E55C8B228D1D2AE", type: "item", item: { count: 1, id: "minecraft:torch" }, count: 32 }, { id: "3B3B229275A80F57", type: "item", item: { count: 1, id: "backrooms:flashlight" }, count: 1 }, { id: "381750F959AE4D51", type: "item", item: { count: 1, id: "backrooms:battery" }, count: 2 }]
 		}
 		{
 			id: "6451674CC39C43E8"
@@ -29,7 +29,7 @@
 			min_width: 260
 			dependencies: ["7129B4DE8FBF57F9"]
 			tasks: [{ id: "24022F7982F62831", type: "dimension", dimension: "backrooms:level_0" }]
-			rewards: [{ id: "799BD5E6F31E76F2", type: "xp", xp: 10 }]
+			rewards: [{ id: "799BD5E6F31E76F2", type: "xp", xp: 10 }, { id: "248F3BACD366E8CB", type: "item", item: { count: 1, id: "backrooms:almond_water" }, count: 3 }]
 		}
 		{
 			id: "741F2CFA2F04ED5A"

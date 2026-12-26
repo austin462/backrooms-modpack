@@ -82,6 +82,10 @@ HOUND = dict(dims=(0.9, 1.2), parts=[
     part("hair_l", (3.5, -4, -2), [(0, 0, -3, 0, 13, 7, HAIR, "strands")], "hair", i=2, rot=(0, 0, -0.12), parent="head"),
     part("hair_b", (0, -4, 2), [(-4, 0, 0, 8, 11, 0, HAIR, "strands")], "hair", i=4, rot=(0.5, 0, 0), parent="head"),
     part("hair_f", (0, -5, -5), [(-4, 0, 0, 8, 10, 0, HAIR, "strands")], "hair", i=1, rot=(-0.1, 0, 0), parent="head"),
+    part("mane0", (0, 4, -6), [(-5, 0, 0, 10, 9, 0, HAIR, "strands"), (-3, -1.5, -1, 6, 3, 5, HAIR, "hair")], "hair", i=2, rot=(0.7, 0, 0)),
+    part("mane1", (0, 4, -2), [(-4, 0, 0, 8, 8, 0, HAIR, "strands")], "hair", i=3, rot=(0.95, 0, 0)),
+    part("tail", (0, 8, 12), [(-1, -1, 0, 2, 2, 7, 1, "skin"), (0, 0, 0, 0, 7, 8, HAIR, "strands")], "tail", rot=(-0.35, 0, 0)),
+    part("tail2", (0, 0, 6.5), [(-0.5, -0.5, 0, 1, 1, 8, 1, "skin"), (0, 0, 0, 0, 9, 9, HAIR, "strands")], "tail", rot=(-0.3, 0, 0), parent="tail"),
 ] + crawl_limbs(1, (4, 6, -6, 9, 11, 2), (3, 9, 9, 9, 11, 3)))
 
 
@@ -394,6 +398,10 @@ class Paint:
         self.cubes = {(p["name"], i): c for p in a["parts"] for i, c in enumerate(p["cubes"])}
         self.faces = faces
 
+    def n_(self, n):
+        """這個部位有幾個方塊。"""
+        return sum(k[0] == n for k in self.cubes)
+
     def at(self, n, i, s):
         return self.faces(self.cubes[n, i])[s]
 
@@ -470,6 +478,28 @@ def material(P, c, base, mat, s):
                 v -= 0.2 if (x + y * 2) % 7 == 0 else 0
                 if r.random() < 0.12:
                     a = 0
+            elif mat == "metal":
+                v = v * 0.5 + (0.10 if y == 0 or x == 0 else -0.16 if y == h - 1 or x == w - 1 else 0) + (0.05 if (x + y) % 5 == 0 else 0)
+                if w > 3 and h > 3 and x in (1, w - 2) and y in (1, h - 2):
+                    v -= 0.3
+            elif mat == "stone":
+                v = v * 1.6 + (-0.22 if (x * 3 + y * 5 + int(4 * blotch[y // 3][x // 3])) % 13 == 0 else 0)
+            elif mat == "wood":
+                v += (col[x if s in ("front", "back", "top", "bottom") else 0] - 1) * 0.5 + (-0.12 if (y + int(col[x] * 9)) % 7 == 0 else 0)
+            elif mat == "scales":
+                v += -0.17 if (x + (y // 2) * 2) % 4 == 0 and y % 2 == 0 else 0.05 if (x + (y // 2) * 2) % 4 == 2 else 0
+            elif mat == "leaf":
+                q = r.random()
+                v += -0.35 if q < 0.22 else 0.16 if q > 0.75 else 0
+            elif mat == "straw":
+                v += (col[x] - 1) * 1.1 + (-0.2 if (x * 5 + y) % 9 == 0 else 0)
+            elif mat == "carpet":
+                v += 0.07 if (x + y) % 2 else -0.07
+            elif mat == "gel":
+                v += 0.25 if x == 1 and y < h * 0.6 else -0.1 if x >= w - 1 else 0.05
+            elif mat == "glow":
+                v = v * 0.4 + 0.02
+                P.glow[y0 + y, x0 + x] = (*np.clip(px * 0.9, 0, 255), 255)
             elif mat == "sac":
                 d = math.hypot((x + 0.5) / w - 0.4, (y + 0.5) / h - 0.35)
                 v += 0.75 - 1.5 * d

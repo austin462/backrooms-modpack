@@ -16,7 +16,7 @@ import java.util.Set;
 /** 一個 Wiki 實體的設定（由 tools/gen_entities.py 產生的 /backrooms_entities.json）。 */
 public record EntityDef(int n, String arch, String ai, float hp, float dmg, float spd, float scale, float w, float h,
                         boolean fly, boolean glow, String fx, String snd, int[] grp, int weight, boolean dark, float aura,
-                        boolean talk, boolean uniq, int c1, int c2, List<String> levels) {
+                        boolean talk, boolean uniq, int c1, int c2, List<String> levels, Map<String, String> tr, int lines) {
 
     public static final List<EntityDef> ALL;
     public static final Map<Integer, EntityDef> BY_N = new HashMap<>();
